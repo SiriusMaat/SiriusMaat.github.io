@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{--night:#080f20;--night2:#0d1930;--panel:#101d34;--gold:#c9a96a;--gold2:#ead7a5;--ivory:#eee9dc;--muted:#a9b1bf;--line:rgba(201,169,106,.24);--serif:"Crimson Pro",Georgia,serif;--display:"Cinzel",Georgia,serif;--sans:"Montserrat",Arial,sans-serif}
-    *{box-sizing:border-box}
+    \*{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:88px}
     body{margin:0;color:var(--ivory);background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);font-family:var(--serif);overflow-x:hidden}
     body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
@@ -31,6 +31,13 @@
     .button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 24px;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(201,169,106,.2),rgba(201,169,106,.04));color:var(--gold2);font:600 9px var(--sans);letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}.button:hover{transform:translateY(-3px);background:rgba(201,169,106,.17);box-shadow:0 12px 35px #0004}.button.secondary{border-color:#eee9dc66;color:#e4e1d9;background:#080f2033}
     .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#aab2c0;font:9px var(--sans);letter-spacing:.23em;text-transform:uppercase}.scroll-cue:after{content:"";height:34px;width:1px;background:linear-gradient(var(--gold),transparent);animation:pulse 2s infinite}
     .section{padding:105px 24px}.section-inner{width:min(1160px,100%);margin:auto}.section-heading{text-align:center;margin-bottom:46px}.section-heading h2{margin:15px 0 12px;font:500 clamp(28px,4vw,43px) var(--display);letter-spacing:.045em;color:var(--gold2)}.section-heading p{max-width:760px;margin:0 auto;color:var(--muted);font:18px/1.65 var(--serif)}
+    .welcome-details{max-width:920px;margin:0 auto}
+    .welcome-details summary{display:flex;align-items:center;justify-content:center;gap:14px;width:max-content;max-width:100%;margin:0 auto;padding:13px 22px;border:1px solid var(--line);color:var(--gold2);background:rgba(201,169,106,.06);cursor:pointer;list-style:none;font:600 9px var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:background .25s,border-color .25s}
+    .welcome-details summary::-webkit-details-marker{display:none}
+    .welcome-details summary:after{content:"＋";font:14px var(--sans);color:var(--gold);transition:transform .25s}
+    .welcome-details[open] summary:after{content:"−"}
+    .welcome-details summary:hover{background:rgba(201,169,106,.13);border-color:var(--gold)}
+    .welcome-details .welcome-copy{padding-top:34px}
     .welcome-copy{max-width:920px;margin:0 auto;color:#d1d2d1;font:18px/1.72 var(--serif)}.welcome-copy p{margin:0 0 19px}.welcome-copy p:first-child:first-letter{float:left;font:500 54px/.9 var(--display);color:var(--gold);padding:7px 10px 0 0}
     .welcome-copy strong{color:#eee2c7;font-weight:500}
     .section-rule{width:72px;height:1px;background:var(--gold);opacity:.55;margin:43px auto}
@@ -42,7 +49,7 @@
     .feature-card.wide{grid-column:span 2;min-height:205px}
     .section-dark{background:linear-gradient(180deg,rgba(7,13,25,0),rgba(14,26,46,.55),rgba(7,13,25,0));border-top:1px solid rgba(201,169,106,.12);border-bottom:1px solid rgba(201,169,106,.12)}
     .closing-quote{text-align:center;padding:74px 24px;background:radial-gradient(ellipse at center,rgba(35,55,87,.34),transparent 70%)}.closing-quote blockquote{max-width:820px;margin:0 auto;color:#e7dfce;font:italic 300 clamp(22px,3vw,32px)/1.45 var(--serif)}
-    footer{padding:36px 24px 43px;text-align:center;color:#858fa0;font:9px/1.9 var(--sans);letter-spacing:.08em}footer strong{color:var(--gold);font:500 13px var(--display);letter-spacing:.18em}.footer-rule{width:55px;height:1px;background:var(--gold);opacity:.5;margin:0 auto 21px}
+    footer{padding:36px 24px 43px;text-align:center;color:#858fa0;font:9px/1.9 var(--sans);letter-spacing:.08em}footer .legal-notice{max-width:900px;margin:14px auto 0;color:#aab2c0;font:10px/1.7 var(--sans);letter-spacing:.025em}footer strong{color:var(--gold);font:500 13px var(--display);letter-spacing:.18em}.footer-rule{width:55px;height:1px;background:var(--gold);opacity:.5;margin:0 auto 21px}
     .modal-backdrop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(2,6,14,.8);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.modal-backdrop.show{opacity:1;visibility:visible}
     .modal{position:relative;width:min(500px,100%);padding:42px 36px 34px;text-align:center;background:linear-gradient(145deg,#142541,#0a1428 72%);border:1px solid rgba(201,169,106,.55);box-shadow:0 25px 100px #0009;transform:translateY(15px) scale(.985);transition:transform .4s}.modal-backdrop.show .modal{transform:translateY(0) scale(1)}
     .modal-ornament{width:46px;height:1px;background:var(--gold);margin:0 auto 22px}.modal h2{margin:0 0 13px;font:500 23px var(--display);color:var(--gold2)}.modal p{margin:0 auto 24px;color:#c1c7d0;font:17px/1.65 var(--serif)}.modal-close{position:absolute;top:11px;right:13px;border:0;background:transparent;color:#aeb7c5;font:22px var(--sans);cursor:pointer;padding:5px 9px}.modal-close:hover{color:var(--gold2)}.modal .button{width:100%}.modal-note{display:block;margin-top:15px;color:#929cad;font:8px var(--sans);letter-spacing:.13em;text-transform:uppercase}
@@ -50,7 +57,7 @@
     @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{0%,100%{opacity:.35;transform:scaleY(.75);transform-origin:top}50%{opacity:1;transform:scaleY(1);transform-origin:top}}
     @media(max-width:850px){.nav{display:none;position:absolute;top:78px;left:0;right:0;padding:22px;flex-direction:column;background:rgba(7,13,26,.98);border-bottom:1px solid var(--line)}.nav.open{display:flex}.menu-btn{display:inline-block}.feature-grid{grid-template-columns:repeat(2,1fr)}.feature-card.wide{grid-column:span 2}}
     @media(max-width:560px){.topbar{height:68px;padding:0 17px}.nav{top:68px}.brand-name{font-size:13px}.brand-sub{font-size:7px}.lang-btn,.menu-btn{padding:8px 10px;font-size:9px}.hero{min-height:91svh;padding-top:115px}.feature-grid{grid-template-columns:1fr}.feature-card.wide{grid-column:auto}.section{padding:76px 19px}.welcome-copy{font-size:17px}.modal{padding:38px 24px 28px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+    @media(prefers-reduced-motion:reduce){\*,\*:before,\*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
@@ -100,7 +107,9 @@
         <div class="eyebrow" data-i18n="welcomeEyebrow">SIRIUS’MAAT</div>
         <h2 data-i18n="welcomeTitle">Bienvenue sur Sirius’Maat</h2>
       </div>
-      <div class="welcome-copy reveal" id="officialText">
+      <details class="welcome-details reveal" id="welcomeDetails">
+        <summary data-i18n="welcomeToggle">Lire la présentation</summary>
+        <div class="welcome-copy" id="officialText">
         <p>Il existe plusieurs façons d’écrire le nom de ce monde. Les érudits préfèrent <strong>Sirius’Ma’at</strong>, convaincus que l’apostrophe n’est pas là par hasard. Les capitaines marchands choisissent <strong>Sirius-Maat</strong>, plus simple à graver sur une coque ou un contrat. À Pararyie, capitale Auraan, on dit <strong>Siriusmate</strong>, d’un seul souffle.</p>
         <p>Aucun de ces noms n’est vraiment faux. Sirius’Maat se laisse difficilement mettre au format : ses montagnes s’élèvent sur des dizaines de kilomètres, ses forêts engloutissent des régions entières et ses fleuves traversent des territoires qu’un voyageur mettrait des mois à contourner. Les distances sont immenses ; les horizons, parfois si lointains, qu’on finit par douter de les atteindre.</p>
         <p>Pourtant, ses habitants n’ont rien de gigantesque. Granians, Crabbs, Tabaxis et Thri-Kreen vivent à une échelle familière à tout voyageur venu d’ailleurs. Ils bâtissent, commercent, guerroient et fondent des civilisations. Les Géants, ainsi que certaines créatures, font exception. Et sur Sirius’Maat, une exception de cette taille peut devenir un problème de taille.</p>
@@ -113,7 +122,8 @@
         <p>Sirius’Maat est immense, mais l’espace n’y est pas sans limites. Les frontières finissent par rencontrer celles d’un voisin ; les routes traversent des régions entières, et quelqu’un finit toujours par vouloir en contrôler le passage. Les ressources ne manquent pas toutes, mais celles qui comptent vraiment se trouvent rarement du côté de celui qui en a besoin.</p>
         <p>Ce portail ne prétend pas mettre le monde à plat. Il en ouvre les portes : peuples, régions, cités, créatures, organisations, croyances et forces qui traversent son histoire. Vous y trouverez également de nouvelles options pour D&D 5e, afin de donner aux personnages une véritable place dans cet univers.</p>
         <p>Alors, prenez vos affaires, vérifiez votre équipement et renseignez-vous sur les coutumes locales. Apprenez au moins le nom de votre destination : il serait dommage de traverser la moitié du monde pour découvrir que vous ne parliez pas de la même ville que votre guide.</p>
-      </div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -161,7 +171,7 @@
 <footer>
   <div class="footer-rule"></div><strong>SIRIUS’MAAT</strong>
   <p data-i18n="footerLine">Portail officiel de l’univers Sirius’Maat.</p>
-  <span>© <span id="year"></span> SIRIUS’MAAT · <span data-i18n="rights">TOUS DROITS RÉSERVÉS</span></span>
+  <p class="legal-notice" data-i18n="legalNotice">© Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z</p>
 </footer>
 
 <div class="modal-backdrop" id="constructionModal" role="dialog" aria-modal="true" aria-labelledby="constructionTitle">
@@ -185,15 +195,27 @@
   const translations = {
     fr: {
       brandSub:"PORTAIL OFFICIEL",navWorld:"Le monde",navDiscover:"Explorer",navStories:"À découvrir",menu:"MENU",heroEyebrow:"PORTAIL OFFICIEL",heroQuote:"« Voir le monde dans un grain de sable et le ciel dans une fleur sauvage. »",discoverWorld:"Découvrir le monde",exploreLore:"Explorer le lore",scroll:"DÉFILER",
-      welcomeEyebrow:"SIRIUS’MAAT",welcomeTitle:"Bienvenue sur Sirius’Maat",exploreEyebrow:"PARCOURIR LE MONDE",exploreTitle:"Explorer Sirius’Maat",exploreIntro:"Des chroniques anciennes aux peuples qui façonnent le présent, chaque entrée ouvre une nouvelle piste.",
-      newsLabel:"ACTUALITÉS",historyTitle:"L’histoire de Maat",historyText:"La chronologie complète du monde.",readMore:"Lire la suite",calendarLabel:"CALENDRIER",calendarTitle:"Calendrier d’Amarynthe",calendarText:"Repères, dates et cycles du monde.",exploreLink:"Explorer",regionsLabel:"RÉGIONS",komaTitle:"Les légendes de la région du Koma",komaText:"Récits et mystères d’une région à découvrir.",heritageLabel:"PATRIMOINE",manarierTitle:"Le Manarier",manarierText:"Une forteresse dont les dimensions défient l’imagination.",secretsLabel:"SECRETS DU MONDE",gagnemonsTitle:"Les Gag’Némons",gagnemonsText:"Montagnes anciennes, Némons conscients et secrets de la Cristalchimie.",bestiaryLabel:"BESTIAIRE",benielaTitle:"Les Bénie’La",benielaText:"Une Bénie’La, c’est quoi ? C’est toute la question.",discoverMore:"En savoir plus",closingEyebrow:"SIRIUS’MAAT",closingQuote:"Un monde immense, des peuples innombrables et des histoires qui restent à découvrir.",footerLine:"Portail officiel de l’univers Sirius’Maat.",rights:"TOUS DROITS RÉSERVÉS",
+      welcomeEyebrow:"SIRIUS’MAAT",welcomeTitle:"Bienvenue sur Sirius’Maat",welcomeToggle:"Lire la présentation",exploreEyebrow:"PARCOURIR LE MONDE",exploreTitle:"Explorer Sirius’Maat",exploreIntro:"Des chroniques anciennes aux peuples qui façonnent le présent, chaque entrée ouvre une nouvelle piste.",
+      newsLabel:"ACTUALITÉS",historyTitle:"L’histoire de Maat",historyText:"La chronologie complète du monde.",readMore:"Lire la suite",calendarLabel:"CALENDRIER",calendarTitle:"Calendrier d’Amarynthe",calendarText:"Repères, dates et cycles du monde.",exploreLink:"Explorer",regionsLabel:"RÉGIONS",komaTitle:"Les légendes de la région du Koma",komaText:"Récits et mystères d’une région à découvrir.",heritageLabel:"PATRIMOINE",manarierTitle:"Le Manarier",manarierText:"Une forteresse dont les dimensions défient l’imagination.",secretsLabel:"SECRETS DU MONDE",gagnemonsTitle:"Les Gag’Némons",gagnemonsText:"Montagnes anciennes, Némons conscients et secrets de la Cristalchimie.",bestiaryLabel:"BESTIAIRE",benielaTitle:"Les Bénie’La",benielaText:"Une Bénie’La, c’est quoi ? C’est toute la question.",discoverMore:"En savoir plus",closingEyebrow:"SIRIUS’MAAT",closingQuote:"Un monde immense, des peuples innombrables et des histoires qui restent à découvrir.",footerLine:"Portail officiel de l’univers Sirius’Maat.",legalNotice:"© Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z",
       constructionTitle:"Sirius’Maat est en construction",constructionText:"Le portail ouvre progressivement ses portes. Certaines sections sont encore en préparation ; elles seront accessibles au fil de leur développement.",understood:"Compris",constructionNote:"Merci de votre visite",comingTitle:"Bientôt disponible",comingNote:"Cette page sera ouverte prochainement",
       comingMessages:{history:"La chronologie de Sirius’Maat est encore en préparation.",calendar:"Le calendrier d’Amarynthe est encore en préparation.",koma:"Cette présentation de la région du Koma est encore en préparation.",manarier:"La page consacrée au Manarier est encore en préparation.",gagnemons:"La page consacrée aux Gag’Némons est encore en préparation.",beniela:"Cette entrée du bestiaire est encore en préparation."}
     },
     en: {
       brandSub:"OFFICIAL PORTAL",navWorld:"The world",navDiscover:"Explore",navStories:"Discover",menu:"MENU",heroEyebrow:"OFFICIAL PORTAL",heroQuote:"“To see the world in a grain of sand, and the sky in a wild flower.”",discoverWorld:"Discover the world",exploreLore:"Explore the lore",scroll:"SCROLL",
-      welcomeEyebrow:"SIRIUS’MAAT",welcomeTitle:"Welcome to Sirius’Maat",exploreEyebrow:"TRAVEL THE WORLD",exploreTitle:"Explore Sirius’Maat",exploreIntro:"From ancient chronicles to the peoples shaping the present, every entry opens another path.",
-      newsLabel:"LATEST",historyTitle:"The History of Maat",historyText:"The complete chronology of the world.",readMore:"Read more",calendarLabel:"CALENDAR",calendarTitle:"The Calendar of Amarynthe",calendarText:"Dates, landmarks and cycles of the world.",exploreLink:"Explore",regionsLabel:"REGIONS",komaTitle:"Legends of the Koma Region",komaText:"Tales and mysteries from a region waiting to be explored.",heritageLabel:"HERITAGE",manarierTitle:"The Manarier",manarierText:"A fortress whose scale defies imagination.",secretsLabel:"SECRETS OF THE WORLD",gagnemonsTitle:"The Gag’Némons",gagnemonsText:"Ancient mountains, conscious Némons and the secrets of Cristalchimie.",bestiaryLabel:"BESTIARY",benielaTitle:"The Bénie’La",benielaText:"What is a Bénie’La? That is the question.",discoverMore:"Discover more",closingEyebrow:"SIRIUS’MAAT",closingQuote:"An immense world, countless peoples and stories still waiting to be discovered.",footerLine:"Official portal of the Sirius’Maat universe.",rights:"ALL RIGHTS RESERVED",
+      welcomeEyebrow:"SIRIUS’MAAT",welcomeTitle:"Welcome to Sirius’Maat",welcomeToggle:"Read the introduction",welcomeBody:`<p>There are several ways to write the name of this world. Scholars prefer <strong>Sirius’Ma’at</strong>, convinced that the apostrophe is no accident. Merchant captains choose <strong>Sirius-Maat</strong>, easier to carve onto a hull or write into a contract. In Pararyie, the Auraan capital, people say <strong>Siriusmate</strong>, in a single breath.</p>
+<p>None of these names is truly wrong. Sirius’Maat is difficult to fit into a neat description: its mountains rise dozens of kilometres high, its forests swallow entire regions, and its rivers cross territories that would take a traveller months to go around. Distances are immense; horizons can seem so far away that one begins to wonder whether they can ever be reached.</p>
+<p>And yet, its inhabitants are not giants. Granians, Crabbs, Tabaxis and Thri-Kreen live on a scale familiar to any traveller from elsewhere. They build, trade, wage wars and establish civilisations. Giants, along with certain creatures, are the exceptions. And on Sirius’Maat, an exception of that size can become quite a sizeable problem.</p>
+<p>The Granians, beings of matter and heirs to an ancient creation, shape their own bodies and transform the materials around them. They have built fortified cities, dug colossal underground works and developed methods of warfare suited to their adversaries. Their conflict with the Giants has lasted for millennia. The difference in size is no mere matter of centimetres: it dictates weapons, tactics, architecture and even the design of the battlefield.</p>
+<p>The Crabbs know how to make use of almost any environment. They dig, build, cultivate and navigate where others would see only an obstacle. The Auraans have even learned to build above the ground, on platforms carried by the winds. When a mountain cannot be moved, one might as well gain some altitude.</p>
+<p>The Tabaxis travel these vast distances in their own way. Their caravans connect distant cities, their information networks sometimes travel faster than their messengers, and their roads do not always appear on maps. They know that a detour can become a discovery, that an encounter can turn into a business deal, and that a good story is sometimes worth more than a cargo hold.</p>
+<p>The Thri-Kreen, meanwhile, have chosen to look at the world from another angle: its depths. Beneath lands disputed by other peoples, they have developed their own domains, structures and systems of preservation. While some seek new horizons, they have found an entire world beneath their feet.</p>
+<p>The gods sometimes wield a heavy hand. On Sirius’Maat, certain mountains owe their existence to them, seas still bear the consequences of their anger, and entire regions live with the marks of their interventions. It is not unusual to find a wonder where one expected a ruin, or a ruin where someone had sworn they had built a wonder.</p>
+<p>Centuries pass, names change, and so do owners. Some artefacts have travelled so much that they have ended up with more owners than users. There are even objects whose whereabouts are unknown: perhaps they were lost, stolen, or simply returned to someone who had been waiting for them for a very long time.</p>
+<p>Sirius’Maat is immense, but space is not without limits. Borders eventually meet those of a neighbour; roads cross entire regions, and someone always ends up wanting to control the passage. Not every resource is scarce, but the ones that truly matter are rarely found where they are needed most.</p>
+<p>This portal does not claim to lay the world out flat. It opens its doors: to peoples, regions, cities, creatures, organisations, beliefs and the forces that shape its history. You will also find new options for D&amp;D 5e, giving characters a place of their own in this universe.</p>
+<p>So gather your belongings, check your equipment and learn about local customs. At the very least, learn the name of your destination: it would be a shame to cross half the world only to discover that you and your guide were talking about two different cities.</p>`,
+      exploreEyebrow:"TRAVEL THE WORLD",exploreTitle:"Explore Sirius’Maat",exploreIntro:"From ancient chronicles to the peoples shaping the present, every entry opens another path.",
+      newsLabel:"LATEST",historyTitle:"The History of Maat",historyText:"The complete chronology of the world.",readMore:"Read more",calendarLabel:"CALENDAR",calendarTitle:"The Calendar of Amarynthe",calendarText:"Dates, landmarks and cycles of the world.",exploreLink:"Explore",regionsLabel:"REGIONS",komaTitle:"Legends of the Koma Region",komaText:"Tales and mysteries from a region waiting to be explored.",heritageLabel:"HERITAGE",manarierTitle:"The Manarier",manarierText:"A fortress whose scale defies imagination.",secretsLabel:"SECRETS OF THE WORLD",gagnemonsTitle:"The Gag’Némons",gagnemonsText:"Ancient mountains, conscious Némons and the secrets of Cristalchimie.",bestiaryLabel:"BESTIARY",benielaTitle:"The Bénie’La",benielaText:"What is a Bénie’La? That is the question.",discoverMore:"Discover more",closingEyebrow:"SIRIUS’MAAT",closingQuote:"An immense world, countless peoples and stories still waiting to be discovered.",footerLine:"Official portal of the Sirius’Maat universe.",legalNotice:"© Sirius’Maat — All rights reserved. The universe, names, texts and illustrations are the intellectual property of T.T and N.Z",
       constructionTitle:"Sirius’Maat is under construction",constructionText:"The portal is opening its doors gradually. Some sections are still being prepared and will become available as development progresses.",understood:"Understood",constructionNote:"Thank you for visiting",comingTitle:"Coming soon",comingNote:"This page will open in the near future",
       comingMessages:{history:"The chronology of Sirius’Maat is still being prepared.",calendar:"The Calendar of Amarynthe is still being prepared.",koma:"This introduction to the Koma Region is still being prepared.",manarier:"The page about the Manarier is still being prepared.",gagnemons:"The page about the Gag’Némons is still being prepared.",beniela:"This bestiary entry is still being prepared."}
     }
@@ -203,9 +225,11 @@
   const langToggle=document.getElementById("langToggle");
   const comingModal=document.getElementById("comingModal");
   const constructionModal=document.getElementById("constructionModal");
+  const welcomeFrenchHTML=document.getElementById("officialText").innerHTML;
   function setLanguage(language){
     currentLanguage=language;localStorage.setItem("siriusmaat-language",language);document.documentElement.lang=language;
     document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;const value=translations[language][key];if(typeof value==="string")el.textContent=value;});
+    document.getElementById("officialText").innerHTML=language==="fr"?welcomeFrenchHTML:translations.en.welcomeBody;
     langToggle.textContent=language==="fr"?"EN":"FR";langToggle.setAttribute("aria-label",language==="fr"?"Switch to English":"Passer en français");
     document.getElementById("closeConstruction").setAttribute("aria-label",language==="fr"?"Fermer":"Close");
     document.getElementById("closeComing").setAttribute("aria-label",language==="fr"?"Fermer":"Close");
@@ -229,7 +253,6 @@
   const menuToggle=document.getElementById("menuToggle"),mainNav=document.getElementById("mainNav");
   menuToggle.addEventListener("click",()=>mainNav.classList.toggle("open"));
   mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>mainNav.classList.remove("open")));
-  document.getElementById("year").textContent=new Date().getFullYear();
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.1});
   document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
   setLanguage(currentLanguage);
