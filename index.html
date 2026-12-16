@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080f20">
+  <meta name="description" content="Sirius'Maat — an original fantasy world of ancient powers, living mountains and fragile balances.">
+  <title>Sirius'Maat — A World in Balance</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap');
+
+    :root {
+      --night: #080f20;
+      --night-2: #0d1830;
+      --panel: rgba(13, 25, 48, .72);
+      --gold: #c9a96a;
+      --gold-light: #ead7a5;
+      --ivory: #eee9dc;
+      --muted: #a7adbb;
+      --line: rgba(201, 169, 106, .25);
+      --serif: "Crimson Pro", Georgia, serif;
+      --display: "Cinzel", Georgia, serif;
+      --sans: "Montserrat", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ivory);
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(39, 65, 105, .35), transparent 42%),
+        linear-gradient(180deg, #080f20 0%, #0a1428 48%, #070d19 100%);
+      font-family: var(--serif);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      opacity: .18;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .topbar {
+      position: fixed; inset: 0 0 auto; z-index: 20;
+      height: 76px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(20px, 5vw, 76px);
+      border-bottom: 1px solid rgba(201,169,106,.12);
+      background: rgba(7, 13, 26, .76);
+      backdrop-filter: blur(18px);
+    }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 200px; }
+    .brand-mark { width: 34px; height: 34px; }
+    .brand-name { font: 600 15px var(--display); letter-spacing: .18em; color: var(--gold-light); }
+    .brand-sub { display: block; margin-top: 3px; font: 9px var(--sans); letter-spacing: .24em; color: #8f98aa; }
+    .nav { display: flex; gap: clamp(16px, 3vw, 38px); align-items: center; }
+    .nav a {
+      font: 500 10px var(--sans); letter-spacing: .16em; text-transform: uppercase;
+      color: #c5c8cf; transition: color .3s ease;
+    }
+    .nav a:hover { color: var(--gold-light); }
+    .top-actions { display: flex; gap: 12px; align-items: center; }
+    .lang-btn, .menu-btn {
+      border: 1px solid var(--line); background: transparent; color: var(--gold-light);
+      padding: 9px 12px; cursor: pointer; font: 600 10px var(--sans); letter-spacing: .12em;
+      transition: background .25s, border-color .25s;
+    }
+    .lang-btn:hover, .menu-btn:hover { background: rgba(201,169,106,.1); border-color: var(--gold); }
+    .menu-btn { display: none; }
+
+    .hero {
+      min-height: 100svh; position: relative; display: grid; place-items: center;
+      padding: 130px 24px 80px; isolation: isolate; overflow: hidden;
+    }
+    .hero-art {
+      position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
+      opacity: .9;
+    }
+    .hero-shade {
+      position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(180deg, rgba(5,11,23,.16) 0%, rgba(7,14,28,.08) 45%, #080f20 100%),
+                  linear-gradient(90deg, rgba(6,12,24,.48), transparent 50%, rgba(6,12,24,.4));
+    }
+    .hero-content { width: min(920px, 100%); text-align: center; animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 14px; color: var(--gold);
+      font: 500 10px var(--sans); letter-spacing: .34em; text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 38px; height: 1px; background: var(--gold); opacity: .65; }
+    h1 {
+      margin: 26px 0 14px; font: 500 clamp(42px, 8vw, 92px)/1.08 var(--display);
+      letter-spacing: .08em; color: #f2e6c9; text-shadow: 0 8px 35px rgba(0,0,0,.6);
+    }
+    .hero-subtitle {
+      max-width: 650px; margin: 0 auto; color: #d1d0ca;
+      font: 300 clamp(19px, 2.2vw, 25px)/1.45 var(--serif); letter-spacing: .035em;
+    }
+    .hero-copy {
+      max-width: 570px; margin: 22px auto 0; color: #aeb6c5;
+      font: 14px/1.8 var(--sans); letter-spacing: .025em;
+    }
+    .hero-actions { margin-top: 38px; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      min-height: 48px; padding: 0 25px; border: 1px solid var(--gold);
+      background: linear-gradient(135deg, rgba(201,169,106,.2), rgba(201,169,106,.04));
+      color: var(--gold-light); font: 600 10px var(--sans); letter-spacing: .16em; text-transform: uppercase;
+      cursor: pointer; transition: transform .3s, background .3s, box-shadow .3s;
+    }
+    .button:hover { transform: translateY(-3px); background: rgba(201,169,106,.18); box-shadow: 0 12px 35px rgba(0,0,0,.25); }
+    .button.secondary { border-color: rgba(238,233,220,.35); color: #e4e1d9; background: rgba(8,15,32,.3); }
+    .scroll-cue {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      color: #9ca5b5; font: 9px var(--sans); letter-spacing: .25em; text-transform: uppercase;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .scroll-cue::after { content: ""; height: 35px; width: 1px; background: linear-gradient(var(--gold), transparent); animation: pulse 2s infinite; }
+
+    .section { padding: 105px 24px; }
+    .section-inner { width: min(1120px, 100%); margin: auto; }
+    .section-heading { text-align: center; margin-bottom: 48px; }
+    .section-heading .eyebrow { font-size: 9px; }
+    h2 { margin: 16px 0 12px; font: 500 clamp(27px, 4vw, 43px) var(--display); color: var(--gold-light); letter-spacing: .055em; }
+    .section-heading p { margin: auto; max-width: 620px; color: var(--muted); font: 17px/1.65 var(--serif); }
+    .dashboard {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .dash-card {
+      position: relative; min-height: 230px; padding: 28px 26px;
+      border: 1px solid rgba(201,169,106,.2); background: linear-gradient(145deg, rgba(20,36,64,.76), rgba(9,18,35,.8));
+      overflow: hidden; transition: transform .35s, border-color .35s, background .35s;
+    }
+    .dash-card:hover { transform: translateY(-6px); border-color: rgba(201,169,106,.65); background: linear-gradient(145deg, rgba(30,49,79,.88), rgba(9,18,35,.9)); }
+    .dash-card::after {
+      content: ""; position: absolute; width: 160px; height: 160px; right: -65px; bottom: -75px;
+      border: 1px solid rgba(201,169,106,.12); transform: rotate(45deg);
+      box-shadow: 0 0 0 18px rgba(201,169,106,.025), 0 0 0 38px rgba(201,169,106,.018);
+    }
+    .card-index { color: var(--gold); font: 10px var(--sans); letter-spacing: .2em; }
+    .card-icon { display: block; margin: 23px 0 13px; color: var(--gold-light); font-size: 25px; }
+    .dash-card h3 { margin: 0 0 9px; font: 500 19px var(--display); letter-spacing: .04em; color: #eee4ce; }
+    .dash-card p { margin: 0; max-width: 290px; color: #aab2c0; font: 14px/1.6 var(--serif); }
+    .card-link { display: inline-block; margin-top: 18px; color: var(--gold); font: 600 9px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+    .card-link span { display: inline-block; transition: transform .25s; }
+    .dash-card:hover .card-link span { transform: translateX(5px); }
+
+    .manifesto {
+      position: relative; padding: 70px 35px; text-align: center;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse at center, rgba(35,55,87,.34), transparent 70%);
+    }
+    .manifesto blockquote {
+      max-width: 800px; margin: 0 auto; color: #e7dfce;
+      font: italic 300 clamp(23px, 3.3vw, 35px)/1.45 var(--serif);
+    }
+    .manifesto cite { display: block; margin-top: 22px; color: var(--gold); font: 9px var(--sans); letter-spacing: .25em; text-transform: uppercase; font-style: normal; }
+
+    footer { padding: 34px 24px 42px; text-align: center; color: #7f899a; font: 10px/1.8 var(--sans); letter-spacing: .08em; }
+    footer strong { color: var(--gold); font: 500 12px var(--display); letter-spacing: .18em; }
+    .footer-rule { width: 55px; height: 1px; background: var(--gold); opacity: .5; margin: 0 auto 22px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px;
+      background: rgba(2,6,14,.78); backdrop-filter: blur(10px);
+      opacity: 0; visibility: hidden; transition: opacity .45s, visibility .45s;
+    }
+    .modal-backdrop.show { opacity: 1; visibility: visible; }
+    .modal {
+      position: relative; width: min(490px, 100%); padding: 42px 36px 34px; text-align: center;
+      background: linear-gradient(145deg, #142541, #0a1428 72%); border: 1px solid rgba(201,169,106,.55);
+      box-shadow: 0 25px 100px rgba(0,0,0,.55); transform: translateY(18px) scale(.98);
+      transition: transform .5s cubic-bezier(.2,.8,.2,1);
+    }
+    .modal-backdrop.show .modal { transform: translateY(0) scale(1); }
+    .modal-symbol { width: 48px; height: 48px; margin: 0 auto 20px; color: var(--gold); }
+    .modal h2 { font-size: 23px; margin: 0 0 13px; }
+    .modal p { margin: 0 auto 24px; color: #bac1cc; font: 16px/1.7 var(--serif); }
+    .modal-close {
+      position: absolute; top: 12px; right: 14px; border: 0; background: transparent; color: #aeb7c5;
+      font: 22px var(--sans); cursor: pointer; padding: 5px 9px;
+    }
+    .modal-close:hover { color: var(--gold-light); }
+    .modal .button { width: 100%; }
+    .modal-note { display: block; margin-top: 15px; color: #818da0; font: 9px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%,100% { opacity: .35; transform: scaleY(.75); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); transform-origin: top; } }
+
+    @media (max-width: 820px) {
+      .nav { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 22px; flex-direction: column; background: rgba(7,13,26,.97); border-bottom: 1px solid var(--line); }
+      .nav.open { display: flex; }
+      .menu-btn { display: inline-block; }
+      .brand { min-width: 0; }
+      .dashboard { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .topbar { height: 68px; padding: 0 17px; }
+      .nav { top: 68px; }
+      .brand-name { font-size: 12px; }
+      .brand-sub { font-size: 8px; }
+      .brand-mark { width: 29px; height: 29px; }
+      .lang-btn, .menu-btn { padding: 8px 9px; font-size: 9px; }
+      .hero { min-height: 90svh; padding-top: 115px; }
+      .hero-copy { font-size: 12px; }
+      .dashboard { grid-template-columns: 1fr; }
+      .dash-card { min-height: 195px; }
+      .section { padding: 78px 19px; }
+      .modal { padding: 38px 24px 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Sirius'Maat home">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="19" stroke="#c9a96a" stroke-width="1.2"/>
+        <path d="M24 5v38M5 24h38M11 11l26 26M37 11L11 37" stroke="#c9a96a" stroke-width=".7" opacity=".65"/>
+        <path d="M24 12l4.2 8.1L37 24l-8.8 3.9L24 36l-4.2-8.1L11 24l8.8-3.9L24 12Z" stroke="#ead7a5" stroke-width="1.2"/>
+        <circle cx="24" cy="24" r="2" fill="#ead7a5"/>
+      </svg>
+      <span><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub" data-i18n="brandSub">CHRONICLES OF A LIVING WORLD</span></span>
+    </a>
+
+    <nav class="nav" id="mainNav">
+      <a href="#world" data-i18n="navWorld">The World</a>
+      <a href="#archives" data-i18n="navArchives">Archives</a>
+      <a href="#principle" data-i18n="navPrinciple">The Balance</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">FR</button>
+      <button class="menu-btn" id="menuToggle" type="button" aria-label="Open menu">MENU</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <svg class="hero-art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated mountain landscape beneath a starry sky">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#142746"/><stop offset=".55" stop-color="#17243a"/><stop offset="1" stop-color="#080f20"/></linearGradient>
+          <linearGradient id="peak" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#60718a"/><stop offset=".5" stop-color="#263c5b"/><stop offset="1" stop-color="#101d33"/></linearGradient>
+          <linearGradient id="goldGlow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9bd80" stop-opacity=".7"/><stop offset="1" stop-color="#d9bd80" stop-opacity="0"/></linearGradient>
+          <radialGradient id="moon"><stop stop-color="#f1dfb6" stop-opacity=".23"/><stop offset="1" stop-color="#f1dfb6" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#sky)"/>
+        <circle cx="1180" cy="235" r="240" fill="url(#moon)"/>
+        <circle cx="1180" cy="235" r="62" fill="#d7c69f" opacity=".68"/>
+        <g fill="#e9d9b7" opacity=".55">
+          <circle cx="210" cy="170" r="1.5"/><circle cx="350" cy="270" r="1"/><circle cx="520" cy="125" r="1.2"/><circle cx="720" cy="220" r="1.3"/>
+          <circle cx="900" cy="95" r="1"/><circle cx="1360" cy="130" r="1.4"/><circle cx="1470" cy="300" r="1"/><circle cx="1040" cy="390" r="1"/>
+          <circle cx="150" cy="390" r="1"/><circle cx="620" cy="350" r="1.2"/><circle cx="820" cy="155" r="1"/><circle cx="1280" cy="420" r="1.2"/>
+        </g>
+        <path d="M0 640 170 490 290 570 475 330 610 520 790 285 950 520 1110 360 1260 550 1410 390 1600 590V1000H0Z" fill="#1a2b45" opacity=".85"/>
+        <path d="m300 560 175-230 135 190-90-65-45 33-50-21-53 63Z" fill="url(#peak)" opacity=".75"/>
+        <path d="m625 520 165-235 160 235-92-70-68 31-53-45-50 84Z" fill="url(#peak)"/>
+        <path d="m950 520 160-160 150 190-92-64-57 29-54-36-42 53Z" fill="#31435a"/>
+        <path d="M0 730 190 610 350 710 530 565 720 750 910 590 1080 740 1270 600 1450 735 1600 630V1000H0Z" fill="#101e32"/>
+        <path d="M0 835q250-110 500 0t500 0 600 0v165H0Z" fill="#0b1729"/>
+        <path d="M0 850q250-80 500 0t500 0 600 0" stroke="#b69a66" stroke-opacity=".17" stroke-width="2" fill="none"/>
+        <path d="M0 890q250-70 500 0t500 0 600 0" stroke="#b69a66" stroke-opacity=".1" stroke-width="1" fill="none"/>
+        <path d="M790 285 800 440 770 390 790 285Z" fill="url(#goldGlow)" opacity=".35"/>
+      </svg>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="eyebrow" data-i18n="heroEyebrow">A WORLD BEYOND THE KNOWN</div>
+        <h1>SIRIUS’MAAT</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">Where every force seeks its balance.</p>
+        <p class="hero-copy" data-i18n="heroCopy">Across immense mountains, ancient forests and forgotten kingdoms, countless lives shape a world whose balance is never guaranteed.</p>
+        <div class="hero-actions">
+          <a class="button" href="#world"><span data-i18n="explore">Explore the world</span><span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#archives" data-i18n="archivesButton">Enter the archives</a>
+        </div>
+      </div>
+      <div class="scroll-cue" data-i18n="scroll">SCROLL TO DISCOVER</div>
+    </section>
+
+    <section class="section" id="world">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div class="eyebrow" data-i18n="worldEyebrow">THE WORLD OF SIRIUS’MAAT</div>
+          <h2 data-i18n="worldTitle">A world shaped by many forces</h2>
+          <p data-i18n="worldIntro">A vast realm of civilizations, strange wonders and old powers. Every discovery reveals another thread in a much larger story.</p>
+        </div>
+        <div class="dashboard" id="archives">
+          <article class="dash-card reveal">
+            <span class="card-index">01 / ATLAS</span><span class="card-icon">⌖</span>
+            <h3 data-i18n="atlasTitle">The Atlas</h3>
+            <p data-i18n="atlasText">Discover regions, distant lands, immense ranges and the routes that connect them.</p>
+            <a class="card-link" href="#coming-soon"><span data-i18n="discover">Discover</span> <span>→</span></a>
+          </article>
+          <article class="dash-card reveal">
+            <span class="card-index">02 / PEOPLES</span><span class="card-icon">◇</span>
+            <h3 data-i18n="peoplesTitle">Peoples & Civilizations</h3>
+            <p data-i18n="peoplesText">Meet the peoples of the world, their customs, histories and rivalries.</p>
+            <a class="card-link" href="#coming-soon"><span data-i18n="discover">Discover</span> <span>→</span></a>
+          </article>
+          <article class="dash-card reveal">
+            <span class="card-index">03 / DIVINITIES</span><span class="card-icon">✧</span>
+            <h3 data-i18n="divinitiesTitle">Divinities & Beliefs</h3>
+            <p data-i18n="divinitiesText">Explore the powers, myths and beliefs that shape the lives of mortals.</p>
+            <a class="card-link" href="#coming-soon"><span data-i18n="discover">Discover</span> <span>→</span></a>
+          </article>
+          <article class="dash-card reveal">
+            <span class="card-index">04 / CHRONICLES</span><span class="card-icon">⌛</span>
+            <h3 data-i18n="chroniclesTitle">Chronicles</h3>
+            <p data-i18n="chroniclesText">Trace forgotten ages, turning points and events whose consequences endure.</p>
+            <a class="card-link" href="#coming-soon"><span data-i18n="discover">Discover</span> <span>→</span></a>
+          </article>
+          <article class="dash-card reveal">
+            <span class="card-index">05 / WONDERS</span><span class="card-icon">❖</span>
+            <h3 data-i18n="wondersTitle">Wonders & Mysteries</h3>
+            <p data-i18n="wondersText">Uncover unusual creatures, rare materials, lost knowledge and living mysteries.</p>
+            <a class="card-link" href="#coming-soon"><span data-i18n="discover">Discover</span> <span>→</span></a>
+          </article>
+          <article class="dash-card reveal">
+            <span class="card-index">06 / CODEX</span><span class="card-icon">✧</span>
+            <h3 data-i18n="codexTitle">The Codex</h3>
+            <p data-i18n="codexText">Browse the names, concepts and stories that make Sirius’Maat what it is.</p>
+            <a class="card-link" href="#coming-soon"><span data-i18n="discover">Discover</span> <span>→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" id="principle">
+      <div class="reveal">
+        <div class="eyebrow" data-i18n="principleEyebrow">AN EVER-SHIFTING PRINCIPLE</div>
+        <blockquote data-i18n="quote">“Balance is not stillness. It is the endless movement between what is, what was, and what may yet be.”</blockquote>
+        <cite data-i18n="quoteAttribution">A thought carried through the ages</cite>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-rule"></div>
+    <strong>SIRIUS’MAAT</strong>
+    <p data-i18n="footerText">An original fantasy world. A story still unfolding.</p>
+    <span>© <span id="year"></span> SIRIUS’MAAT · <span data-i18n="footerRights">ALL WORLDS RESERVED</span></span>
+  </footer>
+
+  <div class="modal-backdrop" id="constructionModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" type="button" aria-label="Close">×</button>
+      <svg class="modal-symbol" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M24 10v28M10 24h28M15 15l18 18M33 15 15 33" stroke="currentColor" stroke-width=".8" opacity=".7"/>
+        <path d="m24 15 3.2 6 6.8 3-6.8 3-3.2 6-3.2-6-6.8-3 6.8-3 3.2-6Z" stroke="currentColor"/>
+      </svg>
+      <h2 id="modalTitle" data-i18n="modalTitle">A world still in the making</h2>
+      <p data-i18n="modalText">Sirius’Maat is under construction. Its histories are being written, its lands mapped and its stories brought to life. Some paths will open soon.</p>
+      <button class="button" id="understood" type="button" data-i18n="modalButton">I understand</button>
+      <span class="modal-note" data-i18n="modalNote">Thank you for being here at the beginning</span>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        brandSub: "CHRONICLES OF A LIVING WORLD", navWorld: "The World", navArchives: "Archives", navPrinciple: "The Balance",
+        heroEyebrow: "A WORLD BEYOND THE KNOWN", heroSubtitle: "Where every force seeks its balance.",
+        heroCopy: "Across immense mountains, ancient forests and forgotten kingdoms, countless lives shape a world whose balance is never guaranteed.",
+        explore: "Explore the world", archivesButton: "Enter the archives", scroll: "SCROLL TO DISCOVER",
+        worldEyebrow: "THE WORLD OF SIRIUS’MAAT", worldTitle: "A world shaped by many forces",
+        worldIntro: "A vast realm of civilizations, strange wonders and old powers. Every discovery reveals another thread in a much larger story.",
+        atlasTitle: "The Atlas", atlasText: "Discover regions, distant lands, immense ranges and the routes that connect them.",
+        peoplesTitle: "Peoples & Civilizations", peoplesText: "Meet the peoples of the world, their customs, histories and rivalries.",
+        divinitiesTitle: "Divinities & Beliefs", divinitiesText: "Explore the powers, myths and beliefs that shape the lives of mortals.",
+        chroniclesTitle: "Chronicles", chroniclesText: "Trace forgotten ages, turning points and events whose consequences endure.",
+        wondersTitle: "Wonders & Mysteries", wondersText: "Uncover unusual creatures, rare materials, lost knowledge and living mysteries.",
+        codexTitle: "The Codex", codexText: "Browse the names, concepts and stories that make Sirius’Maat what it is.",
+        discover: "Discover", principleEyebrow: "AN EVER-SHIFTING PRINCIPLE",
+        quote: "“Balance is not stillness. It is the endless movement between what is, what was, and what may yet be.”",
+        quoteAttribution: "A thought carried through the ages", footerText: "An original fantasy world. A story still unfolding.",
+        footerRights: "ALL WORLDS RESERVED", modalTitle: "A world still in the making",
+        modalText: "Sirius’Maat is under construction. Its histories are being written, its lands mapped and its stories brought to life. Some paths will open soon.",
+        modalButton: "I understand", modalNote: "Thank you for being here at the beginning"
+      },
+      fr: {
+        brandSub: "CHRONIQUES D’UN MONDE VIVANT", navWorld: "Le monde", navArchives: "Archives", navPrinciple: "L’équilibre",
+        heroEyebrow: "UN MONDE AU-DELÀ DU CONNU", heroSubtitle: "Là où chaque force cherche son équilibre.",
+        heroCopy: "Entre montagnes démesurées, forêts anciennes et royaumes oubliés, d’innombrables vies façonnent un monde dont l’équilibre n’est jamais garanti.",
+        explore: "Explorer le monde", archivesButton: "Entrer dans les archives", scroll: "DÉFILER POUR DÉCOUVRIR",
+        worldEyebrow: "LE MONDE DE SIRIUS’MAAT", worldTitle: "Un monde façonné par de nombreuses forces",
+        worldIntro: "Un vaste univers de civilisations, de merveilles étranges et de puissances anciennes. Chaque découverte révèle un nouveau fil d’une histoire bien plus vaste.",
+        atlasTitle: "L’Atlas", atlasText: "Découvrez les régions, les terres lointaines, les chaînes montagneuses et les routes qui les relient.",
+        peoplesTitle: "Peuples & Civilisations", peoplesText: "Rencontrez les peuples du monde, leurs coutumes, leur histoire et leurs rivalités.",
+        divinitiesTitle: "Divinités & Croyances", divinitiesText: "Explorez les puissances, les mythes et les croyances qui façonnent la vie des mortels.",
+        chroniclesTitle: "Chroniques", chroniclesText: "Remontez les âges oubliés, les tournants historiques et les événements dont les conséquences perdurent.",
+        wondersTitle: "Merveilles & Mystères", wondersText: "Découvrez des créatures singulières, des matériaux rares, des savoirs perdus et des mystères vivants.",
+        codexTitle: "Le Codex", codexText: "Parcourez les noms, les concepts et les récits qui font de Sirius’Maat ce qu’il est.",
+        discover: "Découvrir", principleEyebrow: "UN PRINCIPE EN PERPÉTUEL MOUVEMENT",
+        quote: "« L’équilibre n’est pas l’immobilité. C’est le mouvement incessant entre ce qui est, ce qui fut et ce qui pourrait advenir. »",
+        quoteAttribution: "Une pensée transmise à travers les âges", footerText: "Un univers de fantasy original. Une histoire encore en devenir.",
+        footerRights: "TOUS LES MONDES SONT RÉSERVÉS", modalTitle: "Un monde encore en construction",
+        modalText: "Sirius’Maat est actuellement en construction. Ses histoires s’écrivent, ses terres se cartographient et ses récits prennent vie. Certains chemins ouvriront bientôt.",
+        modalButton: "J’ai compris", modalNote: "Merci d’être présent dès les premiers pas"
+      }
+    };
+
+    let currentLanguage = "en";
+    const langToggle = document.getElementById("langToggle");
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (translations[language][key]) element.textContent = translations[language][key];
+      });
+      langToggle.textContent = language === "en" ? "FR" : "EN";
+      langToggle.setAttribute("aria-label", language === "en" ? "Passer en français" : "Switch to English");
+    }
+    langToggle.addEventListener("click", () => setLanguage(currentLanguage === "en" ? "fr" : "en"));
+
+    const modal = document.getElementById("constructionModal");
+    function openModal() { modal.classList.add("show"); document.body.style.overflow = "hidden"; }
+    function closeModal() { modal.classList.remove("show"); document.body.style.overflow = ""; }
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("understood").addEventListener("click", closeModal);
+    modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
+    window.addEventListener("load", () => window.setTimeout(openModal, 650));
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    menuToggle.addEventListener("click", () => mainNav.classList.toggle("open"));
+    mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => mainNav.classList.remove("open")));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
