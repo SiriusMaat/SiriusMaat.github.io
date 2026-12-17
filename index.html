@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,70 +9,671 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    :root{--night:#080f20;--night2:#0d1930;--panel:#101d34;--gold:#c9a96a;--gold2:#ead7a5;--ivory:#eee9dc;--muted:#a9b1bf;--line:rgba(201,169,106,.24);--serif:"Crimson Pro",Georgia,serif;--display:"Cinzel",Georgia,serif;--sans:"Montserrat",Arial,sans-serif}
+    :root{
+      --night:#080f20;
+      --night2:#0d1930;
+      --panel:#101d34;
+      --gold:#c9a96a;
+      --gold2:#ead7a5;
+      --ivory:#eee9dc;
+      --muted:#a9b1bf;
+      --line:rgba(201,169,106,.24);
+      --serif:"Crimson Pro",Georgia,serif;
+      --display:"Cinzel",Georgia,serif;
+      --sans:"Montserrat",Arial,sans-serif;
+    }
+
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:88px}
-    body{margin:0;color:var(--ivory);background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);font-family:var(--serif);overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
-    a{color:inherit;text-decoration:none}button{font:inherit}
-    .topbar{position:fixed;inset:0 0 auto;z-index:30;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,78px);background:rgba(6,12,24,.78);border-bottom:1px solid rgba(201,169,106,.16);backdrop-filter:blur(18px)}
-    .brand{display:flex;align-items:center;min-width:220px}.brand-name{font:600 16px var(--display);letter-spacing:.2em;color:var(--gold2)}.brand-sub{display:block;margin-top:5px;font:8px var(--sans);letter-spacing:.25em;color:#929cad}
-    .nav{display:flex;align-items:center;gap:clamp(16px,2.7vw,36px)}.nav a{font:500 9px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#c9cbd1;transition:color .25s}.nav a:hover{color:var(--gold2)}
-    .top-actions{display:flex;align-items:center;gap:10px}.lang-btn,.menu-btn{border:1px solid var(--line);background:transparent;color:var(--gold2);padding:10px 13px;cursor:pointer;font:600 10px var(--sans);letter-spacing:.12em;transition:.25s}.lang-btn:hover,.menu-btn:hover{background:rgba(201,169,106,.1);border-color:var(--gold)}.menu-btn{display:none}
-    .hero{min-height:100svh;position:relative;display:grid;place-items:center;padding:140px 24px 100px;isolation:isolate;overflow:hidden}
-    .hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;opacity:.95}
-    .hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,11,23,.18),rgba(7,14,28,.1) 42%,#080f20 100%),linear-gradient(90deg,rgba(6,12,24,.48),transparent 50%,rgba(6,12,24,.4))}
-    .hero-content{width:min(970px,100%);text-align:center;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
-    .eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font:500 9px var(--sans);letter-spacing:.34em;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
-    h1{margin:27px 0 20px;font:500 clamp(42px,8vw,94px)/1.08 var(--display);letter-spacing:.09em;color:#f2e6c9;text-shadow:0 8px 35px #0009}
-    .hero-quote{max-width:760px;margin:0 auto;color:#e1d9c8;font:italic 300 clamp(21px,3vw,31px)/1.4 var(--serif)}
-    .hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:13px;margin-top:38px}
-    .button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 24px;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(201,169,106,.2),rgba(201,169,106,.04));color:var(--gold2);font:600 9px var(--sans);letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}.button:hover{transform:translateY(-3px);background:rgba(201,169,106,.17);box-shadow:0 12px 35px #0004}.button.secondary{border-color:#eee9dc66;color:#e4e1d9;background:#080f2033}
-    .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#aab2c0;font:9px var(--sans);letter-spacing:.23em;text-transform:uppercase}.scroll-cue:after{content:"";height:34px;width:1px;background:linear-gradient(var(--gold),transparent);animation:pulse 2s infinite}
-    .section{padding:105px 24px}.section-inner{width:min(1160px,100%);margin:auto}.section-heading{text-align:center;margin-bottom:46px}.section-heading h2{margin:15px 0 12px;font:500 clamp(28px,4vw,43px) var(--display);letter-spacing:.045em;color:var(--gold2)}.section-heading p{max-width:760px;margin:0 auto;color:var(--muted);font:18px/1.65 var(--serif)}
-    .welcome-details{max-width:920px;margin:0 auto}
-    .welcome-details summary{display:flex;align-items:center;justify-content:center;gap:14px;width:max-content;max-width:100%;margin:0 auto;padding:13px 22px;border:1px solid var(--line);color:var(--gold2);background:rgba(201,169,106,.06);cursor:pointer;list-style:none;font:600 9px var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:background .25s,border-color .25s}
+
+    html{
+      scroll-behavior:smooth;
+      scroll-padding-top:88px;
+    }
+
+    body{
+      margin:0;
+      color:var(--ivory);
+      background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);
+      font-family:var(--serif);
+      overflow-x:hidden;
+    }
+
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      opacity:.12;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+    }
+
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+
+    .topbar{
+      position:fixed;
+      inset:0 0 auto;
+      z-index:30;
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 clamp(20px,5vw,78px);
+      background:rgba(6,12,24,.78);
+      border-bottom:1px solid rgba(201,169,106,.16);
+      backdrop-filter:blur(18px);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      min-width:220px;
+    }
+
+    .brand-name{
+      font:600 16px var(--display);
+      letter-spacing:.2em;
+      color:var(--gold2);
+    }
+
+    .brand-sub{
+      display:block;
+      margin-top:5px;
+      font:8px var(--sans);
+      letter-spacing:.25em;
+      color:#929cad;
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      gap:clamp(16px,2.7vw,36px);
+    }
+
+    .nav a{
+      font:500 9px var(--sans);
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:#c9cbd1;
+      transition:color .25s;
+    }
+
+    .nav a:hover{color:var(--gold2)}
+
+    .top-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .lang-btn,.menu-btn{
+      border:1px solid var(--line);
+      background:transparent;
+      color:var(--gold2);
+      padding:10px 13px;
+      cursor:pointer;
+      font:600 10px var(--sans);
+      letter-spacing:.12em;
+      transition:.25s;
+    }
+
+    .lang-btn:hover,.menu-btn:hover{
+      background:rgba(201,169,106,.1);
+      border-color:var(--gold);
+    }
+
+    .menu-btn{display:none}
+
+    .hero{
+      min-height:100svh;
+      position:relative;
+      display:grid;
+      place-items:center;
+      padding:140px 24px 100px;
+      isolation:isolate;
+      overflow:hidden;
+    }
+
+    .hero-art{
+      position:absolute;
+      inset:0;
+      z-index:-2;
+      width:100%;
+      height:100%;
+      opacity:.95;
+    }
+
+    .hero-shade{
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      background:
+        linear-gradient(180deg,rgba(5,11,23,.18),rgba(7,14,28,.1) 42%,#080f20 100%),
+        linear-gradient(90deg,rgba(6,12,24,.48),transparent 50%,rgba(6,12,24,.4));
+    }
+
+    .hero-content{
+      width:min(970px,100%);
+      text-align:center;
+      animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:14px;
+      color:var(--gold);
+      font:500 9px var(--sans);
+      letter-spacing:.34em;
+      text-transform:uppercase;
+    }
+
+    .eyebrow:before,.eyebrow:after{
+      content:"";
+      width:34px;
+      height:1px;
+      background:var(--gold);
+      opacity:.7;
+    }
+
+    h1{
+      margin:27px 0 20px;
+      font:500 clamp(42px,8vw,94px)/1.08 var(--display);
+      letter-spacing:.09em;
+      color:#f2e6c9;
+      text-shadow:0 8px 35px #0009;
+    }
+
+    .hero-quote{
+      max-width:760px;
+      margin:0 auto;
+      color:#e1d9c8;
+      font:italic 300 clamp(21px,3vw,31px)/1.4 var(--serif);
+    }
+
+    .hero-actions{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:13px;
+      margin-top:38px;
+    }
+
+    .button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      min-height:48px;
+      padding:0 24px;
+      border:1px solid var(--gold);
+      background:linear-gradient(135deg,rgba(201,169,106,.2),rgba(201,169,106,.04));
+      color:var(--gold2);
+      font:600 9px var(--sans);
+      letter-spacing:.15em;
+      text-transform:uppercase;
+      cursor:pointer;
+      transition:transform .25s,background .25s,box-shadow .25s;
+    }
+
+    .button:hover{
+      transform:translateY(-3px);
+      background:rgba(201,169,106,.17);
+      box-shadow:0 12px 35px #0004;
+    }
+
+    .button.secondary{
+      border-color:#eee9dc66;
+      color:#e4e1d9;
+      background:#080f2033;
+    }
+
+    .scroll-cue{
+      position:absolute;
+      bottom:28px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+      color:#aab2c0;
+      font:9px var(--sans);
+      letter-spacing:.23em;
+      text-transform:uppercase;
+    }
+
+    .scroll-cue:after{
+      content:"";
+      height:34px;
+      width:1px;
+      background:linear-gradient(var(--gold),transparent);
+      animation:pulse 2s infinite;
+    }
+
+    .section{padding:105px 24px}
+
+    .section-inner{
+      width:min(1160px,100%);
+      margin:auto;
+    }
+
+    .section-heading{
+      text-align:center;
+      margin-bottom:46px;
+    }
+
+    .section-heading h2{
+      margin:15px 0 12px;
+      font:500 clamp(28px,4vw,43px) var(--display);
+      letter-spacing:.045em;
+      color:var(--gold2);
+    }
+
+    .section-heading p{
+      max-width:760px;
+      margin:0 auto;
+      color:var(--muted);
+      font:18px/1.65 var(--serif);
+    }
+
+    /* Présentation */
+
+    .welcome-details{
+      max-width:920px;
+      margin:0 auto;
+    }
+
+    .welcome-lead{
+      max-width:920px;
+      margin:0 auto 24px;
+      color:#d1d2d1;
+      font:18px/1.72 var(--serif);
+    }
+
+    .welcome-lead p{margin:0}
+
+    .welcome-lead p:first-child:first-letter{
+      float:left;
+      font:500 54px/.9 var(--display);
+      color:var(--gold);
+      padding:7px 10px 0 0;
+    }
+
+    .welcome-details summary{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+      width:max-content;
+      max-width:100%;
+      margin:0 auto;
+      padding:13px 22px;
+      border:1px solid var(--line);
+      color:var(--gold2);
+      background:rgba(201,169,106,.06);
+      cursor:pointer;
+      list-style:none;
+      font:600 9px var(--sans);
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      transition:background .25s,border-color .25s;
+    }
+
     .welcome-details summary::-webkit-details-marker{display:none}
-    .welcome-details summary:after{content:"＋";font:14px var(--sans);color:var(--gold);transition:transform .25s}
+
+    .welcome-details summary:after{
+      content:"＋";
+      font:14px var(--sans);
+      color:var(--gold);
+      transition:transform .25s;
+    }
+
     .welcome-details[open] summary:after{content:"−"}
-    .welcome-details summary:hover{background:rgba(201,169,106,.13);border-color:var(--gold)}
-    .welcome-details .welcome-copy{padding-top:34px}
-    .welcome-copy{max-width:920px;margin:0 auto;color:#d1d2d1;font:18px/1.72 var(--serif)}.welcome-copy p{margin:0 0 19px}.welcome-copy p:first-child:first-letter{float:left;font:500 54px/.9 var(--display);color:var(--gold);padding:7px 10px 0 0}
-    .welcome-copy strong{color:#eee2c7;font-weight:500}
-    .section-rule{width:72px;height:1px;background:var(--gold);opacity:.55;margin:43px auto}
-    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .feature-card{position:relative;min-height:225px;padding:27px 27px 25px;border:1px solid rgba(201,169,106,.2);background:linear-gradient(145deg,rgba(20,36,64,.78),rgba(9,18,35,.86));overflow:hidden;transition:transform .3s,border-color .3s,background .3s;cursor:pointer;text-align:left;color:inherit}
-    .feature-card:after{content:"";position:absolute;width:150px;height:150px;right:-75px;bottom:-80px;border:1px solid rgba(201,169,106,.13);transform:rotate(45deg);box-shadow:0 0 0 18px rgba(201,169,106,.025),0 0 0 38px rgba(201,169,106,.018);pointer-events:none}
-    .feature-card:hover{transform:translateY(-5px);border-color:rgba(201,169,106,.65);background:linear-gradient(145deg,rgba(30,49,79,.9),rgba(9,18,35,.94))}
-    .card-kicker{color:var(--gold);font:9px var(--sans);letter-spacing:.2em;text-transform:uppercase}.card-symbol{display:block;margin:20px 0 13px;color:var(--gold2);font-size:23px}.feature-card h3{margin:0 0 9px;font:500 18px var(--display);color:#eee4ce;letter-spacing:.025em}.feature-card p{margin:0;color:#b5bdc9;font:16px/1.55 var(--serif)}.card-link{display:inline-block;margin-top:17px;color:var(--gold);font:600 9px var(--sans);letter-spacing:.14em;text-transform:uppercase}.card-link span{display:inline-block;transition:transform .2s}.feature-card:hover .card-link span{transform:translateX(5px)}
-    .feature-card.wide{grid-column:span 2;min-height:205px}
-    .section-dark{background:linear-gradient(180deg,rgba(7,13,25,0),rgba(14,26,46,.55),rgba(7,13,25,0));border-top:1px solid rgba(201,169,106,.12);border-bottom:1px solid rgba(201,169,106,.12)}
-    .closing-quote{text-align:center;padding:74px 24px;background:radial-gradient(ellipse at center,rgba(35,55,87,.34),transparent 70%)}.closing-quote blockquote{max-width:820px;margin:0 auto;color:#e7dfce;font:italic 300 clamp(22px,3vw,32px)/1.45 var(--serif)}
-    footer{padding:36px 24px 43px;text-align:center;color:#858fa0;font:9px/1.9 var(--sans);letter-spacing:.08em}footer .legal-notice{max-width:900px;margin:14px auto 0;color:#aab2c0;font:10px/1.7 var(--sans);letter-spacing:.025em}footer strong{color:var(--gold);font:500 13px var(--display);letter-spacing:.18em}.footer-rule{width:55px;height:1px;background:var(--gold);opacity:.5;margin:0 auto 21px}
-    .modal-backdrop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(2,6,14,.8);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
-    .modal-backdrop.show{opacity:1;visibility:visible}
-    .modal{position:relative;width:min(500px,100%);padding:42px 36px 34px;text-align:center;background:linear-gradient(145deg,#142541,#0a1428 72%);border:1px solid rgba(201,169,106,.55);box-shadow:0 25px 100px #0009;transform:translateY(15px) scale(.985);transition:transform .4s}
+
+    .welcome-details summary:hover{
+      background:rgba(201,169,106,.13);
+      border-color:var(--gold);
+    }
+
+    .welcome-details .welcome-copy{padding-top:30px}
+
+    .welcome-copy{
+      max-width:920px;
+      margin:0 auto;
+      color:#d1d2d1;
+      font:18px/1.72 var(--serif);
+    }
+
+    .welcome-copy p{margin:0 0 19px}
+
+    .welcome-copy strong{
+      color:#eee2c7;
+      font-weight:500;
+    }
+
+    .section-rule{
+      width:72px;
+      height:1px;
+      background:var(--gold);
+      opacity:.55;
+      margin:43px auto;
+    }
+
+    /* Cartes */
+
+    .feature-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .feature-card{
+      position:relative;
+      min-height:225px;
+      padding:27px 27px 25px;
+      border:1px solid rgba(201,169,106,.2);
+      background:linear-gradient(145deg,rgba(20,36,64,.78),rgba(9,18,35,.86));
+      overflow:hidden;
+      transition:transform .3s,border-color .3s,background .3s;
+      cursor:pointer;
+      text-align:left;
+      color:inherit;
+      display:block;
+    }
+
+    .feature-card:after{
+      content:"";
+      position:absolute;
+      width:150px;
+      height:150px;
+      right:-75px;
+      bottom:-80px;
+      border:1px solid rgba(201,169,106,.13);
+      transform:rotate(45deg);
+      box-shadow:0 0 0 18px rgba(201,169,106,.025),0 0 0 38px rgba(201,169,106,.018);
+      pointer-events:none;
+    }
+
+    .feature-card:hover{
+      transform:translateY(-5px);
+      border-color:rgba(201,169,106,.65);
+      background:linear-gradient(145deg,rgba(30,49,79,.9),rgba(9,18,35,.94));
+    }
+
+    .card-kicker{
+      color:var(--gold);
+      font:9px var(--sans);
+      letter-spacing:.2em;
+      text-transform:uppercase;
+    }
+
+    .card-symbol{
+      display:block;
+      margin:20px 0 13px;
+      color:var(--gold2);
+      font-size:23px;
+    }
+
+    .feature-card h3{
+      margin:0 0 9px;
+      font:500 18px var(--display);
+      color:#eee4ce;
+      letter-spacing:.025em;
+    }
+
+    .feature-card p{
+      margin:0;
+      color:#b5bdc9;
+      font:16px/1.55 var(--serif);
+    }
+
+    .card-link{
+      display:inline-block;
+      margin-top:17px;
+      color:var(--gold);
+      font:600 9px var(--sans);
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+
+    .card-link span{
+      display:inline-block;
+      transition:transform .2s;
+    }
+
+    .feature-card:hover .card-link span{transform:translateX(5px)}
+
+    .feature-card.wide{
+      grid-column:span 2;
+      min-height:205px;
+    }
+
+    .section-dark{
+      background:linear-gradient(180deg,rgba(7,13,25,0),rgba(14,26,46,.55),rgba(7,13,25,0));
+      border-top:1px solid rgba(201,169,106,.12);
+      border-bottom:1px solid rgba(201,169,106,.12);
+    }
+
+    .closing-quote{
+      text-align:center;
+      padding:74px 24px;
+      background:radial-gradient(ellipse at center,rgba(35,55,87,.34),transparent 70%);
+    }
+
+    .closing-quote blockquote{
+      max-width:820px;
+      margin:0 auto;
+      color:#e7dfce;
+      font:italic 300 clamp(22px,3vw,32px)/1.45 var(--serif);
+    }
+
+    footer{
+      padding:36px 24px 43px;
+      text-align:center;
+      color:#858fa0;
+      font:9px/1.9 var(--sans);
+      letter-spacing:.08em;
+    }
+
+    footer .legal-notice{
+      max-width:900px;
+      margin:14px auto 0;
+      color:#aab2c0;
+      font:10px/1.7 var(--sans);
+      letter-spacing:.025em;
+    }
+
+    footer strong{
+      color:var(--gold);
+      font:500 13px var(--display);
+      letter-spacing:.18em;
+    }
+
+    .footer-rule{
+      width:55px;
+      height:1px;
+      background:var(--gold);
+      opacity:.5;
+      margin:0 auto 21px;
+    }
+
+    /* Fenêtres */
+
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      z-index:60;
+      display:grid;
+      place-items:center;
+      padding:20px;
+      background:rgba(2,6,14,.8);
+      backdrop-filter:blur(10px);
+      opacity:0;
+      visibility:hidden;
+      transition:opacity .35s,visibility .35s;
+    }
+
+    .modal-backdrop.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    .modal{
+      position:relative;
+      width:min(500px,100%);
+      padding:42px 36px 34px;
+      text-align:center;
+      background:linear-gradient(145deg,#142541,#0a1428 72%);
+      border:1px solid rgba(201,169,106,.55);
+      box-shadow:0 25px 100px #0009;
+      transform:translateY(15px) scale(.985);
+      transition:transform .4s;
+    }
+
     .modal-backdrop.show .modal{transform:translateY(0) scale(1)}
-    .modal-ornament{width:46px;height:1px;background:var(--gold);margin:0 auto 22px}.modal h2{margin:0 0 13px;font:500 23px var(--display);color:var(--gold2)}.modal p{margin:0 auto 24px;color:#c1c7d0;font:17px/1.65 var(--serif)}.modal-close{position:absolute;top:11px;right:13px;border:0;background:transparent;color:#aeb7c5;font:22px var(--sans);cursor:pointer;padding:5px 9px}.modal-close:hover{color:var(--gold2)}.modal .button{width:100%}.modal-note{display:block;margin-top:15px;color:#929cad;font:8px var(--sans);letter-spacing:.13em;text-transform:uppercase}
-    .music-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+    .modal-ornament{
+      width:46px;
+      height:1px;
+      background:var(--gold);
+      margin:0 auto 22px;
+    }
+
+    .modal h2{
+      margin:0 0 13px;
+      font:500 23px var(--display);
+      color:var(--gold2);
+    }
+
+    .modal p{
+      margin:0 auto 24px;
+      color:#c1c7d0;
+      font:17px/1.65 var(--serif);
+    }
+
+    .modal-close{
+      position:absolute;
+      top:11px;
+      right:13px;
+      border:0;
+      background:transparent;
+      color:#aeb7c5;
+      font:22px var(--sans);
+      cursor:pointer;
+      padding:5px 9px;
+    }
+
+    .modal-close:hover{color:var(--gold2)}
+    .modal .button{width:100%}
+
+    .modal-note{
+      display:block;
+      margin-top:15px;
+      color:#929cad;
+      font:8px var(--sans);
+      letter-spacing:.13em;
+      text-transform:uppercase;
+    }
+
+    .music-actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
     .music-actions .button{width:100%}
-    .music-actions .button.secondary{border-color:rgba(238,233,220,.35)}
-    .reveal{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s ease}.reveal.visible{opacity:1;transform:translateY(0)}
-    @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{0%,100%{opacity:.35;transform:scaleY(.75);transform-origin:top}50%{opacity:1;transform:scaleY(1);transform-origin:top}}
-    @media(max-width:850px){.nav{display:none;position:absolute;top:78px;left:0;right:0;padding:22px;flex-direction:column;background:rgba(7,13,26,.98);border-bottom:1px solid var(--line)}.nav.open{display:flex}.menu-btn{display:inline-block}.feature-grid{grid-template-columns:repeat(2,1fr)}.feature-card.wide{grid-column:span 2}}
-    @media(max-width:560px){.topbar{height:68px;padding:0 17px}.nav{top:68px}.brand-name{font-size:13px}.brand-sub{font-size:7px}.lang-btn,.menu-btn{padding:8px 10px;font-size:9px}.hero{min-height:91svh;padding-top:115px}.feature-grid{grid-template-columns:1fr}.feature-card.wide{grid-column:auto}.section{padding:76px 19px}.welcome-copy{font-size:17px}.modal{padding:38px 24px 28px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+    .music-actions .button.secondary{
+      border-color:rgba(238,233,220,.35);
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(22px);
+      transition:opacity .75s ease,transform .75s ease;
+    }
+
+    .reveal.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @keyframes rise{
+      from{opacity:0;transform:translateY(22px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    @keyframes pulse{
+      0%,100%{opacity:.35;transform:scaleY(.75);transform-origin:top}
+      50%{opacity:1;transform:scaleY(1);transform-origin:top}
+    }
+
+    @media(max-width:850px){
+      .nav{
+        display:none;
+        position:absolute;
+        top:78px;
+        left:0;
+        right:0;
+        padding:22px;
+        flex-direction:column;
+        background:rgba(7,13,26,.98);
+        border-bottom:1px solid var(--line);
+      }
+
+      .nav.open{display:flex}
+      .menu-btn{display:inline-block}
+      .feature-grid{grid-template-columns:repeat(2,1fr)}
+      .feature-card.wide{grid-column:span 2}
+    }
+
+    @media(max-width:560px){
+      .topbar{height:68px;padding:0 17px}
+      .nav{top:68px}
+      .brand-name{font-size:13px}
+      .brand-sub{font-size:7px}
+      .lang-btn,.menu-btn{padding:8px 10px;font-size:9px}
+      .hero{min-height:91svh;padding-top:115px}
+      .feature-grid{grid-template-columns:1fr}
+      .feature-card.wide{grid-column:auto}
+      .section{padding:76px 19px}
+      .welcome-copy,.welcome-lead{font-size:17px}
+      .modal{padding:38px 24px 28px}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      *,*:before,*:after{
+        scroll-behavior:auto!important;
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+      }
+
+      .reveal{opacity:1;transform:none}
+    }
   </style>
 </head>
+
 <body>
+
 <header class="topbar">
-  <a class="brand" href="#home" aria-label="Sirius’Maat — accueil"><span><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub" data-i18n="brandSub">PORTAIL OFFICIEL</span></span></a>
+  <a class="brand" href="#home" aria-label="Sirius’Maat — accueil">
+    <span>
+      <span class="brand-name">SIRIUS’MAAT</span>
+      <span class="brand-sub" data-i18n="brandSub">PORTAIL OFFICIEL</span>
+    </span>
+  </a>
+
   <nav class="nav" id="mainNav">
     <a href="#welcome" data-i18n="navWorld">Le monde</a>
     <a href="#discover" data-i18n="navDiscover">Explorer</a>
+    <a href="Calendar.html" data-i18n="navCalendar">Calendrier</a>
     <a href="#stories" data-i18n="navStories">À découvrir</a>
   </nav>
+
   <div class="top-actions">
     <button class="lang-btn" id="langToggle" type="button" aria-label="Passer en anglais">EN</button>
     <button class="menu-btn" id="menuToggle" type="button" data-i18n="menu">MENU</button>
@@ -81,101 +681,199 @@
 </header>
 
 <main>
+
   <section class="hero" id="home">
     <svg class="hero-art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Montagnes sous un ciel étoilé">
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#142746"/><stop offset=".55" stop-color="#17243a"/><stop offset="1" stop-color="#080f20"/></linearGradient>
-        <linearGradient id="peak" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#71829a"/><stop offset=".5" stop-color="#263c5b"/><stop offset="1" stop-color="#101d33"/></linearGradient>
-        <radialGradient id="moon"><stop stop-color="#f1dfb6" stop-opacity=".25"/><stop offset="1" stop-color="#f1dfb6" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#142746"/>
+          <stop offset=".55" stop-color="#17243a"/>
+          <stop offset="1" stop-color="#080f20"/>
+        </linearGradient>
+        <linearGradient id="peak" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#71829a"/>
+          <stop offset=".5" stop-color="#263c5b"/>
+          <stop offset="1" stop-color="#101d33"/>
+        </linearGradient>
+        <radialGradient id="moon">
+          <stop stop-color="#f1dfb6" stop-opacity=".25"/>
+          <stop offset="1" stop-color="#f1dfb6" stop-opacity="0"/>
+        </radialGradient>
       </defs>
-      <rect width="1600" height="1000" fill="url(#sky)"/><circle cx="1180" cy="235" r="240" fill="url(#moon)"/><circle cx="1180" cy="235" r="62" fill="#d7c69f" opacity=".68"/>
-      <g fill="#e9d9b7" opacity=".55"><circle cx="210" cy="170" r="1.5"/><circle cx="350" cy="270" r="1"/><circle cx="520" cy="125" r="1.2"/><circle cx="720" cy="220" r="1.3"/><circle cx="900" cy="95" r="1"/><circle cx="1360" cy="130" r="1.4"/><circle cx="1470" cy="300" r="1"/><circle cx="1040" cy="390" r="1"/><circle cx="150" cy="390" r="1"/><circle cx="620" cy="350" r="1.2"/><circle cx="820" cy="155" r="1"/><circle cx="1280" cy="420" r="1.2"/></g>
+
+      <rect width="1600" height="1000" fill="url(#sky)"/>
+      <circle cx="1180" cy="235" r="240" fill="url(#moon)"/>
+      <circle cx="1180" cy="235" r="62" fill="#d7c69f" opacity=".68"/>
+
+      <g fill="#e9d9b7" opacity=".55">
+        <circle cx="210" cy="170" r="1.5"/>
+        <circle cx="350" cy="270" r="1"/>
+        <circle cx="520" cy="125" r="1.2"/>
+        <circle cx="720" cy="220" r="1.3"/>
+        <circle cx="900" cy="95" r="1"/>
+        <circle cx="1360" cy="130" r="1.4"/>
+        <circle cx="1470" cy="300" r="1"/>
+        <circle cx="1040" cy="390" r="1"/>
+        <circle cx="150" cy="390" r="1"/>
+        <circle cx="620" cy="350" r="1.2"/>
+        <circle cx="820" cy="155" r="1"/>
+        <circle cx="1280" cy="420" r="1.2"/>
+      </g>
+
       <path d="M0 640 170 490 290 570 475 330 610 520 790 285 950 520 1110 360 1260 550 1410 390 1600 590V1000H0Z" fill="#1a2b45" opacity=".85"/>
-      <path d="m300 560 175-230 135 190-90-65-45 33-50-21-53 63Z" fill="url(#peak)" opacity=".75"/><path d="m625 520 165-235 160 235-92-70-68 31-53-45-50 84Z" fill="url(#peak)"/><path d="m950 520 160-160 150 190-92-64-57 29-54-36-42 53Z" fill="#31435a"/>
-      <path d="M0 730 190 610 350 710 530 565 720 750 910 590 1080 740 1270 600 1450 735 1600 630V1000H0Z" fill="#101e32"/><path d="M0 835q250-110 500 0t500 0 600 0v165H0Z" fill="#0b1729"/><path d="M0 850q250-80 500 0t500 0 600 0" stroke="#b69a66" stroke-opacity=".17" stroke-width="2" fill="none"/><path d="M0 890q250-70 500 0t500 0 600 0" stroke="#b69a66" stroke-opacity=".1" stroke-width="1" fill="none"/>
+      <path d="m300 560 175-230 135 190-90-65-45 33-50-21-53 63Z" fill="url(#peak)" opacity=".75"/>
+      <path d="m625 520 165-235 160 235-92-70-68 31-53-45-50 84Z" fill="url(#peak)"/>
+      <path d="m950 520 160-160 150 190-92-64-57 29-54-36-42 53Z" fill="#31435a"/>
+      <path d="M0 730 190 610 350 710 530 565 720 750 910 590 1080 740 1270 600 1450 735 1600 630V1000H0Z" fill="#101e32"/>
+      <path d="M0 835q250-110 500 0t500 0 600 0v165H0Z" fill="#0b1729"/>
+      <path d="M0 850q250-80 500 0t500 0 600 0" stroke="#b69a66" stroke-opacity=".17" stroke-width="2" fill="none"/>
+      <path d="M0 890q250-70 500 0t500 0 600 0" stroke="#b69a66" stroke-opacity=".1" stroke-width="1" fill="none"/>
     </svg>
+
     <div class="hero-shade"></div>
+
     <div class="hero-content">
       <div class="eyebrow" data-i18n="heroEyebrow">PORTAIL OFFICIEL</div>
       <h1>SIRIUS’MAAT</h1>
       <p class="hero-quote" data-i18n="heroQuote">« Voir le monde dans un grain de sable et le ciel dans une fleur sauvage. »</p>
+
       <div class="hero-actions">
-        <a class="button" href="#welcome"><span data-i18n="discoverWorld">Découvrir le monde</span><span aria-hidden="true">↗</span></a>
+        <a class="button" href="#welcome">
+          <span data-i18n="discoverWorld">Découvrir le monde</span>
+          <span aria-hidden="true">↗</span>
+        </a>
         <a class="button secondary" href="#discover" data-i18n="exploreLore">Explorer le lore</a>
       </div>
     </div>
+
     <div class="scroll-cue" data-i18n="scroll">DÉFILER</div>
   </section>
 
+  <!-- Présentation du monde -->
+
   <section class="section" id="welcome">
     <div class="section-inner">
+
       <div class="section-heading reveal">
         <div class="eyebrow" data-i18n="welcomeEyebrow">SIRIUS’MAAT</div>
         <h2 data-i18n="welcomeTitle">Bienvenue sur Sirius’Maat</h2>
       </div>
-      <details class="welcome-details reveal" id="welcomeDetails">
-        <summary data-i18n="welcomeToggle">Lire la présentation</summary>
-        <div class="welcome-copy" id="officialText">
+
+      <!-- Premier paragraphe toujours visible -->
+      <div class="welcome-lead reveal" id="welcomeLead">
         <p>Il existe plusieurs façons d’écrire le nom de ce monde. Les érudits préfèrent <strong>Sirius’Ma’at</strong>, convaincus que l’apostrophe n’est pas là par hasard. Les capitaines marchands choisissent <strong>Sirius-Maat</strong>, plus simple à graver sur une coque ou un contrat. À Pararyie, capitale Auraan, on dit <strong>Siriusmate</strong>, d’un seul souffle.</p>
-        <p>Aucun de ces noms n’est vraiment faux. Sirius’Maat se laisse difficilement mettre au format : ses montagnes s’élèvent sur des dizaines de kilomètres, ses forêts engloutissent des régions entières et ses fleuves traversent des territoires qu’un voyageur mettrait des mois à contourner. Les distances sont immenses ; les horizons, parfois si lointains, qu’on finit par douter de les atteindre.</p>
-        <p>Pourtant, ses habitants n’ont rien de gigantesque. Granians, Crabbs, Tabaxis et Thri-Kreen vivent à une échelle familière à tout voyageur venu d’ailleurs. Ils bâtissent, commercent, guerroient et fondent des civilisations. Les Géants, ainsi que certaines créatures, font exception. Et sur Sirius’Maat, une exception de cette taille peut devenir un problème de taille.</p>
-        <p>Les Granians, êtres de matière héritiers d’une création ancienne, façonnent leur propre corps et transforment les matériaux qui les entourent. Ils ont bâti des cités fortifiées, creusé des ouvrages souterrains colossaux et développé des méthodes de guerre adaptées à leurs adversaires. Leur conflit avec les Géants dure depuis des millénaires. La différence de taille n’y est pas qu’une question de centimètres : elle dicte les armes, les tactiques, l’architecture et jusqu’à la conception du champ de bataille.</p>
-        <p>Les Crabbs savent tirer parti de presque tous les environnements. Ils creusent, construisent, cultivent et naviguent là où d’autres ne verraient qu’un obstacle. Les Auraans ont même appris à bâtir au-dessus du sol, sur des plateformes portées par les vents. Lorsqu’on ne peut pas déplacer une montagne, autant prendre de la hauteur.</p>
-        <p>Les Tabaxis parcourent ces immensités autrement. Leurs caravanes relient des cités éloignées, leurs réseaux d’information voyagent parfois plus vite que leurs messagers et leurs routes ne se limitent pas toujours à celles des cartes. Ils savent qu’un détour peut devenir une découverte, qu’une rencontre peut se transformer en affaire et qu’une bonne histoire vaut parfois davantage qu’une cargaison.</p>
-        <p>Les Thri-Kreen, eux, ont choisi de regarder le monde sous un autre angle : celui des profondeurs. Sous les terres que d’autres peuples se disputent, ils ont développé leurs domaines, leurs structures et leurs systèmes de préservation. Là où certains cherchent de nouveaux horizons, eux ont trouvé tout un monde sous leurs pieds.</p>
-        <p>Les dieux ont parfois la main lourde. Sur Sirius’Maat, certaines montagnes leur doivent leur existence, des mers portent encore les conséquences de leurs colères et des régions entières vivent avec les traces de leurs interventions. Il n’est pas rare de trouver une merveille là où l’on attendait une ruine, ou une ruine là où quelqu’un avait juré avoir bâti une merveille.</p>
-        <p>Les siècles passent, les noms changent et les propriétaires aussi. Certains artefacts ont tant voyagé qu’ils ont fini par avoir davantage de propriétaires que d’utilisateurs. Il existe même des objets dont on ignore s’ils ont été perdus, volés ou simplement rendus à quelqu’un qui les attendait depuis longtemps.</p>
-        <p>Sirius’Maat est immense, mais l’espace n’y est pas sans limites. Les frontières finissent par rencontrer celles d’un voisin ; les routes traversent des régions entières, et quelqu’un finit toujours par vouloir en contrôler le passage. Les ressources ne manquent pas toutes, mais celles qui comptent vraiment se trouvent rarement du côté de celui qui en a besoin.</p>
-        <p>Ce portail ne prétend pas mettre le monde à plat. Il en ouvre les portes : peuples, régions, cités, créatures, organisations, croyances et forces qui traversent son histoire. Vous y trouverez également de nouvelles options pour D&D 5e, afin de donner aux personnages une véritable place dans cet univers.</p>
-        <p>Alors, prenez vos affaires, vérifiez votre équipement et renseignez-vous sur les coutumes locales. Apprenez au moins le nom de votre destination : il serait dommage de traverser la moitié du monde pour découvrir que vous ne parliez pas de la même ville que votre guide.</p>
+      </div>
+
+      <!-- Suite de la présentation dépliable -->
+      <details class="welcome-details reveal" id="welcomeDetails">
+        <summary data-i18n="welcomeToggle">Lire la suite</summary>
+
+        <div class="welcome-copy" id="officialText">
+          <p>Aucun de ces noms n’est vraiment faux. Sirius’Maat se laisse difficilement mettre au format : ses montagnes s’élèvent sur des dizaines de kilomètres, ses forêts engloutissent des régions entières et ses fleuves traversent des territoires qu’un voyageur mettrait des mois à contourner. Les distances sont immenses ; les horizons, parfois si lointains, qu’on finit par douter de les atteindre.</p>
+
+          <p>Pourtant, ses habitants n’ont rien de gigantesque. Granians, Crabbs, Tabaxis et Thri-Kreen vivent à une échelle familière à tout voyageur venu d’ailleurs. Ils bâtissent, commercent, guerroient et fondent des civilisations. Les Géants, ainsi que certaines créatures, font exception. Et sur Sirius’Maat, une exception de cette taille peut devenir un problème de taille.</p>
+
+          <p>Les Granians, êtres de matière héritiers d’une création ancienne, façonnent leur propre corps et transforment les matériaux qui les entourent. Ils ont bâti des cités fortifiées, creusé des ouvrages souterrains colossaux et développé des méthodes de guerre adaptées à leurs adversaires. Leur conflit avec les Géants dure depuis des millénaires. La différence de taille n’y est pas qu’une question de centimètres : elle dicte les armes, les tactiques, l’architecture et jusqu’à la conception du champ de bataille.</p>
+
+          <p>Les Crabbs savent tirer parti de presque tous les environnements. Ils creusent, construisent, cultivent et naviguent là où d’autres ne verraient qu’un obstacle. Les Auraans ont même appris à bâtir au-dessus du sol, sur des plateformes portées par les vents. Lorsqu’on ne peut pas déplacer une montagne, autant prendre de la hauteur.</p>
+
+          <p>Les Tabaxis parcourent ces immensités autrement. Leurs caravanes relient des cités éloignées, leurs réseaux d’information voyagent parfois plus vite que leurs messagers et leurs routes ne se limitent pas toujours à celles des cartes. Ils savent qu’un détour peut devenir une découverte, qu’une rencontre peut se transformer en affaire et qu’une bonne histoire vaut parfois davantage qu’une cargaison.</p>
+
+          <p>Les Thri-Kreen, eux, ont choisi de regarder le monde sous un autre angle : celui des profondeurs. Sous les terres que d’autres peuples se disputent, ils ont développé leurs domaines, leurs structures et leurs systèmes de préservation. Là où certains cherchent de nouveaux horizons, eux ont trouvé tout un monde sous leurs pieds.</p>
+
+          <p>Les dieux ont parfois la main lourde. Sur Sirius’Maat, certaines montagnes leur doivent leur existence, des mers portent encore les conséquences de leurs colères et des régions entières vivent avec les traces de leurs interventions. Il n’est pas rare de trouver une merveille là où l’on attendait une ruine, ou une ruine là où quelqu’un avait juré avoir bâti une merveille.</p>
+
+          <p>Les siècles passent, les noms changent et les propriétaires aussi. Certains artefacts ont tant voyagé qu’ils ont fini par avoir davantage de propriétaires que d’utilisateurs. Il existe même des objets dont on ignore s’ils ont été perdus, volés ou simplement rendus à quelqu’un qui les attendait depuis longtemps.</p>
+
+          <p>Sirius’Maat est immense, mais l’espace n’y est pas sans limites. Les frontières finissent par rencontrer celles d’un voisin ; les routes traversent des régions entières, et quelqu’un finit toujours par vouloir en contrôler le passage. Les ressources ne manquent pas toutes, mais celles qui comptent vraiment se trouvent rarement du côté de celui qui en a besoin.</p>
+
+          <p>Ce portail ne prétend pas mettre le monde à plat. Il en ouvre les portes : peuples, régions, cités, créatures, organisations, croyances et forces qui traversent son histoire. Vous y trouverez également de nouvelles options pour D&D 5e, afin de donner aux personnages une véritable place dans cet univers.</p>
+
+          <p>Alors, prenez vos affaires, vérifiez votre équipement et renseignez-vous sur les coutumes locales. Apprenez au moins le nom de votre destination : il serait dommage de traverser la moitié du monde pour découvrir que vous ne parliez pas de la même ville que votre guide.</p>
         </div>
       </details>
+
     </div>
   </section>
 
+  <!-- Explorer -->
+
   <section class="section section-dark" id="discover">
     <div class="section-inner">
+
       <div class="section-heading reveal">
         <div class="eyebrow" data-i18n="exploreEyebrow">PARCOURIR LE MONDE</div>
         <h2 data-i18n="exploreTitle">Explorer Sirius’Maat</h2>
         <p data-i18n="exploreIntro">Des chroniques anciennes aux peuples qui façonnent le présent, chaque entrée ouvre une nouvelle piste.</p>
       </div>
+
       <div class="feature-grid">
+
         <button class="feature-card reveal" type="button" data-coming="history">
-          <span class="card-kicker">01 / <span data-i18n="newsLabel">ACTUALITÉS</span></span><span class="card-symbol">⌛</span>
-          <h3 data-i18n="historyTitle">L’histoire de Maat</h3><p data-i18n="historyText">La chronologie complète du monde.</p><span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
+          <span class="card-kicker">01 / <span data-i18n="newsLabel">ACTUALITÉS</span></span>
+          <span class="card-symbol">⌛</span>
+          <h3 data-i18n="historyTitle">L’histoire de Maat</h3>
+          <p data-i18n="historyText">La chronologie complète du monde.</p>
+          <span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
         </button>
-        <button class="feature-card reveal" type="button" data-coming="calendar">
-          <span class="card-kicker">02 / <span data-i18n="calendarLabel">CALENDRIER</span></span><span class="card-symbol">✧</span>
-          <h3 data-i18n="calendarTitle">Calendrier d’Amarynthe</h3><p data-i18n="calendarText">Repères, dates et cycles du monde.</p><span class="card-link"><span data-i18n="exploreLink">Explorer</span> ↗</span>
-        </button>
+
+        <!-- Le calendrier mène désormais à sa propre page -->
+        <a class="feature-card reveal" href="Calendar.html">
+          <span class="card-kicker">02 / <span data-i18n="calendarLabel">CALENDRIER</span></span>
+          <span class="card-symbol">✧</span>
+          <h3 data-i18n="calendarTitle">Calendrier d’Amarynthe</h3>
+          <p data-i18n="calendarText">Repères, dates et cycles du monde.</p>
+          <span class="card-link"><span data-i18n="exploreLink">Explorer</span> ↗</span>
+        </a>
+
         <button class="feature-card reveal" type="button" data-coming="koma">
-          <span class="card-kicker">03 / <span data-i18n="regionsLabel">RÉGIONS</span></span><span class="card-symbol">⌖</span>
-          <h3 data-i18n="komaTitle">Les légendes de la région du Koma</h3><p data-i18n="komaText">Récits et mystères d’une région à découvrir.</p><span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
+          <span class="card-kicker">03 / <span data-i18n="regionsLabel">RÉGIONS</span></span>
+          <span class="card-symbol">⌖</span>
+          <h3 data-i18n="komaTitle">Les légendes de la région du Koma</h3>
+          <p data-i18n="komaText">Récits et mystères d’une région à découvrir.</p>
+          <span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
         </button>
+
         <button class="feature-card reveal" type="button" data-coming="manarier">
-          <span class="card-kicker">04 / <span data-i18n="heritageLabel">PATRIMOINE</span></span><span class="card-symbol">◇</span>
-          <h3 data-i18n="manarierTitle">Le Manarier</h3><p data-i18n="manarierText">Une forteresse dont les dimensions défient l’imagination.</p><span class="card-link"><span data-i18n="discoverMore">En savoir plus</span> ↗</span>
+          <span class="card-kicker">04 / <span data-i18n="heritageLabel">PATRIMOINE</span></span>
+          <span class="card-symbol">◇</span>
+          <h3 data-i18n="manarierTitle">Le Manarier</h3>
+          <p data-i18n="manarierText">Une forteresse dont les dimensions défient l’imagination.</p>
+          <span class="card-link"><span data-i18n="discoverMore">En savoir plus</span> ↗</span>
         </button>
+
         <button class="feature-card reveal" type="button" data-coming="gagnemons">
-          <span class="card-kicker">05 / <span data-i18n="secretsLabel">SECRETS DU MONDE</span></span><span class="card-symbol">✦</span>
-          <h3 data-i18n="gagnemonsTitle">Les Gag’Némons</h3><p data-i18n="gagnemonsText">Montagnes anciennes, Némons conscients et secrets de la Cristalchimie.</p><span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
+          <span class="card-kicker">05 / <span data-i18n="secretsLabel">SECRETS DU MONDE</span></span>
+          <span class="card-symbol">✦</span>
+          <h3 data-i18n="gagnemonsTitle">Les Gag’Némons</h3>
+          <p data-i18n="gagnemonsText">Montagnes anciennes, Némons conscients et secrets de la Cristalchimie.</p>
+          <span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
         </button>
+
         <button class="feature-card reveal" type="button" data-coming="beniela">
-          <span class="card-kicker">06 / <span data-i18n="bestiaryLabel">BESTIAIRE</span></span><span class="card-symbol">❖</span>
-          <h3 data-i18n="benielaTitle">Les Bénie’La</h3><p data-i18n="benielaText">Une Bénie’La, c’est quoi ? C’est toute la question.</p><span class="card-link"><span data-i18n="discoverMore">En savoir plus</span> ↗</span>
+          <span class="card-kicker">06 / <span data-i18n="bestiaryLabel">BESTIAIRE</span></span>
+          <span class="card-symbol">❖</span>
+          <h3 data-i18n="benielaTitle">Les Bénie’La</h3>
+          <p data-i18n="benielaText">Une Bénie’La, c’est quoi ? C’est toute la question.</p>
+          <span class="card-link"><span data-i18n="discoverMore">En savoir plus</span> ↗</span>
         </button>
+
       </div>
     </div>
   </section>
 
   <section class="closing-quote" id="stories">
-    <div class="reveal"><div class="eyebrow" data-i18n="closingEyebrow">SIRIUS’MAAT</div><blockquote data-i18n="closingQuote">Un monde immense, des peuples innombrables et des histoires qui restent à découvrir.</blockquote></div>
+    <div class="reveal">
+      <div class="eyebrow" data-i18n="closingEyebrow">SIRIUS’MAAT</div>
+      <blockquote data-i18n="closingQuote">Un monde immense, des peuples innombrables et des histoires qui restent à découvrir.</blockquote>
+    </div>
   </section>
+
 </main>
 
 <footer>
-  <div class="footer-rule"></div><strong>SIRIUS’MAAT</strong>
+  <div class="footer-rule"></div>
+  <strong>SIRIUS’MAAT</strong>
   <p data-i18n="footerLine">Portail officiel de l’univers Sirius’Maat.</p>
   <p class="legal-notice" data-i18n="legalNotice">© Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z</p>
 </footer>
@@ -226,46 +924,205 @@
 <script>
   const translations = {
     fr: {
-      brandSub:"PORTAIL OFFICIEL",navWorld:"Le monde",navDiscover:"Explorer",navStories:"À découvrir",menu:"MENU",heroEyebrow:"PORTAIL OFFICIEL",heroQuote:"« Voir le monde dans un grain de sable et le ciel dans une fleur sauvage. »",discoverWorld:"Découvrir le monde",exploreLore:"Explorer le lore",scroll:"DÉFILER",
-      welcomeEyebrow:"SIRIUS’MAAT",welcomeTitle:"Bienvenue sur Sirius’Maat",welcomeToggle:"Lire la présentation",exploreEyebrow:"PARCOURIR LE MONDE",exploreTitle:"Explorer Sirius’Maat",exploreIntro:"Des chroniques anciennes aux peuples qui façonnent le présent, chaque entrée ouvre une nouvelle piste.",
-      newsLabel:"ACTUALITÉS",historyTitle:"L’histoire de Maat",historyText:"La chronologie complète du monde.",readMore:"Lire la suite",calendarLabel:"CALENDRIER",calendarTitle:"Calendrier d’Amarynthe",calendarText:"Repères, dates et cycles du monde.",exploreLink:"Explorer",regionsLabel:"RÉGIONS",komaTitle:"Les légendes de la région du Koma",komaText:"Récits et mystères d’une région à découvrir.",heritageLabel:"PATRIMOINE",manarierTitle:"Le Manarier",manarierText:"Une forteresse dont les dimensions défient l’imagination.",secretsLabel:"SECRETS DU MONDE",gagnemonsTitle:"Les Gag’Némons",gagnemonsText:"Montagnes anciennes, Némons conscients et secrets de la Cristalchimie.",bestiaryLabel:"BESTIAIRE",benielaTitle:"Les Bénie’La",benielaText:"Une Bénie’La, c’est quoi ? C’est toute la question.",discoverMore:"En savoir plus",closingEyebrow:"SIRIUS’MAAT",closingQuote:"Un monde immense, des peuples innombrables et des histoires qui restent à découvrir.",footerLine:"Portail officiel de l’univers Sirius’Maat.",legalNotice:"© Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z",
-      constructionTitle:"Sirius’Maat est en construction",constructionText:"Le portail ouvre progressivement ses portes. Certaines sections sont encore en préparation ; elles seront accessibles au fil de leur développement.",understood:"Compris",constructionNote:"Merci de votre visite",
-      musicTitle:"Une immersion totale ?",musicText:"Pour une immersion totale dans l’univers de Sirius’Maat, souhaitez-vous écouter son thème musical officiel pendant votre visite ?",musicYes:"Oui, avec plaisir",musicNo:"Non, merci",musicNote:"Votre choix vous appartient",
-      comingTitle:"Bientôt disponible",comingNote:"Cette page sera ouverte prochainement",
-      comingMessages:{history:"La chronologie de Sirius’Maat est encore en préparation.",calendar:"Le calendrier d’Amarynthe est encore en préparation.",koma:"Cette présentation de la région du Koma est encore en préparation.",manarier:"La page consacrée au Manarier est encore en préparation.",gagnemons:"La page consacrée aux Gag’Némons est encore en préparation.",beniela:"Cette entrée du bestiaire est encore en préparation."}
+      brandSub:"PORTAIL OFFICIEL",
+      navWorld:"Le monde",
+      navDiscover:"Explorer",
+      navCalendar:"Calendrier",
+      navStories:"À découvrir",
+      menu:"MENU",
+
+      heroEyebrow:"PORTAIL OFFICIEL",
+      heroQuote:"« Voir le monde dans un grain de sable et le ciel dans une fleur sauvage. »",
+      discoverWorld:"Découvrir le monde",
+      exploreLore:"Explorer le lore",
+      scroll:"DÉFILER",
+
+      welcomeEyebrow:"SIRIUS’MAAT",
+      welcomeTitle:"Bienvenue sur Sirius’Maat",
+      welcomeToggle:"Lire la suite",
+
+      exploreEyebrow:"PARCOURIR LE MONDE",
+      exploreTitle:"Explorer Sirius’Maat",
+      exploreIntro:"Des chroniques anciennes aux peuples qui façonnent le présent, chaque entrée ouvre une nouvelle piste.",
+
+      newsLabel:"ACTUALITÉS",
+      historyTitle:"L’histoire de Maat",
+      historyText:"La chronologie complète du monde.",
+      readMore:"Lire la suite",
+
+      calendarLabel:"CALENDRIER",
+      calendarTitle:"Calendrier d’Amarynthe",
+      calendarText:"Repères, dates et cycles du monde.",
+      exploreLink:"Explorer",
+
+      regionsLabel:"RÉGIONS",
+      komaTitle:"Les légendes de la région du Koma",
+      komaText:"Récits et mystères d’une région à découvrir.",
+
+      heritageLabel:"PATRIMOINE",
+      manarierTitle:"Le Manarier",
+      manarierText:"Une forteresse dont les dimensions défient l’imagination.",
+
+      secretsLabel:"SECRETS DU MONDE",
+      gagnemonsTitle:"Les Gag’Némons",
+      gagnemonsText:"Montagnes anciennes, Némons conscients et secrets de la Cristalchimie.",
+
+      bestiaryLabel:"BESTIAIRE",
+      benielaTitle:"Les Bénie’La",
+      benielaText:"Une Bénie’La, c’est quoi ? C’est toute la question.",
+      discoverMore:"En savoir plus",
+
+      closingEyebrow:"SIRIUS’MAAT",
+      closingQuote:"Un monde immense, des peuples innombrables et des histoires qui restent à découvrir.",
+
+      footerLine:"Portail officiel de l’univers Sirius’Maat.",
+      legalNotice:"© Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z",
+
+      constructionTitle:"Sirius’Maat est en construction",
+      constructionText:"Le portail ouvre progressivement ses portes. Certaines sections sont encore en préparation ; elles seront accessibles au fil de leur développement.",
+      understood:"Compris",
+      constructionNote:"Merci de votre visite",
+
+      musicTitle:"Une immersion totale ?",
+      musicText:"Pour une immersion totale dans l’univers de Sirius’Maat, souhaitez-vous écouter son thème musical officiel pendant votre visite ?",
+      musicYes:"Oui, avec plaisir",
+      musicNo:"Non, merci",
+      musicNote:"Votre choix vous appartient",
+
+      comingTitle:"Bientôt disponible",
+      comingNote:"Cette page sera ouverte prochainement",
+
+      comingMessages:{
+        history:"La chronologie de Sirius’Maat est encore en préparation.",
+        koma:"Cette présentation de la région du Koma est encore en préparation.",
+        manarier:"La page consacrée au Manarier est encore en préparation.",
+        gagnemons:"La page consacrée aux Gag’Némons est encore en préparation.",
+        beniela:"Cette entrée du bestiaire est encore en préparation."
+      }
     },
+
     en: {
-      brandSub:"OFFICIAL PORTAL",navWorld:"The world",navDiscover:"Explore",navStories:"Discover",menu:"MENU",heroEyebrow:"OFFICIAL PORTAL",heroQuote:"“To see the world in a grain of sand, and the sky in a wild flower.”",discoverWorld:"Discover the world",exploreLore:"Explore the lore",scroll:"SCROLL",
-      welcomeEyebrow:"SIRIUS’MAAT",welcomeTitle:"Welcome to Sirius’Maat",welcomeToggle:"Read the introduction",
-      welcomeBody:`<p>There are several ways to write the name of this world. Scholars prefer <strong>Sirius’Ma’at</strong>, convinced that the apostrophe is no accident. Merchant captains choose <strong>Sirius-Maat</strong>, easier to carve onto a hull or write into a contract. In Pararyie, the Auraan capital, people say <strong>Siriusmate</strong>, in a single breath.</p>
-<p>None of these names is truly wrong. Sirius’Maat is difficult to fit into a neat description: its mountains rise dozens of kilometres high, its forests swallow entire regions, and its rivers cross territories that would take a traveller months to go around. Distances are immense; horizons can seem so far away that one begins to wonder whether they can ever be reached.</p>
-<p>And yet, its inhabitants are not giants. Granians, Crabbs, Tabaxis and Thri-Kreen live on a scale familiar to any traveller from elsewhere. They build, trade, wage wars and establish civilisations. Giants, along with certain creatures, are the exceptions. And on Sirius’Maat, an exception of that size can become quite a sizeable problem.</p>
-<p>The Granians, beings of matter and heirs to an ancient creation, shape their own bodies and transform the materials around them. They have built fortified cities, dug colossal underground works and developed methods of warfare suited to their adversaries. Their conflict with the Giants has lasted for millennia. The difference in size is no mere matter of centimetres: it dictates weapons, tactics, architecture and even the design of the battlefield.</p>
-<p>The Crabbs know how to make use of almost any environment. They dig, build, cultivate and navigate where others would see only an obstacle. The Auraans have even learned to build above the ground, on platforms carried by the winds. When a mountain cannot be moved, one might as well gain some altitude.</p>
-<p>The Tabaxis travel these vast distances in their own way. Their caravans connect distant cities, their information networks sometimes travel faster than their messengers, and their roads do not always appear on maps. They know that a detour can become a discovery, that an encounter can turn into a business deal, and that a good story is sometimes worth more than a cargo hold.</p>
-<p>The Thri-Kreen, meanwhile, have chosen to look at the world from another angle: its depths. Beneath lands disputed by other peoples, they have developed their own domains, structures and systems of preservation. While some seek new horizons, they have found an entire world beneath their feet.</p>
-<p>The gods sometimes wield a heavy hand. On Sirius’Maat, certain mountains owe their existence to them, seas still bear the consequences of their anger, and entire regions live with the marks of their interventions. It is not unusual to find a wonder where one expected a ruin, or a ruin where someone had sworn they had built a wonder.</p>
-<p>Centuries pass, names change, and so do owners. Some artefacts have travelled so much that they have ended up with more owners than users. There are even objects whose whereabouts are unknown: perhaps they were lost, stolen, or simply returned to someone who had been waiting for them for a very long time.</p>
-<p>Sirius’Maat is immense, but space is not without limits. Borders eventually meet those of a neighbour; roads cross entire regions, and someone always ends up wanting to control the passage. Not every resource is scarce, but the ones that truly matter are rarely found where they are needed most.</p>
-<p>This portal does not claim to lay the world out flat. It opens its doors: to peoples, regions, cities, creatures, organisations, beliefs and the forces that shape its history. You will also find new options for D&amp;D 5e, giving characters a place of their own in this universe.</p>
-<p>So gather your belongings, check your equipment and learn about local customs. At the very least, learn the name of your destination: it would be a shame to cross half the world only to discover that you and your guide were talking about two different cities.</p>`,
-      exploreEyebrow:"TRAVEL THE WORLD",exploreTitle:"Explore Sirius’Maat",exploreIntro:"From ancient chronicles to the peoples shaping the present, every entry opens another path.",
-      newsLabel:"LATEST",historyTitle:"The History of Maat",historyText:"The complete chronology of the world.",readMore:"Read more",calendarLabel:"CALENDAR",calendarTitle:"The Calendar of Amarynthe",calendarText:"Dates, landmarks and cycles of the world.",exploreLink:"Explore",regionsLabel:"REGIONS",komaTitle:"Legends of the Koma Region",komaText:"Tales and mysteries from a region waiting to be explored.",heritageLabel:"HERITAGE",manarierTitle:"The Manarier",manarierText:"A fortress whose scale defies imagination.",secretsLabel:"SECRETS OF THE WORLD",gagnemonsTitle:"The Gag’Némons",gagnemonsText:"Ancient mountains, conscious Némons and the secrets of Cristalchimie.",bestiaryLabel:"BESTIARY",benielaTitle:"The Bénie’La",benielaText:"What is a Bénie’La? That is the question.",discoverMore:"Discover more",closingEyebrow:"SIRIUS’MAAT",closingQuote:"An immense world, countless peoples and stories still waiting to be discovered.",footerLine:"Official portal of the Sirius’Maat universe.",legalNotice:"© Sirius’Maat — All rights reserved. The universe, names, texts and illustrations are the intellectual property of T.T and N.Z",
-      constructionTitle:"Sirius’Maat is under construction",constructionText:"The portal is opening its doors gradually. Some sections are still being prepared and will become available as development progresses.",understood:"Understood",constructionNote:"Thank you for visiting",
-      musicTitle:"An immersive experience?",musicText:"For a more immersive experience in the world of Sirius’Maat, would you like to listen to its official musical theme during your visit?",musicYes:"Yes, please",musicNo:"No, thank you",musicNote:"The choice is yours",
-      comingTitle:"Coming soon",comingNote:"This page will open in the near future",
-      comingMessages:{history:"The chronology of Sirius’Maat is still being prepared.",calendar:"The Calendar of Amarynthe is still being prepared.",koma:"This introduction to the Koma Region is still being prepared.",manarier:"The page about the Manarier is still being prepared.",gagnemons:"The page about the Gag’Némons is still being prepared.",beniela:"This bestiary entry is still being prepared."}
+      brandSub:"OFFICIAL PORTAL",
+      navWorld:"The world",
+      navDiscover:"Explore",
+      navCalendar:"Calendar",
+      navStories:"Discover",
+      menu:"MENU",
+
+      heroEyebrow:"OFFICIAL PORTAL",
+      heroQuote:"“To see the world in a grain of sand, and the sky in a wild flower.”",
+      discoverWorld:"Discover the world",
+      exploreLore:"Explore the lore",
+      scroll:"SCROLL",
+
+      welcomeEyebrow:"SIRIUS’MAAT",
+      welcomeTitle:"Welcome to Sirius’Maat",
+      welcomeToggle:"Read more",
+
+      exploreEyebrow:"TRAVEL THE WORLD",
+      exploreTitle:"Explore Sirius’Maat",
+      exploreIntro:"From ancient chronicles to the peoples shaping the present, every entry opens another path.",
+
+      newsLabel:"LATEST",
+      historyTitle:"The History of Maat",
+      historyText:"The complete chronology of the world.",
+      readMore:"Read more",
+
+      calendarLabel:"CALENDAR",
+      calendarTitle:"The Calendar of Amarynthe",
+      calendarText:"Dates, landmarks and cycles of the world.",
+      exploreLink:"Explore",
+
+      regionsLabel:"REGIONS",
+      komaTitle:"Legends of the Koma Region",
+      komaText:"Tales and mysteries from a region waiting to be explored.",
+
+      heritageLabel:"HERITAGE",
+      manarierTitle:"The Manarier",
+      manarierText:"A fortress whose scale defies imagination.",
+
+      secretsLabel:"SECRETS OF THE WORLD",
+      gagnemonsTitle:"The Gag’Némons",
+      gagnemonsText:"Ancient mountains, conscious Némons and the secrets of Cristalchimie.",
+
+      bestiaryLabel:"BESTIARY",
+      benielaTitle:"The Bénie’La",
+      benielaText:"What is a Bénie’La? That is the question.",
+      discoverMore:"Discover more",
+
+      closingEyebrow:"SIRIUS’MAAT",
+      closingQuote:"An immense world, countless peoples and stories still waiting to be discovered.",
+
+      footerLine:"Official portal of the Sirius’Maat universe.",
+      legalNotice:"© Sirius’Maat — All rights reserved. The universe, names, texts and illustrations are the intellectual property of T.T and N.Z",
+
+      constructionTitle:"Sirius’Maat is under construction",
+      constructionText:"The portal is opening its doors gradually. Some sections are still being prepared and will become available as development progresses.",
+      understood:"Understood",
+      constructionNote:"Thank you for visiting",
+
+      musicTitle:"An immersive experience?",
+      musicText:"For a more immersive experience in the world of Sirius’Maat, would you like to listen to its official musical theme during your visit?",
+      musicYes:"Yes, please",
+      musicNo:"No, thank you",
+      musicNote:"The choice is yours",
+
+      comingTitle:"Coming soon",
+      comingNote:"This page will open in the near future",
+
+      comingMessages:{
+        history:"The chronology of Sirius’Maat is still being prepared.",
+        koma:"This introduction to the Koma Region is still being prepared.",
+        manarier:"The page about the Manarier is still being prepared.",
+        gagnemons:"The page about the Gag’Némons is still being prepared.",
+        beniela:"This bestiary entry is still being prepared."
+      }
     }
   };
 
+  /* Texte de présentation en anglais */
+
+  const welcomeLeadEnglish = `
+    <p>There are several ways to write the name of this world. Scholars prefer <strong>Sirius’Ma’at</strong>, convinced that the apostrophe is no accident. Merchant captains choose <strong>Sirius-Maat</strong>, easier to carve onto a hull or write into a contract. In Pararyie, the Auraan capital, people say <strong>Siriusmate</strong>, in a single breath.</p>
+  `;
+
+  const welcomeBodyEnglish = `
+    <p>None of these names is truly wrong. Sirius’Maat is difficult to fit into a neat description: its mountains rise dozens of kilometres high, its forests swallow entire regions, and its rivers cross territories that would take a traveller months to go around. Distances are immense; horizons can seem so far away that one begins to wonder whether they can ever be reached.</p>
+
+    <p>And yet, its inhabitants are not giants. Granians, Crabbs, Tabaxis and Thri-Kreen live on a scale familiar to any traveller from elsewhere. They build, trade, wage wars and establish civilisations. Giants, along with certain creatures, are the exceptions. And on Sirius’Maat, an exception of that size can become quite a sizeable problem.</p>
+
+    <p>The Granians, beings of matter and heirs to an ancient creation, shape their own bodies and transform the materials around them. They have built fortified cities, dug colossal underground works and developed methods of warfare suited to their adversaries. Their conflict with the Giants has lasted for millennia. The difference in size is no mere matter of centimetres: it dictates weapons, tactics, architecture and even the design of the battlefield.</p>
+
+    <p>The Crabbs know how to make use of almost any environment. They dig, build, cultivate and navigate where others would see only an obstacle. The Auraans have even learned to build above the ground, on platforms carried by the winds. When a mountain cannot be moved, one might as well gain some altitude.</p>
+
+    <p>The Tabaxis travel these vast distances in their own way. Their caravans connect distant cities, their information networks sometimes travel faster than their messengers, and their roads do not always appear on maps. They know that a detour can become a discovery, that an encounter can turn into a business deal, and that a good story is sometimes worth more than a cargo hold.</p>
+
+    <p>The Thri-Kreen, meanwhile, have chosen to look at the world from another angle: its depths. Beneath lands disputed by other peoples, they have developed their own domains, structures and systems of preservation. While some seek new horizons, they have found an entire world beneath their feet.</p>
+
+    <p>The gods sometimes wield a heavy hand. On Sirius’Maat, certain mountains owe their existence to them, seas still bear the consequences of their anger, and entire regions live with the marks of their interventions. It is not unusual to find a wonder where one expected a ruin, or a ruin where someone had sworn they had built a wonder.</p>
+
+    <p>Centuries pass, names change, and so do owners. Some artefacts have travelled so much that they have ended up with more owners than users. There are even objects whose whereabouts are unknown: perhaps they were lost, stolen, or simply returned to someone who had been waiting for them for a very long time.</p>
+
+    <p>Sirius’Maat is immense, but space is not without limits. Borders eventually meet those of a neighbour; roads cross entire regions, and someone always ends up wanting to control the passage. Not every resource is scarce, but the ones that truly matter are rarely found where they are needed most.</p>
+
+    <p>This portal does not claim to lay the world out flat. It opens its doors: to peoples, regions, cities, creatures, organisations, beliefs and the forces that shape its history. You will also find new options for D&amp;D 5e, giving characters a place of their own in this universe.</p>
+
+    <p>So gather your belongings, check your equipment and learn about local customs. At the very least, learn the name of your destination: it would be a shame to cross half the world only to discover that you and your guide were talking about two different cities.</p>
+  `;
+
   let currentLanguage = localStorage.getItem("siriusmaat-language");
-  if (!["fr","en"].includes(currentLanguage)) currentLanguage = "fr";
+
+  if (!["fr","en"].includes(currentLanguage)) {
+    currentLanguage = "fr";
+  }
 
   const langToggle = document.getElementById("langToggle");
   const comingModal = document.getElementById("comingModal");
   const constructionModal = document.getElementById("constructionModal");
   const musicModal = document.getElementById("musicModal");
   const music = document.getElementById("officialMusic");
+
+  const welcomeLeadFrenchHTML = document.getElementById("welcomeLead").innerHTML;
   const welcomeFrenchHTML = document.getElementById("officialText").innerHTML;
 
   let activeComing = null;
@@ -274,7 +1131,8 @@
   let fadeOutStarted = false;
   let restartTimer = null;
 
-  // Traductions
+  /* Traductions */
+
   function setLanguage(language) {
     currentLanguage = language;
     localStorage.setItem("siriusmaat-language", language);
@@ -283,20 +1141,36 @@
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const key = el.dataset.i18n;
       const value = translations[language][key];
-      if (typeof value === "string") el.textContent = value;
+
+      if (typeof value === "string") {
+        el.textContent = value;
+      }
     });
 
+    /* Présentation : paragraphe visible et suite dépliable */
+
+    document.getElementById("welcomeLead").innerHTML =
+      language === "fr" ? welcomeLeadFrenchHTML : welcomeLeadEnglish;
+
     document.getElementById("officialText").innerHTML =
-      language === "fr" ? welcomeFrenchHTML : translations.en.welcomeBody;
+      language === "fr" ? welcomeFrenchHTML : welcomeBodyEnglish;
 
     langToggle.textContent = language === "fr" ? "EN" : "FR";
-    langToggle.setAttribute("aria-label",
-      language === "fr" ? "Switch to English" : "Passer en français");
 
-    document.getElementById("closeConstruction").setAttribute("aria-label",
-      language === "fr" ? "Fermer" : "Close");
-    document.getElementById("closeComing").setAttribute("aria-label",
-      language === "fr" ? "Fermer" : "Close");
+    langToggle.setAttribute(
+      "aria-label",
+      language === "fr" ? "Switch to English" : "Passer en français"
+    );
+
+    document.getElementById("closeConstruction").setAttribute(
+      "aria-label",
+      language === "fr" ? "Fermer" : "Close"
+    );
+
+    document.getElementById("closeComing").setAttribute(
+      "aria-label",
+      language === "fr" ? "Fermer" : "Close"
+    );
 
     document.getElementById("comingText").textContent =
       translations[language].comingMessages[activeComing] || "";
@@ -311,7 +1185,8 @@
     setLanguage(currentLanguage === "fr" ? "en" : "fr");
   });
 
-  // Gestion des fenêtres
+  /* Gestion des fenêtres */
+
   function showModal(el) {
     el.classList.add("show");
     document.body.style.overflow = "hidden";
@@ -326,7 +1201,8 @@
     }
   }
 
-  // La fermeture du popup de construction ouvre celui de la musique
+  /* La fermeture du popup de construction ouvre celui de la musique */
+
   function closeConstructionAndAskMusic() {
     hideModal(constructionModal);
 
@@ -335,22 +1211,29 @@
     }, 380);
   }
 
-  document.getElementById("closeConstruction").addEventListener("click",
-    closeConstructionAndAskMusic);
+  document.getElementById("closeConstruction").addEventListener(
+    "click",
+    closeConstructionAndAskMusic
+  );
 
-  document.getElementById("constructionOk").addEventListener("click",
-    closeConstructionAndAskMusic);
+  document.getElementById("constructionOk").addEventListener(
+    "click",
+    closeConstructionAndAskMusic
+  );
 
-  // Audio : fondu progressif
+  /* Audio : fondu progressif */
+
   function fadeVolume(targetVolume, duration, onComplete) {
-    if (fadeFrame) cancelAnimationFrame(fadeFrame);
+    if (fadeFrame) {
+      cancelAnimationFrame(fadeFrame);
+    }
 
     const startVolume = music.volume;
     const startTime = performance.now();
 
     function animate(now) {
       const progress = Math.min((now - startTime) / duration, 1);
-      // Courbe ease-in-out douce
+
       const eased = progress < 0.5
         ? 2 * progress * progress
         : 1 - Math.pow(-2 * progress + 2, 2) / 2;
@@ -362,7 +1245,10 @@
       } else {
         fadeFrame = null;
         music.volume = targetVolume;
-        if (onComplete) onComplete();
+
+        if (onComplete) {
+          onComplete();
+        }
       }
     }
 
@@ -384,7 +1270,8 @@
     });
   }
 
-  // Prépare le fondu de sortie à la fin du morceau
+  /* Prépare le fondu de sortie à la fin du morceau */
+
   music.addEventListener("timeupdate", () => {
     if (!musicAccepted || !Number.isFinite(music.duration)) return;
 
@@ -396,7 +1283,8 @@
     }
   });
 
-  // À la fin du morceau : pause de 5 secondes, puis reprise
+  /* À la fin du morceau : pause de 5 secondes, puis reprise */
+
   music.addEventListener("ended", () => {
     if (!musicAccepted) return;
 
@@ -412,6 +1300,7 @@
       if (!musicAccepted) return;
 
       music.currentTime = 0;
+
       music.play().then(() => {
         fadeVolume(1, 2000);
       }).catch(error => {
@@ -421,49 +1310,70 @@
     }, 5000);
   });
 
-  // Réponse Oui
+  /* Réponse Oui */
+
   document.getElementById("musicYes").addEventListener("click", () => {
     hideModal(musicModal);
     startMusic();
   });
 
-  // Réponse Non
+  /* Réponse Non */
+
   document.getElementById("musicNo").addEventListener("click", () => {
     hideModal(musicModal);
     musicAccepted = false;
   });
 
-  // Arrêt propre si le visiteur quitte la page
+  /* Arrêt propre si le visiteur quitte la page */
+
   window.addEventListener("pagehide", () => {
     musicAccepted = false;
-    if (restartTimer) clearTimeout(restartTimer);
-    if (fadeFrame) cancelAnimationFrame(fadeFrame);
+
+    if (restartTimer) {
+      clearTimeout(restartTimer);
+    }
+
+    if (fadeFrame) {
+      cancelAnimationFrame(fadeFrame);
+    }
+
     music.pause();
   });
 
-  // Fenêtres des sections à venir
-  document.getElementById("closeComing").addEventListener("click",
-    () => hideModal(comingModal));
+  /* Fenêtres des sections à venir */
 
-  document.getElementById("comingOk").addEventListener("click",
-    () => hideModal(comingModal));
+  document.getElementById("closeComing").addEventListener(
+    "click",
+    () => hideModal(comingModal)
+  );
+
+  document.getElementById("comingOk").addEventListener(
+    "click",
+    () => hideModal(comingModal)
+  );
 
   comingModal.addEventListener("click", e => {
-    if (e.target === comingModal) hideModal(comingModal);
+    if (e.target === comingModal) {
+      hideModal(comingModal);
+    }
   });
 
   document.querySelectorAll("[data-coming]").forEach(card => {
     card.addEventListener("click", () => {
       activeComing = card.dataset.coming;
+
       document.getElementById("comingTitle").textContent =
         translations[currentLanguage].comingTitle;
+
       document.getElementById("comingText").textContent =
         translations[currentLanguage].comingMessages[activeComing];
+
       showModal(comingModal);
     });
   });
 
-  // Menu mobile
+  /* Menu mobile */
+
   const menuToggle = document.getElementById("menuToggle");
   const mainNav = document.getElementById("mainNav");
 
@@ -472,10 +1382,13 @@
   });
 
   mainNav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => mainNav.classList.remove("open"));
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+    });
   });
 
-  // Apparition progressive des éléments
+  /* Apparition progressive des éléments */
+
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -483,17 +1396,24 @@
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, {threshold:0.1});
 
-  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+  });
 
-  // Initialisation
+  /* Initialisation */
+
   setLanguage(currentLanguage);
 
-  // Premier popup à l'arrivée sur le portail
+  /* Premier popup à l'arrivée sur le portail */
+
   window.addEventListener("load", () => {
-    window.setTimeout(() => showModal(constructionModal), 550);
+    window.setTimeout(() => {
+      showModal(constructionModal);
+    }, 550);
   });
 </script>
+
 </body>
 </html>
