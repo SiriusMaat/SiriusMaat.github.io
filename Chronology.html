@@ -1,0 +1,990 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f20">
+<meta name="description" content="Chronologie historique de Sirius’Maat, des premières civilisations à la chute de Tar’Ormène.">
+<title>Histoire de Sirius’Maat — Chronologie</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --night:#080f20;
+  --night2:#0d1930;
+  --panel:#101d34;
+  --panel2:#142541;
+  --gold:#c9a96a;
+  --gold2:#ead7a5;
+  --ivory:#eee9dc;
+  --muted:#a9b1bf;
+  --line:rgba(201,169,106,.24);
+  --serif:"Crimson Pro",Georgia,serif;
+  --display:"Cinzel",Georgia,serif;
+  --sans:"Montserrat",Arial,sans-serif;
+}
+
+* {box-sizing:border-box}
+
+html {
+  scroll-behavior:smooth;
+  background:var(--night);
+}
+
+body {
+  margin:0;
+  color:var(--ivory);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(55,78,117,.20),transparent 48%),
+    linear-gradient(180deg,#080f20 0%,#0b1427 55%,#080f20 100%);
+  font-family:var(--serif);
+  font-size:19px;
+  line-height:1.65;
+  min-height:100vh;
+}
+
+button,a {font:inherit}
+
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  min-height:76px;
+  padding:12px clamp(18px,5vw,72px);
+  background:rgba(8,15,32,.94);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(16px);
+}
+
+.brand {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  text-decoration:none;
+  color:var(--gold2);
+}
+
+.brand-main {
+  font:600 15px/1.2 var(--display);
+  letter-spacing:.16em;
+}
+
+.brand-sub {
+  color:var(--muted);
+  font:500 9px/1.4 var(--sans);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.lang-btn {
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--gold2);
+  padding:10px 13px;
+  cursor:pointer;
+  font:600 10px var(--sans);
+  letter-spacing:.12em;
+  transition:background .2s,border-color .2s;
+}
+
+.lang-btn:hover {
+  background:rgba(201,169,106,.10);
+  border-color:var(--gold);
+}
+
+main {
+  width:min(1120px,100%);
+  margin:0 auto;
+  padding:32px clamp(16px,5vw,60px) 90px;
+}
+
+.breadcrumb {
+  margin:0 0 28px;
+  font:500 10px var(--sans);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.breadcrumb a {
+  color:var(--muted);
+  text-decoration:none;
+  transition:color .2s;
+}
+
+.breadcrumb a:hover {color:var(--gold2)}
+
+.breadcrumb .separator {
+  color:var(--gold-dim,var(--gold));
+  padding:0 10px;
+}
+
+.breadcrumb .current {color:var(--gold2)}
+
+.intro {
+  position:relative;
+  overflow:hidden;
+  max-width:960px;
+  margin:0 auto 76px;
+  padding:clamp(30px,5vw,58px) clamp(20px,5vw,58px);
+  text-align:center;
+  border:1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(201,169,106,.08),transparent 65%),
+    linear-gradient(145deg,rgba(20,37,65,.88),rgba(9,17,33,.94));
+  box-shadow:0 24px 70px rgba(0,0,0,.25);
+}
+
+.intro:before {
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid rgba(201,169,106,.08);
+  pointer-events:none;
+}
+
+.eyebrow {
+  position:relative;
+  margin:0 0 17px;
+  color:var(--gold);
+  font:600 10px/1.5 var(--sans);
+  letter-spacing:.28em;
+  text-transform:uppercase;
+}
+
+h1 {
+  position:relative;
+  margin:0 0 17px;
+  color:var(--gold2);
+  font:600 clamp(30px,5vw,52px)/1.2 var(--display);
+  letter-spacing:.025em;
+  text-shadow:0 3px 24px rgba(201,169,106,.12);
+}
+
+.subtitle {
+  position:relative;
+  max-width:760px;
+  margin:0 auto 32px;
+  color:#d5cbb8;
+  font-size:clamp(18px,2.3vw,23px);
+  font-style:italic;
+  line-height:1.45;
+}
+
+.intro-copy {
+  position:relative;
+  max-width:790px;
+  margin:0 auto;
+  text-align:left;
+}
+
+.intro-copy p {margin:0 0 16px}
+.intro-copy p:last-child {margin-bottom:0}
+
+.credit {
+  margin-top:26px!important;
+  padding-top:19px;
+  border-top:1px solid var(--line);
+  color:var(--gold2);
+  font-size:16px;
+  font-style:italic;
+}
+
+.intro-note {
+  position:relative;
+  margin:28px 0 0;
+  color:var(--muted);
+  font:500 10px/1.6 var(--sans);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+.timeline-heading {
+  margin:0 auto 35px;
+  text-align:center;
+}
+
+.timeline-heading span {
+  color:var(--gold);
+  font:600 10px var(--sans);
+  letter-spacing:.25em;
+  text-transform:uppercase;
+}
+
+.timeline-heading h2 {
+  margin:9px 0 0;
+  color:var(--gold2);
+  font:500 clamp(22px,3vw,32px)/1.3 var(--display);
+}
+
+.controls {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:0 auto 42px;
+}
+
+.controls button {
+  border:1px solid var(--line);
+  background:rgba(17,31,56,.8);
+  color:var(--gold2);
+  padding:10px 16px;
+  cursor:pointer;
+  font:600 9px var(--sans);
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  transition:background .2s,border-color .2s;
+}
+
+.controls button:hover {
+  background:rgba(201,169,106,.12);
+  border-color:var(--gold);
+}
+
+.timeline {
+  position:relative;
+  max-width:1000px;
+  margin:0 auto;
+  padding:0 0 20px 58px;
+}
+
+.timeline:before {
+  content:"";
+  position:absolute;
+  left:20px;
+  top:5px;
+  bottom:10px;
+  width:2px;
+  background:linear-gradient(to bottom,transparent,var(--gold) 15%,rgba(201,169,106,.35) 85%,transparent);
+  box-shadow:0 0 14px rgba(201,169,106,.14);
+}
+
+.era {
+  position:relative;
+  margin:58px 0 24px;
+  padding:14px 18px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(201,169,106,.09),transparent);
+}
+
+.era:first-child {margin-top:0}
+
+.era:before {
+  content:"";
+  position:absolute;
+  left:-47px;
+  top:50%;
+  width:12px;
+  height:12px;
+  transform:translateY(-50%) rotate(45deg);
+  background:var(--gold);
+  border:2px solid var(--night);
+  box-shadow:0 0 0 4px rgba(201,169,106,.12);
+}
+
+.era small {
+  display:block;
+  margin-bottom:4px;
+  color:var(--gold);
+  font:600 9px var(--sans);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+
+.era h3 {
+  margin:0;
+  color:#e5d5b4;
+  font:500 clamp(17px,2.2vw,22px)/1.4 var(--display);
+}
+
+details.event {
+  position:relative;
+  margin:0 0 15px;
+  border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(17,31,56,.96),rgba(12,23,43,.96));
+  box-shadow:0 10px 28px rgba(0,0,0,.13);
+  transition:border-color .2s,background .2s,transform .2s;
+}
+
+details.event:before {
+  content:"";
+  position:absolute;
+  left:-46px;
+  top:25px;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:var(--night);
+  border:2px solid var(--gold);
+  box-shadow:0 0 0 5px rgba(201,169,106,.09),0 0 18px rgba(201,169,106,.2);
+  z-index:2;
+}
+
+details.event:hover {
+  border-color:rgba(201,169,106,.48);
+  transform:translateX(2px);
+}
+
+details.event[open] {
+  border-color:rgba(201,169,106,.55);
+  background:linear-gradient(135deg,rgba(20,37,65,.98),rgba(12,23,43,.98));
+}
+
+details.event summary {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:76px;
+  padding:18px 58px 18px 22px;
+  cursor:pointer;
+  list-style:none;
+}
+
+details.event summary::-webkit-details-marker {display:none}
+
+details.event summary:after {
+  content:"+";
+  position:absolute;
+  right:22px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--gold);
+  font:400 24px/1 var(--sans);
+  transition:transform .2s;
+}
+
+details.event[open] summary:after {content:"−"}
+
+.date {
+  display:block;
+  margin-bottom:5px;
+  color:var(--gold);
+  font:700 9px/1.5 var(--sans);
+  letter-spacing:.17em;
+  text-transform:uppercase;
+}
+
+.event-title {
+  display:block;
+  color:#f0e7d7;
+  font:500 clamp(16px,2.1vw,21px)/1.4 var(--display);
+}
+
+.event-body {
+  padding:18px 24px 24px;
+  border-top:1px solid rgba(201,169,106,.16);
+  color:var(--ivory);
+}
+
+.event-body p {margin:0 0 14px}
+.event-body p:last-child {margin-bottom:0}
+.event-body strong {color:var(--gold2);font-weight:600}
+.event-body em {color:#d8c9a9}
+
+details.climax {
+  border-color:rgba(201,169,106,.62);
+  background:linear-gradient(135deg,rgba(36,39,51,.98),rgba(17,27,45,.98));
+}
+
+details.climax .event-title {color:var(--gold2)}
+details.climax:before {
+  background:var(--gold);
+  box-shadow:0 0 0 5px rgba(201,169,106,.16),0 0 22px rgba(201,169,106,.35);
+}
+
+.endmark {
+  margin:55px 0 0;
+  color:var(--gold);
+  text-align:center;
+  font:600 9px var(--sans);
+  letter-spacing:.25em;
+  text-transform:uppercase;
+}
+
+.endmark:before {
+  content:"";
+  display:block;
+  width:46px;
+  height:1px;
+  margin:0 auto 17px;
+  background:var(--gold);
+  opacity:.65;
+}
+
+.site-footer {
+  margin-top:40px;
+  padding:22px 15px 0;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  text-align:center;
+  font:500 9px/1.8 var(--sans);
+  letter-spacing:.08em;
+}
+
+:focus-visible {
+  outline:2px solid var(--gold2);
+  outline-offset:4px;
+}
+
+@media(max-width:640px) {
+  body {font-size:18px}
+  .site-header {min-height:68px;padding:10px 16px}
+  .brand-main {font-size:13px}
+  .header-actions {gap:8px}
+  main {padding:23px 14px 60px}
+  .breadcrumb {margin-bottom:22px;font-size:9px}
+  .intro {margin-bottom:55px;padding:30px 19px}
+  .timeline {padding-left:39px}
+  .timeline:before {left:13px}
+  .era:before {left:-32px}
+  details.event:before {left:-32px;width:11px;height:11px}
+  details.event summary {padding:16px 45px 16px 16px}
+  details.event summary:after {right:15px}
+  .event-body {padding:15px 16px 19px}
+  .controls {margin-bottom:32px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Sirius’Maat — Accueil">
+    <span class="brand-main">SIRIUS’MAAT</span>
+    <span class="brand-sub" data-fr="Archives historiques" data-en="Historical archives">Archives historiques</span>
+  </a>
+
+  <div class="header-actions">
+    <button class="lang-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+  </div>
+</header>
+
+<main>
+  <nav class="breadcrumb" aria-label="Fil d’Ariane">
+    <a href="index.html" data-fr="← Retour à l’accueil" data-en="← Back to home">← Retour à l’accueil</a>
+    <span class="separator">/</span>
+    <span class="current" data-fr="Chronologie" data-en="Chronology">Chronologie</span>
+  </nav>
+
+  <header class="intro">
+    <p class="eyebrow" data-fr="Archives historiques · Sirius’Maat" data-en="Historical archives · Sirius’Maat">Archives historiques · Sirius’Maat</p>
+    <h1 data-fr="Histoire de Sirius’Maat" data-en="The History of Sirius’Maat">Histoire de Sirius’Maat</h1>
+    <p class="subtitle" data-fr="Chronologie générale, des premiers peuples à la chute de Tar’Ormène." data-en="A general chronology, from the first peoples to the fall of Tar’Ormène.">Chronologie générale, des premiers peuples à la chute de Tar’Ormène.</p>
+
+    <div class="intro-copy">
+      <p data-en="Historical reconstruction. Dates are expressed in years before the fall of Tar’Ormène (ACO), unless otherwise indicated. Here, according to the Amarynthian Calendar (CA)."><em>Reconstitution historique. Dates exprimées en années avant la chute de Tar’Ormène (ACO), sauf indication contraire. Ici près selon le Calendrier Amarynthien (CA)</em></p>
+
+      <p data-en="The fall of Tar’Ormène marks year zero of the Amarynthian Calendar. Adopted in the decades following the catastrophe, this calendar takes as its starting point one of the most decisive events in the recent history of Sirius’Maat. Although its name has become established in historical works, some peoples continue to refer to this turning point as the Pararyie Rupture Calendar (CRP), in reference to the events that led to the fall of the Ignaan capital.">La chute de Tar’Ormène marque l'année zéro du Calendrier Amarynthien. Adopté dans les décennies qui suivent la catastrophe, ce calendrier prend pour origine l'un des événements les plus déterminants de l'histoire récente de Sirius’Maat. Si son appellation s'est imposée dans les travaux historiques, certains peuples continuent de désigner cette rupture sous le nom de Calendrier de la Rupture de Pararyie (CRP), en référence aux événements qui ont précipité la chute de la capitale Ignaan.</p>
+
+      <p data-en="Historians of Sirius’Maat generally distinguish several major periods: the civilizations predating the Shrakrull invasion, the wars of liberation, the expansion of the Crabb cities, the arrival of the Giants, and finally the long centuries of decline and reconquest.">Les historiens de Sirius’Maat distinguent généralement plusieurs grandes périodes : les civilisations antérieures à l'invasion Shrakrull, les guerres de libération, l'expansion des cités Crabb, l'arrivée des Géants, puis les longs siècles de déclin et de reconquête.</p>
+
+      <p class="credit" data-en="The work below was carried out by Chelyn Dragand, with the help of Jamir'Azey, in the great library of the Stellarium, Van'Essan, Amarynthe.">Le travail ci-dessous a été réalisé par Chelyn Dragand avec l'aide de Jamir'Azey dans la grande librairie du Stellarium, Van'Essan, Amarynthe.</p>
+    </div>
+
+    <p class="intro-note" data-fr="Sélectionnez un événement pour consulter les archives" data-en="Select an event to consult the archives">Sélectionnez un événement pour consulter les archives</p>
+  </header>
+
+  <div class="timeline-heading">
+    <span data-fr="Registre chronologique" data-en="Chronological record">Registre chronologique</span>
+    <h2 data-fr="Les âges de Sirius’Maat" data-en="The Ages of Sirius’Maat">Les âges de Sirius’Maat</h2>
+  </div>
+
+  <div class="controls" aria-label="Commandes de la chronologie">
+    <button type="button" id="open-all" data-fr="Tout déplier" data-en="Expand all">Tout déplier</button>
+    <button type="button" id="close-all" data-fr="Tout replier" data-en="Collapse all">Tout replier</button>
+  </div>
+
+  <section class="timeline">
+
+    <div class="era">
+      <small data-fr="Chapitre I · Les origines" data-en="Chapter I · Origins">Chapitre I · Les origines</small>
+      <h3 data-fr="Le monde avant les Shrakrull" data-en="The World Before the Shrakrull">Le monde avant les Shrakrull</h3>
+    </div>
+
+    <details class="event">
+      <summary>
+        <span class="date">Avant 500 000 ACO</span>
+        <span class="event-title" data-fr="Les premières civilisations" data-en="The First Civilizations">Les premières civilisations</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="The earliest periods of Sirius’Maat's history are poorly documented. The accounts that have survived describe a continent inhabited by four great Crabb peoples: the Auraan, the Aquaan, the Ignaan and the Roch. The Terraans have not yet appeared. Nor do the Arcanis exist.">Les plus anciennes périodes de l'histoire de Sirius’Maat sont mal documentées. Les récits qui nous sont parvenus décrivent un continent habité par quatre grands peuples Crabb : les Auraan, les Aquaan, les Ignaan et les Roch. Les Terraans ne sont pas encore apparus. Les Arcanis, quant à eux, n'existent pas davantage.</p>
+        <p data-en="The world is then profoundly shaped by the presence of three deities: Asharana, Maat and Grail. Six great entities, the Gag’Némons, are also present. Their mountains and the minerals that come from them occupy an essential place in the earliest civilizations. The Crabb draw their first forms of magic from them: still rudimentary practices based on exploiting the natural properties of crystals and on empirical knowledge of their powers.">Le monde est alors profondément marqué par la présence de trois divinités : Asharana, Maat et Grail. Six grandes entités, les Gag’Némons, sont également présentes. Leurs montagnes et les minéraux qui en proviennent occupent une place essentielle dans les premières civilisations. Les Crabb en tirent leurs premières formes de magie, encore rudimentaires, fondées sur l'exploitation des propriétés naturelles des cristaux et sur une connaissance empirique de leurs pouvoirs.</p>
+        <p data-en="The peoples do not yet possess the great military and technomagical structures that will characterize later ages. Their cities are ancient, but their power rests mainly on their populations, their territories and their relationship with the continent's resources.">Les peuples ne possèdent pas encore les grandes structures militaires et technomagiques qui caractériseront les âges suivants. Leurs cités sont anciennes, mais leur puissance repose principalement sur leur population, leur territoire et leur rapport aux ressources du continent.</p>
+        <p data-en="The religious traditions of this era are not uniform. The Aquaan Crabb will later recognize Asharana as the expression of the Great Spirit, while the Granians will see Grail as the origin of that same creative consciousness. These interpretations do not, however, prove that the deities are one and the same entity.">Les traditions religieuses de cette époque ne sont pas uniformes. Les Crabb Aquaan reconnaîtront plus tard Asharana comme l'expression du Grand Esprit, tandis que les Granians verront en Grail l'origine de cette même conscience créatrice. Ces interprétations ne prouvent pas cependant que les divinités soient une seule et même entité.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">500 000 ACO</span>
+        <span class="event-title" data-fr="L'arrivée de Sha-Thri" data-en="The Arrival of Sha-Thri">L'arrivée de Sha-Thri</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="The arrival of Sha-Thri disrupts this balance. She is not a native deity of Sirius’Maat, but a scout of the Shrakrull, a parasitic insectoid civilization that has already subjugated a vast empire of Giants on other worlds!">L'arrivée de Sha-Thri bouleverse cet équilibre. Elle n'est pas une divinité native de Sirius’Maat, mais une éclaireuse des Shrakrull, une civilisation insectoïde parasite qui a déjà soumis un vaste empire de Géants sur d'autres mondes !</p>
+        <p data-en="Her mission is to weaken Sirius’Maat from within. To achieve this, she targets Maat, the world's primary deity, and begins to parasitize it. The corruption progresses slowly. Some of the Crabb are transformed into creatures related to the Shrakrull, while the populations that escape this transformation are brought under their rule.">Sa mission consiste à affaiblir Sirius’Maat de l'intérieur. Pour y parvenir, elle s'attaque à Maat, la divinité primaire du monde, et entreprend de la parasiter. La corruption progresse lentement. Une partie des Crabb est transformée en créatures apparentées aux Shrakrull, tandis que les populations qui échappent à cette transformation sont soumises à leur domination.</p>
+        <p data-en="The Shrakrull do not simply seek to conquer the cities. They want a servile population and a world whose divine defenses have been neutralized.">Les Shrakrull ne cherchent pas simplement à conquérir les cités. Ils veulent disposer d'une population servile et d'un monde dont les défenses divines auront été neutralisées.</p>
+        <p data-en="It is in this context that Sha-Thri creates the Terraans. Unlike the four Crabb peoples already present, they do not belong to the civilizations that predate the invasion. They are a creation of Sha-Thri, subject to the order she establishes and placed in an inferior position to the Thri-Kreen.">C'est dans ce contexte que Sha-Thri crée les Terraans. Contrairement aux quatre peuples Crabb déjà présents, ceux-ci n'appartiennent pas aux civilisations antérieures à l'invasion. Ils sont une création de Sha-Thri, soumis à l'ordre qu'elle établit et placés dans une position inférieure à celle des Thri-Kreen.</p>
+        <p data-en="Legends say that Sha-Thri's appearance even altered the gravity of Sirius’Maat. When her Shatrium core infected the plate, a strange force began to act upon the continent: the Breath of Sha-Thri. This immense gravitational attraction opposes that of Maat. The higher one rises above the plate, the weaker gravity becomes, until reaching a pivot zone at around 84 kilometers of altitude. There, Maat's attraction gradually gives way to that of Sha-Thri. Any matter entering this zone is then pulled and accelerated into space, in the direction of its initial movement. This phenomenon explains why the mountains of Sirius’Maat rarely exceed these heights. The Breath is not constant, however: it contracts and relaxes in regular cycles, causing gravitational fluctuations of up to 30%. The peoples of the heights have even developed a gravitational calendar to predict these variations.">Les légendes racontent que l'apparition de Sha-Thri bouleversa jusqu'à la gravité de Sirius’Maat. Lorsque son noyau de Shatrium infecta la plaque, une force étrange commença à s'exercer sur le continent : l'Haleine de Sha-Thri. Cette immense attraction gravitationnelle s'oppose à celle de Maat. Plus on s'élève au-dessus de la plaque, plus la gravité diminue, jusqu'à atteindre une zone de pivotage située aux alentours de 84 kilomètres d'altitude. Là, l'attraction de Maat cède progressivement à celle de Sha-Thri. Toute matière qui pénètre dans cette zone est alors entraînée et accélérée vers l'espace, dans la direction de son mouvement initial. C'est ce phénomène qui explique pourquoi les montagnes de Sirius’Maat ne dépassent que rarement ces hauteurs. L'Haleine n'est toutefois pas constante : elle se contracte et se relâche selon des cycles réguliers, provoquant des fluctuations gravitationnelles pouvant atteindre 30 %. Les peuples des hauteurs ont même développé un calendrier gravitationnel afin de prévoir ces variations.</p>
+        <p data-en="An old legend tells that the Gag’Némon Rabaram and his mountain once stood more than 70 kilometers tall. When the Breath formed, its summit was threatened with being torn away by Sha-Thri's attraction. Rabaram is said to have struggled with all his might to preserve his peak. His elder brother, Poth Breter, is said to have faced the same trial, but resisted without yielding. He still reaches 82 kilometers. Rabaram was not so fortunate: his summit was carried away, leaving him with his present 56 kilometers and a perfectly flat peak.">Une vieille légende raconte que le Gag’Némon Rabaram et sa montagne dépassaient autrefois les 70 kilomètres de hauteur. Lorsque l'Haleine se forma, son sommet fut menacé d'être arraché par l'attraction de Sha-Thri. Le Rabaram aurait alors lutté de toutes ses forces pour préserver sa cime. Son grand frère, le Poth Breter, aurait connu la même épreuve, mais aurait résisté sans céder. Il culmine encore aujourd'hui à 82 kilomètres. Le Rabaram, lui, n'eut pas cette chance : son sommet fut emporté, ne lui laissant que ses 56 kilomètres actuels et une cime parfaitement plate.</p>
+        <p data-en="It is said that this is why Rabaram likes to appear bald. One of his many jokes, apparently. But some whisper that, beyond his humor, the Gag’Némon harbors a deep resentment toward his elder brother, Poth Breter, who, for his part, kept his full height. After all, it is difficult to forgive someone for keeping what you lost.">On raconte que c'est pour cette raison que le Rabaram aime tant se manifester chauve. Une de ses nombreuses plaisanteries, paraît-il. Mais certains murmurent qu'au-delà de son humour, le Gag’Némon nourrit une rancune tenace envers son grand frère, le Poth Breter, qui, lui, a conservé toute sa hauteur. Après tout, il est difficile de pardonner à quelqu'un d'avoir gardé ce que l'on a perdu.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">491 000–490 000 ACO</span>
+        <span class="event-title" data-fr="La révolte des Terraans et le soulèvement Crabb" data-en="The Terraan Revolt and the Crabb Uprising">La révolte des Terraans et le soulèvement Crabb</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="The first major rebellion comes from the Terraans themselves. Rejecting their condition and the order that keeps them in the service of the Thri-Kreen, they rise up and massacre thousands of them.">La première rébellion majeure vient des Terraans eux-mêmes. Refusant leur condition et l'ordre qui les maintient au service des Thri-Kreen, ils se soulèvent et massacrent des milliers de ces derniers.</p>
+        <p data-en="The revolt might have been crushed quickly had Asharana not intervened. The goddess rejoices in the destruction of Sha-Thri's forces and prevents her from responding freely. Sha-Thri eventually frees herself from this restraint and curses the Terraans: their intelligence is diminished in the hope of reducing them to the state of barbaric beasts. The curse fails to destroy them. Their social bonds, solidarity and ability to organize allow them to survive.">La révolte aurait pu être écrasée rapidement si Asharana n'était pas intervenue. La déesse se réjouit de la destruction des forces de Sha-Thri et empêche cette dernière de réagir librement. Sha-Thri finit par se libérer de cette entrave et maudit les Terraans : leur intelligence est diminuée dans l'espoir de les réduire à l'état de bêtes barbares. La malédiction échoue à les anéantir. Leurs liens sociaux, leur solidarité et leur capacité à s'organiser leur permettent de survivre.</p>
+        <p data-en="The Terraan revolt encourages the other Crabb peoples to rise up. The Aquaan are among the first to flee, using underwater caverns to escape Sha-Thri's forces. The Ignaans gather the remaining populations and encourage rebellion. The Auraan propose an alliance between the peoples of the continent, but the idea is initially rejected.">La révolte des Terraans encourage les autres peuples Crabb à se soulever. Les Aquaan sont parmi les premiers à fuir, empruntant les cavernes sous-marines pour échapper aux forces de Sha-Thri. Les Ignaans rassemblent les populations restantes et encouragent la rébellion. Les Auraan proposent une alliance entre les peuples du continent, mais cette idée est d'abord rejetée.</p>
+        <p data-en="The Roch, meanwhile, remain in their territories for longer in order to protect the fleeing populations. Sha-Thri offers them a bargain: she will spare them the curse inflicted upon the Terraans and grant them innate resilience, provided they preserve order on the continent. The Roch accept. This agreement partly explains their particular position in the centuries that follow: they will long be regarded as guardians of Crabb knowledge and continuity.">Les Roch, eux, demeurent plus longtemps sur leurs territoires afin de protéger les populations qui prennent la fuite. Sha-Thri leur propose un marché : elle leur épargne la malédiction infligée aux Terraans et leur accorde une robustesse innée, à condition qu'ils préservent l'ordre sur le continent. Les Roch acceptent. Cet accord explique en partie leur position particulière dans les siècles suivants : ils seront longtemps considérés comme les gardiens de la connaissance et de la continuité Crabb.</p>
+        <p data-en="In 490,000 ACO, the arrival of Ali-Rahalilo contributes to the general uprising. His intervention supports the rebellion, and the Great Crabb-Shrakrull Wars begin. The Crabb are no longer fighting merely to escape: they seek to reclaim their world.">En 490 000 ACO, l'arrivée d'Ali-Rahalilo contribue au soulèvement général. Son intervention accompagne la rébellion et les Grandes Guerres Crabb-Shrakrull commencent. Les Crabb ne combattent plus seulement pour s'échapper : ils cherchent à reprendre leur monde.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">490 000–470 000 ACO</span>
+        <span class="event-title" data-fr="Les Grandes Guerres et la fondation des cités" data-en="The Great Wars and the Founding of the Cities">Les Grandes Guerres et la fondation des cités</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="Sha-Thri gradually discovers that her power is not enough to corrupt Maat completely. The native deity retains a resistance that prevents the Shrakrull from taking definitive control of Sirius’Maat.">Sha-Thri découvre progressivement que sa puissance ne suffit pas à corrompre entièrement Maat. La divinité native conserve une résistance qui empêche les Shrakrull de prendre définitivement le contrôle de Sirius’Maat.</p>
+        <p data-en="The Crabb take advantage of this weakness. The Shrakrull are pushed back, their forces diminish, and the liberated populations begin rebuilding their societies. It is during these two decades of millennia that the great Crabb cities take shape.">Les Crabb profitent de cette faiblesse. Les Shrakrull sont repoussés, leurs forces diminuent et les populations libérées commencent à reconstruire leurs sociétés. C'est au cours de ces deux décennies de millénaires que les grandes cités Crabb prennent forme.</p>
+        <p data-en="The Auraan establish Tar Auraan, the Aquaan develop Tar Aquaan, the Ignaans organize Tar Ignaan and the Roch found Tar Roch. The Terraans, still marked by their revolt and Sha-Thri's curse, also establish their own center of civilization: Tar Terraan. Its founding can be placed around <strong>474,683 ACO</strong>, during this period of reconstruction.">Les Auraan établissent Tar Auraan, les Aquaan développent Tar Aquaan, les Ignaans organisent Tar Ignaan et les Roch fondent Tar Roch. Les Terraans, encore marqués par leur révolte et la malédiction de Sha-Thri, établissent également leur propre centre de civilisation : Tar Terraan. Sa fondation peut être située vers <strong>474 683 ACO</strong>, au sein de cette période de reconstruction.</p>
+        <p data-en="The cities are not yet the gigantic metropolises they will become. Nevertheless, they form the first lasting political centers of the liberated Crabb peoples.">Les cités ne sont pas encore les métropoles gigantesques qu'elles deviendront. Elles constituent néanmoins les premiers centres politiques durables des peuples Crabb libérés.</p>
+        <p data-en="The Auraan attempt to maintain a continental alliance, but their proposal finds no general support. Instead, they become commercial intermediaries and organizers of evacuations for threatened populations. The network of the <em>Paumes de Raha</em> emerges from this role. It will become the forerunner of the future institutions of the Paumes de Rahalilo.">Les Auraan tentent de maintenir une alliance continentale, mais leur proposition ne trouve pas d'adhésion générale. Ils deviennent plutôt des intermédiaires commerciaux et des organisateurs de l'évacuation des populations menacées. Le réseau des <em>Paumes de Raha</em> naît de cette fonction. Il sera l'ancêtre des futures institutions des Paumes de Rahalilo.</p>
+      </div>
+    </details>
+
+    <div class="era">
+      <small data-fr="Chapitre II · L'expansion et l'invasion" data-en="Chapter II · Expansion and Invasion">Chapitre II · L'expansion et l'invasion</small>
+      <h3 data-fr="Le Premier Âge d'Or et l'invasion des Géants" data-en="The First Golden Age and the Giant Invasion">Le Premier Âge d'Or et l'invasion des Géants</h3>
+    </div>
+
+    <details class="event">
+      <summary>
+        <span class="date">460 000–450 000 ACO</span>
+        <span class="event-title" data-fr="Le Premier Âge d'Or des Crabb" data-en="The First Golden Age of the Crabb">Le Premier Âge d'Or des Crabb</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="The Crabb cities experience a period of exceptional prosperity. Their populations grow rapidly, and each of the great cities exceeds ten million inhabitants. The Crabb regain considerable territorial power, and the Shrakrull are pushed to the brink of extermination.">Les cités Crabb connaissent une période de prospérité exceptionnelle. Leur population augmente rapidement et chacune des grandes cités dépasse les dix millions d'habitants. Les Crabb retrouvent une puissance territoriale considérable et les Shrakrull sont repoussés jusqu'au bord de l'extermination.</p>
+        <p data-en="This prosperity gives the Crabb peoples the feeling that the great wars belong to the past. The cities expand, trade develops, and the ancient magical practices derived from the Gag’Némons become more sophisticated.">Cette prospérité donne aux peuples Crabb le sentiment que les grandes guerres appartiennent au passé. Les cités s'étendent, les échanges se développent et les anciennes pratiques magiques issues des Gag’Némons se perfectionnent.</p>
+        <p data-en="But Sha-Thri has not abandoned her plans. She remains weakened by Maat's resistance, but retains enough influence to exploit conflicts between the deities.">Mais Sha-Thri n'a pas abandonné son projet. Elle demeure affaiblie par la résistance de Maat, mais conserve suffisamment d'influence pour exploiter les conflits entre les divinités.</p>
+        <p data-en="Toward the end of this age, Asharana creates the Sooraa and sends them to finish off the Shrakrull. Their intervention is decisive: it threatens to destroy the last forces Sha-Thri has at her disposal on the continent. Mera Vocava is founded around <strong>450,236 ACO</strong>, during this same period, to establish an Aquaan stronghold closely linked to Asharana and the Sooraa. The city will later become strategically important through its guardianship of the Gate of Worlds. The situation nevertheless provides an opportunity for a desperate plan.">Vers la fin de cet âge, Asharana crée les Sooraa et les envoie achever les Shrakrull. Leur intervention est décisive : elle menace de détruire les dernières forces dont Sha-Thri dispose sur le continent. Mera Vocava est fondée vers <strong>450 236 ACO</strong>, à cette même période, afin d'établir un foyer aquaan étroitement lié à Asharana et aux Sooraa. La cité prendra par la suite une importance stratégique avec la garde de la Porte des Mondes. La situation devient cependant l'occasion d'un plan désespéré.</p>
+        <p data-en="Sha-Thri deliberately causes the defeat of her own Shra-Kreen at the hands of the Sooraa. This maneuver drives Asharana to use the Rust, a form of entropy unique to her. The Rust reaches a Shatrium core and Maat simultaneously. Maat, already weakened by the parasite, loses part of its ability to keep the portals closed.">Sha-Thri provoque volontairement la défaite de ses propres Shra-Kreen face aux Sooraa. Cette manœuvre pousse Asharana à employer la Rouille, une forme d'entropie qui lui est propre. La Rouille atteint un noyau de Shatrium et Maat simultanément. Maat, déjà affaibli par le parasitage, perd une partie de sa capacité à maintenir les portails fermés.</p>
+        <p data-en="The opening of passages between worlds makes the arrival of a new force possible. The Giants, already subjugated by the Shrakrull in other territories, can now reach Sirius’Maat.">L'ouverture des passages entre les mondes rend possible l'arrivée d'une nouvelle force. Les Géants, déjà soumis aux Shrakrull sur d'autres territoires, peuvent désormais atteindre Sirius’Maat.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">450 000 ACO</span>
+        <span class="event-title" data-fr="L'arrivée des Géants et la chute de Tar Terraan" data-en="The Arrival of the Giants and the Fall of Tar Terraan">L'arrivée des Géants et la chute de Tar Terraan</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="The Giants arrive on the continent in 450,000 ACO. Their offensive takes the Crabb by surprise, as they had not expected to face an invasion on such a scale after nearly exterminating the Shrakrull.">Les Géants arrivent sur le continent en 450 000 ACO. Leur offensive surprend les Crabb, qui ne s'attendaient pas à devoir affronter une invasion d'une telle ampleur après avoir presque exterminé les Shrakrull.</p>
+        <p data-en="Tar Terraan is the first great city to fall. Less well defended than the others, it is overwhelmed almost immediately. Its destruction deeply affects the Terraan people. The survivors gradually abandon the model of the great sedentary city and scatter into nomadic tribes.">Tar Terraan est la première grande cité à tomber. Moins bien défendue que les autres, elle est submergée presque immédiatement. Sa destruction marque profondément le peuple Terraan. Les survivants abandonnent progressivement le modèle de la grande cité sédentaire et se dispersent en tribus nomades.</p>
+        <p data-en="The fall of Tar Terraan becomes a founding trauma. The Terraans vow never again to neglect warfare and develop a society based on mobility, alliances between tribes and the ability to defend a territory without depending on a single capital.">La chute de Tar Terraan devient un traumatisme fondateur. Les Terraans jurent de ne plus négliger la guerre et développent une société fondée sur la mobilité, les alliances entre tribus et la capacité à défendre un territoire sans dépendre d'une capitale unique.</p>
+        <p data-en="Terraan civilization then evolves toward the system of Morgguh, the tribes, and Targguh, the broader network connecting them. The exchange of members between tribes becomes common practice. The survival of the people depends less on preserving a city than on maintaining the continuity of their social ties.">La civilisation Terraan évolue alors vers le système des Morgguh, les tribus, et des Targguh, le réseau plus vaste qui les relie. Les échanges de membres entre tribus deviennent une pratique courante. La survie du peuple dépend moins de la conservation d'une ville que de la continuité de ses liens sociaux.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">450 000–400 000 ACO</span>
+        <span class="event-title" data-fr="La Fin des Grandes Cités" data-en="The End of the Great Cities">La Fin des Grandes Cités</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="After the fall of Tar Terraan, the other Crabb quickly organize themselves. They attempt to push back the Giants before they can establish lasting positions. But the opposing forces are numerous, resilient and supported by the Shrakrull.">Après la chute de Tar Terraan, les autres Crabb s'organisent rapidement. Ils tentent de repousser les Géants avant que ceux-ci ne puissent établir des positions durables. Mais les forces adverses sont nombreuses, résistantes et soutenues par les Shrakrull.</p>
+        <p data-en="Tar Auraan is destroyed during this period. Sha-Thri cancels the low-gravity zone on which the city depended. Its aerial structures lose their balance and the city collapses. The Auraan survive in part thanks to their mastery of gravity and Ki, but lose their main political center. The Giants then build Mohu Grabe on the ruins of Tar Auraan, establishing a lasting presence in the region.">Tar Auraan est détruite au cours de cette période. Sha-Thri annule la zone de faible gravité sur laquelle reposait la cité. Les structures aériennes perdent leur équilibre et la ville s'effondre. Les Auraan survivent en partie grâce à leur maîtrise de la gravité et du Ki, mais perdent leur principal centre politique. Les Géants construisent ensuite Mohu Grabe sur les ruines de Tar Auraan, établissant une présence durable dans la région.</p>
+        <p data-en="Tar Aquaan resists for longer. The Giants of Mohu Grabe eventually build sewers and conduits toward the bay, contaminating the waters and killing much of the marine life. The Aquaan initially refuse to abandon their city and attack Mohu Grabe. Their resistance ends in near-total annihilation. The survivors leave Tar Aquaan, which remains relatively intact but becomes uninhabitable.">Tar Aquaan résiste plus longtemps. Les Géants de Mohu Grabe finissent toutefois par construire des égouts et des conduits vers la baie, contaminant les eaux et provoquant la mort d'une grande partie de la vie marine. Les Aquaan refusent d'abord d'abandonner leur cité et attaquent Mohu Grabe. Leur résistance se termine par une annihilation presque totale. Les survivants quittent Tar Aquaan, qui demeure relativement intacte mais devient inhabitable.</p>
+        <p data-en="The Ignaans, for their part, receive the influence of Krakabraham. The god of fire, explosions and invention encourages them to mobilize their population rather than defend a city that has become too vulnerable. Tar Ignaan is abandoned in favor of Pilleas Ignaan, a mobile amphibious city. Its founding can be placed around <strong>419,742 ACO</strong>.">Les Ignaans, de leur côté, reçoivent l'influence de Krakabraham. Le dieu du feu, des explosions et de l'invention les encourage à mobiliser leur population plutôt qu'à défendre une ville devenue trop vulnérable. Tar Ignaan est abandonnée au profit de Pilleas Ignaan, une cité mobile amphibie. Sa fondation peut être située vers <strong>419 742 ACO</strong>.</p>
+        <p data-en="Pilleas Ignaan allows the Ignaans to preserve their population while establishing new settlements. The city becomes a mobile center capable of transporting its inhabitants and resources, and later of contributing to the founding of other Ignaan cities.">Pilleas Ignaan permet aux Ignaans de préserver leur population tout en établissant de nouvelles implantations. La cité devient un centre mobile capable de transporter ses habitants et ses ressources, puis de contribuer à la fondation d'autres cités Ignaan.</p>
+        <p data-en="By the end of this period, Tar Roch remains the last great fixed city to resist the Giants for any length of time on the continent.">À la fin de cette période, Tar Roch demeure la dernière grande cité fixe à résister durablement aux Géants sur le continent.</p>
+      </div>
+    </details>
+
+    <div class="era">
+      <small data-fr="Chapitre III · Le long recul" data-en="Chapter III · The Long Retreat">Chapitre III · Le long recul</small>
+      <h3 data-fr="La Guerre du Crépuscule" data-en="The War of Twilight">La Guerre du Crépuscule</h3>
+    </div>
+
+    <details class="event">
+      <summary>
+        <span class="date">400 000–200 000 ACO</span>
+        <span class="event-title" data-fr="Le déclin des Crabb" data-en="The Decline of the Crabb">Le déclin des Crabb</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="The Crabb of this era call this period the War of Twilight. After the first defeats, a lull gives the impression that the populations can hold their ground. This feeling does not last.">Les Crabb de cette époque nomment cette période la Guerre du Crépuscule. Après les premières défaites, une accalmie laisse croire que les populations peuvent se maintenir. Cette impression ne dure pas.</p>
+        <p data-en="A major Giant offensive strikes Tar Roch. The city is eventually divided into two large territories, which become the cores of Tar Amarynthe and Tar Tichaubron. The territorial division must be distinguished from the founding of the two cities as they will be known later: the regions survive, but their borders and occupation change according to the course of the wars.">Une offensive majeure des Géants frappe Tar Roch. La cité est finalement séparée en deux grands territoires, qui deviennent les noyaux de Tar Amarynthe et de Tar Tichaubron. Il faut distinguer ici la division territoriale de la fondation des deux cités telles qu'elles seront connues plus tard : les régions subsistent, mais leurs limites et leur occupation changent au gré des guerres.</p>
+        <p data-en="The Roch are forced to retreat south. They welcome refugees from the other cities and turn Tar Amarynthe into a relatively defensible refuge. The Giants eventually reduce their pressure on this region, without abandoning their presence on the continent.">Les Roch sont contraints de reculer vers le sud. Ils accueillent les réfugiés venus des autres cités et font de Tar Amarynthe un refuge relativement défendable. Les Géants finissent par réduire leur pression sur cette région, sans pour autant renoncer à leur présence sur le continent.</p>
+        <p data-en="The Crabb population collapses. By the end of the period, the Terraans, Auraan, Ignaans and Aquaan have each fallen below one hundred thousand individuals. The Roch, having absorbed part of the displaced populations and preserved their social structures, number around five hundred thousand.">La démographie Crabb s'effondre. À la fin de la période, les Terraans, Auraans, Ignaans et Aquaan sont chacun descendus sous les cent mille individus. Les Roch, qui ont absorbé une partie des populations déplacées et conservé leurs structures sociales, atteignent environ cinq cent mille individus.</p>
+        <p data-en="Most Aquaan leave the emerged lands. The Sooraa remain the main Aquaan involved in land conflicts. Their role is not limited to warfare: they also watch over the passages between worlds, particularly the Gate of Worlds at Mera Vocava.">La majorité des Aquaan quitte les terres émergées. Les Sooraa demeurent les principaux Aquaan engagés dans les conflits terrestres. Leur rôle ne se limite pas à la guerre : ils surveillent également les passages entre les mondes, notamment la Porte des Mondes de Mera Vocava.</p>
+        <p data-en="Aquaan cultures become more distinct. The Agyuu, devoted to Grail and the 'Vital Flow', advocate respect for life and a generally peaceful attitude. The Sooraa, linked to Asharana, fight the Thri-Kreen of Tel’Riod and guard Mera Vocava. The Doon, settled farther north and east, develop a warrior-like and expansionist tradition. They will later contribute to the founding of Tar Aquapol and the defense of the territories against Ropustopol.">Les cultures Aquaan se différencient davantage. Les Agyuu, attachés au Grail et au "Flux Vital", défendent le respect de la vie et une attitude généralement pacifique. Les Sooraa, liés à Asharana, combattent les Thri-Kreen de Tel’Riod et assurent la garde de Mera Vocava. Les Doon, installés plus au nord et à l'est, développent une tradition guerrière et expansionniste. Ils contribueront plus tard à la fondation de Tar Aquapol et à la défense des territoires contre Ropustopol.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">251 386 ACO</span>
+        <span class="event-title" data-fr="Les premières charges arcanotechniques" data-en="The First Arcanotechnological Charges">Les premières charges arcanotechniques</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="The survival of the Crabb increasingly depends on their ability to compensate for the Giants' physical superiority. The Roch and the Ignaans of Pilleas jointly develop the first arcanotechnological charges.">La survie des Crabb dépend de plus en plus de leur capacité à compenser la supériorité physique des Géants. Les Roch et les Ignaans de Pilleas développent ensemble les premières charges arcanotechniques.</p>
+        <p data-en="These devices make it possible to concentrate the power of minerals and release it in a form that can be used in combat. They represent a break from older magical practices, which relied mainly on directly exploiting the properties of crystals.">Ces dispositifs permettent de concentrer la puissance des minéraux et de la libérer sous une forme utilisable au combat. Ils constituent une rupture avec les anciennes pratiques magiques, qui reposaient surtout sur l'exploitation directe des propriétés des cristaux.</p>
+        <p data-en="The Déporisateurs are founded as an extension of this work. Their development marks the beginning of a new military doctrine: the Crabb now seek to neutralize the Giants with weapons specifically designed for their size and resilience.">Les Déporisateurs sont fondés dans le prolongement de ces travaux. Leur développement marque le début d'une nouvelle doctrine militaire : les Crabb cherchent désormais à neutraliser les Géants par des armes conçues spécifiquement pour leurs dimensions et leur résistance.</p>
+      </div>
+    </details>
+
+    <div class="era">
+      <small data-fr="Chapitre IV · L'essor arcanien" data-en="Chapter IV · The Rise of the Arcanis">Chapitre IV · L'essor arcanien</small>
+      <h3 data-fr="L'Âge Arcanis" data-en="The Arcanis Age">L'Âge Arcanis</h3>
+    </div>
+
+    <details class="event">
+      <summary>
+        <span class="date">200 000 ACO</span>
+        <span class="event-title" data-fr="La création des Arcanis" data-en="The Creation of the Arcanis">La création des Arcanis</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="The situation of the Crabb has become critical. Krakabraham intervenes by creating the Crabb Arcanis, a new population intended to support the peoples of the continent in their struggle against the Giants.">La situation des Crabb est devenue critique. Krakabraham intervient en créant les Crabb Arcanis, une nouvelle population destinée à soutenir les peuples du continent dans leur lutte contre les Géants.</p>
+        <p data-en="The Arcanis are inventors, warriors and technomages. Their appearance gives the Crabb the means to move from resistance to counteroffensive. With the support of the Déporisateurs, they help push back the Giants.">Les Arcanis sont des inventeurs, des combattants et des technomages. Leur apparition donne aux Crabb les moyens de passer de la résistance à la contre-offensive. Avec l'appui des Déporisateurs, ils contribuent à repousser les Géants.</p>
+        <p data-en="For the first time, the Crabb peoples manage to unite their forces on a scale sufficient to seriously threaten the enemy positions. This coalition is not founded on a rediscovered common identity, but on necessity: without coordination, the Crabb risk disappearing.">Pour la première fois, les peuples Crabb parviennent à unir leurs forces à une échelle suffisante pour menacer sérieusement les positions adverses. Cette coalition n'est pas fondée sur une identité commune retrouvée, mais sur une nécessité : sans coordination, les Crabb risquent de disparaître.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">151 204 ACO</span>
+        <span class="event-title" data-fr="La fondation de Tar Arcanis" data-en="The Founding of Tar Arcanis">La fondation de Tar Arcanis</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="In the middle of the Arcanis Age, the city of Tar Arcanis is founded near the former territory of Tar Ignaan. It becomes the political, military and technological center of the Arcanis.">Au milieu de l'Âge Arcanis, la cité de Tar Arcanis est fondée près de l'ancien territoire de Tar Ignaan. Elle devient le centre politique, militaire et technologique des Arcanis.</p>
+        <p data-en="Its power grows rapidly. Arcanotechnological innovations strengthen defenses, make it possible to design new weapons and support campaigns that the old Crabb cities could not have sustained.">Sa puissance grandit rapidement. Les innovations arcanotechniques permettent de renforcer les défenses, de concevoir de nouvelles armes et de mener des campagnes que les anciennes cités Crabb n'auraient pas pu soutenir.</p>
+        <p data-en="The coalition continues its advance against the Giants. For the first time since the invasion, the Crabb can hope to reclaim a significant part of their former territories.">La coalition poursuit sa progression contre les Géants. Pour la première fois depuis l'invasion, les Crabb peuvent espérer reprendre une partie importante de leurs anciens territoires.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">Vers 100 000 ACO</span>
+        <span class="event-title" data-fr="La prise de Pilleas Ignaan" data-en="The Seizure of Pilleas Ignaan">La prise de Pilleas Ignaan</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="The end of the Arcanis Age is marked by a betrayal. The Arcanis turn against their Ignaan allies and take control of Pilleas Ignaan.">La fin de l'Âge Arcanis est marquée par une trahison. Les Arcanis se retournent contre leurs alliés Ignaans et prennent le contrôle de Pilleas Ignaan.</p>
+        <p data-en="The mobile city becomes Tar Arcanis, or is absorbed into the structure of Arcanis power. The Ignaans thus lose their main political center and a considerable part of their autonomy.">La cité mobile devient Tar Arcanis, ou est absorbée dans la structure de la puissance arcanienne. Les Ignaans perdent ainsi leur principal centre politique et une part considérable de leur autonomie.</p>
+        <p data-en="This takeover causes the gradual dissolution of the Crabb coalition. The peoples who had fought together return to pursuing their own interests, while the Arcanis seek to maintain their domination.">Cette prise de contrôle provoque la dissolution progressive de la coalition Crabb. Les peuples qui avaient combattu ensemble retrouvent leurs intérêts propres, tandis que les Arcanis cherchent à conserver leur domination.</p>
+      </div>
+    </details>
+
+    <div class="era">
+      <small data-fr="Chapitre V · Nouveaux peuples et reconquêtes" data-en="Chapter V · New Peoples and Reconquests">Chapitre V · Nouveaux peuples et reconquêtes</small>
+      <h3 data-fr="Le retour des Géants et l'arrivée des Granians" data-en="The Return of the Giants and the Arrival of the Granians">Le retour des Géants et l'arrivée des Granians</h3>
+    </div>
+
+    <details class="event">
+      <summary>
+        <span class="date">100 000–50 000 ACO</span>
+        <span class="event-title" data-fr="La rupture de la coalition" data-en="The Collapse of the Coalition">La rupture de la coalition</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="The coalition that had pushed back the Giants falls apart. The Arcanis, now pursuing their own expansion, can no longer claim to represent all the Crabb.">La coalition qui avait repoussé les Géants se désagrège. Les Arcanis, désormais engagés dans leur propre expansion, ne peuvent plus prétendre représenter l'ensemble des Crabb.</p>
+        <p data-en="The Giants take advantage of this division to resume their offensive. The reconquered territories are threatened once again, and the Crabb peoples find themselves in a situation comparable to that of the War of Twilight, despite the considerable progress made during the Arcanis Age.">Les Géants profitent de cette division pour reprendre l'offensive. Les territoires reconquis sont de nouveau menacés et les peuples Crabb se retrouvent dans une situation comparable à celle de la Guerre du Crépuscule, malgré les progrès considérables réalisés durant l'Âge Arcanis.</p>
+        <p data-en="This period also sees the development of Giant communities that gradually escape Shrakrull control. Some Duchesses, evolved Shra-Kreen that have acquired their own consciousness, establish symbiotic relationships with the Giants they once controlled.">Cette période voit également se développer les communautés de Géants qui échappent progressivement au contrôle des Shrakrull. Certaines Duchesses, des Shra-Kreen évoluées ayant acquis une conscience propre, établissent des relations symbiotiques avec les Géants qu'elles contrôlaient auparavant.</p>
+        <p data-en="The Rivenal community is one of the best-known examples. It is founded by the Duchess Grandidieri and her Giant Rivus. Deserters from Tel’Riod, some of whom have evolved into conscious Thri-Kreen, join these communities and recruit other rebels.">La communauté de Rivenal est l'un des exemples les plus connus. Elle est fondée par la Duchesse Grandidieri et son Géant Rivus. Des déserteurs de Tel’Riod, dont certains ont évolué vers une conscience de Thri-Kreen, rejoignent ces communautés et recrutent d'autres rebelles.</p>
+        <p data-en="Another community, Santa Banni, brings together rejected humanoids and individuals seeking to rediscover Maat's frequency in order to free the deity from Sha-Thri's influence.">Une autre communauté, Santa Banni, rassemble des humanoïdes rejetés et des individus qui cherchent à retrouver la fréquence de Maat afin de libérer la divinité de l'emprise de Sha-Thri.</p>
+        <p data-en="The Shra-Kreen castes, the Duchesses and the enslaved Giants do not all pursue the same goals. Some remain subject to the Shrakrull hierarchy, while others seek to free themselves from it.">Les castes de Shra-Kreen, les Duchesses et les Géants asservis ne poursuivent pas tous les mêmes objectifs. Certains restent soumis à la hiérarchie Shrakrull, d'autres cherchent à s'en affranchir.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">50 189–50 000 ACO</span>
+        <span class="event-title" data-fr="Le Vent de Grail et les premiers Granians" data-en="The Wind of Grail and the First Granians">Le Vent de Grail et les premiers Granians</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="The arrival of the Granians marks a new turning point in the war against the Giants. The first of them appear under the influence of Grail, who awakened matter and gave it consciousness. Granian accounts speak of the Wind of Grail: the force through which matter, previously inert, becomes capable of thought, action and transmission.">L'arrivée des Granians marque un nouveau tournant dans la guerre contre les Géants. Les premiers d'entre eux apparaissent sous l'influence de Grail, qui éveilla la matière et lui donna conscience. Les récits Granians parlent du Vent de Grail : la force par laquelle la matière, jusque-là inerte, devient capable de penser, d'agir et de se transmettre.</p>
+        <p data-en="The first Granians come from a variety of materials: stone, leaves, wood, water, clay and other elements of the world. They do not form a uniform species. Their bodies and cultures are closely linked to the material from which they originate.">Les premiers Granians sont issus de matières diverses : pierre, feuilles, bois, eau, argile et autres éléments du monde. Ils ne constituent pas une espèce uniforme. Leur corps et leur culture sont étroitement liés à la matière dont ils sont issus.</p>
+        <p data-en="Around <strong>50,189 ACO</strong>, the first Granians appear. One of them, the Ancient Diamond Granian, joins the fight against the Giants. In <strong>50,001 ACO</strong>, he slays his first Giant. His body becomes the foundation of the Monastery of Bones, an institution intended to train warriors specialized in corrupting the Giants' Ki.">Vers <strong>50 189 ACO</strong>, les premiers Granians apparaissent. L'un d'eux, l'Ancien Granian de Diamant, s'engage dans la lutte contre les Géants. En <strong>50 001 ACO</strong>, il abat son premier Géant. Son corps devient le fondement du Monastère des Os, institution destinée à former des combattants spécialisés dans la corruption du Ki des Géants.</p>
+        <p data-en="In <strong>50,000 ACO</strong>, the Manarier is founded and becomes the main center of Granian civilization. The city develops around a particularly structured military and technical organization. Over the centuries, it becomes the largest Granian city and gathers a considerable military force.">En <strong>50 000 ACO</strong>, le Manarier est fondée et devient le principal centre de la civilisation Granian. La cité se développe autour d'une organisation militaire et technique particulièrement structurée. Au fil des siècles, elle devient la plus grande ville Granian et rassemble une force militaire considérable.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">44 618–40 000 ACO</span>
+        <span class="event-title" data-fr="Le retour des Roch vers le nord" data-en="The Roch Return North">Le retour des Roch vers le nord</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="The arrival of the Granians changes the military balance. Campaigns led by the Manarier, in coordination with the Crabb forces still present, make it possible to push back several Giant positions.">L'arrivée des Granians modifie l'équilibre militaire. Les campagnes menées par Manarier, en coordination avec les forces Crabb encore présentes, permettent de repousser plusieurs positions des Géants.</p>
+        <p data-en="The Roch take advantage of this development to return north and reclaim the territories of Tichaubron. The region, abandoned during the great offensives of the War of Twilight, becomes occupied by the Roch once again. Tar Tichaubron gradually re-emerges as a military center.">Les Roch profitent de cette évolution pour revenir vers le nord et reprendre les territoires de Tichaubron. La région, abandonnée lors des grandes offensives de la Guerre du Crépuscule, devient de nouveau occupée par les Roch. Tar Tichaubron se reconstitue progressivement comme centre militaire.</p>
+        <p data-en="Tar Amarynthe retains a more commercial orientation and welcomes displaced populations. The two cities follow different paths: one becomes a refuge and trading center, the other a military power tasked with protecting the northern territories against Ropustopol.">Tar Amarynthe conserve une orientation plus commerciale et accueille les populations déplacées. Les deux cités prennent des trajectoires différentes : l'une devient un refuge et un centre d'échanges, l'autre une puissance militaire chargée de protéger les territoires du nord contre Ropustopol.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">20 000 ACO</span>
+        <span class="event-title" data-fr="La fondation de Crabborea" data-en="The Founding of Crabborea">La fondation de Crabborea</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="Crabborea is founded around 20,000 ACO under the leadership of Atah’Nam, nicknamed the Treemother. Already ancient at this time, she becomes one of the major figures in the reconstruction of the Crabb.">Crabborea est fondée vers 20 000 ACO sous l'impulsion d'Atah’Nam, surnommée la Treemother. Déjà ancienne à cette époque, elle devient l'une des figures majeures de la reconstruction Crabb.</p>
+        <p data-en="An Archdruid, she develops a city whose growth is tied to nature itself. Crabborea is not merely built: it is maintained and renewed by Atah’Nam, who causes part of the city to grow over the years.">Archidruide, elle développe une cité dont la croissance est liée à la nature elle-même. Crabborea n'est pas simplement construite : elle est entretenue et renouvelée par Atah’Nam, qui fait pousser une partie de la ville au fil des années.</p>
+        <p data-en="The founding of Crabborea is one of the clearest signs of the Crabb's return to lasting, settled ways of life after hundreds of thousands of years of conflict.">La fondation de Crabborea constitue l'un des signes les plus visibles du retour des Crabb à des formes de vie sédentaires et durables après des centaines de milliers d'années de conflits.</p>
+        <p data-en="The <em>Paumes de Raha</em>, which appeared during the first migrations, evolve into a more structured order. The Paumes de Rahalilo gradually become a public institution recognized by several Crabb communities. Their role now extends beyond evacuation: they carry out protection, liaison and assistance missions between populations.">Les <em>Paumes de Raha</em>, apparues lors des premières migrations, évoluent en un ordre plus structuré. Les Paumes de Rahalilo deviennent progressivement une institution publique reconnue par plusieurs communautés Crabb. Leur rôle dépasse désormais l'évacuation : ils assurent des missions de protection, de liaison et d'assistance entre les populations.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">11 000–10 442 ACO</span>
+        <span class="event-title" data-fr="La Grande Guerre de Kamo (GGK)" data-en="The Great War of Kamo (GGK)">La Grande Guerre de Kamo (GGK)</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="In <strong>11,000 ACO</strong>, late Shrakrull larvae hatch on Sirius’Maat. Their appearance triggers a new period of enslavement: the Tabaxis of Kamo are placed under Giant rule and forced to harvest Pet-Troll for their masters. This exploitation sparks a resistance that gradually turns into open warfare in the Koma region.">En <strong>11 000 ACO</strong>, des larves Shrakrull retardataires éclosent sur Sirius’Maat. Leur apparition provoque une nouvelle période d'asservissement : les Tabaxis de Kamo sont soumis à la domination des Géants et contraints de récolter du Pet-Troll pour leurs maîtres. Cette exploitation déclenche une résistance qui se transforme progressivement en guerre ouverte, dans la région du Koma.</p>
+        <p data-en="The Tabaxis eventually rise up against the Giants controlling Kamo. The struggle, known as the <strong>Great War of Kamo (GGK)</strong>, ends in <strong>10,442 ACO</strong> with the overthrow of the Giants. This victory ends their domination of Kamo and opens a new era for the Tabaxi communities.">Les Tabaxis finissent par se soulever contre les Géants qui contrôlent Kamo. La lutte, connue sous le nom de <strong>Grande Guerre de Kamo (GGK)</strong>, s'achève en <strong>10 442 ACO</strong> par le renversement des Géants. Cette victoire met fin à leur domination sur Kamo et ouvre une nouvelle période pour les communautés tabaxies.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">10 394 ACO</span>
+        <span class="event-title" data-fr="La fondation de Rachamel" data-en="The Founding of Rachamel">La fondation de Rachamel</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="In <strong>10,394 ACO</strong>, Yluke founds Rachamel. The city becomes the Tabaxi capital and one of the main political and cultural centers of this people.">En <strong>10 394 ACO</strong>, Yluke fonde Rachamel. La cité devient la capitale tabaxi et l'un des principaux centres politiques et culturels de ce peuple.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">10 122 ACO</span>
+        <span class="event-title" data-fr="La fondation de Scavalles" data-en="The Founding of Scavalles">La fondation de Scavalles</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="Scavalles is founded in <strong>10,122 ACO</strong> by Miravel Mirmiravael, with the help, it is said, of the legendary Trois Selamel, several centuries after Rachamel. It will become one of the most important Tabaxi cities.">Scavalles est fondée en <strong>10 122 ACO</strong> par Miravel Mirmiravael, avec l'aide, dit-on, des légendaires Trois Selamel, plusieurs siècles après Rachamel. Elle deviendra une des plus importantes citées tabaxies.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">10 000 ACO</span>
+        <span class="event-title" data-fr="La rébellion Ignaan et la destruction de Tar Arcanis" data-en="The Ignaan Rebellion and the Destruction of Tar Arcanis">La rébellion Ignaan et la destruction de Tar Arcanis</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="After millennia of domination, the Ignaans rise up against the Arcanis. The rebellion is led by several groups and figures, among whom Santa Lixe and Santa Bani occupy a central place.">Après des millénaires de domination, les Ignaans se soulèvent contre les Arcanis. La rébellion est menée par plusieurs groupes et figures, parmi lesquels Santa Lixe et Santa Bani occupe une place centrale.</p>
+        <p data-en="The rebels manage to destroy the old generator of Tar Arcanis, notably with the help of Rog'Rog. The city is then scattered into a million fragments, whose ruins are found mainly in the south of the continent. Arcanis political power ceases to exist in its centralized form.">Les rebelles parviennent à détruire l'ancien générateur de Tar Arcanis, grâce a l'aide notamment de Rog'Rog. La cité est alors dispersée en un million de fragments, dont les ruines se retrouvent principalement dans le sud du continent. La puissance politique Arcanis cesse d'exister sous sa forme centralisée.</p>
+        <p data-en="The destruction of Tar Arcanis allows the Ignaans to regain their autonomy. Gar'Tela is founded in the wake of the rebellion. Tar’Ormène is also founded during this period: it becomes the capital of Ignaan artistic expression, famous for its performances and the central place occupied by the arts. In the northeast, Tar’Elemarre also comes into being. The Arcanis who took part in the rebellion found Tar'Stelaya. Its construction takes ten years of work, made possible by the intervention of Asharana.">La destruction de Tar Arcanis permet aux Ignaans de retrouver leur autonomie. Gar'Tela est fondée dans le sillage de la rébellion. Tar’Ormène est également fondée à cette période : elle devient la capitale de l'expression artistique des Ignaans, célèbre pour ses spectacles et la place centrale qu'y occupent les arts. Dans le nord-est, Tar’Elemarre voit également le jour. Les Arcanis qui ont pris part à la rébellion fondent Tar'Stelaya. Sa construction s'étend sur dix années de travaux, rendues possibles par l'intervention d'Asharana.</p>
+        <p data-en="The supporters of Santa Lixe make contact with the Auraan of Parariye. This relationship prepares the formation of a lasting alliance between the two peoples.">Les partisans de Santa Lixe prennent contact avec les Auraan de Parariye. Cette relation prépare la formation d'une alliance durable entre les deux peuples.</p>
+        <p data-en="The Roch also welcome Arcanis refugees. Their technical knowledge contributes to the development of continental technomagical exchanges. In Tar Amarynthe, the arrival of these refugees encourages the creation of the Stellarium, a center associated with the preservation and transmission of Arcanis knowledge.">Les Roch accueillent également les réfugiés Arcanis. Leur savoir technique contribue au développement des échanges technomagiques continentaux. À Tar Amarynthe, l'installation de ces réfugiés favorise la création du Stellarium, un centre associé à la conservation et à la transmission du savoir Arcanis.</p>
+      </div>
+    </details>
+
+    <div class="era">
+      <small data-fr="Chapitre VI · Vers la rupture" data-en="Chapter VI · Toward the Rupture">Chapitre VI · Vers la rupture</small>
+      <h3 data-fr="Les derniers millénaires avant la chute de Tar’Ormène" data-en="The Final Millennia Before the Fall of Tar’Ormène">Les derniers millénaires avant la chute de Tar’Ormène</h3>
+    </div>
+
+    <details class="event">
+      <summary>
+        <span class="date">10 000–1 000 ACO</span>
+        <span class="event-title" data-fr="La longue reconquête" data-en="The Long Reconquest">La longue reconquête</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="Campaigns against the Giants continue. The Crabb and the Granians gradually push their forces back, without managing to end their presence on the continent.">Les campagnes contre les Géants se poursuivent. Les Crabb et les Granians repoussent progressivement leurs forces, sans parvenir à mettre fin à leur présence sur le continent.</p>
+        <p data-en="The nature of the war has changed profoundly. The Crabb are no longer the great demographic powers of the First Golden Age. They are now made up of cities, networks, mobile communities and regional alliances. The Granians, meanwhile, possess a more centralized organization and a specialized military capability.">La guerre a profondément changé de nature. Les Crabb ne sont plus les grandes puissances démographiques du Premier Âge d'Or. Ils sont désormais constitués de cités, de réseaux, de communautés mobiles et d'alliances régionales. Les Granians, eux, possèdent une organisation plus centralisée et une capacité militaire spécialisée.</p>
+        <p data-en="The Terraans remain dispersed. Their civilization is based on the Morgguh and the Targguh. Among the great tribes, the Racham exceed fifty thousand members and maintain alliances with Rachamel, while also helping defend Scavalles and Rachamel. The Morgguh morgguh exceed four hundred thousand members and ally with Tar Tichaubron to protect the north against Ropustopol. The Cathohm defend Secan Loya for three centuries against Launî Resinê, at the cost of considerable losses. The Dinar’Obin, meanwhile, develop technomagic derived from the reverse engineering of Resinêan technologies.">Les Terraans demeurent dispersés. Leur civilisation repose sur les Morgguh et les Targguh. Parmi les grandes tribus, les Racham dépassent les cinquante mille membres et entretiennent des alliances avec Rachamel, tout en participant à la défense de Scavalles et Rachamel. Les Morgguh morgguh dépassent les quatre cent mille membres et s'allient à Tar Tichaubron pour protéger le nord contre Ropustopol. Les Cathohm défendent Secan Loya pendant trois siècles contre Launî Resinê, au prix de pertes considérables. Les Dinar’Obin développent quant à eux une technomagie issue de la rétro-ingénierie des technologies Resinêanes.</p>
+        <p data-en="The Hal’Hory tradition, founded by Arghat the Wise, belongs to this period of reconstruction. It advocates a pacifist approach within a society that has made war a condition of survival.">La tradition Hal’Hory, fondée par Arghat le Sage, s'inscrit dans cette période de reconstruction. Elle défend une approche pacifiste au sein d'une société qui a fait de la guerre une condition de survie.</p>
+        <p data-en="Big Tom leads the Morgguh morgguh, while Dally Anya becomes the first known Terraan to form a bond with the Auraan.">Big Tom dirige les Morgguh morgguh, tandis que Dally Anya devient la première Terraan connue à se lier aux Auraan.</p>
+        <p data-en="The Auraan continue to expand their networks. Parariye and Stelaya become semi-permanent centers with several hundred thousand inhabitants. Their total population reaches several million. The Auraan also maintain relations with the Ignaan cities, particularly in regions where commercial and cultural exchanges are most important.">Les Auraan continuent d'étendre leurs réseaux. Parariye et Stelaya deviennent des centres semi-permanents de plusieurs centaines de milliers d'habitants. Leur population totale atteint plusieurs millions. Les Auraan maintiennent également des relations avec les cités Ignaan, notamment dans les régions où les échanges commerciaux et culturels sont les plus importants.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">4 089–3 611 ACO</span>
+        <span class="event-title" data-fr="Ropustopol et la fondation de Tar Aquapol" data-en="Ropustopol and the Founding of Tar Aquapol">Ropustopol et la fondation de Tar Aquapol</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="In <strong>4,089 ACO</strong>, the Giants of Ropustopol strengthen their presence in the region and directly threaten Aquaan territories. In response, the legendary Aquaan Lagaal Faldoon founds <strong>Tar Aquapol in 3,611 ACO</strong>. The city is designed to contain Ropustopol's expansion. The Doon make it a major military center, limit the Giants' maritime domination and even manage to tame a Krack'Akken.">En <strong>4 089 ACO</strong>, les Géants de Ropustopol, renforçent leur présence dans la région et menaçent directement les territoires aquaan. En réponse, le légendaire Aquaan Lagaal Faldoon fonde <strong>Tar Aquapol en 3 611 ACO</strong>. La cité est conçue pour contenir l'expansion de Ropustopol. Les Doon en font un centre militaire majeur, limitent la domination maritime des Géants et parviennent même à dompter un Krack'Akken.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">Vers 1 000 ACO</span>
+        <span class="event-title" data-fr="Le rapprochement culturel Auraan-Ignaan" data-en="The Auraan-Ignaan Cultural Rapprochement">Le rapprochement culturel Auraan-Ignaan</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="A lasting rapprochement takes place between the Auraan of Parariye and the Ignaans of the Lixe region. The Auraan help the Ignaans rebuild Tar Ignaan, and the two peoples choose to preserve their respective cultures rather than impose assimilation.">Un rapprochement durable s'établit entre les Auraan de Parariye et les Ignaans de la région de Lixe. Les Auraan aident les Ignaans à reconstruire Tar Ignaan et les deux peuples choisissent de préserver leurs cultures respectives plutôt que d'imposer une assimilation.</p>
+        <p data-en="Tar Lixe gradually becomes a cultural center where Ignaan art and Auraan innovations meet. Performances, the performing arts and technomagical practices develop side by side.">Tar Lixe devient progressivement un centre culturel où se rencontrent l'art Ignaan et les innovations Auraan. Les spectacles, les arts de la scène et les pratiques technomagiques s'y développent côte à côte.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">1000 ACO</span>
+        <span class="event-title">Rog’Rog</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="Rog’Rog, the thirty-foot Gral’Terraan, becomes one of the great military figures of his people. He is said to have killed a thousand Giants while still young. He later defends Secan Loya for three hundred years against the forces of Launî'Resinê. His disappearance remains uncertain: some believe he is dead, others that he is being held captive.">Rog’Rog, le Gral’Terraan de trente pieds, devient l'une des grandes figures militaires de son peuple. Il aurait tué mille Géants alors qu'il était encore jeune. Il défend ensuite Secan Loya pendant trois cents ans contre les forces de Launî'Resinê. Sa disparition demeure incertaine : certains le croient mort, d'autres captif.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">Vers 700 ACO</span>
+        <span class="event-title" data-fr="Les premières générations Cendraan" data-en="The First Cendraan Generations">Les premières générations Cendraan</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="A few centuries after the beginning of this rapprochement, the first Cendraan are born in communities descended from Auraan-Ignaan unions.">Quelques siècles après le début de ce rapprochement, les premiers Cendraan naissent dans les communautés issues des unions Auraan-Ignaan.</p>
+        <p data-en="Their constitution reflects this origin. Their pale, grey or white carapace has characteristics common to both peoples. The Auraan organs responsible for carapace expansion and the Ignaan glands that produce fluids combine to create new abilities: the Cendraan can use their inflatable carapace to fly and store fluids.">Leur constitution témoigne de cette origine. Leur carapace pâle, grise ou blanche, possède des caractéristiques communes aux deux peuples. Les organes Auraan responsables de l'expansion de la carapace et les glandes Ignaan produisant des fluides se combinent pour former des capacités nouvelles : les Cendraan peuvent utiliser leur carapace gonflable pour voler et stocker des fluides.</p>
+        <p data-en="Their population grows rapidly. Within two generations, they become numerous in Auraan-Ignaan cities, particularly in Parariye and neighboring regions. They are seen as a sign of shared prosperity rather than a threat to existing identities.">Leur population augmente rapidement. En l'espace de deux générations, ils deviennent nombreux dans les villes Auraan-Ignaan, notamment à Parariye et dans les régions voisines. Ils sont perçus comme le signe d'une prospérité commune plutôt que comme une menace pour les identités existantes.</p>
+      </div>
+    </details>
+
+    <details class="event">
+      <summary>
+        <span class="date">400 ACO</span>
+        <span class="event-title" data-fr="La fondation de l'Alliance Cendrée" data-en="The Founding of the Ashen Alliance">La fondation de l'Alliance Cendrée</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="The Ashen Alliance is founded in 400 ACO, four centuries before the fall of Tar’Ormène.">L'Alliance Cendrée est fondée en 400 ACO, quatre siècles avant la chute de Tar’Ormène.</p>
+        <p data-en="Its birth is the result of a political and cultural evolution that had already been underway for several centuries. The ties between Auraan and Ignaan, strengthened by the appearance of the Cendraan, make it possible to move beyond old divisions. The Cendraan become one of the symbols of this union, but the Alliance is not solely their achievement: it rests on the shared interests of several communities and their determination to resist the powers that still threaten the continent.">Sa naissance est le résultat d'une évolution politique et culturelle déjà engagée depuis plusieurs siècles. Les liens entre Auraan et Ignaan, renforcés par l'apparition des Cendraan, permettent de dépasser les anciennes divisions. Les Cendraan deviennent l'un des symboles de cette union, mais l'Alliance n'est pas uniquement leur œuvre : elle repose sur les intérêts communs de plusieurs communautés et sur leur volonté de résister aux puissances qui menacent encore le continent.</p>
+        <p data-en="Parariye becomes the Alliance's main seat. The floating city welcomes populations of several origins and develops an identity of its own, at once Auraan, Ignaan and Cendraan.">Parariye devient le principal siège de l'Alliance. La cité flottante accueille des populations de plusieurs origines et développe une identité propre, à la fois Auraan, Ignaan et Cendraan.</p>
+      </div>
+    </details>
+
+    <details class="event climax">
+      <summary>
+        <span class="date">0 ACO · Le 13 Shatrin</span>
+        <span class="event-title" data-fr="La chute de Tar’Ormène" data-en="The Fall of Tar’Ormène">La chute de Tar’Ormène</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="Tar’Ormène, the capital of Ignaan artistic expression, a city renowned for its performances, is protected by the Gag’Némon Rabaram. From his mountain, Rabaram atomizes Giants who venture too close to his territory. His presence provides such effective protection that the region has never experienced a coordinated Giant offensive on this scale.">Tar’Ormène, la capitale de l'expression artistique des Ignaans, une cité connue pour ses spectacles est protégée par le Gag’Némon Rabaram. Depuis sa montagne, Rabaram atomise les Géants qui s'aventurent trop près de son territoire. Sa présence constitue une protection si efficace que la région n'a jamais connu d'offensive géante coordonnée d'une telle ampleur.</p>
+        <p data-en="The fall of Tar’Ormène is caused by the first coordinated Giant assault in the entire history of Sirius’Maat. A powerful Giant Shaman manages to reach the very summit of Rabaram's mountain and capture the Gag’Némon. Neutralized, the entity can no longer protect the region. The Giants immediately exploit this opening to launch their offensive against Tar’Ormène.">La chute de Tar’Ormène est provoquée par le premier assaut coordonné de Géants de toute l'histoire de Sirius’Maat. Un puissant Shaman géant parvient à atteindre le sommet même de la montagne de Rabaram et à capturer le Gag’Némon. Neutralisée, l'entité ne peut plus protéger la région. Les Géants profitent immédiatement de cette ouverture pour lancer leur offensive sur Tar’Ormène.</p>
+        <p data-en="The city is not prepared for an attack of this scale. The Giants reduce it to ashes, quite literally, and a large part of its population loses their lives. The catastrophe is made worse by the rebellion of the Auraan ships of Pararyie, which rise up to demand equal rights to those granted to other peoples. Their revolt deprives the region of part of its defensive and support capabilities at the very moment the assault begins, directly contributing to the heavy death toll of the fall.">La cité n'est pas préparée à une attaque de cette ampleur. Les Géants la réduisent en cendres, littéralement, et une grande partie de ses habitants perd la vie. La catastrophe est aggravée par la rébellion des navires Auraan de Pararyie, qui se soulèvent pour réclamer des droits égaux à ceux accordés aux autres peuples. Leur révolte prive la région d'une partie de ses moyens de défense et de soutien au moment même où l'assaut est lancé, contribuant directement au lourd bilan de mortalité de la chute.</p>
+        <p data-en="Its destruction marks year zero of the calendar. It represents a major turning point for the Ignaans and for the powers that maintain ties with them. The event becomes the reference point of Sirius’Maat's chronology.">Sa destruction marque l'année zéro du calendrier. Elle constitue une rupture majeure pour les Ignaans et pour les puissances qui entretiennent des liens avec eux. L'événement devient le point de référence de la chronologie de Sirius’Maat.</p>
+      </div>
+    </details>
+
+    <div class="era">
+      <small data-fr="Après la rupture · Ère contemporaine" data-en="After the Rupture · Contemporary Era">Après la rupture · Ère contemporaine</small>
+      <h3 data-fr="Les tensions contemporaines" data-en="Contemporary Tensions">Les tensions contemporaines</h3>
+    </div>
+
+    <details class="event">
+      <summary>
+        <span class="date" data-fr="Après 0 ACO" data-en="After 0 ACO">Après 0 ACO</span>
+        <span class="event-title" data-fr="Les tensions contemporaines" data-en="Contemporary Tensions">Les tensions contemporaines</span>
+      </summary>
+      <div class="event-body">
+        <p data-en="The Ashen Alliance, founded four centuries before the fall, continues to exist. Parariye remains its seat and finds itself facing Mohu Grabe, whose presence constitutes a persistent military and territorial threat. The fall of Tar’Ormène reignites internal tensions within the Alliance and weakens the balance between its members.">L'Alliance Cendrée, fondée quatre siècles avant la chute, continue d'exister. Parariye en demeure le siège et se retrouve confrontée à Mohu Grabe, dont la présence constitue une menace militaire et territoriale persistante. La chute de Tar’Ormène ravive les tensions internes de l'Alliance et fragilise les équilibres entre ses membres.</p>
+        <p data-en="The floating city itself is torn by conflict. Its ships have begun to rebel, while the Alium-Rahalium absorbs the thoughts of the population. The situation raises fears of an internal rupture that could compromise the Alliance's ability to continue the war.">La cité flottante est elle-même traversée par des conflits. Ses navires ont commencé à se rebeller, tandis que l'Alium-Rahalium absorbe les pensées de la population. La situation fait craindre une rupture interne qui pourrait compromettre la capacité de l'Alliance à poursuivre la guerre.</p>
+        <p data-en="The northern Auraan, those of Stelaya, meanwhile continue exploring the regions beyond the plateaus of Sirius’Maat, regularly sending ships toward unknown horizons.">Les Auraan du nord, ceux de Stelaya, quant à eux poursuivent leur exploration des régions situées au-delà des plateaux de Sirius’Maat, envoyant régulièrement des navires vers les horizons inconnus.</p>
+        <p data-en="Rebel Giant communities, particularly Rivenal and Santa Banni, represent another fracture in the old Shrakrull order. They demonstrate that not all Giants are condemned to remain instruments of the Duchesses and the Shrakrull. Their existence raises a central question: can Maat be freed from Sha-Thri, and can the creatures that served the Shrakrull truly break away from their former domination?">Les communautés de Géants rebelles, notamment Rivenal et Santa Banni, représentent une autre fracture de l'ancien ordre Shrakrull. Elles démontrent que les Géants ne sont pas tous condamnés à demeurer les instruments des Duchesses et des Shrakrull. Leur existence pose une question centrale : Maat peut-il être libéré de Sha-Thri, et les créatures qui ont servi les Shrakrull peuvent-elles réellement se soustraire à leur ancienne domination ?</p>
+      </div>
+    </details>
+
+    <p class="endmark" data-fr="Fin des archives · Sirius’Maat" data-en="End of the Archives · Sirius’Maat">Fin des archives · Sirius’Maat</p>
+  </section>
+
+  <footer class="site-footer">
+    © Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const languageKey = "siriusmaat-language";
+  const languageButton = document.getElementById("langToggle");
+  const translatableElements = document.querySelectorAll("[data-fr][data-en]");
+  const openAllButton = document.getElementById("open-all");
+  const closeAllButton = document.getElementById("close-all");
+  const events = document.querySelectorAll("details.event");
+
+  let currentLanguage = localStorage.getItem(languageKey);
+
+  if (!["fr", "en"].includes(currentLanguage)) {
+    currentLanguage = "fr";
+  }
+
+  function setLanguage(language) {
+    currentLanguage = language;
+    localStorage.setItem(languageKey, language);
+
+    document.documentElement.lang = language;
+
+    translatableElements.forEach(function (element) {
+      const translation = element.getAttribute("data-" + language);
+
+      if (translation !== null) {
+        element.innerHTML = translation;
+      }
+    });
+
+    languageButton.textContent = language === "fr" ? "EN" : "FR";
+    languageButton.setAttribute(
+      "aria-label",
+      language === "fr" ? "Switch to English" : "Passer en français"
+    );
+
+    document.title = language === "fr"
+      ? "Histoire de Sirius’Maat — Chronologie"
+      : "The History of Sirius’Maat — Chronology";
+
+    document.querySelector(".breadcrumb").setAttribute(
+      "aria-label",
+      language === "fr" ? "Fil d’Ariane" : "Breadcrumb"
+    );
+  }
+
+  languageButton.addEventListener("click", function () {
+    setLanguage(currentLanguage === "fr" ? "en" : "fr");
+  });
+
+  openAllButton.addEventListener("click", function () {
+    events.forEach(function (event) {
+      event.open = true;
+    });
+  });
+
+  closeAllButton.addEventListener("click", function () {
+    events.forEach(function (event) {
+      event.open = false;
+    });
+  });
+
+  setLanguage(currentLanguage);
+})();
+</script>
+
+</body>
+</html>
