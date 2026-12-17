@@ -1,0 +1,1148 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080f20">
+<meta name="description" content="Le calendrier de Sirius’Maat : ses douze mois, ses cycles et ses événements.">
+<title>Calendrier de Maat — Sirius’Maat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --night:#080f20;
+  --night2:#0d1930;
+  --panel:#101d34;
+  --panel2:#142541;
+  --gold:#c9a96a;
+  --gold2:#ead7a5;
+  --ivory:#eee9dc;
+  --muted:#a9b1bf;
+  --line:rgba(201,169,106,.24);
+  --serif:"Crimson Pro",Georgia,serif;
+  --display:"Cinzel",Georgia,serif;
+  --sans:"Montserrat",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ivory);
+  background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);
+  font-family:var(--serif);
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+
+/* Navigation */
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 clamp(20px,5vw,78px);
+  background:rgba(6,12,24,.88);
+  border-bottom:1px solid rgba(201,169,106,.16);
+  backdrop-filter:blur(18px);
+}
+.brand{display:flex;align-items:center;min-width:220px}
+.brand-name{
+  font:600 16px var(--display);
+  letter-spacing:.2em;
+  color:var(--gold2);
+}
+.brand-sub{
+  display:block;
+  margin-top:5px;
+  font:8px var(--sans);
+  letter-spacing:.25em;
+  color:#929cad;
+}
+.top-actions{display:flex;align-items:center;gap:10px}
+.lang-btn{
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--gold2);
+  padding:10px 13px;
+  cursor:pointer;
+  font:600 10px var(--sans);
+  letter-spacing:.12em;
+  transition:.25s;
+}
+.lang-btn:hover{
+  background:rgba(201,169,106,.1);
+  border-color:var(--gold);
+}
+
+/* Breadcrumb */
+
+.breadcrumb-wrap{
+  width:min(1160px,calc(100% - 40px));
+  margin:28px auto 0;
+}
+.breadcrumb{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  color:#929cad;
+  font:500 9px var(--sans);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.breadcrumb a{
+  color:var(--gold);
+  transition:color .2s;
+}
+.breadcrumb a:hover{color:var(--gold2)}
+.breadcrumb-separator{color:#647187}
+.breadcrumb-current{color:#d7d4ca}
+
+/* Page introduction */
+
+.page-intro{
+  text-align:center;
+  padding:65px 22px 34px;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  color:var(--gold);
+  font:500 9px var(--sans);
+  letter-spacing:.34em;
+  text-transform:uppercase;
+}
+.eyebrow:before,.eyebrow:after{
+  content:"";
+  width:34px;
+  height:1px;
+  background:var(--gold);
+  opacity:.7;
+}
+.page-intro h1{
+  margin:22px 0 13px;
+  font:500 clamp(34px,6vw,62px)/1.12 var(--display);
+  letter-spacing:.055em;
+  color:#f2e6c9;
+}
+.page-intro p{
+  max-width:690px;
+  margin:0 auto;
+  color:var(--muted);
+  font:20px/1.5 var(--serif);
+}
+.intro-ornament{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin:25px auto 0;
+  color:var(--gold);
+  font-size:13px;
+}
+.intro-ornament:before,.intro-ornament:after{
+  content:"";
+  width:55px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.intro-ornament:after{transform:rotate(180deg)}
+
+/* Calendar */
+
+.calendar-section{
+  width:min(1160px,calc(100% - 40px));
+  margin:0 auto 100px;
+}
+.calendar-shell{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(20px,4vw,42px);
+  border:1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 58%),
+    linear-gradient(145deg,rgba(16,29,52,.97),rgba(7,15,30,.98));
+  box-shadow:0 25px 80px rgba(0,0,0,.2);
+}
+.calendar-shell:before,.calendar-shell:after{
+  content:"✧";
+  position:absolute;
+  color:rgba(201,169,106,.32);
+  font-size:21px;
+  pointer-events:none;
+}
+.calendar-shell:before{top:17px;left:19px}
+.calendar-shell:after{bottom:17px;right:19px}
+
+.calendar-topline{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding-bottom:20px;
+  border-bottom:1px solid rgba(201,169,106,.12);
+}
+.calendar-topline-label{
+  color:#929cad;
+  font:500 8px var(--sans);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.calendar-topline-mark{
+  color:var(--gold);
+  font:10px var(--display);
+  letter-spacing:.13em;
+}
+
+.month-navigation{
+  display:grid;
+  grid-template-columns:48px 1fr 48px;
+  align-items:center;
+  gap:14px;
+  margin:30px 0 27px;
+}
+.nav-button{
+  width:44px;
+  height:44px;
+  border:1px solid var(--line);
+  background:rgba(201,169,106,.045);
+  color:var(--gold2);
+  font-size:24px;
+  cursor:pointer;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.nav-button:hover{
+  background:rgba(201,169,106,.14);
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+.month-name{
+  text-align:center;
+  color:var(--gold2);
+  font:500 clamp(20px,3vw,29px) var(--display);
+  letter-spacing:.1em;
+}
+.month-number{
+  display:block;
+  margin-top:8px;
+  color:#929cad;
+  font:500 8px var(--sans);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+
+/* Calendar grid */
+
+.calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(10,minmax(0,1fr));
+  gap:6px;
+}
+.weekday{
+  min-width:0;
+  padding:13px 2px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:4px;
+  color:var(--gold);
+  text-align:center;
+  font:500 clamp(8px,.9vw,10px) var(--display);
+  letter-spacing:.035em;
+  overflow-wrap:anywhere;
+}
+.day{
+  min-width:0;
+  min-height:clamp(62px,7.4vw,88px);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:5px 1px;
+  border:1px solid rgba(201,169,106,.11);
+  background:rgba(255,255,255,.018);
+  color:var(--ivory);
+  cursor:pointer;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.day:hover{
+  z-index:1;
+  background:rgba(201,169,106,.11);
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+.day:focus-visible,.nav-button:focus-visible,.month-chip:focus-visible{
+  outline:2px solid var(--gold2);
+  outline-offset:3px;
+}
+.day-number{
+  font:500 clamp(12px,1.5vw,16px) var(--sans);
+}
+.day-symbol{
+  height:13px;
+  line-height:13px;
+  color:var(--gold2);
+  font-size:12px;
+}
+.day.has-event{
+  background:rgba(201,169,106,.085);
+  border-color:rgba(201,169,106,.36);
+}
+.day.has-event .day-number{color:var(--gold2)}
+.day.has-event .day-symbol{text-shadow:0 0 10px rgba(234,215,165,.5)}
+.day.has-multiple .day-symbol{letter-spacing:-3px}
+.day.cross-event{border-bottom:2px solid var(--gold)}
+.day.today-placeholder{border-color:var(--line)}
+
+/* Legend and month selector */
+
+.calendar-legend{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:25px;
+  color:#a9b1bf;
+  font:10px var(--sans);
+}
+.legend-star{color:var(--gold2);font-size:16px}
+.month-index{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+  margin-top:28px;
+  padding-top:23px;
+  border-top:1px solid var(--line);
+}
+.month-chip{
+  padding:9px 12px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:#a9b1bf;
+  cursor:pointer;
+  font:500 8px var(--display);
+  letter-spacing:.055em;
+  transition:.2s;
+}
+.month-chip:hover,.month-chip.active{
+  color:var(--gold2);
+  border-color:var(--gold);
+  background:rgba(201,169,106,.09);
+}
+
+/* Event modal */
+
+.event-overlay{
+  display:flex;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(2,6,15,.84);
+  backdrop-filter:blur(9px);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .25s,visibility .25s;
+}
+.event-overlay.open{opacity:1;visibility:visible}
+.event-modal{
+  width:min(550px,100%);
+  max-height:min(82vh,760px);
+  overflow-y:auto;
+  position:relative;
+  padding:38px clamp(22px,5vw,43px);
+  border:1px solid rgba(201,169,106,.58);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.25),transparent 65%),
+    linear-gradient(145deg,#142541,#0a1428 75%);
+  box-shadow:0 25px 100px rgba(0,0,0,.6);
+  transform:translateY(12px);
+  transition:transform .3s;
+}
+.event-overlay.open .event-modal{transform:translateY(0)}
+.modal-close{
+  position:absolute;
+  top:12px;
+  right:15px;
+  border:0;
+  background:transparent;
+  color:#aeb7c5;
+  font:24px var(--sans);
+  cursor:pointer;
+}
+.modal-close:hover{color:var(--gold2)}
+.modal-date{
+  margin-bottom:17px;
+  color:var(--gold);
+  text-align:center;
+  font:500 9px var(--sans);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.modal-title{
+  margin:0;
+  color:var(--gold2);
+  text-align:center;
+  font:500 clamp(21px,4vw,27px) var(--display);
+}
+.modal-divider{
+  width:65px;
+  height:1px;
+  margin:22px auto;
+  background:var(--gold);
+  opacity:.65;
+}
+.event-entry{
+  padding:20px 0;
+  border-bottom:1px solid var(--line);
+}
+.event-entry:last-child{border-bottom:0}
+.event-entry-symbol{
+  margin-bottom:8px;
+  color:var(--gold);
+  font-size:19px;
+}
+.event-entry h3{
+  margin:0 0 9px;
+  color:var(--gold2);
+  font:500 18px/1.35 var(--display);
+}
+.event-date{
+  margin-bottom:12px;
+  color:var(--gold);
+  font:500 9px var(--sans);
+  letter-spacing:.08em;
+}
+.event-entry p,.empty-message{
+  margin:0;
+  color:#c8ced8;
+  font:19px/1.55 var(--serif);
+}
+.empty-message{
+  padding:10px 0;
+  color:var(--muted);
+  text-align:center;
+  font-style:italic;
+}
+
+/* Footer */
+
+footer{
+  padding:34px 20px 42px;
+  border-top:1px solid rgba(201,169,106,.13);
+  color:#858fa0;
+  text-align:center;
+  font:9px/1.9 var(--sans);
+  letter-spacing:.08em;
+}
+.footer-rule{
+  width:55px;
+  height:1px;
+  margin:0 auto 20px;
+  background:var(--gold);
+  opacity:.5;
+}
+footer strong{
+  color:var(--gold);
+  font:500 13px var(--display);
+  letter-spacing:.18em;
+}
+footer p{margin:10px 0 0}
+footer .legal-notice{
+  max-width:900px;
+  margin:12px auto 0;
+  color:#aab2c0;
+  font:10px/1.7 var(--sans);
+  letter-spacing:.025em;
+}
+
+@media(max-width:760px){
+  .calendar-section{width:calc(100% - 26px)}
+  .calendar-shell{padding:24px 15px}
+  .calendar-grid{gap:4px}
+  .day{min-height:62px}
+  .weekday{font-size:8px;padding:11px 1px}
+  .month-chip{padding:8px 9px;font-size:8px}
+}
+@media(max-width:480px){
+  .topbar{height:68px;padding:0 16px}
+  .brand{min-width:0}
+  .brand-name{font-size:13px}
+  .brand-sub{font-size:7px}
+  .lang-btn{padding:8px 10px;font-size:9px}
+  .breadcrumb-wrap{margin-top:20px}
+  .page-intro{padding:48px 17px 28px}
+  .page-intro p{font-size:18px}
+  .calendar-shell{padding:21px 9px}
+  .calendar-grid{gap:3px}
+  .day{min-height:49px;gap:4px}
+  .weekday{font-size:7px;letter-spacing:0}
+  .day-number{font-size:11px}
+  .day-symbol{font-size:9px;height:10px;line-height:10px}
+  .month-navigation{grid-template-columns:38px 1fr 38px;gap:7px}
+  .nav-button{width:36px;height:38px}
+  .month-name{font-size:18px}
+  .month-chip{padding:7px 7px;font-size:7px}
+  .calendar-topline-label{font-size:7px}
+  .calendar-topline-mark{font-size:8px}
+  .calendar-legend{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Sirius’Maat — accueil">
+    <span>
+      <span class="brand-name">SIRIUS’MAAT</span>
+      <span class="brand-sub" id="brandSub">PORTAIL OFFICIEL</span>
+    </span>
+  </a>
+  <div class="top-actions">
+    <button class="lang-btn" id="langToggle" type="button" aria-label="Passer en anglais">EN</button>
+  </div>
+</header>
+
+<div class="breadcrumb-wrap">
+  <nav class="breadcrumb" aria-label="Fil d’Ariane">
+    <a href="index.html" id="breadcrumbHome">Accueil</a>
+    <span class="breadcrumb-separator">/</span>
+    <span class="breadcrumb-current" id="breadcrumbCurrent">Calendrier</span>
+  </nav>
+</div>
+
+<main>
+  <section class="page-intro">
+    <div class="eyebrow" id="introEyebrow">CHRONOLOGIE DE SIRIUS’MAAT</div>
+    <h1 id="pageTitle">Calendrier de Maat</h1>
+    <p id="pageSubtitle">Les douze mois du cycle de la plaque maatiennelle.</p>
+    <div class="intro-ornament">✧</div>
+  </section>
+
+  <section class="calendar-section">
+    <div class="calendar-shell">
+      <div class="calendar-topline">
+        <span class="calendar-topline-label" id="calendarLabel">CYCLE CALENDAIRE</span>
+        <span class="calendar-topline-mark">SIRIUS’MAAT · 12 / 40</span>
+      </div>
+
+      <div class="month-navigation">
+        <button class="nav-button" id="maat-prev" type="button" aria-label="Mois précédent">‹</button>
+        <div class="month-name" id="maat-month-name">
+          Graelis
+          <span class="month-number">Premier mois</span>
+        </div>
+        <button class="nav-button" id="maat-next" type="button" aria-label="Mois suivant">›</button>
+      </div>
+
+      <div class="calendar-grid" id="maat-grid" aria-label="Calendrier du mois"></div>
+
+      <div class="calendar-legend">
+        <span class="legend-star">✦</span>
+        <span id="legendText">Jour marqué par une fête ou un événement</span>
+      </div>
+
+      <div class="month-index" id="maat-month-index" aria-label="Choisir un mois"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-rule"></div>
+  <strong>SIRIUS’MAAT</strong>
+  <p id="footerLine">Portail officiel de l’univers Sirius’Maat.</p>
+  <p class="legal-notice" id="legalNotice">© Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z</p>
+</footer>
+
+<div class="event-overlay" id="maat-overlay" aria-hidden="true">
+  <div class="event-modal" role="dialog" aria-modal="true" aria-labelledby="maat-modal-title">
+    <button class="modal-close" id="maat-close" type="button" aria-label="Fermer">×</button>
+    <div class="modal-date" id="maat-modal-date"></div>
+    <h2 class="modal-title" id="maat-modal-title">Événements</h2>
+    <div class="modal-divider"></div>
+    <div id="maat-modal-content"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const months = [
+    "Graelis","Bhenlakar","Bretheron","Rogaram",
+    "Rahali","Krackaros","Rabaris","Maatin",
+    "Linora","Gongias","Shatrin","Ashariel"
+  ];
+
+  const weekdays = [
+    "Igaya","Aqua","Arc","Géat","Grane",
+    "Roc","Tabat","Tera","Thri","Ora"
+  ];
+
+  const weekdayEnglish = [
+    "Igaya","Aqua","Arc","Geat","Grane",
+    "Roc","Tabat","Tera","Thri","Ora"
+  ];
+
+  /*
+    Les dates sont exprimées sous la forme [mois, jour].
+    Les mois commencent à 0 dans les données.
+    Chaque mois comporte 40 jours.
+  */
+
+  const events = [
+    {
+      title:"Jour de l'Espoir",
+      titleEn:"Day of Hope",
+      start:[0,1],end:[0,1],symbol:"✧",
+      description:"Début du nouvel an orbital, lorsque la plaque de Sirius'Maat se retrouve au plus près de Nu'Reyu.",
+      descriptionEn:"Beginning of the orbital new year, when the Sirius'Maat plate reaches its closest point to Nu'Reyu."
+    },
+    {
+      title:"Reyumaat Bénie'La",
+      titleEn:"Reyumaat Bénie'La",
+      start:[0,1],end:[0,5],symbol:"✦",
+      description:"Cinq jours consacrés aux migrations des Bénie'La entre Sirius'Maat et Nu'Reyu.",
+      descriptionEn:"Five days devoted to the migrations of the Bénie'La between Sirius'Maat and Nu'Reyu."
+    },
+    {
+      title:"Le Jour du Diamant",
+      titleEn:"The Day of the Diamond",
+      start:[0,11],end:[0,11],symbol:"◇",
+      description:"Les trois « 1 » de la date de ce jour représentent les trois Granians de Diamants Purs.",
+      descriptionEn:"The three '1s' in this day's date represent the three Pure Diamond Granians."
+    },
+    {
+      title:"La Première Semence",
+      titleEn:"The First Sowing",
+      start:[0,35],end:[0,35],symbol:"❀",
+      description:"Journée consacrée aux premiers semis de l'année. Les communautés agricoles célèbrent le retour d'un nouveau cycle de culture.",
+      descriptionEn:"A day devoted to the first sowings of the year. Farming communities celebrate the beginning of a new growing cycle."
+    },
+    {
+      title:"L'arrivée de l'Ancien Granian de Diamant",
+      titleEn:"The Arrival of the Ancient Diamond Granian",
+      start:[0,29],end:[0,29],symbol:"◇",
+      description:"Commémoration de l'arrivée de l'Ancien Granian de Diamant.",
+      descriptionEn:"Commemoration of the arrival of the Ancient Diamond Granian."
+    },
+    {
+      title:"Gigantisme",
+      titleEn:"Gigantism",
+      start:[1,1],end:[1,1],symbol:"⚔",
+      description:"L'Ancien Granian de Diamant tua son premier Géant.",
+      descriptionEn:"The Ancient Diamond Granian killed his first Giant."
+    },
+    {
+      title:"Jour de la Fondation du Manarier",
+      titleEn:"Manarier Founding Day",
+      start:[1,10],end:[1,10],symbol:"⌂",
+      description:"Commémoration de la fondation du Manarier.",
+      descriptionEn:"Commemoration of the founding of the Manarier."
+    },
+    {
+      title:"Les Trois Coups",
+      titleEn:"The Three Strikes",
+      start:[1,20],end:[1,22],symbol:"⚒",
+      description:"Tradition des artisans, forgerons et constructeurs. Chaque artisan doit présenter une création réalisée de ses propres mains. Les œuvres sont exposées dans les places publiques et les ateliers ouvrent leurs portes aux visiteurs. Au Manarier, certains groupes organisent de grandes démonstrations techniques. Ce jour est considéré comme une des seules fêtes du Manarier.",
+      descriptionEn:"A tradition of artisans, blacksmiths and builders. Every craftsperson presents something made with their own hands. Works are displayed in public squares and workshops open their doors to visitors. At the Manarier, some groups organise large technical demonstrations. This is considered one of the Manarier's few celebrations."
+    },
+    {
+      title:"L'anniversaire de la Libération des Tabaxis",
+      titleEn:"The Anniversary of the Liberation of the Tabaxis",
+      start:[2,2],end:[2,2],symbol:"✦",
+      description:"Commémoration de la Libération des Tabaxis.",
+      descriptionEn:"Commemoration of the Liberation of the Tabaxis."
+    },
+    {
+      title:"La Course des Mille Pattes",
+      titleEn:"The Thousand-Legged Race",
+      start:[2,19],end:[2,19],symbol:"⚑",
+      description:"Une tradition populaire chez plusieurs peuples du Continent. Des équipes s'affrontent dans des courses d'endurance et d'obstacles, parfois sur des terrains particulièrement difficiles. Les règles varient selon les régions et les participants.",
+      descriptionEn:"A popular tradition among several peoples of the Continent. Teams compete in endurance and obstacle races, sometimes across particularly difficult terrain. Rules vary depending on the region and the participants."
+    },
+    {
+      title:"La Semaine des Cieux",
+      titleEn:"The Week of the Skies",
+      start:[3,25],end:[4,5],symbol:"✧",
+      description:"Les jours où la gravité de Maat est au plus faible. C'est également la période de recrutement des nouveaux membres pour l'Ordre de la Flottaison.",
+      descriptionEn:"The days when Maat's gravity is at its weakest. This is also the recruitment period for new members of the Order of Flotation."
+    },
+    {
+      title:"Les Voiles Libres",
+      titleEn:"The Free Sails",
+      start:[3,10],end:[3,14],symbol:"⛵",
+      description:"Cinq jours de célébration chez les Auraans, Gnomes des cieux et Altisiens. Les plateformes volantes, les planeurs et les embarcations aériennes sont décorés et prennent part à des rassemblements dans les hauteurs. Les pilotes rivalisent de maîtrise et de précision, profitant de la basse gravité pour réaliser des démonstrations spectaculaires.",
+      descriptionEn:"Five days of celebration among the Auraans, Sky Gnomes and Altisians. Flying platforms, gliders and aerial vessels are decorated and take part in gatherings high above the ground. Pilots compete in skill and precision, taking advantage of low gravity to perform spectacular demonstrations."
+    },
+    {
+      title:"La Porte de l'Infinité",
+      titleEn:"The Gate of Infinity",
+      start:[4,6],end:[4,9],symbol:"☼",
+      description:"Quatre jours de célébration de ceux qui sont au-delà de ce monde : les morts, ceux qui demeurent encore en tant qu'esprits.",
+      descriptionEn:"Four days dedicated to those beyond this world: the dead, and those who remain as spirits."
+    },
+    {
+      title:"Les Grandes Marées de Pêche",
+      titleEn:"The Great Fishing Tides",
+      start:[4,14],end:[4,18],symbol:"≈",
+      description:"Cinq jours consacrés aux pêcheurs professionnels Aquaan. Durant cette période, les grandes communautés de pêcheurs se retrouvent pour organiser leurs plus importantes campagnes de pêche de l'année. La tradition veut que le premier poisson capturé par chaque équipage soit relâché. Il représente la reconnaissance envers les eaux qui nourrissent les peuples.",
+      descriptionEn:"Five days dedicated to professional Aquaan fishers. During this period, major fishing communities gather to organise their largest fishing campaigns of the year. Tradition dictates that the first fish caught by each crew must be released as a gesture of gratitude towards the waters that nourish the peoples."
+    },
+    {
+      title:"La Nuit des Éclats",
+      titleEn:"The Night of Shards",
+      start:[4,40],end:[5,1],symbol:"✧",
+      description:"Les Anneaux brillent d'une lumière cristalline. On dit que Krackabraham et Ali-Rahalilo sont proches cette nuit. C'est également le Jour de l'Indépendance de l'Alliance Cendrée.",
+      descriptionEn:"The Rings shine with a crystalline light. It is said that Krackabraham and Ali-Rahalilo are close on this night. It is also the Independence Day of the Ashen Alliance."
+    },
+    {
+      title:"Bom Krackabraham",
+      titleEn:"Bom Krackabraham",
+      start:[5,10],end:[5,10],symbol:"✹",
+      description:"Jour de l'Invention. Les cités Ignaanes sont bruyantes, festives et à moitié noircies le lendemain.",
+      descriptionEn:"The Day of Invention. Ignaane cities are loud and festive, and half-blackened by the following day."
+    },
+    {
+      title:"La Journée des Échanges",
+      titleEn:"The Day of Exchanges",
+      start:[5,20],end:[5,20],symbol:"⚖",
+      description:"Avant le Grand Bazaar, plusieurs communautés organisent des échanges sans monnaie. Les objets, les services et les connaissances peuvent être échangés librement. Cette tradition est particulièrement appréciée par les voyageurs et les petits artisans.",
+      descriptionEn:"Before the Grand Bazaar, several communities organise exchanges without money. Objects, services and knowledge can be freely traded. This tradition is particularly appreciated by travellers and small artisans."
+    },
+    {
+      title:"Le Grand Bazaar",
+      titleEn:"The Grand Bazaar",
+      start:[5,25],end:[5,29],symbol:"✧",
+      description:"Jours de célébration des relations entre peuples humanoïdes, de grand commerce et d'échanges culturels.",
+      descriptionEn:"Days celebrating relations between humanoid peoples, major trade and cultural exchange."
+    },
+    {
+      title:"Nuit de la Contemplation",
+      titleEn:"Night of Contemplation",
+      start:[5,40],end:[5,40],symbol:"☾",
+      description:"Après tout le Bazaar, l'introspection est célébrée. Dans les cités Ignaanes et Auraanes, on entend le claquement de dizaines de milliers de pinces en train d'essayer de ne pas être distraites par quelque chose qui traîne.",
+      descriptionEn:"After the Bazaar, introspection is celebrated. In Ignaane and Auraan cities, the sound of tens of thousands of pincers can be heard as their owners try not to be distracted by whatever happens to be lying around."
+    },
+    {
+      title:"Le Grand Festival",
+      titleEn:"The Grand Festival",
+      start:[6,1],end:[6,40],symbol:"✹",
+      description:"Après la Nuit de la Contemplation, les Ignaans et les Auraans lâchent toute l'énergie accumulée et font la fête pendant un mois entier.",
+      descriptionEn:"After the Night of Contemplation, the Ignaans and Auraans release all their accumulated energy and celebrate for an entire month."
+    },
+    {
+      title:"La Grande Table",
+      titleEn:"The Great Table",
+      start:[6,15],end:[6,15],symbol:"♨",
+      description:"Au milieu du Grand Festival, les communautés organisent des repas gigantesques. Les aliments sont préparés collectivement et les tables s'étendent parfois sur plusieurs rues. Personne ne doit manger seul si une place reste disponible.",
+      descriptionEn:"In the middle of the Grand Festival, communities organise enormous feasts. Food is prepared collectively and tables sometimes stretch across several streets. No one should eat alone while a seat remains available."
+    },
+    {
+      title:"Aube de l'Équilibre",
+      titleEn:"Dawn of Balance",
+      start:[7,1],end:[7,1],symbol:"⚖",
+      description:"La gravité de Sirius'Maat est égale partout sur le Continent. Toutes les horloges sont synchronisées, ainsi que tous les Crabb Roch.",
+      descriptionEn:"The gravity of Sirius'Maat is equal everywhere across the Continent. All clocks are synchronised, as are all Crabb Roch."
+    },
+    {
+      title:"Grasse Maatinée",
+      titleEn:"A Lazy Maatning",
+      start:[7,2],end:[7,2],symbol:"☼",
+      description:"Après une journée d'ordre absolu, c'est la pause. Seul jour de vacances à Tichaubron, s'il n'y a pas d'attaques de Géants.",
+      descriptionEn:"After a day of absolute order, it is time for a break. The only holiday in Tichaubron, provided there are no Giant attacks."
+    },
+    {
+      title:"La Coupe de Rockball",
+      titleEn:"The Rockball Cup",
+      start:[7,25],end:[7,25],symbol:"⚑",
+      description:"Organisée tous les cinq ans, la Coupe de Rockball est une compétition sportive d'envergure réunissant des participants issus de peuples très variés. Des Crabb Roch aux Thri-Kreen, en passant par les Géants et les Granians venus de Nu'Reyu et d'Irodeus, tous peuvent prétendre à participer à cette grande rencontre. La compétition se déroule principalement à Amarynthe, bien qu'il arrive que son organisation soit confiée à une autre grande cité du Continent.",
+      descriptionEn:"Held every five years, the Rockball Cup is a major sporting competition bringing together participants from many different peoples. From Crabb Roch to Thri-Kreen, including Giants and Granians from Nu'Reyu and Irodeus, all may take part in this great gathering. The competition is mainly held in Amarynthe, although another major city on the Continent may occasionally host it."
+    },
+    {
+      title:"La Semaine sans Temps",
+      titleEn:"The Week Without Time",
+      start:[8,10],end:[8,20],symbol:"⌛",
+      description:"Tous les sens et instruments capables de mesurer le temps arrêtent de fonctionner. La durée des jours et des nuits est aléatoire, du moins, elle est perçue comme telle.",
+      descriptionEn:"All senses and instruments capable of measuring time cease to function. The length of days and nights becomes random, or at least appears to be."
+    },
+    {
+      title:"Le Jour de l'Ancien Silence",
+      titleEn:"The Day of the Ancient Silence",
+      start:[8,27],end:[8,27],symbol:"◌",
+      description:"Une journée durant laquelle certaines communautés choisissent de ne pas utiliser de musique, de cloches ou d'instruments sonores. Ce silence collectif précède la prochaine période sans Temps.",
+      descriptionEn:"A day on which certain communities choose not to use music, bells or sound-producing instruments. This collective silence precedes the next period Without Time."
+    },
+    {
+      title:"Lamentations pour le Frère Vengeur",
+      titleEn:"Lamentations for the Vengeful Brother",
+      start:[9,1],end:[9,1],symbol:"☾",
+      description:"Jour de la corruption du Gongue.",
+      descriptionEn:"The day of the Gongue's corruption."
+    },
+    {
+      title:"La Semaine de la Rage",
+      titleEn:"The Week of Rage",
+      start:[9,2],end:[9,12],symbol:"⚔",
+      description:"Célébrée chez les descendants du Morgguh Gongue, maintenant une partie du Morgguh Morgguh. Ces Terraans massacrent autant de Géants que possible, vengeant le Frère Vengeur.",
+      descriptionEn:"Celebrated among the descendants of Morgguh Gongue, now part of the Morgguh Morgguh. These Terraans seek to kill as many Giants as possible, avenging the Vengeful Brother."
+    },
+    {
+      title:"L'arrivée des Géants",
+      titleEn:"The Arrival of the Giants",
+      start:[10,1],end:[10,1],symbol:"⚔",
+      description:"Ce jour n'est pas célébré, il est détesté.",
+      descriptionEn:"This day is not celebrated. It is hated."
+    },
+    {
+      title:"Le Jour de la Chute d'Ormène",
+      titleEn:"The Day of Ormène's Fall",
+      start:[10,13],end:[10,13],symbol:"✦",
+      description:"Les traditions et la mémoire de Tar Ormène sont honorées.",
+      descriptionEn:"The traditions and memory of Tar Ormène are honoured."
+    },
+    {
+      title:"La Semaine Lourde",
+      titleEn:"The Heavy Week",
+      start:[10,15],end:[10,25],symbol:"⬇",
+      description:"La gravité est la plus élevée de l'année partout sur le Continent.",
+      descriptionEn:"Gravity reaches its highest level of the year throughout the Continent."
+    },
+    {
+      title:"La Garde des Portes",
+      titleEn:"The Guard of the Gates",
+      start:[10,37],end:[10,40],symbol:"⚑",
+      description:"Dans les régions exposées aux incursions des Géants, les communautés organisent des exercices de défense, inspectent leurs fortifications et vérifient leurs systèmes d'alerte.",
+      descriptionEn:"In regions exposed to Giant incursions, communities hold defence drills, inspect their fortifications and check their warning systems."
+    },
+    {
+      title:"Les Sanglots",
+      titleEn:"The Sobs",
+      start:[11,10],end:[11,40],symbol:"☂",
+      description:"La fin d'année de Sirius'Maat est marquée par une période de pluie intense qui fait déborder les rivières du Continent.",
+      descriptionEn:"The end of the Sirius'Maat year is marked by a period of intense rainfall that causes the Continent's rivers to overflow."
+    },
+    {
+      title:"Le Jour d'Entropie",
+      titleEn:"The Day of Entropy",
+      start:[11,40],end:[11,40],symbol:"✧",
+      description:"L'année prend fin. On célèbre la fin de toutes les choses qui amènera à un nouveau début.",
+      descriptionEn:"The year comes to an end. The ending of all things is celebrated, for it will bring about a new beginning."
+    }
+  ];
+
+  const translations = {
+    fr:{
+      brandSub:"PORTAIL OFFICIEL",
+      home:"Accueil",
+      breadcrumb:"Calendrier",
+      eyebrow:"CHRONOLOGIE DE SIRIUS’MAAT",
+      title:"Calendrier de Maat",
+      subtitle:"Les douze mois du cycle de la plaque maatiennelle.",
+      calendarLabel:"CYCLE CALENDAIRE",
+      legend:"Jour marqué par une fête ou un événement",
+      month:"mois",
+      previous:"Mois précédent",
+      next:"Mois suivant",
+      events:"Événements",
+      empty:"Aucune fête répertoriée pour cette journée.",
+      footer:"Portail officiel de l’univers Sirius’Maat.",
+      legal:"© Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z",
+      close:"Fermer"
+    },
+    en:{
+      brandSub:"OFFICIAL PORTAL",
+      home:"Home",
+      breadcrumb:"Calendar",
+      eyebrow:"CHRONOLOGY OF SIRIUS’MAAT",
+      title:"The Calendar of Maat",
+      subtitle:"The twelve months of the Maatiennel plate cycle.",
+      calendarLabel:"CALENDAR CYCLE",
+      legend:"Day marked by a celebration or event",
+      month:"month",
+      previous:"Previous month",
+      next:"Next month",
+      events:"Events",
+      empty:"No celebrations are recorded for this day.",
+      footer:"Official portal of the Sirius’Maat universe.",
+      legal:"© Sirius’Maat — All rights reserved. The universe, names, texts and illustrations are the intellectual property of T.T and N.Z",
+      close:"Close"
+    }
+  };
+
+  let currentMonth = 0;
+  let currentLanguage = localStorage.getItem("siriusmaat-language");
+  if(!["fr","en"].includes(currentLanguage)) currentLanguage = "fr";
+
+  const root = document;
+  const grid = root.getElementById("maat-grid");
+  const monthName = root.getElementById("maat-month-name");
+  const monthIndex = root.getElementById("maat-month-index");
+  const overlay = root.getElementById("maat-overlay");
+  const modalDate = root.getElementById("maat-modal-date");
+  const modalContent = root.getElementById("maat-modal-content");
+  const modalTitle = root.getElementById("maat-modal-title");
+  const langToggle = root.getElementById("langToggle");
+
+  function ordinal(day){
+    if(currentLanguage === "en"){
+      if(day % 100 >= 11 && day % 100 <= 13) return day + "th";
+      switch(day % 10){
+        case 1:return day+"st";
+        case 2:return day+"nd";
+        case 3:return day+"rd";
+        default:return day+"th";
+      }
+    }
+    return day === 1 ? "1er" : day;
+  }
+
+  function eventDate(event){
+    const start = ordinal(event.start[1])+" "+months[event.start[0]];
+    const end = ordinal(event.end[1])+" "+months[event.end[0]];
+    return event.start[0] === event.end[0] && event.start[1] === event.end[1]
+      ? start
+      : start+" – "+end;
+  }
+
+  function eventOccurs(event,month,day){
+    const current = month*41+day;
+    const start = event.start[0]*41+event.start[1];
+    const end = event.end[0]*41+event.end[1];
+    return current >= start && current <= end;
+  }
+
+  function getEvents(month,day){
+    return events.filter(event => eventOccurs(event,month,day));
+  }
+
+  function renderCalendar(){
+    grid.innerHTML = "";
+
+    const days = currentLanguage === "fr" ? weekdays : weekdayEnglish;
+
+    days.forEach(day => {
+      const label = document.createElement("div");
+      label.className = "weekday";
+      label.textContent = day;
+      grid.appendChild(label);
+    });
+
+    for(let day=1;day<=40;day++){
+      const dayEvents = getEvents(currentMonth,day);
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "day";
+
+      if(dayEvents.length) cell.classList.add("has-event");
+      if(dayEvents.length>1) cell.classList.add("has-multiple");
+
+      if(dayEvents.some(e => e.start[0] !== e.end[0])){
+        cell.classList.add("cross-event");
+      }
+
+      const number = document.createElement("span");
+      number.className = "day-number";
+      number.textContent = day;
+
+      const symbol = document.createElement("span");
+      symbol.className = "day-symbol";
+      symbol.textContent = dayEvents.length
+        ? (dayEvents.length>1 ? "✦✦" : dayEvents[0].symbol)
+        : "";
+
+      cell.append(number,symbol);
+
+      const eventNames = dayEvents.map(e =>
+        currentLanguage === "fr" ? e.title : e.titleEn
+      );
+
+      cell.setAttribute("aria-label",
+        ordinal(day)+" "+months[currentMonth]+
+        (eventNames.length ? ", "+eventNames.join(", ") : "")
+      );
+
+      cell.addEventListener("click",() => openDay(day,dayEvents));
+      grid.appendChild(cell);
+    }
+
+    monthName.innerHTML = "";
+
+    const name = document.createElement("span");
+    name.textContent = months[currentMonth];
+
+    const number = document.createElement("span");
+    number.className = "month-number";
+    number.textContent = (currentMonth+1)+
+      (currentLanguage === "fr" ? "e "+translations.fr.month : "th "+translations.en.month)+
+      " · SIRIUS’MAAT";
+
+    monthName.append(name,number);
+    renderMonthIndex();
+  }
+
+  function renderMonthIndex(){
+    monthIndex.innerHTML = "";
+
+    months.forEach((month,i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "month-chip"+(i===currentMonth ? " active" : "");
+      button.textContent = month;
+      button.setAttribute("aria-pressed",i===currentMonth ? "true" : "false");
+
+      button.addEventListener("click",() => {
+        currentMonth = i;
+        renderCalendar();
+      });
+
+      monthIndex.appendChild(button);
+    });
+  }
+
+  function openDay(day,dayEvents){
+    modalDate.textContent = ordinal(day)+" "+months[currentMonth];
+    modalTitle.textContent = translations[currentLanguage].events;
+    modalContent.innerHTML = "";
+
+    if(!dayEvents.length){
+      const empty = document.createElement("p");
+      empty.className = "empty-message";
+      empty.textContent = translations[currentLanguage].empty;
+      modalContent.appendChild(empty);
+    }else{
+      dayEvents.forEach(event => {
+        const entry = document.createElement("article");
+        entry.className = "event-entry";
+
+        const symbol = document.createElement("div");
+        symbol.className = "event-entry-symbol";
+        symbol.textContent = event.symbol;
+
+        const title = document.createElement("h3");
+        title.textContent = currentLanguage === "fr" ? event.title : event.titleEn;
+
+        const date = document.createElement("div");
+        date.className = "event-date";
+        date.textContent = eventDate(event);
+
+        const description = document.createElement("p");
+        description.textContent = currentLanguage === "fr"
+          ? event.description
+          : event.descriptionEn;
+
+        entry.append(symbol,title,date,description);
+        modalContent.appendChild(entry);
+      });
+    }
+
+    overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+    root.getElementById("maat-close").focus();
+  }
+
+  function closeModal(){
+    overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+  }
+
+  function setLanguage(language){
+    currentLanguage = language;
+    localStorage.setItem("siriusmaat-language",language);
+    document.documentElement.lang = language;
+
+    const t = translations[language];
+
+    root.getElementById("brandSub").textContent = t.brandSub;
+    root.getElementById("breadcrumbHome").textContent = t.home;
+    root.getElementById("breadcrumbCurrent").textContent = t.breadcrumb;
+    root.getElementById("introEyebrow").textContent = t.eyebrow;
+    root.getElementById("pageTitle").textContent = t.title;
+    root.getElementById("pageSubtitle").textContent = t.subtitle;
+    root.getElementById("calendarLabel").textContent = t.calendarLabel;
+    root.getElementById("legendText").textContent = t.legend;
+    root.getElementById("footerLine").textContent = t.footer;
+    root.getElementById("legalNotice").textContent = t.legal;
+
+    root.getElementById("maat-prev").setAttribute("aria-label",t.previous);
+    root.getElementById("maat-next").setAttribute("aria-label",t.next);
+    root.getElementById("maat-close").setAttribute("aria-label",t.close);
+
+    langToggle.textContent = language === "fr" ? "EN" : "FR";
+    langToggle.setAttribute("aria-label",
+      language === "fr" ? "Switch to English" : "Passer en français"
+    );
+
+    renderCalendar();
+
+    if(overlay.classList.contains("open")){
+      const dayText = modalDate.textContent;
+      const day = parseInt(dayText,10);
+      if(Number.isFinite(day)) openDay(day,getEvents(currentMonth,day));
+    }
+  }
+
+  root.getElementById("maat-prev").addEventListener("click",() => {
+    currentMonth = (currentMonth+11)%12;
+    renderCalendar();
+  });
+
+  root.getElementById("maat-next").addEventListener("click",() => {
+    currentMonth = (currentMonth+1)%12;
+    renderCalendar();
+  });
+
+  root.getElementById("maat-close").addEventListener("click",closeModal);
+
+  overlay.addEventListener("click",event => {
+    if(event.target === overlay) closeModal();
+  });
+
+  document.addEventListener("keydown",event => {
+    if(event.key === "Escape" && overlay.classList.contains("open")){
+      closeModal();
+    }
+  });
+
+  langToggle.addEventListener("click",() => {
+    setLanguage(currentLanguage === "fr" ? "en" : "fr");
+  });
+
+  setLanguage(currentLanguage);
+})();
+</script>
+
+</body>
+</html>
