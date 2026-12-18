@@ -109,6 +109,33 @@
       gap:10px;
     }
 
+    .music-toggle{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:7px;
+      min-width:38px;
+      min-height:36px;
+      padding:8px 10px;
+      border:1px solid var(--line);
+      background:transparent;
+      color:var(--gold2);
+      cursor:pointer;
+      font:500 11px var(--sans);
+      letter-spacing:.04em;
+      transition:.25s;
+    }
+
+    .music-toggle:hover,.music-toggle[aria-pressed="true"]{
+      background:rgba(201,169,106,.1);
+      border-color:var(--gold);
+    }
+
+    .music-toggle .music-icon{
+      font:17px/1 var(--serif);
+      color:var(--gold);
+    }
+
     .lang-btn,.menu-btn{
       border:1px solid var(--line);
       background:transparent;
@@ -591,6 +618,27 @@
       border-color:rgba(238,233,220,.35);
     }
 
+    .modal-preference{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      margin:19px auto 0;
+      color:#aeb7c5;
+      font:10px var(--sans);
+      letter-spacing:.04em;
+      cursor:pointer;
+      user-select:none;
+    }
+
+    .modal-preference input{
+      width:13px;
+      height:13px;
+      margin:0;
+      accent-color:var(--gold);
+      cursor:pointer;
+    }
+
     .reveal{
       opacity:0;
       transform:translateY(22px);
@@ -633,10 +681,13 @@
 
     @media(max-width:560px){
       .topbar{height:68px;padding:0 17px}
+      .top-actions{gap:6px}
+      .brand{min-width:0}
       .nav{top:68px}
-      .brand-name{font-size:13px}
+      .brand-name{font-size:13px;letter-spacing:.12em}
       .brand-sub{font-size:7px}
       .lang-btn,.menu-btn{padding:8px 10px;font-size:9px}
+      .music-toggle{min-width:34px;min-height:32px;padding:6px 8px}
       .hero{min-height:91svh;padding-top:115px}
       .feature-grid{grid-template-columns:1fr}
       .feature-card.wide{grid-column:auto}
@@ -675,6 +726,9 @@
   </nav>
 
   <div class="top-actions">
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="Activer la musique" aria-pressed="false" title="Activer la musique">
+      <span class="music-icon" aria-hidden="true">♫</span>
+    </button>
     <button class="lang-btn" id="langToggle" type="button" aria-label="Passer en anglais">EN</button>
     <button class="menu-btn" id="menuToggle" type="button" data-i18n="menu">MENU</button>
   </div>
@@ -891,6 +945,10 @@
     <h2 id="constructionTitle" data-i18n="constructionTitle">Sirius’Maat est en construction</h2>
     <p data-i18n="constructionText">Le portail ouvre progressivement ses portes. Certaines sections sont encore en préparation ; elles seront accessibles au fil de leur développement.</p>
     <button class="button" id="constructionOk" type="button" data-i18n="understood">Compris</button>
+    <label class="modal-preference">
+      <input type="checkbox" id="hideConstruction">
+      <span data-i18n="dontShowAgain">Ne plus afficher</span>
+    </label>
     <span class="modal-note" data-i18n="constructionNote">Merci de votre visite</span>
   </div>
 </div>
@@ -905,6 +963,10 @@
       <button class="button" id="musicYes" type="button" data-i18n="musicYes">Oui, avec plaisir</button>
       <button class="button secondary" id="musicNo" type="button" data-i18n="musicNo">Non, merci</button>
     </div>
+    <label class="modal-preference">
+      <input type="checkbox" id="hideMusic">
+      <span data-i18n="dontShowAgain">Ne plus afficher</span>
+    </label>
     <span class="modal-note" data-i18n="musicNote">Votre choix vous appartient</span>
   </div>
 </div>
@@ -930,6 +992,9 @@
       navCalendar:"Calendrier",
       navStories:"À découvrir",
       menu:"MENU",
+      dontShowAgain:"Ne plus afficher",
+      musicEnable:"Activer la musique",
+      musicDisable:"Arrêter la musique",
 
       heroEyebrow:"PORTAIL OFFICIEL",
       heroQuote:"« Voir le monde dans un grain de sable et le ciel dans une fleur sauvage. »",
@@ -1008,6 +1073,9 @@
       navCalendar:"Calendar",
       navStories:"Discover",
       menu:"MENU",
+      dontShowAgain:"Don't show again",
+      musicEnable:"Play music",
+      musicDisable:"Stop music",
 
       heroEyebrow:"OFFICIAL PORTAL",
       heroQuote:"“To see the world in a grain of sand, and the sky in a wild flower.”",
@@ -1121,6 +1189,12 @@
   const constructionModal = document.getElementById("constructionModal");
   const musicModal = document.getElementById("musicModal");
   const music = document.getElementById("officialMusic");
+  const musicToggle = document.getElementById("musicToggle");
+  const hideConstructionChoice = document.getElementById("hideConstruction");
+  const hideMusicChoice = document.getElementById("hideMusic");
+
+  const HIDE_CONSTRUCTION_KEY = "siriusmaat-hide-construction";
+  const HIDE_MUSIC_KEY = "siriusmaat-hide-music";
 
   const welcomeLeadFrenchHTML = document.getElementById("welcomeLead").innerHTML;
   const welcomeFrenchHTML = document.getElementById("officialText").innerHTML;
@@ -1181,8 +1255,20 @@
     }
   }
 
+  function updateMusicToggle() {
+    const isPlaying = !music.paused && !music.ended;
+    const label = isPlaying
+      ? translations[currentLanguage].musicDisable
+      : translations[currentLanguage].musicEnable;
+
+    musicToggle.setAttribute("aria-label", label);
+    musicToggle.setAttribute("title", label);
+    musicToggle.setAttribute("aria-pressed", String(isPlaying));
+  }
+
   langToggle.addEventListener("click", () => {
     setLanguage(currentLanguage === "fr" ? "en" : "fr");
+    updateMusicToggle();
   });
 
   /* Gestion des fenêtres */
@@ -1204,10 +1290,16 @@
   /* La fermeture du popup de construction ouvre celui de la musique */
 
   function closeConstructionAndAskMusic() {
+    if (hideConstructionChoice.checked) {
+      localStorage.setItem(HIDE_CONSTRUCTION_KEY, "true");
+    }
+
     hideModal(constructionModal);
 
     window.setTimeout(() => {
-      showModal(musicModal);
+      if (localStorage.getItem(HIDE_MUSIC_KEY) !== "true") {
+        showModal(musicModal);
+      }
     }, 380);
   }
 
@@ -1256,19 +1348,68 @@
   }
 
   function startMusic() {
-    if (musicAccepted) return;
+    if (musicAccepted && !music.paused) return;
+
+    if (restartTimer) {
+      clearTimeout(restartTimer);
+      restartTimer = null;
+    }
 
     musicAccepted = true;
-    music.volume = 0;
     fadeOutStarted = false;
+
+    if (music.ended) {
+      music.currentTime = 0;
+    }
+
+    music.volume = 0;
 
     music.play().then(() => {
       fadeVolume(1, 2000);
+      updateMusicToggle();
     }).catch(error => {
       console.error("La lecture du thème musical a échoué :", error);
       musicAccepted = false;
+      updateMusicToggle();
     });
   }
+
+  function stopMusic() {
+    musicAccepted = false;
+    fadeOutStarted = false;
+
+    if (restartTimer) {
+      clearTimeout(restartTimer);
+      restartTimer = null;
+    }
+
+    if (fadeFrame) {
+      cancelAnimationFrame(fadeFrame);
+      fadeFrame = null;
+    }
+
+    if (music.paused) {
+      updateMusicToggle();
+      return;
+    }
+
+    fadeVolume(0, 500, () => {
+      music.pause();
+      updateMusicToggle();
+    });
+  }
+
+  musicToggle.addEventListener("click", () => {
+    if (music.paused) {
+      startMusic();
+    } else {
+      stopMusic();
+    }
+  });
+
+  music.addEventListener("play", updateMusicToggle);
+  music.addEventListener("pause", updateMusicToggle);
+  music.addEventListener("ended", updateMusicToggle);
 
   /* Prépare le fondu de sortie à la fin du morceau */
 
@@ -1297,6 +1438,7 @@
     fadeOutStarted = false;
 
     restartTimer = window.setTimeout(() => {
+      restartTimer = null;
       if (!musicAccepted) return;
 
       music.currentTime = 0;
@@ -1313,6 +1455,9 @@
   /* Réponse Oui */
 
   document.getElementById("musicYes").addEventListener("click", () => {
+    if (hideMusicChoice.checked) {
+      localStorage.setItem(HIDE_MUSIC_KEY, "true");
+    }
     hideModal(musicModal);
     startMusic();
   });
@@ -1320,8 +1465,12 @@
   /* Réponse Non */
 
   document.getElementById("musicNo").addEventListener("click", () => {
+    if (hideMusicChoice.checked) {
+      localStorage.setItem(HIDE_MUSIC_KEY, "true");
+    }
     hideModal(musicModal);
     musicAccepted = false;
+    updateMusicToggle();
   });
 
   /* Arrêt propre si le visiteur quitte la page */
@@ -1331,6 +1480,7 @@
 
     if (restartTimer) {
       clearTimeout(restartTimer);
+      restartTimer = null;
     }
 
     if (fadeFrame) {
@@ -1404,13 +1554,24 @@
 
   /* Initialisation */
 
+  hideConstructionChoice.checked =
+    localStorage.getItem(HIDE_CONSTRUCTION_KEY) === "true";
+  hideMusicChoice.checked =
+    localStorage.getItem(HIDE_MUSIC_KEY) === "true";
+
   setLanguage(currentLanguage);
+  updateMusicToggle();
 
   /* Premier popup à l'arrivée sur le portail */
 
   window.addEventListener("load", () => {
     window.setTimeout(() => {
-      showModal(constructionModal);
+      if (localStorage.getItem(HIDE_CONSTRUCTION_KEY) !== "true") {
+        showModal(constructionModal);
+      } else if (localStorage.getItem(HIDE_MUSIC_KEY) !== "true") {
+        showModal(musicModal);
+      }
+      updateMusicToggle();
     }, 550);
   });
 </script>
