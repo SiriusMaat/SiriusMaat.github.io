@@ -516,10 +516,123 @@ footer .legal-notice{
     transition-duration:.01ms!important;
   }
 }
+
+/* Interactive refinements */
+.calendar-shell{isolation:isolate}
+.calendar-shell:after{z-index:-1}
+.day{overflow:hidden}
+.day:after{
+  content:"";position:absolute;inset:auto -35% -70% -35%;height:100%;
+  background:radial-gradient(ellipse,rgba(234,215,165,.16),transparent 68%);
+  opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s;pointer-events:none
+}
+.day:hover:after,.day:focus-visible:after{opacity:1;transform:scale(1)}
+.day.has-event:before{
+  content:"";position:absolute;top:5px;right:6px;width:4px;height:4px;
+  border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold)
+}
+.day:active{transform:scale(.96)}
+.month-chip{position:relative;overflow:hidden}
+.month-chip.active{box-shadow:inset 0 -2px 0 var(--gold)}
+.month-navigation{position:relative}
+.month-name{transition:opacity .18s,transform .18s}
+.month-navigation.changing .month-name{opacity:.35;transform:translateY(4px)}
+.calendar-hint{
+  margin:16px auto 0;text-align:center;color:#8995a8;
+  font:9px/1.6 var(--sans);letter-spacing:.04em
+}
+.calendar-stats{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:17px auto 0
+}
+.calendar-stat{
+  padding:8px 12px;border:1px solid rgba(201,169,106,.15);
+  background:rgba(4,10,22,.25);color:#b9c1cd;
+  font:9px var(--sans);letter-spacing:.04em
+}
+.calendar-stat strong{color:var(--gold2);font-weight:600}
+.day.has-event .day-symbol{animation:event-glint 3.8s ease-in-out infinite}
+@keyframes event-glint{0%,75%,100%{opacity:.82}82%{opacity:1;text-shadow:0 0 12px rgba(234,215,165,.8)}}
+.event-entry{animation:entry-rise .28s ease both}
+@keyframes entry-rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.event-modal{border-radius:2px}
+.modal-close{width:34px;height:34px;display:grid;place-items:center}
+.calendar-legend{line-height:1.5}
+@media(prefers-reduced-motion:reduce){.day.has-event .day-symbol{animation:none}}
+
+/* Shared Sirius'Maat discovery journal */
+#discoveryLauncher{
+  position:fixed;right:22px;bottom:22px;z-index:80;width:54px;height:54px;
+  display:grid;place-items:center;border:1px solid rgba(234,215,165,.65);
+  border-radius:50%;background:linear-gradient(145deg,#1c2d49,#0a1427);
+  color:#ead7a5;font:25px var(--serif);cursor:pointer;
+  box-shadow:0 8px 30px rgba(0,0,0,.4),0 0 22px rgba(201,169,106,.12);
+  transition:transform .25s,box-shadow .25s,border-color .25s
+}
+#discoveryLauncher:hover{transform:translateY(-4px) rotate(-7deg);border-color:#f0dca8;box-shadow:0 12px 35px rgba(0,0,0,.5),0 0 28px rgba(201,169,106,.25)}
+#discoveryLauncher:focus-visible,#discoveryClose:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+#discoveryLauncher .journal-count{
+  position:absolute;right:-3px;top:-3px;min-width:19px;height:19px;padding:0 4px;
+  display:grid;place-items:center;border-radius:20px;background:#c9a96a;color:#101827;
+  font:700 9px var(--sans);border:2px solid #0b1425
+}
+#discoveryPanel{
+  position:fixed;right:22px;bottom:88px;z-index:81;width:min(390px,calc(100vw - 28px));
+  max-height:min(76vh,690px);overflow:auto;padding:23px;
+  border:1px solid rgba(201,169,106,.55);
+  background:radial-gradient(ellipse at 100% 0%,rgba(58,77,111,.28),transparent 52%),linear-gradient(145deg,#142541,#091326 82%);
+  box-shadow:0 22px 75px rgba(0,0,0,.58);opacity:0;visibility:hidden;
+  transform:translateY(12px) scale(.98);transform-origin:bottom right;
+  transition:opacity .22s,transform .22s,visibility .22s
+}
+#discoveryPanel.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+#discoveryClose{
+  position:absolute;right:12px;top:10px;width:32px;height:32px;border:0;
+  background:transparent;color:#b6bfcc;font:24px var(--sans);cursor:pointer
+}
+#discoveryClose:hover{color:var(--gold2)}
+.discovery-kicker{color:var(--gold);font:600 8px var(--sans);letter-spacing:.24em;text-transform:uppercase}
+#discoveryTitle{margin:9px 30px 7px 0;color:var(--gold2);font:500 21px var(--display)}
+#discoveryIntro{margin:0 0 17px;color:#b9c2d0;font:16px/1.45 var(--serif)}
+.discovery-progress-head{display:flex;justify-content:space-between;gap:10px;color:#c9d0da;font:9px var(--sans);letter-spacing:.07em}
+#discoveryProgressTrack{height:5px;margin:8px 0 17px;background:rgba(255,255,255,.09);overflow:hidden}
+#discoveryProgressFill{height:100%;width:0;background:linear-gradient(90deg,#92713c,#ead7a5);transition:width .45s}
+#discoveryAchievements{display:grid;gap:7px}
+.discovery-achievement{
+  display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:9px;
+  padding:9px;border:1px solid rgba(201,169,106,.12);background:rgba(255,255,255,.018)
+}
+.discovery-achievement.unlocked{border-color:rgba(201,169,106,.35);background:rgba(201,169,106,.07)}
+.discovery-achievement-icon{color:#7e899b;font-size:17px;text-align:center}
+.discovery-achievement.unlocked .discovery-achievement-icon{color:var(--gold2);text-shadow:0 0 10px rgba(234,215,165,.4)}
+.discovery-achievement strong{display:block;color:#e6dfcf;font:500 10px var(--sans)}
+.discovery-achievement small{display:block;margin-top:4px;color:#9da8b8;font:10px/1.4 var(--sans)}
+.discovery-achievement-status{color:#8994a5;font:8px var(--sans);text-transform:uppercase;letter-spacing:.05em}
+.discovery-achievement.unlocked .discovery-achievement-status{color:var(--gold2)}
+.discovery-section-title{margin:19px 0 8px;color:var(--gold);font:500 9px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+#discoveryFragments{display:grid;gap:6px}
+.discovery-fragment{padding:8px 10px;border-left:1px solid var(--gold);background:rgba(201,169,106,.055);color:#d3d0c8;font:italic 15px/1.35 var(--serif)}
+#discoverySecret{display:none;margin-top:13px;padding:12px;border:1px solid rgba(201,169,106,.45);background:rgba(201,169,106,.08)}
+#discoverySecret.visible{display:block}
+#discoverySecretTitle{color:var(--gold2);font:500 10px var(--display)}
+#discoverySecretText{margin:5px 0 0;color:#bfc7d2;font:14px/1.4 var(--serif)}
+#discoveryLocalNote{margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(201,169,106,.15);color:#8995a5;font:9px/1.55 var(--sans)}
+#discoveryToast{
+  position:fixed;left:50%;bottom:24px;z-index:90;max-width:calc(100vw - 30px);
+  padding:11px 17px;border:1px solid rgba(234,215,165,.5);
+  background:#142541;color:#f0dfb5;text-align:center;
+  font:10px/1.4 var(--sans);letter-spacing:.04em;box-shadow:0 8px 35px rgba(0,0,0,.4);
+  opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:.25s
+}
+#discoveryToast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:480px){
+  #discoveryLauncher{right:14px;bottom:14px;width:49px;height:49px}
+  #discoveryPanel{right:10px;bottom:73px;padding:19px}
+}
+
 </style>
 </head>
 
-<body>
+<body data-progress-page="calendar">
 
 <header class="topbar">
   <a class="brand" href="index.html" aria-label="Sirius’Maat — accueil">
@@ -552,7 +665,7 @@ footer .legal-notice{
   <section class="calendar-section">
     <div class="calendar-shell">
       <div class="calendar-topline">
-        <span class="calendar-topline-label" id="calendarLabel">CYCLE ANUEL</span>
+        <span class="calendar-topline-label" id="calendarLabel">CYCLE ANNUEL</span>
         <span class="calendar-topline-mark">12 mois / 40 jours</span>
       </div>
 
@@ -571,6 +684,11 @@ footer .legal-notice{
         <span class="legend-star">✦</span>
         <span id="legendText">Jour marqué par une fête ou un événement</span>
       </div>
+      <div class="calendar-stats" aria-live="polite">
+        <span class="calendar-stat"><strong id="monthEventCount">—</strong> <span id="monthEventLabel">événements ce mois</span></span>
+        <span class="calendar-stat"><strong>40</strong> <span id="monthDayLabel">jours par mois</span></span>
+      </div>
+      <p class="calendar-hint" id="calendarHint">Sélectionnez un jour pour consulter les fêtes et événements.</p>
 
       <div class="month-index" id="maat-month-index" aria-label="Choisir un mois"></div>
     </div>
@@ -826,10 +944,10 @@ footer .legal-notice{
     },
     {
       title:"Le Jour de la Chute d'Ormène",
-      titleEn:"The Day of Ormène's Fall",
+      titleEn:"The Day of Ormen's Fall",
       start:[10,13],end:[10,13],symbol:"✦",
       description:"Les traditions et la mémoire de Tar Ormène sont honorées.",
-      descriptionEn:"The traditions and memory of Tar Ormène are honoured."
+      descriptionEn:"The traditions and memory of Tar Ormen are honoured."
     },
     {
       title:"La Semaine Lourde",
@@ -869,7 +987,7 @@ footer .legal-notice{
       eyebrow:"CHRONOLOGIE DE SIRIUS’MAAT",
       title:"Calendrier de Maat",
       subtitle:"Les douze mois du cycle de la plaque Maatienne.",
-      calendarLabel:"CYCLE ANUEL",
+      calendarLabel:"CYCLE ANNUEL",
       legend:"Jour marqué par une fête ou un événement",
       month:"mois",
       previous:"Mois précédent",
@@ -887,7 +1005,7 @@ footer .legal-notice{
       eyebrow:"CHRONOLOGY OF SIRIUS’MAAT",
       title:"The Calendar of Maat",
       subtitle:"The twelve months of the Maatian plate cycle.",
-      calendarLabel:"CALENDAR CYCLE",
+      calendarLabel:"ANNUAL CYCLE",
       legend:"Day marked by a celebration or event",
       month:"month",
       previous:"Previous month",
@@ -1003,8 +1121,11 @@ footer .legal-notice{
 
     const number = document.createElement("span");
     number.className = "month-number";
-    number.textContent = (currentMonth+1)+
-      (currentLanguage === "fr" ? "e "+translations.fr.month : "th "+translations.en.month)+
+    const monthOrdinal = currentMonth+1;
+    const monthSuffix = monthOrdinal%100>=11 && monthOrdinal%100<=13 ? "th" :
+      monthOrdinal%10===1 ? "st" : monthOrdinal%10===2 ? "nd" : monthOrdinal%10===3 ? "rd" : "th";
+    number.textContent = monthOrdinal+
+      (currentLanguage === "fr" ? "e "+translations.fr.month : monthSuffix+" "+translations.en.month)+
       " · SIRIUS’MAAT";
 
     monthName.append(name,number);
@@ -1141,6 +1262,176 @@ footer .legal-notice{
   });
 
   setLanguage(currentLanguage);
+})();
+</script>
+
+
+<button id="discoveryLauncher" type="button" aria-label="Ouvrir le carnet de découvertes" aria-expanded="false" aria-controls="discoveryPanel" title="Carnet de découvertes">
+  ✧<span class="journal-count" id="discoveryLauncherCount">0</span>
+</button>
+<aside id="discoveryPanel" aria-hidden="true" aria-label="Carnet de découvertes">
+  <button id="discoveryClose" type="button" aria-label="Fermer le carnet">×</button>
+  <div class="discovery-kicker" id="discoveryKicker">ARCHIVES PERSONNELLES</div>
+  <h2 id="discoveryTitle">Carnet de découvertes</h2>
+  <p id="discoveryIntro">Chaque page peut révéler un fragment. Explorez Sirius’Maat et rassemblez les traces de vos découvertes.</p>
+  <div class="discovery-progress-head"><span id="discoveryProgressLabel">Progression</span><span id="discoveryProgressValue">0 / 6</span></div>
+  <div id="discoveryProgressTrack"><div id="discoveryProgressFill"></div></div>
+  <div id="discoveryAchievements"></div>
+  <h3 class="discovery-section-title" id="discoveryFragmentsTitle">Fragments retrouvés</h3>
+  <div id="discoveryFragments"></div>
+  <div id="discoverySecret"><div id="discoverySecretTitle"></div><p id="discoverySecretText"></p></div>
+  <p id="discoveryLocalNote">Votre progression est enregistrée uniquement sur ce navigateur. Si les données du site sont effacées, vos découvertes seront perdues. Elles ne sont pas synchronisées entre appareils.</p>
+</aside>
+<div id="discoveryToast" role="status" aria-live="polite"></div>
+
+
+<script>
+(function(){
+  "use strict";
+  const storageKey="siriusmaat-discovery-v1";
+  const page="calendar";
+  const languageKey="siriusmaat-language";
+  const copy={
+    fr:{
+      kicker:"ARCHIVES PERSONNELLES",title:"Carnet de découvertes",
+      intro:"Chaque page peut révéler un fragment. Explorez Sirius’Maat et rassemblez les traces de vos découvertes.",
+      local:"Votre progression est enregistrée uniquement sur ce navigateur. Si les données du site sont effacées, vos découvertes seront perdues. Elles ne sont pas synchronisées entre appareils.",
+      progress:"Progression",fragments:"Fragments retrouvés",locked:"À découvrir",unlocked:"Découvert",
+      secretTitle:"Archive scellée — Voix de Maat",secretText:"Une archive dissimulée a répondu à votre découverte.",
+      achievements:[
+        ["first-step","Premier pas","Ouvrir une première page autre que l’accueil."],
+        ["calendar","Gardien du calendrier","Consulter le Calendrier."],
+        ["chronology","Témoin des âges","Consulter la Chronologie."],
+        ["wanderer","Voyageur","Explorer trois pages distinctes."],
+        ["two-voices","Deux voix","Passer du français à l’anglais, ou inversement."],
+        ["right-word","Le mot juste","Découvrir le mot caché."]
+      ],
+      fragmentsText:["Toute histoire commence par un pas.","Le temps conserve ce que les peuples oublient.","Les âges ne disparaissent jamais tout à fait.","Les chemins relient les fragments épars.","Deux langues, une même mémoire.","L’équilibre se cache parfois dans un mot."],
+      empty:"Aucun fragment retrouvé pour le moment.",toast:"Découverte débloquée : "
+    },
+    en:{
+      kicker:"PERSONAL ARCHIVES",title:"Discovery Journal",
+      intro:"Every page may reveal a fragment. Explore Sirius’Maat and gather the traces of your discoveries.",
+      local:"Your progress is stored only in this browser. If this site's data is cleared, your discoveries will be lost. Progress is not synchronized between devices.",
+      progress:"Progress",fragments:"Recovered fragments",locked:"Undiscovered",unlocked:"Discovered",
+      secretTitle:"Sealed Archive — Voice of Maat",secretText:"A hidden archive has answered your discovery.",
+      achievements:[
+        ["first-step","First Steps","Open your first page other than the home page."],
+        ["calendar","Keeper of the Calendar","Visit the Calendar."],
+        ["chronology","Witness of Ages","Visit the Chronology."],
+        ["wanderer","Wanderer","Explore three distinct pages."],
+        ["two-voices","Two Voices","Switch from French to English, or vice versa."],
+        ["right-word","The Right Word","Discover the hidden word."]
+      ],
+      fragmentsText:["Every story begins with a step.","Time preserves what peoples forget.","Ages never truly disappear.","Paths connect scattered fragments.","Two languages, one memory.","Balance sometimes hides in a word."],
+      empty:"No fragments recovered yet.",toast:"Discovery unlocked: "
+    }
+  };
+  const $=id=>document.getElementById(id);
+  const launcher=$("discoveryLauncher"),panel=$("discoveryPanel"),close=$("discoveryClose"),toast=$("discoveryToast");
+  let lang=localStorage.getItem(languageKey)==="en"?"en":"fr",toastTimer;
+  function read(){
+    try{const x=JSON.parse(localStorage.getItem(storageKey)||"{}");return{
+      achievements:Array.isArray(x.achievements)?x.achievements:[],
+      pages:Array.isArray(x.pages)?x.pages:[],fragments:Array.isArray(x.fragments)?x.fragments:[],
+      secret:!!x.secret,version:1
+    }}catch(e){return{achievements:[],pages:[],fragments:[],secret:false,version:1}}
+  }
+  let state=read();
+  function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch(e){}}
+  function notify(message){
+    toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>toast.classList.remove("show"),3200);
+  }
+  function render(){
+    const c=copy[lang],count=state.achievements.length;
+    $("discoveryKicker").textContent=c.kicker;$("discoveryTitle").textContent=c.title;
+    $("discoveryIntro").textContent=c.intro;$("discoveryLocalNote").textContent=c.local;
+    $("discoveryProgressLabel").textContent=c.progress;$("discoveryFragmentsTitle").textContent=c.fragments;
+    $("discoveryProgressValue").textContent=count+" / 6";
+    $("discoveryProgressFill").style.width=(count/6*100)+"%";
+    $("discoveryLauncherCount").textContent=count;
+    launcher.setAttribute("aria-label",lang==="fr"?"Ouvrir le carnet de découvertes":"Open the Discovery Journal");
+    launcher.title=c.title;close.setAttribute("aria-label",lang==="fr"?"Fermer le carnet":"Close journal");
+    $("discoveryAchievements").innerHTML=c.achievements.map(a=>{
+      const done=state.achievements.includes(a[0]);
+      return '<div class="discovery-achievement '+(done?"unlocked":"")+'"><span class="discovery-achievement-icon">'+(done?"✧":"◇")+'</span><span><strong>'+a[1]+'</strong><small>'+a[2]+'</small></span><span class="discovery-achievement-status">'+(done?c.unlocked:c.locked)+'</span></div>';
+    }).join("");
+    const fragments=c.achievements.filter(a=>state.fragments.includes(a[0]));
+    $("discoveryFragments").innerHTML=fragments.length?fragments.map(a=>{
+      const i=c.achievements.findIndex(x=>x[0]===a[0]);return '<div class="discovery-fragment">'+c.fragmentsText[i]+'</div>';
+    }).join(""):'<div class="discovery-fragment">'+c.empty+'</div>';
+    $("discoverySecret").classList.toggle("visible",state.secret);
+    $("discoverySecretTitle").textContent=c.secretTitle;$("discoverySecretText").textContent=c.secretText;
+  }
+  function unlock(id){
+    if(state.achievements.includes(id))return;
+    state.achievements.push(id);
+    if(!state.fragments.includes(id))state.fragments.push(id);
+    save();render();
+    const a=copy[lang].achievements.find(x=>x[0]===id);
+    if(a)notify(copy[lang].toast+a[1]);
+  }
+  function recordPage(){
+    if(!state.pages.includes(page))state.pages.push(page);
+    if(page==="calendar")unlock("calendar");
+    if(state.pages.length>=3)unlock("wanderer");
+    save();render();
+  }
+  function open(){panel.classList.add("open");panel.setAttribute("aria-hidden","false");launcher.setAttribute("aria-expanded","true");close.focus()}
+  function shut(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");launcher.setAttribute("aria-expanded","false");launcher.focus()}
+  launcher.addEventListener("click",()=>panel.classList.contains("open")?shut():open());
+  close.addEventListener("click",shut);
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&panel.classList.contains("open"))shut();
+    if(e.ctrlKey||e.altKey||e.metaKey||e.key.length!==1)return;
+    window.__maatDiscoveryWord=(window.__maatDiscoveryWord||"")+e.key.toUpperCase();
+    window.__maatDiscoveryWord=window.__maatDiscoveryWord.slice(-4);
+    if(window.__maatDiscoveryWord==="MAAT"){
+      state.secret=true;unlock("right-word");save();render();
+      notify(lang==="fr"?"Une archive secrète s'est ouverte.":"A hidden archive has opened.");
+      window.__maatDiscoveryWord="";
+    }
+  });
+  recordPage();
+  const originalLangToggle=$("langToggle");
+  originalLangToggle.addEventListener("click",()=>{
+    const next=lang==="fr"?"en":"fr";
+    if(!state.achievements.includes("two-voices"))unlock("two-voices");
+    lang=next;render();
+  });
+  window.addEventListener("storage",e=>{
+    if(e.key===storageKey){state=read();render()}
+    if(e.key===languageKey&&["fr","en"].includes(e.newValue)&&e.newValue!==lang){
+      $("langToggle").click();
+    }
+  });
+
+  // Small navigation feedback and a live count of marked days.
+  const prev=$("maat-prev"),next=$("maat-next"),monthNav=document.querySelector(".month-navigation");
+  function refreshStats(){
+    const n=document.querySelectorAll("#maat-grid .day.has-event").length;
+    $("monthEventCount").textContent=n;
+    $("monthEventLabel").textContent=lang==="fr"?"jour(s) marqué(s) ce mois":"marked day(s) this month";
+    $("monthDayLabel").textContent=lang==="fr"?"jours par mois":"days per month";
+    $("calendarHint").textContent=lang==="fr"?"Sélectionnez un jour pour consulter les fêtes et événements.":"Select a day to view its celebrations and events.";
+  }
+  function animateMonth(){
+    monthNav.classList.add("changing");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>monthNav.classList.remove("changing")));
+    refreshStats();
+  }
+  prev.addEventListener("click",animateMonth);next.addEventListener("click",animateMonth);
+  document.addEventListener("keydown",e=>{
+    if(panel.classList.contains("open")||$("maat-overlay").classList.contains("open"))return;
+    if(e.key==="ArrowLeft")prev.click();if(e.key==="ArrowRight")next.click();
+  });
+  const originalRender=window.renderCalendar;
+  // Refresh the count after month chips and navigation update the month.
+  $("maat-month-index").addEventListener("click",()=>setTimeout(refreshStats,0));
+  const observer=new MutationObserver(refreshStats);
+  observer.observe($("maat-month-name"),{childList:true,subtree:true});
+  refreshStats();render();
 })();
 </script>
 
