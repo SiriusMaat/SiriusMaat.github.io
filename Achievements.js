@@ -1,5 +1,6 @@
 /*
  * Sirius'Maat — registre et cristalchimie
+ * Version 2.1 — sélection tactile persistante, arbre optimisé mobile
  *
  * À charger sur les pages :
  * <script src="Achievements.js" defer></script>
@@ -563,12 +564,14 @@
       treeEmpty:'Aucun fragment découvert pour le moment.',
       treeCrafted:'CRISTAL OBTENU',
       treeProgress:'fragments accordés',
-      treeDrag:'Maintiens un fragment et dépose-le sur une place de l’arbre.',
+      treeDrag:'Touchez un fragment pour le sélectionner, puis touchez sa place dans l’arbre. Le glisser-déposer reste possible sur ordinateur.',
+      treeSelected:'Sélectionné : ',
+      treeSelectCancel:'Touchez à nouveau le fragment pour annuler sa sélection.',
       treeReset:'Recommencer cette branche',
       treeArchive:'CRISTAUX DÉCOUVERTS',
       treeAvailable:'Branche éveillée',
       treeLocked:'Branche endormie',
-      treeMobile:'Sur téléphone : maintiens le fragment, puis fais-le glisser sur un emplacement.',
+      treeMobile:'Sur téléphone : touche un fragment, fais défiler si nécessaire, puis touche son emplacement.',
       treeRootTitle:'Ium — noyau primordial',
       treeRootHint:'Dépose Ium au centre. Il alimentera les veines de l’arbre et permettra aux autres fragments de résonner.',
       treeRootDrop:'Déposer Ium au centre',
@@ -643,12 +646,14 @@
       treeEmpty:'No fragments discovered yet.',
       treeCrafted:'CRYSTAL OBTAINED',
       treeProgress:'fragments attuned',
-      treeDrag:'Hold a fragment and drag it onto a socket in the tree.',
+      treeDrag:'Tap a fragment to select it, then tap its place in the tree. Drag and drop is also available on desktop.',
+      treeSelected:'Selected: ',
+      treeSelectCancel:'Tap the fragment again to cancel its selection.',
       treeReset:'Reset this branch',
       treeArchive:'DISCOVERED CRYSTALS',
       treeAvailable:'Awakened branch',
       treeLocked:'Sleeping branch',
-      treeMobile:'On mobile: hold a fragment, then drag it onto a socket.',
+      treeMobile:'On mobile: tap a fragment, scroll if needed, then tap its socket.',
       treeRootTitle:'Ium — primordial core',
       treeRootHint:'Drop Ium in the centre. It will feed the tree veins and allow the other fragments to resonate.',
       treeRootDrop:'Drop Ium in the centre',
@@ -5930,6 +5935,86 @@
 
   }
 
+
+  /* ============================================================
+     VERSION 2.1 — SÉLECTION TACTILE ET PERFORMANCE MOBILE
+     ============================================================ */
+  .sma-tree-fragment{
+    touch-action:pan-y!important;
+    -webkit-user-select:none!important;
+    user-select:none!important;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .sma-tree-fragment.is-selected{
+    border-color:#fff0b8!important;
+    background:radial-gradient(circle at 50% 35%,#f3dfa64a,transparent 72%),linear-gradient(145deg,#253c54,#0b1726)!important;
+    box-shadow:0 0 0 2px #ead7a566,0 0 18px #ead7a533,inset 0 0 18px #ead7a51c!important;
+    transform:translateY(-2px)!important;
+  }
+  .sma-tree-socket.is-target{
+    border-color:#fff0b8!important;
+    outline:1px solid #ead7a566;
+    outline-offset:2px;
+    box-shadow:0 0 13px #a9e6ff44,inset 0 0 13px #ead7a51c!important;
+    transform:none!important;
+  }
+  .sma-tree-core-crystal[role="button"]{
+    cursor:pointer!important;
+    touch-action:manipulation;
+  }
+  .sma-tree-core-crystal:focus-visible,
+  .sma-tree-socket:focus-visible,
+  .sma-tree-fragment:focus-visible{
+    outline:2px solid #fff0b8!important;
+    outline-offset:3px!important;
+  }
+  .sma-tree-socket[role="button"]{
+    cursor:pointer;
+    touch-action:manipulation;
+  }
+  @media(max-width:760px), (pointer:coarse){
+    .sma-tree-fragment{
+      min-height:64px!important;
+      touch-action:pan-y!important;
+      transition:border-color .12s,background-color .12s,box-shadow .12s!important;
+    }
+    .sma-tree-fragment:hover{
+      transform:none!important;
+    }
+    .sma-tree-board-wrap:before{
+      animation:none!important;
+    }
+    .sma-tree-branch:after,
+    .sma-tree-socket.is-filled:before{
+      animation:none!important;
+    }
+    .sma-tree-core-orbit{
+      animation-duration:48s!important;
+      box-shadow:none!important;
+    }
+    .sma-tree-branch{
+      box-shadow:inset 0 0 14px #78b9d306,0 4px 12px #0004!important;
+      transition:border-color .15s,background-color .15s!important;
+    }
+    .sma-tree-branch.is-crafted,
+    .sma-tree-branch.is-awake{
+      box-shadow:inset 0 0 14px #d9c17b0a!important;
+    }
+    .sma-tree-socket{
+      transition:border-color .12s,background-color .12s!important;
+    }
+    .sma-tree-socket.is-target{
+      box-shadow:0 0 10px #a9e6ff33,inset 0 0 10px #ead7a51a!important;
+    }
+  }
+  @media(prefers-reduced-motion:reduce){
+    .sma-tree-fragment.is-selected,
+    .sma-tree-socket.is-target{
+      transform:none!important;
+      animation:none!important;
+    }
+  }
+
 `;
 
   // ============================================================
@@ -6116,7 +6201,23 @@
     document.getElementById('smaCrystalTree')
       .addEventListener('click',event=>{
         const reset=event.target.closest('[data-tree-reset]');
-        if(reset)resetTreeBranch(reset.dataset.treeReset);
+        if(reset){
+          resetTreeBranch(reset.dataset.treeReset);
+          return;
+        }
+        const target=event.target.closest('[data-tree-root-drop],[data-tree-recipe][data-tree-slot]');
+        if(target&&selectedTreeFragment){
+          placeSelectedTreeFragment(target);
+        }
+      });
+
+    document.getElementById('smaCrystalTree')
+      .addEventListener('keydown',event=>{
+        if(event.key!=='Enter'&&event.key!==' ')return;
+        const target=event.target.closest('[data-tree-root-drop],[data-tree-recipe][data-tree-slot]');
+        if(!target||!selectedTreeFragment)return;
+        event.preventDefault();
+        placeSelectedTreeFragment(target);
       });
 
     document.getElementById('smaCosmetics')
@@ -6212,6 +6313,7 @@
     popup.setAttribute('aria-hidden','true');
     document.body.classList.remove('sma-crystal-open');
     document.body.style.overflow='';
+    clearTreeSelection();
   }
 
   // POPUP WIP DES CRÉATIONS
@@ -6280,6 +6382,7 @@
   function placeIumCore(){
     if(state.iumPlaced||!unlockedFragments().includes('ium'))return false;
     state.iumPlaced=true;
+    selectedTreeFragment='';
     for(const recipe of RECIPES){
       const placements=branchPlacements(recipe);
       placements[0]='ium';
@@ -6314,6 +6417,7 @@
     const placements=branchPlacements(recipe);
     if(placements[slotIndex]===fragmentId)return true;
     placements[slotIndex]=fragmentId;
+    selectedTreeFragment='';
     state.treePlacements[recipeId]=placements;
     state.treeMoves=(Number(state.treeMoves)||0)+1;
     save();
@@ -6377,11 +6481,80 @@
   // ============================================================
 
   let activeTreeDrag=null;
+  let selectedTreeFragment='';
+  let suppressTreeClickSource=null;
+
+  function clearTreeSelection(){
+    selectedTreeFragment='';
+    document.querySelectorAll('.sma-tree-fragment.is-selected').forEach(node=>{
+      node.classList.remove('is-selected');
+      node.setAttribute('aria-pressed','false');
+    });
+    document.querySelectorAll('.sma-tree-socket.is-target,.sma-tree-core-crystal.is-target')
+      .forEach(node=>node.classList.remove('is-target'));
+    const talk=document.getElementById('smaFragmentTalk');
+    if(talk)talk.textContent=t().treeDrag;
+  }
+
+  function selectTreeFragment(fragmentId){
+    if(!unlockedFragments().includes(fragmentId))return;
+    if(selectedTreeFragment===fragmentId){
+      clearTreeSelection();
+      playSound('click');
+      return;
+    }
+    selectedTreeFragment=fragmentId;
+    document.querySelectorAll('.sma-tree-fragment').forEach(node=>{
+      const selected=node.dataset.treeFragment===fragmentId;
+      node.classList.toggle('is-selected',selected);
+      node.setAttribute('aria-pressed',String(selected));
+    });
+    document.querySelectorAll('.sma-tree-socket.is-target,.sma-tree-core-crystal.is-target')
+      .forEach(node=>node.classList.remove('is-target'));
+    if(fragmentId==='ium'){
+      if(!state.iumPlaced){
+        document.querySelector('[data-tree-root-drop]')?.classList.add('is-target');
+      }
+    }else if(state.iumPlaced){
+      document.querySelectorAll('[data-tree-recipe][data-tree-slot]').forEach(node=>{
+        const recipe=getRecipe(node.dataset.treeRecipe);
+        const expected=recipe?.parts[Number(node.dataset.treeSlot)];
+        if(expected===fragmentId&&!node.classList.contains('is-filled')){
+          node.classList.add('is-target');
+        }
+      });
+    }
+    const talk=document.getElementById('smaFragmentTalk');
+    if(talk){
+      const voice=FRAGMENT_VOICES[fragmentId]?.[language==='fr'?0:1]||'';
+      talk.textContent=t().treeSelected+FRAGMENTS[fragmentId].name+' — '+t().treeSelectCancel+
+        (voice?'  '+voice:'');
+    }
+    playSound('select');
+  }
+
+  function placeSelectedTreeFragment(target){
+    if(!selectedTreeFragment||!target)return false;
+    let placed=false;
+    if(target.matches('[data-tree-root-drop]')&&selectedTreeFragment==='ium'){
+      placed=placeIumCore();
+    }else{
+      const socket=target.closest('[data-tree-recipe][data-tree-slot]');
+      if(socket&&state.iumPlaced){
+        placed=placeTreeFragment(socket.dataset.treeRecipe,Number(socket.dataset.treeSlot),selectedTreeFragment);
+      }
+    }
+    if(placed)clearTreeSelection();
+    return placed;
+  }
 
   function startTreeDrag(event){
     const chip=event.target.closest('[data-tree-fragment]');
     if(!chip||chip.disabled)return;
     if(event.button!==undefined&&event.button!==0)return;
+    // Sur écran tactile, ne jamais capturer le doigt : le navigateur doit
+    // conserver le défilement vertical. La sélection se fait au tap/clic.
+    if(event.pointerType==='touch')return;
 
     const fragmentId=chip.dataset.treeFragment;
     if(!unlockedFragments().includes(fragmentId))return;
@@ -6396,7 +6569,10 @@
       id:fragmentId,
       source:chip,
       ghost,
-      pointerId:event.pointerId
+      pointerId:event.pointerId,
+      startX:event.clientX,
+      startY:event.clientY,
+      moved:false
     };
     chip.classList.add('is-dragging');
     moveTreeDrag(event);
@@ -6406,6 +6582,10 @@
   function moveTreeDrag(event){
     if(!activeTreeDrag)return;
     const ghost=activeTreeDrag.ghost;
+    if(Math.abs(event.clientX-activeTreeDrag.startX)>7||
+       Math.abs(event.clientY-activeTreeDrag.startY)>7){
+      activeTreeDrag.moved=true;
+    }
     ghost.style.left=event.clientX+'px';
     ghost.style.top=event.clientY+'px';
     const target=document.elementFromPoint(event.clientX,event.clientY);
@@ -6437,6 +6617,7 @@
     drag.source.classList.remove('is-dragging');
     drag.ghost.remove();
     document.querySelectorAll('.sma-tree-socket.is-target,.sma-tree-core-crystal.is-target').forEach(node=>node.classList.remove('is-target'));
+    if(drag.moved)suppressTreeClickSource=drag.source;
     activeTreeDrag=null;
   }
 
@@ -6445,6 +6626,16 @@
     if(!shelf||shelf.dataset.dragBound)return;
     shelf.dataset.dragBound='1';
     shelf.addEventListener('pointerdown',startTreeDrag);
+    shelf.addEventListener('click',event=>{
+      const chip=event.target.closest('[data-tree-fragment]');
+      if(!chip)return;
+      if(suppressTreeClickSource===chip){
+        suppressTreeClickSource=null;
+        event.preventDefault();
+        return;
+      }
+      selectTreeFragment(chip.dataset.treeFragment);
+    });
     document.addEventListener('pointermove',moveTreeDrag,{passive:false});
     document.addEventListener('pointerup',endTreeDrag);
     document.addEventListener('pointercancel',endTreeDrag);
@@ -6482,13 +6673,23 @@
     });
 
     delete body.dataset.smaCosmetic;
-    if(!state.equipped)return;
+    if(!state.equipped){
+      if(atmosphereFrame)cancelAnimationFrame(atmosphereFrame);
+      atmosphereFrame=0;
+      atmosphereParticles=[];
+      if(atmosphereContext)atmosphereContext.clearRect(0,0,atmosphereWidth,atmosphereHeight);
+      return;
+    }
 
     const recipe=getRecipe(state.equipped);
     if(!recipe)return;
 
     body.classList.add('sma-cosmetic-'+recipe.id);
     body.dataset.smaCosmetic=recipe.effect;
+    if(atmosphereContext&&!atmosphereFrame&&
+       !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      atmosphereFrame=requestAnimationFrame(drawAtmosphere);
+    }
   }
 
   // ============================================================
@@ -6501,6 +6702,7 @@
   let atmosphereFrame=0;
   let atmosphereParticles=[];
   let atmosphereLastSpawn=0;
+  let atmosphereLastFrame=0;
   let atmosphereWidth=0;
   let atmosphereHeight=0;
 
@@ -6532,16 +6734,20 @@
     document.addEventListener('visibilitychange',()=>{
       if(document.hidden){
         cancelAnimationFrame(atmosphereFrame);
-      }else if(state.equipped){
+      }else if(state.equipped&&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches){
         atmosphereFrame=requestAnimationFrame(drawAtmosphere);
       }
     });
-    atmosphereFrame=requestAnimationFrame(drawAtmosphere);
+    if(state.equipped&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      atmosphereFrame=requestAnimationFrame(drawAtmosphere);
+    }
   }
 
   function resizeAtmosphere(){
     if(!atmosphereCanvas)return;
-    const ratio=Math.min(devicePixelRatio||1,1.5);
+    const lowPowerDevice=matchMedia('(max-width:760px), (pointer:coarse)').matches;
+    const ratio=Math.min(devicePixelRatio||1,lowPowerDevice?1:1.5);
     atmosphereWidth=innerWidth;
     atmosphereHeight=innerHeight;
     atmosphereCanvas.width=Math.round(atmosphereWidth*ratio);
@@ -6614,9 +6820,13 @@
     const interval=intervals[effect]||500;
     if(now-atmosphereLastSpawn<interval)return;
     atmosphereLastSpawn=now;
-    const amount=({rabarium:2,ashararna:3,shatri:2,krackabraham:2,'ali-rahalilo':2,grail:1})[effect]||1;
+    const lowPowerDevice=matchMedia('(max-width:760px), (pointer:coarse)').matches;
+    const amount=lowPowerDevice?1:(({rabarium:2,ashararna:3,shatri:2,krackabraham:2,'ali-rahalilo':2,grail:1})[effect]||1);
     for(let i=0;i<amount;i++)atmosphereParticles.push(makeParticle(effect));
-    if(atmosphereParticles.length>95)atmosphereParticles.splice(0,atmosphereParticles.length-95);
+    const particleLimit=lowPowerDevice?38:95;
+    if(atmosphereParticles.length>particleLimit){
+      atmosphereParticles.splice(0,atmosphereParticles.length-particleLimit);
+    }
   }
 
   function drawFirework(p,ctx,alpha){
@@ -6628,7 +6838,8 @@
       ctx.beginPath();ctx.moveTo(p.x,p.y+4);ctx.lineTo(p.x-p.vx*2,p.y+15);ctx.stroke();
       if(p.age>p.life*.68&&!p.burst){
         p.burst=true;
-        const count=24+Math.floor(Math.random()*15);
+        const lowPowerDevice=matchMedia('(max-width:760px), (pointer:coarse)').matches;
+        const count=lowPowerDevice?10+Math.floor(Math.random()*5):24+Math.floor(Math.random()*15);
         for(let i=0;i<count;i++){
           const angle=Math.PI*2*i/count+randomBetween(-.08,.08);
           const speed=randomBetween(1.3,3.4);
@@ -6650,13 +6861,20 @@
 
   function drawAtmosphere(now){
     if(!atmosphereContext||document.hidden)return;
+    const lowPowerDevice=matchMedia('(max-width:760px), (pointer:coarse)').matches;
+    // 30 images/seconde suffisent pour les ambiances sur téléphone.
+    if(lowPowerDevice&&now-atmosphereLastFrame<33){
+      atmosphereFrame=requestAnimationFrame(drawAtmosphere);
+      return;
+    }
+    atmosphereLastFrame=now;
     const ctx=atmosphereContext;
     ctx.clearRect(0,0,atmosphereWidth,atmosphereHeight);
     const effect=activeAtmosphere();
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!effect||reduced){
       atmosphereParticles=[];
-      atmosphereFrame=requestAnimationFrame(drawAtmosphere);
+      atmosphereFrame=0;
       return;
     }
     // Les deux cristaux élémentaires ont une signature de décor à part entière.
@@ -6965,8 +7183,9 @@
       shelf.innerHTML=available.length?available.map(id=>{
         const fragment=FRAGMENTS[id];
         return `
-          <button class="sma-tree-fragment" type="button"
-            data-tree-fragment="${id}" aria-label="${escapeHTML(fragment.name)}"
+          <button class="sma-tree-fragment ${selectedTreeFragment===id?'is-selected':''}" type="button"
+            data-tree-fragment="${id}" aria-pressed="${selectedTreeFragment===id}"
+            aria-label="${escapeHTML(fragment.name)}"
             title="${escapeHTML(fragment[language])}">
             <span class="sma-tree-fragment-glyph">✧</span>
             <strong>${escapeHTML(fragment.name)}</strong>
@@ -6985,7 +7204,8 @@
           data-tree-root="ium" aria-label="${escapeHTML(c.treeRootTitle)}">
           <div class="sma-tree-core-orbit sma-orbit-one"></div>
           <div class="sma-tree-core-orbit sma-orbit-two"></div>
-          <div class="sma-tree-core-crystal" data-tree-root-drop="ium">
+          <div class="sma-tree-core-crystal" data-tree-root-drop="ium"
+            role="button" tabindex="0" aria-label="${escapeHTML(c.treeRootDrop)}">
             <span class="sma-tree-core-glyph">${rootReady?'✦':'◇'}</span>
             <strong>${rootReady?'Ium':escapeHTML(c.treeRootTitle)}</strong>
             <small>${rootReady?escapeHTML(c.treeRootReady):escapeHTML(c.treeRootDrop)}</small>
@@ -7008,7 +7228,7 @@
           return `
             <div class="sma-tree-socket ${filled?'is-filled':''} ${isOpen?'is-open':'is-sealed'} ${rootReady?'is-powered':'is-unpowered'}"
               data-tree-recipe="${recipe.id}" data-tree-slot="${slot}"
-              aria-label="${escapeHTML(c.treeDrop)} ${slot}">
+              role="button" tabindex="0" aria-label="${escapeHTML(c.treeDrop)} ${slot}">
               ${filled
                 ?`<span class="sma-tree-socket-crystal">✧</span><strong>${escapeHTML(FRAGMENTS[placed].name)}</strong>`
                 :`<span class="sma-tree-socket-number">${String(slot).padStart(2,'0')}</span><small>${isOpen?escapeHTML(c.treeDrop):'◇'}</small>`
@@ -7037,6 +7257,19 @@
           </article>
         `;
       }).join('')+'</div>';
+      // Une mise à jour de langue ou de progression reconstruit les sockets :
+      // on restaure alors les destinations de la sélection tactile en cours.
+      if(selectedTreeFragment==='ium'&&!state.iumPlaced){
+        tree.querySelector('[data-tree-root-drop]')?.classList.add('is-target');
+      }else if(selectedTreeFragment&&state.iumPlaced){
+        tree.querySelectorAll('[data-tree-recipe][data-tree-slot]').forEach(node=>{
+          const recipe=getRecipe(node.dataset.treeRecipe);
+          if(recipe?.parts[Number(node.dataset.treeSlot)]===selectedTreeFragment&&
+             !node.classList.contains('is-filled')){
+            node.classList.add('is-target');
+          }
+        });
+      }
     }
 
     const craftedCount=state.crafted.length;
@@ -7048,7 +7281,11 @@
     const talk=document.getElementById('smaFragmentTalk');
     if(talk){
       const voices=available.slice(-2).map(id=>FRAGMENT_VOICES[id]?.[language==='fr'?0:1]).filter(Boolean);
-      talk.textContent=voices.length?voices.join('  '):c.treeDrag;
+      if(selectedTreeFragment&&FRAGMENTS[selectedTreeFragment]){
+        talk.textContent=c.treeSelected+FRAGMENTS[selectedTreeFragment].name+' — '+c.treeSelectCancel;
+      }else{
+        talk.textContent=voices.length?voices.join('  '):c.treeDrag;
+      }
     }
 
     const result=document.getElementById('smaAssemblyResult');
