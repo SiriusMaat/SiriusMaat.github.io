@@ -1,14 +1,11 @@
 /*
- * SIRIUS'MAAT — DISCOVERY & ACHIEVEMENTS
+ * Sirius'Maat — registre et cristalchimie
  *
- * À charger sur chaque page :
+ * À charger sur les pages :
  * <script src="Achievements.js" defer></script>
  *
- * Sauvegarde locale :
- * siriusmaat-discovery-v1
- *
- * Sons :
- * Web Audio API — aucun fichier externe nécessaire.
+ * Les découvertes restent dans le navigateur.
+ * Pas de compte, pas de serveur, pas de dépendance.
  */
 
 (() => {
@@ -20,8 +17,7 @@
   const LANGUAGE_KEY = 'siriusmaat-language';
 
   // ============================================================
-  // ACHIEVEMENTS
-  // [ID, icône, FR, EN, fragment]
+  // DISTINCTIONS
   // ============================================================
 
   const ACHIEVEMENTS = [
@@ -106,8 +102,8 @@
       'braham'
     ],
     ['convergence','✧',
-      ['Convergence','Des fragments dispersés peuvent former une seule vérité.','Tu as réussi une transmutation de métal primordial.'],
-      ['Convergence','Scattered fragments can form one truth.','You completed a primordial-metal transmutation.'],
+      ['Convergence','Des fragments dispersés peuvent former une seule vérité.','Tu as réussi une transmutation.'],
+      ['Convergence','Scattered fragments can form one truth.','You completed a transmutation.'],
       'sha'
     ],
     ['observer','◎',
@@ -155,43 +151,45 @@
 
   // ============================================================
   // FRAGMENTS
+  // Ce sont les fragments qui servent aux recettes.
+  // Pas les créations finales.
   // ============================================================
 
   const FRAGMENTS = {
     ium: {
       name:'Ium',
-      fr:'Le métal primordial. À l’origine de tous les autres métaux divins, il constitue leur matière première et leur point d’équilibre.',
-      en:'The primordial metal. The origin of all other divine metals, it is their base substance and point of balance.'
+      fr:'La matière première. Sans lui, aucune transmutation ne tient.',
+      en:'The prime matter. No transmutation holds without it.'
     },
     rog: {
       name:'Rog',
-      fr:'Une particule vive, liée au mouvement et à la précision.',
-      en:'A lively particle, bound to movement and precision.'
+      fr:'Une impulsion vive, précise et mobile.',
+      en:'A lively impulse: precise and swift.'
     },
     gar: {
       name:'Gar',
-      fr:'Une particule stable, qui donne forme et cohésion.',
-      en:'A stable particle that grants form and cohesion.'
+      fr:'Une structure stable qui maintient la cohésion.',
+      en:'A stable structure that holds everything together.'
     },
     brut: {
       name:'Brut',
-      fr:'Une matière dense, porteuse de structure.',
-      en:'A dense matter, carrying structure.'
+      fr:'Une matière dense, taillée pour la connaissance.',
+      en:'Dense matter, shaped for knowledge.'
     },
     ettor: {
       name:'Ettor',
-      fr:'Une essence subtile, liée à la connaissance.',
-      en:'A subtle essence, bound to knowledge.'
+      fr:'Une essence subtile, attentive aux idées.',
+      en:'A subtle essence, attuned to ideas.'
     },
     li: {
       name:'Li',
-      fr:'Une étincelle calme, attentive aux équilibres.',
-      en:'A quiet spark, attentive to balance.'
+      fr:'Une étincelle calme, gardienne des équilibres.',
+      en:'A quiet spark, keeper of balance.'
     },
     noio: {
       name:'Noio',
-      fr:'Une essence fluide, capable de relier les pensées.',
-      en:'A fluid essence, able to connect thoughts.'
+      fr:'Une essence fluide qui relie les pensées.',
+      en:'A fluid essence that connects thoughts.'
     },
     rab: {
       name:'Rab',
@@ -206,7 +204,7 @@
     gong: {
       name:'Gong',
       fr:'Une matière puissante, marquée par une résonance sombre.',
-      en:'A powerful matter marked by a dark resonance.'
+      en:'Powerful matter, marked by a dark resonance.'
     },
     bhen: {
       name:'Bhen',
@@ -221,22 +219,22 @@
     ash: {
       name:'Ash',
       fr:'Une cendre ancienne qui conserve la mémoire du feu.',
-      en:'An ancient ash that preserves the memory of fire.'
+      en:'Ancient ash that preserves the memory of fire.'
     },
     rarna: {
       name:'Rarna',
-      fr:'Une braise rare, dont la chaleur ne s’éteint pas.',
-      en:'A rare ember whose warmth never fades.'
+      fr:'Une braise rare dont la chaleur persiste.',
+      en:'A rare ember whose warmth endures.'
     },
     krack: {
       name:'Krack',
       fr:'Une impulsion explosive, vive et imprévisible.',
-      en:'An explosive, lively and unpredictable impulse.'
+      en:'An explosive impulse: lively and unpredictable.'
     },
     braham: {
       name:'Braham',
       fr:'Une matière ardente qui transforme ce qu’elle touche.',
-      en:'A fiery matter that transforms what it touches.'
+      en:'Fiery matter that transforms what it touches.'
     },
     sha: {
       name:'Sha',
@@ -281,8 +279,10 @@
   };
 
   // ============================================================
-  // CRISTALCHIMIE — RECETTES
-  // L'ordre des fragments n'a aucune importance.
+  // CRÉATIONS DE CRISTALCHIMIE
+  //
+  // kind = metal ou crystal
+  // Les recettes sont exactes : pas de mélange approximatif.
   // ============================================================
 
   const RECIPES = [
@@ -290,117 +290,128 @@
       id:'rogarium',
       parts:['ium','rog','gar'],
       name:'Rogarium',
-      fr:'Métal divin de la précision et du mouvement.',
-      en:'Divine metal of precision and movement.',
-      cosmetic:'rogarium',
-      cosmeticName:'Traînée Rogarium',
-      cosmeticDesc:'Une traînée blanche et nette, traversée de fines étincelles.'
+      kind:'metal',
+      fr:'Le mouvement trouve sa forme. Une matière vive, précise, difficile à arrêter.',
+      en:'Movement finds its form. A lively, precise substance, difficult to stop.',
+      cosmeticName:'Traînée de Rogarium',
+      cosmeticDesc:'Un sillage clair, rapide, ponctué d’étincelles blanches.',
+      effect:'rogarium'
     },
     {
       id:'bretium',
       parts:['ium','brut','ettor'],
       name:'Bretium',
-      fr:'Métal divin du savoir et de l’intelligence.',
-      en:'Divine metal of knowledge and intelligence.',
-      cosmetic:'bretium',
-      cosmeticName:'Étoile de Bretium',
-      cosmeticDesc:'Une constellation miniature suit le curseur.'
+      kind:'metal',
+      fr:'La connaissance prend corps. Sa structure conserve ce que la mémoire laisse filer.',
+      en:'Knowledge takes form. Its structure preserves what memory lets slip.',
+      cosmeticName:'Constellation de Bretium',
+      cosmeticDesc:'De petites étoiles froides se dispersent derrière le curseur.',
+      effect:'bretium'
     },
     {
       id:'linium',
       parts:['ium','li','noio'],
       name:'Linium',
-      fr:'Métal divin de la sagesse et de la perception.',
-      en:'Divine metal of wisdom and perception.',
-      cosmetic:'linium',
+      kind:'metal',
+      fr:'Un métal calme, sensible aux nuances et aux équilibres.',
+      en:'A quiet metal, sensitive to nuance and balance.',
       cosmeticName:'Halo de Linium',
-      cosmeticDesc:'Un halo doux se déploie autour du curseur.'
+      cosmeticDesc:'Un anneau violet pâle apparaît et s’efface doucement.',
+      effect:'linium'
     },
     {
       id:'rabarium',
       parts:['ium','rab','aram'],
       name:'Rabarium',
-      fr:'Métal divin de la volonté et du charisme.',
-      en:'Divine metal of will and charisma.',
-      cosmetic:'rabarium',
-      cosmeticName:'Flamme de Rabarium',
-      cosmeticDesc:'De petites braises dorées apparaissent au passage.'
+      kind:'metal',
+      fr:'La volonté s’y condense. Sa chaleur ne se laisse pas intimider.',
+      en:'Will condenses within it. Its heat does not yield easily.',
+      cosmeticName:'Braises de Rabarium',
+      cosmeticDesc:'Des braises dorées remontent dans le sillage.',
+      effect:'rabarium'
     },
     {
       id:'gongium',
       parts:['ium','gong'],
       name:'Gongium',
-      fr:'Métal divin de la force, ici marqué par une résonance corrompue.',
-      en:'Divine metal of strength, marked here by a corrupted resonance.',
-      cosmetic:'gongium',
-      cosmeticName:'Corruption de Gongium',
-      cosmeticDesc:'Une brume sombre et des éclats violets suivent le curseur.',
+      kind:'metal',
+      fr:'Une force lourde, traversée par une résonance qui n’aurait jamais dû s’y loger.',
+      en:'A heavy force, crossed by a resonance that should never have taken hold.',
+      cosmeticName:'Résonance de Gongium',
+      cosmeticDesc:'Une poussière sombre aux reflets violets accompagne le mouvement.',
+      effect:'gongium',
       special:'nemon'
     },
     {
       id:'bhenlium',
       parts:['ium','bhen','laka'],
       name:'Bhenlium',
-      fr:'Métal divin de la constitution et de la protection.',
-      en:'Divine metal of constitution and protection.',
-      cosmetic:'bhenlium',
+      kind:'metal',
+      fr:'Une matière résistante, faite pour tenir lorsque tout le reste cède.',
+      en:'A resilient substance, made to hold when everything else gives way.',
       cosmeticName:'Égide de Bhenlium',
-      cosmeticDesc:'Des fragments géométriques protecteurs apparaissent brièvement.'
+      cosmeticDesc:'Des éclats géométriques pâles se forment autour du passage.',
+      effect:'bhenlium'
     },
     {
-      id:'asharium',
+      id:'ashararna',
       parts:['ium','ash','rarna'],
-      name:'Asharium',
-      fr:'Métal rare né de la cendre et d’une braise qui refuse de mourir.',
-      en:'Rare metal born from ash and an ember that refuses to die.',
-      cosmetic:'asharium',
-      cosmeticName:'Cendres d’Asharium',
-      cosmeticDesc:'Une traînée de cendres lumineuses et de braises persistantes.'
+      name:'Cristal divin d’Ashararna',
+      kind:'crystal',
+      fr:'La cendre garde la mémoire du feu. La braise, elle, refuse de s’éteindre.',
+      en:'Ash remembers the fire. The ember refuses to die.',
+      cosmeticName:'Cendres d’Ashararna',
+      cosmeticDesc:'Un voile de cendres lumineuses et de braises cuivrées.',
+      effect:'ashararna'
     },
     {
-      id:'krackabrium',
+      id:'krackabraham',
       parts:['ium','krack','braham'],
-      name:'Krackabrium',
-      fr:'Métal instable, forgé par l’invention et l’explosion.',
-      en:'Unstable metal forged by invention and explosion.',
-      cosmetic:'krackabrium',
-      cosmeticName:'Détonation de Krackabrium',
-      cosmeticDesc:'De minuscules éclats lumineux éclatent à chaque mouvement.'
+      name:'Cristal divin de Krackabraham',
+      kind:'crystal',
+      fr:'L’invention ne demande pas la permission. Elle transforme, éclate et recommence.',
+      en:'Invention asks for no permission. It transforms, bursts and begins again.',
+      cosmeticName:'Éclats de Krackabraham',
+      cosmeticDesc:'De minuscules éclats dorés jaillissent à chaque mouvement.',
+      effect:'krackabraham'
     },
     {
-      id:'shatrium',
+      id:'shatri',
       parts:['ium','sha','ttrik'],
-      name:'Shatrium',
-      fr:'Métal de résonance, où les forces contraires trouvent un accord.',
-      en:'Resonant metal where opposing forces find accord.',
-      cosmetic:'shatrium',
-      cosmeticName:'Onde de Shatrium',
-      cosmeticDesc:'Des anneaux concentriques se propagent autour du curseur.'
+      name:'Cristal divin de Sha-Tri',
+      kind:'crystal',
+      fr:'Deux forces contraires, une même résonance. Rien ne s’efface, tout s’accorde.',
+      en:'Two opposing forces, one resonance. Nothing is erased; everything finds accord.',
+      cosmeticName:'Onde de Sha-Tri',
+      cosmeticDesc:'Des anneaux fins se propagent autour du curseur.',
+      effect:'shatri'
     },
     {
-      id:'rahalium',
+      id:'ali-rahalilo',
       parts:['ium','ali','lilo','raha','liloha','rilola'],
-      name:'Ali Rahalilium — Rahalium',
-      fr:'Métal exceptionnel de l’air, du changement et de l’acceptation.',
-      en:'Exceptional metal of air, change and acceptance.',
-      cosmetic:'rahalium',
-      cosmeticName:'Souffle de Rahalium',
-      cosmeticDesc:'Un ruban aérien doré et bleu accompagne le curseur.'
+      name:'Cristal divin d’Ali-Rahalilo',
+      kind:'crystal',
+      fr:'Le changement n’exclut rien. Il ouvre un passage là où les autres voient une limite.',
+      en:'Change excludes nothing. It opens a path where others see a boundary.',
+      cosmeticName:'Souffle d’Ali-Rahalilo',
+      cosmeticDesc:'Un ruban bleu et or flotte brièvement derrière le curseur.',
+      effect:'ali-rahalilo'
     },
     {
-      id:'grailium',
+      id:'grail',
       parts:['ium','grail'],
-      name:'Grail ium — Grailium',
-      fr:'Métal de création ancienne, porteur d’une mémoire singulière.',
-      en:'Metal of ancient creation, bearing a singular memory.',
-      cosmetic:'grailium',
-      cosmeticName:'Sceau de Grailium',
-      cosmeticDesc:'Un sceau lumineux apparaît sous le curseur.'
+      name:'Cristal divin de Grail',
+      kind:'crystal',
+      fr:'Une création ancienne. Sa mémoire dépasse la matière qui la porte.',
+      en:'An ancient creation. Its memory exceeds the matter that bears it.',
+      cosmeticName:'Sceau de Grail',
+      cosmeticDesc:'Un sceau lumineux apparaît brièvement sous le curseur.',
+      effect:'grail'
     }
   ];
 
   // ============================================================
-  // TRANSLATIONS
+  // TEXTES D'INTERFACE
   // ============================================================
 
   const TEXT = {
@@ -413,7 +424,7 @@
       locked:'NON DÉCOUVERTE',
       close:'Fermer',
       open:'Ouvrir les distinctions',
-      fragments:'FRAGMENTS DE MÉTAUX PRIMORDIAUX',
+      fragments:'FRAGMENTS DE CRISTAUX PRIMORDIAUX',
       fragmentLocked:'Fragment non découvert',
       hint:'Progression enregistrée sur ce navigateur.',
       toast:'Distinction obtenue : ',
@@ -423,39 +434,59 @@
       all:'Toutes',
       earned:'Obtenues',
       hidden:'Non découvertes',
-      order:'ORDRE',
+      order:'CLASSEMENT',
       original:'Ordre initial',
       alphabetical:'Ordre alphabétique',
       recent:'Dernières obtenues',
       empty:'Aucune distinction dans cette catégorie.',
       unknown:'Distinction inconnue',
       obtained:'Obtenu en : ',
-      workshop:'ATELIER DE CRISTALCHIMIE',
-      workshopTitle:'Transmutation des métaux primordiaux',
-      workshopText:'Sélectionnez les fragments d’une recette exacte, puis lancez la transmutation. Ium est nécessaire à chaque opération.',
+      workshop:'CRISTALCHIMIE',
+      workshopTitle:'La forge des créations divines',
+      workshopText:'Réunissez les fragments exacts d’une recette. Ium est nécessaire à chaque transmutation.',
       selected:'sélectionnés',
-      assemble:'Transmuter',
+      assemble:'Lancer la transmutation',
       needFragments:'Sélectionnez les fragments d’une recette.',
-      assembledDone:'Cette transmutation est déjà connue.',
+      assembledDone:'Cette création est déjà connue.',
       fragmentSelected:'SÉLECTIONNÉ',
       fragmentAvailable:'DISPONIBLE',
       fragmentCount:'Fragments disponibles',
-      incompatible:'Réaction incompatible. Les fragments n’ont pas été consommés.',
+      incompatible:'Réaction incompatible. Aucun fragment n’a été consommé.',
       missing:'Il vous manque un ou plusieurs fragments de cette recette.',
       discovered:'TRANSMUTATION RÉUSSIE',
-      cosmetic:'COSMÉTIQUE DÉBLOQUÉ',
-      equip:'Équiper',
-      equipped:'ÉQUIPÉ',
-      unequip:'Retirer',
+      cosmetic:'EFFET DÉBLOQUÉ',
+      equip:'Activer',
+      equipped:'ACTIF',
+      unequip:'Désactiver',
       nemon:'CRISTAL DE NÉMON RÉVÉLÉ',
-      soundOn:'Sons activés',
-      soundOff:'Sons désactivés',
-      sound:'SON',
-      cosmetics:'COSMÉTIQUES',
-      baseTitle:'Ium — métal primordial',
-      baseHint:'Ium est requis pour toutes les transmutations. Les autres mélanges ne correspondent à aucune recette connue.',
-      resultNemon:'La transmutation a révélé un cristal de Némon. Sa surface semble retenir une présence consciente.',
-      noCosmetic:'Aucun cosmétique obtenu pour le moment.'
+      soundOn:'Activés',
+      soundOff:'Désactivés',
+      sound:'SONS',
+      cosmetics:'EFFETS COSMÉTIQUES',
+      baseTitle:'Ium — matière primordiale',
+      baseHint:'Ium est nécessaire à toutes les transmutations. Les autres fragments doivent correspondre à une recette exacte.',
+      resultNemon:'Un cristal de Némon est apparu. Sa surface semble retenir une présence consciente.',
+      noCosmetic:'Aucun effet obtenu pour le moment.',
+      forgeStatus:'ÉTAT DE LA FORGE',
+      forgeReady:'Recette disponible',
+      forgeMissing:'Fragments manquants',
+      forgeDone:'Création obtenue',
+      forgeParts:'Fragments requis',
+      forgeSelect:'Préparer cette recette',
+      forgeClear:'Vider la sélection',
+      forgeAvailable:'CRÉATIONS CONNUES',
+      forgeUnknown:'Création non découverte',
+      metal:'MÉTAL DIVIN',
+      crystal:'CRISTAL DIVIN',
+      wip:'DOSSIER EN PRÉPARATION',
+      wipText:'Les archives consacrées à cette création ne sont pas encore ouvertes. Revenez lorsque le dossier sera achevé.',
+      wipClose:'Retour à la forge',
+      activeEffect:'Effet actuellement actif',
+      noActiveEffect:'Aucun effet actif',
+      recipeCount:'créations',
+      recipeDone:'obtenue',
+      recipeNotDone:'à découvrir',
+      selectHint:'Choisissez les fragments dans le registre, ou préparez une recette ici.'
     },
 
     en:{
@@ -467,7 +498,7 @@
       locked:'UNDISCOVERED',
       close:'Close',
       open:'Open achievements',
-      fragments:'PRIMORDIAL METAL FRAGMENTS',
+      fragments:'PRIMORDIAL CRYSTAL FRAGMENTS',
       fragmentLocked:'Undiscovered fragment',
       hint:'Progress is saved in this browser.',
       toast:'Achievement unlocked: ',
@@ -484,41 +515,61 @@
       empty:'No achievements in this category.',
       unknown:'Unknown achievement',
       obtained:'Obtained by: ',
-      workshop:'CRYSTALCHEMY WORKSHOP',
-      workshopTitle:'Primordial Metal Transmutation',
-      workshopText:'Select the fragments of an exact recipe, then begin the transmutation. Ium is required for every operation.',
+      workshop:'CRYSTALCHEMY',
+      workshopTitle:'The forge of divine creations',
+      workshopText:'Gather the exact fragments of a recipe. Ium is required for every transmutation.',
       selected:'selected',
-      assemble:'Transmute',
+      assemble:'Begin transmutation',
       needFragments:'Select the fragments of a recipe.',
-      assembledDone:'This transmutation is already known.',
+      assembledDone:'This creation is already known.',
       fragmentSelected:'SELECTED',
       fragmentAvailable:'AVAILABLE',
       fragmentCount:'Available fragments',
       incompatible:'Incompatible reaction. No fragments were consumed.',
       missing:'One or more fragments for this recipe are missing.',
       discovered:'TRANSMUTATION SUCCESSFUL',
-      cosmetic:'COSMETIC UNLOCKED',
-      equip:'Equip',
-      equipped:'EQUIPPED',
-      unequip:'Unequip',
+      cosmetic:'EFFECT UNLOCKED',
+      equip:'Activate',
+      equipped:'ACTIVE',
+      unequip:'Deactivate',
       nemon:'NÉMON CRYSTAL REVEALED',
-      soundOn:'Sound on',
-      soundOff:'Sound off',
+      soundOn:'On',
+      soundOff:'Off',
       sound:'SOUND',
-      cosmetics:'COSMETICS',
-      baseTitle:'Ium — primordial metal',
-      baseHint:'Ium is required for every transmutation. Other mixtures do not match any known recipe.',
-      resultNemon:'The transmutation revealed a Némon crystal. Its surface seems to hold a conscious presence.',
-      noCosmetic:'No cosmetics have been discovered yet.'
+      cosmetics:'COSMETIC EFFECTS',
+      baseTitle:'Ium — primordial matter',
+      baseHint:'Ium is required for every transmutation. Other fragments must match an exact recipe.',
+      resultNemon:'A Némon crystal has appeared. Its surface seems to hold a conscious presence.',
+      noCosmetic:'No effects discovered yet.',
+      forgeStatus:'FORGE STATUS',
+      forgeReady:'Recipe available',
+      forgeMissing:'Missing fragments',
+      forgeDone:'Creation obtained',
+      forgeParts:'Required fragments',
+      forgeSelect:'Prepare this recipe',
+      forgeClear:'Clear selection',
+      forgeAvailable:'KNOWN CREATIONS',
+      forgeUnknown:'Undiscovered creation',
+      metal:'DIVINE METAL',
+      crystal:'DIVINE CRYSTAL',
+      wip:'RECORD IN PREPARATION',
+      wipText:'The archives dedicated to this creation are not yet open. Return when the record is complete.',
+      wipClose:'Back to the forge',
+      activeEffect:'Currently active effect',
+      noActiveEffect:'No active effect',
+      recipeCount:'creations',
+      recipeDone:'obtained',
+      recipeNotDone:'undiscovered',
+      selectHint:'Choose fragments from the register, or prepare a recipe here.'
     }
   };
 
   // ============================================================
-  // SAVE DATA
+  // SAUVEGARDE
   // ============================================================
 
   const defaults = {
-    version:5,
+    version:6,
     pages:[],
     unlocked:[],
     secret:false,
@@ -541,26 +592,28 @@
 
   function load(){
     try{
-      const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null')||{};
+      const value=JSON.parse(
+        localStorage.getItem(STORAGE_KEY)||'null'
+      )||{};
 
       const unlocked=Array.isArray(value.unlocked)
-        ? [...new Set(value.unlocked.filter(id=>IDS.includes(id)))]
-        : [];
+        ?[...new Set(value.unlocked.filter(id=>IDS.includes(id)))]
+        :[];
 
       const validFragments=Object.keys(FRAGMENTS);
 
       const selectedFragments=Array.isArray(value.selectedFragments)
-        ? [...new Set(value.selectedFragments.filter(id=>validFragments.includes(id)))]
-        : [];
+        ?[...new Set(value.selectedFragments.filter(id=>validFragments.includes(id)))]
+        :[];
 
       const crafted=Array.isArray(value.crafted)
-        ? [...new Set(value.crafted.filter(id=>RECIPES.some(r=>r.id===id)))]
-        : [];
+        ?[...new Set(value.crafted.filter(id=>RECIPES.some(r=>r.id===id)))]
+        :[];
 
       return {
         ...defaults,
         ...value,
-        version:5,
+        version:6,
         unlocked,
         secret:unlocked.includes('secret'),
         pages:Array.isArray(value.pages)?[...new Set(value.pages)]:[],
@@ -590,9 +643,10 @@
   let toastTimer=0;
   let secretBuffer='';
   let audio=null;
+  let audioReady=false;
 
   // ============================================================
-  // UTILITIES
+  // PETITS OUTILS
   // ============================================================
 
   function getLanguage(){
@@ -647,8 +701,26 @@
     }[c]));
   }
 
+  function getRecipe(id){
+    return RECIPES.find(recipe=>recipe.id===id);
+  }
+
+  function recipeKnown(recipe){
+    return recipe.parts.every(id=>unlockedFragments().includes(id));
+  }
+
+  function recipeMissing(recipe){
+    const available=unlockedFragments();
+    return recipe.parts.filter(id=>!available.includes(id));
+  }
+
+  function recipeType(recipe){
+    return recipe.kind==='crystal'?t().crystal:t().metal;
+  }
+
   // ============================================================
-  // SOUND SYSTEM
+  // SONS
+  // Plus doux, moins de bips à répétition.
   // ============================================================
 
   function playSound(kind='click'){
@@ -666,38 +738,90 @@
 
       const now=audio.currentTime;
 
-      const notes=
-        kind==='success'?[523.25,659.25,783.99,1046.5]:
-        kind==='error'?[190,145]:
-        kind==='unlock'?[440,660,880]:
-        [kind==='select'?620:360];
+      const sets={
+        click:[
+          [440,.045,.018,'sine']
+        ],
+        select:[
+          [510,.055,.022,'sine'],
+          [690,.09,.014,'sine']
+        ],
+        success:[
+          [392,.08,.025,'sine'],
+          [523.25,.12,.023,'sine'],
+          [659.25,.17,.018,'sine']
+        ],
+        unlock:[
+          [440,.09,.025,'sine'],
+          [554.37,.14,.022,'sine'],
+          [659.25,.19,.02,'sine'],
+          [880,.25,.016,'sine']
+        ],
+        error:[
+          [210,.08,.018,'triangle'],
+          [165,.13,.012,'triangle']
+        ],
+        forge:[
+          [130,.12,.025,'triangle'],
+          [196,.16,.02,'sine'],
+          [392,.24,.014,'sine']
+        ]
+      };
 
-      notes.forEach((frequency,index)=>{
+      const notes=sets[kind]||sets.click;
+
+      notes.forEach(([frequency,duration,volume,type],index)=>{
         const oscillator=audio.createOscillator();
         const gain=audio.createGain();
-        const start=now+index*.095;
+        const start=now+index*.105;
 
-        oscillator.type=kind==='error'?'triangle':'sine';
+        oscillator.type=type;
         oscillator.frequency.setValueAtTime(frequency,start);
+
+        if(kind==='forge'){
+          oscillator.frequency.exponentialRampToValueAtTime(
+            frequency*1.35,
+            start+duration
+          );
+        }
 
         gain.gain.setValueAtTime(.0001,start);
         gain.gain.exponentialRampToValueAtTime(
-          kind==='success'?.075:.035,
-          start+.018
+          volume,
+          start+.025
         );
-        gain.gain.exponentialRampToValueAtTime(.0001,start+.24);
+        gain.gain.exponentialRampToValueAtTime(
+          .0001,
+          start+duration
+        );
 
         oscillator.connect(gain);
         gain.connect(audio.destination);
 
         oscillator.start(start);
-        oscillator.stop(start+.26);
+        oscillator.stop(start+duration+.03);
       });
     }catch(_){}
   }
 
+  // Le navigateur attend une première interaction avant le son.
+  function prepareSound(){
+    if(audioReady)return;
+    audioReady=true;
+
+    document.removeEventListener('pointerdown',prepareSound);
+    document.removeEventListener('keydown',prepareSound);
+
+    if(audio&&audio.state==='suspended'){
+      audio.resume();
+    }
+  }
+
+  document.addEventListener('pointerdown',prepareSound,{once:true});
+  document.addEventListener('keydown',prepareSound,{once:true});
+
   // ============================================================
-  // TOAST
+  // NOTIFICATION
   // ============================================================
 
   function toast(message){
@@ -711,11 +835,11 @@
 
     toastTimer=setTimeout(()=>{
       element.classList.remove('is-visible');
-    },3400);
+    },3200);
   }
 
   // ============================================================
-  // ACHIEVEMENT UNLOCKING
+  // DISTINCTIONS
   // ============================================================
 
   function unlock(id){
@@ -733,7 +857,8 @@
     const item=achievement(id);
 
     if(item){
-      toast(t().toast+item[language==='fr'?2:3][0]);
+      const details=language==='fr'?item[2]:item[3];
+      toast(t().toast+details[0]);
     }
 
     playSound('unlock');
@@ -746,7 +871,7 @@
       unlock('collector');
     }
 
-    // Œil dissimulé : secret + chronologie.
+    // L'œil ne s'ouvre que si les deux découvertes sont là.
     if(
       (id==='secret'||id==='chronology')&&
       isUnlocked('secret')&&
@@ -759,7 +884,7 @@
   }
 
   // ============================================================
-  // CSS
+  // STYLE
   // ============================================================
 
   const css=`
@@ -789,12 +914,13 @@
     place-items:center;
     cursor:pointer;
     box-shadow:0 8px 28px #0007;
-    transition:.2s
+    transition:transform .25s,border-color .25s,box-shadow .25s
   }
 
   .sma-toggle:hover{
     transform:translateY(-3px);
-    border-color:#ead7a5
+    border-color:#ead7a5;
+    box-shadow:0 10px 32px #c9a96a25
   }
 
   .sma-toggle svg{width:23px;height:23px}
@@ -815,12 +941,14 @@
 
   .sma-panel{
     pointer-events:auto;
-    width:min(440px,calc(100vw - 28px));
-    max-height:min(790px,calc(100svh - 100px));
+    width:min(490px,calc(100vw - 28px));
+    max-height:min(820px,calc(100svh - 100px));
     overflow:auto;
-    padding:22px;
+    padding:23px;
     border:1px solid #c9a96a77;
-    background:linear-gradient(150deg,#13233cf7,#070e1cfb);
+    background:
+      radial-gradient(ellipse at 50% 0%,#c9a96a12,transparent 48%),
+      linear-gradient(150deg,#13233cf7,#070e1cfb);
     color:#eee9dc;
     box-shadow:0 22px 75px #0009;
     backdrop-filter:blur(18px);
@@ -828,7 +956,7 @@
     visibility:hidden;
     transform:translateY(12px) scale(.985);
     transform-origin:bottom right;
-    transition:.22s
+    transition:.24s
   }
 
   .sma-panel.is-open{
@@ -995,16 +1123,16 @@
     font:14px 'Crimson Pro',Georgia,serif
   }
 
-  .sma-section{margin:20px 0 10px}
+  .sma-section{margin:22px 0 10px}
 
   .sma-fragments{
     display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-columns:repeat(4,minmax(0,1fr));
     gap:7px
   }
 
   .sma-fragment{
-    min-height:57px;
+    min-height:58px;
     padding:9px 7px;
     border:1px solid #c9a96a44;
     background:linear-gradient(145deg,#c9a96a18,#ffffff04);
@@ -1027,7 +1155,7 @@
   }
 
   .sma-fragment:disabled{
-    opacity:.32;
+    opacity:.28;
     cursor:default
   }
 
@@ -1055,40 +1183,115 @@
     margin-bottom:4px
   }
 
+  /* La forge, un peu plus proche d'un établi que d'un formulaire. */
   .sma-workshop{
-    margin-top:17px;
-    padding:14px;
-    border:1px solid #c9a96a55;
+    position:relative;
+    margin-top:18px;
+    padding:16px;
+    border:1px solid #c9a96a66;
     background:
-      radial-gradient(ellipse at 50% 0%,#c9a96a19,transparent 70%),
-      #040a1533
+      radial-gradient(ellipse at 50% 0%,#c9a96a20,transparent 65%),
+      linear-gradient(145deg,#0b1729,#070d19);
+    overflow:hidden
+  }
+
+  .sma-workshop:before{
+    content:"";
+    position:absolute;
+    inset:5px;
+    border:1px solid #c9a96a16;
+    pointer-events:none
+  }
+
+  .sma-workshop-head{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px
+  }
+
+  .sma-forge-mark{
+    width:37px;
+    height:37px;
+    display:grid;
+    place-items:center;
+    border:1px solid #c9a96a55;
+    color:#ead7a5;
+    background:#c9a96a0c;
+    font:20px Cinzel;
+    box-shadow:0 0 22px #c9a96a0d
   }
 
   .sma-workshop-title{
-    margin:7px 0 5px;
+    position:relative;
+    margin:10px 0 5px;
     color:#ead7a5;
-    font:500 17px Cinzel,Georgia,serif
+    font:500 18px Cinzel,Georgia,serif
   }
 
   .sma-workshop-text{
-    margin:0 0 12px;
+    position:relative;
+    margin:0 0 15px;
     color:#aeb8c7;
     font:14px/1.45 'Crimson Pro',Georgia,serif
   }
 
-  .sma-assemble,.sma-equip{
-    width:100%;
-    padding:10px;
+  .sma-forge-status{
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    padding:9px 10px;
+    margin-bottom:12px;
+    border:1px solid #c9a96a24;
+    background:#ffffff05;
+    color:#aeb8c7;
+    font:8px Montserrat;
+    letter-spacing:.08em
+  }
+
+  .sma-forge-status strong{
+    color:#ead7a5;
+    font-weight:500
+  }
+
+  .sma-forge-actions{
+    position:relative;
+    display:flex;
+    gap:7px
+  }
+
+  .sma-assemble,.sma-clear,.sma-equip{
+    padding:11px 12px;
     border:1px solid #c9a96a88;
     background:#c9a96a17;
     color:#ead7a5;
     font:9px Montserrat;
     letter-spacing:.1em;
-    cursor:pointer
+    cursor:pointer;
+    transition:background .2s,border-color .2s,transform .2s
   }
 
-  .sma-assemble:hover:not(:disabled),.sma-equip:hover{
-    background:#c9a96a30
+  .sma-assemble{flex:1}
+
+  .sma-clear{
+    border-color:#ffffff22;
+    color:#aeb8c7;
+    background:#ffffff07
+  }
+
+  .sma-assemble:hover:not(:disabled),
+  .sma-equip:hover,
+  .sma-clear:hover{
+    background:#c9a96a30;
+    border-color:#ead7a5
+  }
+
+  .sma-assemble:active:not(:disabled),
+  .sma-equip:active{
+    transform:scale(.985)
   }
 
   .sma-assemble:disabled{
@@ -1098,11 +1301,12 @@
 
   .sma-result{
     display:none;
-    margin-top:12px;
+    position:relative;
+    margin-top:13px;
     padding:14px;
     border:1px dashed #c9a96a88;
     background:#c9a96a0b;
-    animation:smaReveal .6s ease both
+    animation:smaReveal .5s ease both
   }
 
   .sma-result.is-visible{display:block}
@@ -1119,12 +1323,133 @@
     font:14px/1.45 'Crimson Pro',Georgia,serif
   }
 
-  .sma-cosmetics{display:grid;gap:7px}
+  .sma-forge-list{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    margin-top:12px
+  }
+
+  .sma-recipe{
+    position:relative;
+    min-width:0;
+    padding:11px;
+    border:1px solid #c9a96a29;
+    background:linear-gradient(145deg,#ffffff08,#ffffff02);
+    transition:border-color .2s,background .2s
+  }
+
+  .sma-recipe.is-ready{
+    border-color:#c9a96a66;
+    background:linear-gradient(145deg,#c9a96a13,#ffffff03)
+  }
+
+  .sma-recipe.is-crafted{
+    border-color:#d9c28f88;
+    background:linear-gradient(145deg,#c9a96a1c,#ffffff04)
+  }
+
+  .sma-recipe-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:6px;
+    margin-bottom:8px
+  }
+
+  .sma-recipe-kind{
+    color:#9e8c65;
+    font:7px Montserrat;
+    letter-spacing:.1em
+  }
+
+  .sma-recipe-state{
+    color:#8f9aaa;
+    font:7px Montserrat;
+    text-align:right
+  }
+
+  .sma-recipe-name{
+    display:block;
+    width:100%;
+    padding:0;
+    border:0;
+    background:none;
+    color:#ead7a5;
+    text-align:left;
+    font:500 12px/1.4 Cinzel,Georgia,serif;
+    cursor:pointer
+  }
+
+  .sma-recipe-name:hover{
+    color:#fff0c9;
+    text-decoration:underline;
+    text-decoration-color:#c9a96a88;
+    text-underline-offset:3px
+  }
+
+  .sma-recipe-desc{
+    min-height:36px;
+    margin:6px 0 9px;
+    color:#aeb8c7;
+    font:12px/1.35 'Crimson Pro',Georgia,serif
+  }
+
+  .sma-recipe-parts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px;
+    margin-bottom:9px
+  }
+
+  .sma-recipe-part{
+    padding:4px 5px;
+    border:1px solid #c9a96a28;
+    color:#bcae8e;
+    font:7px Montserrat
+  }
+
+  .sma-recipe-part.is-missing{
+    border-color:#9c626244;
+    color:#a77c7c
+  }
+
+  .sma-recipe-action{
+    width:100%;
+    padding:7px 8px;
+    border:1px solid #c9a96a44;
+    background:#c9a96a0b;
+    color:#d9c28f;
+    font:8px Montserrat;
+    cursor:pointer
+  }
+
+  .sma-recipe-action:hover:not(:disabled){
+    background:#c9a96a22;
+    border-color:#c9a96a88
+  }
+
+  .sma-recipe-action:disabled{
+    opacity:.35;
+    cursor:not-allowed
+  }
+
+  .sma-cosmetics{display:grid;gap:8px}
 
   .sma-cosmetic{
-    padding:10px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+    gap:10px;
+    padding:12px;
     border:1px solid #c9a96a33;
-    background:#ffffff06
+    background:#ffffff06;
+    transition:border-color .2s,background .2s
+  }
+
+  .sma-cosmetic.is-active{
+    border-color:#d9c28f99;
+    background:#c9a96a12
   }
 
   .sma-cosmetic strong{
@@ -1134,15 +1459,19 @@
   }
 
   .sma-cosmetic p{
-    margin:5px 0 9px;
+    margin:5px 0 0;
     color:#aeb8c7;
-    font:13px 'Crimson Pro',Georgia,serif
+    font:13px/1.35 'Crimson Pro',Georgia,serif
+  }
+
+  .sma-cosmetic .sma-equip{
+    min-width:85px
   }
 
   .sma-sound{
-    margin-top:13px;
+    margin-top:15px;
     width:100%;
-    padding:8px;
+    padding:9px;
     border:1px solid #ffffff20;
     background:#ffffff08;
     color:#aeb8c7;
@@ -1201,14 +1530,107 @@
     transform:translate(-50%,0)
   }
 
+  /* Les effets ne sont pas tous la même petite boule, cette fois. */
   .sma-cursor-particle{
     position:fixed;
     z-index:9997;
     pointer-events:none;
     width:7px;
     height:7px;
+    opacity:.9;
+    animation:smaParticle .8s ease-out forwards
+  }
+
+  .sma-cursor-particle[data-effect="rogarium"]{
+    width:3px;
+    height:13px;
+    border-radius:4px;
+    background:#fff;
+    box-shadow:0 0 9px #fff;
+    transform:rotate(35deg)
+  }
+
+  .sma-cursor-particle[data-effect="bretium"]{
+    width:5px;
+    height:5px;
+    background:#dceaff;
+    box-shadow:0 0 10px #9ec8ff;
+    transform:rotate(45deg)
+  }
+
+  .sma-cursor-particle[data-effect="linium"]{
+    width:9px;
+    height:9px;
+    border:1px solid #c7b7ff;
     border-radius:50%;
-    animation:smaParticle .75s ease-out forwards
+    background:transparent;
+    box-shadow:0 0 9px #b9a7ff
+  }
+
+  .sma-cursor-particle[data-effect="rabarium"]{
+    width:5px;
+    height:9px;
+    border-radius:70% 30% 65% 35%;
+    background:#ffc36a;
+    box-shadow:0 0 10px #ff8a36
+  }
+
+  .sma-cursor-particle[data-effect="gongium"]{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#8c54ad;
+    box-shadow:0 0 12px #8c54ad
+  }
+
+  .sma-cursor-particle[data-effect="bhenlium"]{
+    width:7px;
+    height:7px;
+    border:1px solid #d5e8d8;
+    background:#a5d7bd55;
+    transform:rotate(45deg)
+  }
+
+  .sma-cursor-particle[data-effect="ashararna"]{
+    width:5px;
+    height:10px;
+    border-radius:50%;
+    background:#d6b4a0;
+    box-shadow:0 0 10px #ff9a61
+  }
+
+  .sma-cursor-particle[data-effect="krackabraham"]{
+    width:5px;
+    height:5px;
+    background:#ffe6a1;
+    box-shadow:0 0 13px #ffb32e;
+    transform:rotate(45deg)
+  }
+
+  .sma-cursor-particle[data-effect="shatri"]{
+    width:10px;
+    height:10px;
+    border:1px solid #91e2ef;
+    border-radius:50%;
+    background:transparent;
+    box-shadow:0 0 10px #91e2ef
+  }
+
+  .sma-cursor-particle[data-effect="ali-rahalilo"]{
+    width:4px;
+    height:13px;
+    border-radius:50%;
+    background:linear-gradient(#a8d8ff,#d5bfff,#ead7a5);
+    box-shadow:0 0 12px #d5bfff
+  }
+
+  .sma-cursor-particle[data-effect="grail"]{
+    width:8px;
+    height:8px;
+    border:1px solid #fff0c9;
+    background:#ead7a566;
+    box-shadow:0 0 12px #ead7a5;
+    transform:rotate(45deg)
   }
 
   @keyframes smaReveal{
@@ -1217,65 +1639,81 @@
   }
 
   @keyframes smaParticle{
-    to{
+    0%{
       opacity:0;
-      transform:translate(var(--dx),var(--dy)) scale(.1)
+      transform:translate(0,0) scale(.55)
+    }
+    18%{opacity:.95}
+    100%{
+      opacity:0;
+      transform:translate(var(--dx),var(--dy)) scale(.12)
     }
   }
 
-  body.sma-cosmetic-rogarium .sma-cursor-particle{
-    background:#fff;
-    box-shadow:0 0 9px #fff
+  /* Fenêtre WIP */
+  .sma-wip-backdrop{
+    position:fixed;
+    inset:0;
+    z-index:10020;
+    display:grid;
+    place-items:center;
+    padding:20px;
+    background:#020611c9;
+    backdrop-filter:blur(8px);
+    opacity:0;
+    visibility:hidden;
+    transition:.2s
   }
 
-  body.sma-cosmetic-bretium .sma-cursor-particle{
-    background:#dceaff;
-    box-shadow:0 0 9px #9ec8ff
+  .sma-wip-backdrop.is-open{
+    opacity:1;
+    visibility:visible
   }
 
-  body.sma-cosmetic-linium .sma-cursor-particle{
-    background:#b9a7ff;
-    box-shadow:0 0 12px #b9a7ff
+  .sma-wip-box{
+    position:relative;
+    width:min(390px,100%);
+    padding:25px;
+    border:1px solid #c9a96a88;
+    background:
+      radial-gradient(ellipse at 50% 0%,#c9a96a1c,transparent 65%),
+      linear-gradient(145deg,#13233c,#080f20);
+    box-shadow:0 25px 90px #000b;
+    transform:translateY(8px);
+    transition:transform .25s
   }
 
-  body.sma-cosmetic-rabarium .sma-cursor-particle{
-    background:#ffc36a;
-    box-shadow:0 0 10px #ff8a36
+  .sma-wip-backdrop.is-open .sma-wip-box{
+    transform:none
   }
 
-  body.sma-cosmetic-gongium .sma-cursor-particle{
-    background:#8c54ad;
-    box-shadow:0 0 12px #8c54ad
+  .sma-wip-kicker{
+    color:#c9a96a;
+    font:8px Montserrat;
+    letter-spacing:.2em
   }
 
-  body.sma-cosmetic-bhenlium .sma-cursor-particle{
-    background:#d5e8d8;
-    box-shadow:0 0 9px #a5d7bd
+  .sma-wip-title{
+    margin:12px 0 8px;
+    color:#ead7a5;
+    font:500 19px Cinzel,Georgia,serif
   }
 
-  body.sma-cosmetic-asharium .sma-cursor-particle{
-    background:#d6b4a0;
-    box-shadow:0 0 10px #ff9a61
+  .sma-wip-text{
+    margin:0 0 18px;
+    color:#b8c1ce;
+    font:15px/1.5 'Crimson Pro',Georgia,serif
   }
 
-  body.sma-cosmetic-krackabrium .sma-cursor-particle{
-    background:#ffe6a1;
-    box-shadow:0 0 13px #ffb32e
-  }
-
-  body.sma-cosmetic-shatrium .sma-cursor-particle{
-    background:#91e2ef;
-    box-shadow:0 0 10px #91e2ef
-  }
-
-  body.sma-cosmetic-rahalium .sma-cursor-particle{
-    background:#a8d8ff;
-    box-shadow:0 0 12px #d5bfff
-  }
-
-  body.sma-cosmetic-grailium .sma-cursor-particle{
-    background:#fff0c9;
-    box-shadow:0 0 12px #ead7a5
+  .sma-wip-close{
+    width:100%;
+    padding:11px;
+    border:1px solid #c9a96a88;
+    background:#c9a96a15;
+    color:#ead7a5;
+    font:9px Montserrat;
+    letter-spacing:.12em;
+    cursor:pointer
   }
 
   @media(max-width:560px){
@@ -1283,16 +1721,19 @@
     .sma-toggle{width:44px;height:44px}
     .sma-panel{padding:18px 15px}
     .sma-fragments{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .sma-forge-list{grid-template-columns:1fr}
+    .sma-recipe-desc{min-height:0}
   }
 
   @media(prefers-reduced-motion:reduce){
-    .sma-panel,.sma-toggle,.sma-fragment,.sma-toast{transition:none}
+    .sma-panel,.sma-toggle,.sma-fragment,.sma-toast,
+    .sma-wip-backdrop,.sma-wip-box{transition:none}
     .sma-cursor-particle{display:none}
   }
   `;
 
   // ============================================================
-  // MOUNT
+  // INSTALLATION DU PANNEAU
   // ============================================================
 
   function mount(){
@@ -1355,11 +1796,30 @@
         </div>
 
         <section class="sma-workshop">
-          <div class="sma-workshop-kicker" data-sma="workshop"></div>
+
+          <div class="sma-workshop-head">
+            <div class="sma-workshop-kicker" data-sma="workshop"></div>
+            <div class="sma-forge-mark">✧</div>
+          </div>
+
           <h3 class="sma-workshop-title" data-sma="workshopTitle"></h3>
           <p class="sma-workshop-text" data-sma="workshopText"></p>
-          <button class="sma-assemble" id="smaAssemble" type="button"></button>
+
+          <div class="sma-forge-status">
+            <span data-sma="forgeStatus"></span>
+            <strong id="smaForgeStatusValue"></strong>
+          </div>
+
+          <div class="sma-forge-actions">
+            <button class="sma-assemble" id="smaAssemble" type="button"></button>
+            <button class="sma-clear" id="smaClearSelection" type="button"></button>
+          </div>
+
           <div class="sma-result" id="smaAssemblyResult"></div>
+
+          <h3 class="sma-section" data-sma="forgeAvailable"></h3>
+          <div class="sma-forge-list" id="smaForgeList"></div>
+
         </section>
 
         <h3 class="sma-section" data-sma="cosmetics"></h3>
@@ -1395,6 +1855,22 @@
     toastElement.setAttribute('aria-live','polite');
     document.body.appendChild(toastElement);
 
+    const wip=document.createElement('div');
+    wip.className='sma-wip-backdrop';
+    wip.id='smaWipPopup';
+    wip.setAttribute('aria-hidden','true');
+
+    wip.innerHTML=`
+      <section class="sma-wip-box" role="dialog" aria-modal="true">
+        <div class="sma-wip-kicker" data-sma-wip="kicker"></div>
+        <h3 class="sma-wip-title" id="smaWipTitle"></h3>
+        <p class="sma-wip-text" data-sma-wip="text"></p>
+        <button class="sma-wip-close" id="smaWipClose" type="button"></button>
+      </section>
+    `;
+
+    document.body.appendChild(wip);
+
     document.getElementById('smaAchievementsToggle')
       .addEventListener('click',()=>{
         const panel=document.getElementById('smaAchievementsPanel');
@@ -1410,7 +1886,7 @@
         if(!button)return;
 
         currentFilter=button.dataset.filter;
-        playSound();
+        playSound('click');
         render();
       });
 
@@ -1424,7 +1900,7 @@
         }
 
         save();
-        playSound();
+        playSound('click');
         render();
       });
 
@@ -1436,6 +1912,24 @@
 
     document.getElementById('smaAssemble')
       .addEventListener('click',transmute);
+
+    document.getElementById('smaClearSelection')
+      .addEventListener('click',clearSelection);
+
+    document.getElementById('smaForgeList')
+      .addEventListener('click',event=>{
+        const lore=event.target.closest('[data-lore]');
+        const prepare=event.target.closest('[data-prepare]');
+
+        if(lore){
+          openWip(lore.dataset.lore);
+          return;
+        }
+
+        if(prepare){
+          prepareRecipe(prepare.dataset.prepare);
+        }
+      });
 
     document.getElementById('smaCosmetics')
       .addEventListener('click',event=>{
@@ -1452,11 +1946,23 @@
         if(state.sound)playSound('success');
       });
 
+    document.getElementById('smaWipClose')
+      .addEventListener('click',closeWip);
+
+    document.getElementById('smaWipPopup')
+      .addEventListener('click',event=>{
+        if(event.target.id==='smaWipPopup')closeWip();
+      });
+
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape')closeWip();
+    });
+
     render();
   }
 
   // ============================================================
-  // OPEN / CLOSE
+  // OUVERTURE / FERMETURE
   // ============================================================
 
   function setOpen(open){
@@ -1473,7 +1979,38 @@
   }
 
   // ============================================================
-  // FRAGMENT SELECTION
+  // POPUP WIP DES CRÉATIONS
+  // ============================================================
+
+  function openWip(id){
+    const recipe=getRecipe(id);
+    if(!recipe)return;
+
+    const popup=document.getElementById('smaWipPopup');
+    if(!popup)return;
+
+    document.getElementById('smaWipTitle').textContent=recipe.name;
+
+    popup.querySelector('[data-sma-wip="kicker"]').textContent=t().wip;
+    popup.querySelector('[data-sma-wip="text"]').textContent=t().wipText;
+    document.getElementById('smaWipClose').textContent=t().wipClose;
+
+    popup.classList.add('is-open');
+    popup.setAttribute('aria-hidden','false');
+
+    playSound('click');
+  }
+
+  function closeWip(){
+    const popup=document.getElementById('smaWipPopup');
+    if(!popup)return;
+
+    popup.classList.remove('is-open');
+    popup.setAttribute('aria-hidden','true');
+  }
+
+  // ============================================================
+  // FRAGMENTS
   // ============================================================
 
   function toggleFragment(id){
@@ -1500,6 +2037,41 @@
     render();
   }
 
+  function clearSelection(){
+    state.selectedFragments=[];
+    save();
+    playSound('click');
+    render();
+  }
+
+  // Prépare une recette depuis sa carte.
+  function prepareRecipe(id){
+    const recipe=getRecipe(id);
+    if(!recipe)return;
+
+    const missing=recipeMissing(recipe);
+
+    if(missing.length){
+      toast(t().missing);
+      playSound('error');
+      return;
+    }
+
+    if(state.crafted.includes(id)){
+      toast(t().assembledDone);
+      playSound('error');
+      return;
+    }
+
+    state.selectedFragments=[...recipe.parts];
+    save();
+    playSound('select');
+    render();
+
+    document.getElementById('smaAssemble')
+      .scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+
   // ============================================================
   // CRISTALCHIMIE
   // ============================================================
@@ -1523,7 +2095,7 @@
       return;
     }
 
-    if(!recipe.parts.every(id=>unlockedFragments().includes(id))){
+    if(!recipeKnown(recipe)){
       toast(t().missing);
       playSound('error');
       return;
@@ -1544,21 +2116,21 @@
 
     save();
 
-    // Une transmutation réussie débloque Convergence.
+    // Une transmutation réussie ouvre Convergence.
     unlock('convergence');
 
     save();
-    playSound('success');
+    playSound('forge');
     render();
 
     const result=document.getElementById('smaAssemblyResult');
 
     result.classList.add('is-visible');
-
     result.innerHTML=`
       <h4>${escapeHTML(t().discovered)} — ${escapeHTML(recipe.name)}</h4>
       <p>${escapeHTML(recipe[language])}</p>
-      <p><strong>${escapeHTML(t().cosmetic)} :</strong>
+      <p>
+        <strong>${escapeHTML(t().cosmetic)} :</strong>
         ${escapeHTML(recipe.cosmeticName)}
       </p>
       ${
@@ -1575,7 +2147,7 @@
   }
 
   // ============================================================
-  // COSMETICS
+  // COSMÉTIQUES
   // ============================================================
 
   function equip(id){
@@ -1595,21 +2167,71 @@
   }
 
   function applyCosmetic(){
-    document.querySelectorAll('body').forEach(body=>{
-      [...body.classList].forEach(className=>{
-        if(className.startsWith('sma-cosmetic-')){
-          body.classList.remove(className);
-        }
-      });
+    const body=document.body;
+    if(!body)return;
 
-      if(state.equipped){
-        body.classList.add('sma-cosmetic-'+state.equipped);
+    // On retire seulement les classes de ce système.
+    [...body.classList].forEach(className=>{
+      if(className.startsWith('sma-cosmetic-')){
+        body.classList.remove(className);
       }
     });
+
+    if(!state.equipped)return;
+
+    const recipe=getRecipe(state.equipped);
+    if(!recipe)return;
+
+    body.classList.add('sma-cosmetic-'+recipe.id);
+    body.dataset.smaCosmetic=recipe.effect;
+  }
+
+  function cursorTrail(){
+    let last=0;
+
+    document.addEventListener('pointermove',event=>{
+      if(
+        !state.equipped||
+        matchMedia('(prefers-reduced-motion: reduce)').matches
+      ){
+        return;
+      }
+
+      const recipe=getRecipe(state.equipped);
+      if(!recipe)return;
+
+      const now=performance.now();
+
+      // Pas besoin d'en semer cinquante par seconde.
+      if(now-last<55)return;
+      last=now;
+
+      const particle=document.createElement('i');
+
+      particle.className='sma-cursor-particle';
+      particle.dataset.effect=recipe.effect;
+
+      particle.style.left=event.clientX+'px';
+      particle.style.top=event.clientY+'px';
+
+      particle.style.setProperty(
+        '--dx',
+        (Math.random()*42-21)+'px'
+      );
+
+      particle.style.setProperty(
+        '--dy',
+        (Math.random()*-42-7)+'px'
+      );
+
+      document.body.appendChild(particle);
+
+      setTimeout(()=>particle.remove(),850);
+    },{passive:true});
   }
 
   // ============================================================
-  // RENDER
+  // AFFICHAGE
   // ============================================================
 
   function render(){
@@ -1626,7 +2248,7 @@
       }
     });
 
-    // Filters
+    // Filtres
     const labels={
       all:c.all,
       earned:c.earned,
@@ -1641,7 +2263,7 @@
       );
     });
 
-    // Sorting
+    // Classement
     const sort=document.getElementById('smaAchievementSort');
 
     sort.options[0].textContent=c.original;
@@ -1681,7 +2303,7 @@
       });
     }
 
-    // Achievements
+    // Distinctions
     document.getElementById('smaAchievementsList').innerHTML=
       items.length
         ?items.map(a=>{
@@ -1690,7 +2312,6 @@
 
           return `
             <article class="sma-item ${done?'is-unlocked':''}">
-
               <span class="sma-icon">
                 ${done?a[1]:'·'}
               </span>
@@ -1719,7 +2340,6 @@
               <span class="sma-state">
                 ${done?c.unlocked:c.locked}
               </span>
-
             </article>
           `;
         }).join('')
@@ -1739,6 +2359,7 @@
             class="sma-fragment ${selected?'is-selected':''}"
             data-fragment="${id}"
             ${done?'':'disabled'}
+            title="${done?escapeHTML(fragment[language==='fr'?'fr':'en']):escapeHTML(c.fragmentLocked)}"
           >
             ${done?escapeHTML(fragment.name):'· · ·'}
 
@@ -1753,15 +2374,34 @@
         `;
       }).join('');
 
-    // Workshop button
-    document.getElementById('smaAssemble').textContent=
-      `${c.assemble} (${state.selectedFragments.length})`;
-
-    // Result
-    const result=document.getElementById('smaAssemblyResult');
-    const latest=RECIPES.find(
-      r=>r.id===state.crafted[state.crafted.length-1]
+    // Forge status
+    const selected=state.selectedFragments||[];
+    const selectedRecipe=RECIPES.find(recipe=>
+      [...recipe.parts].sort().join('|')===
+      [...selected].sort().join('|')
     );
+
+    const status=document.getElementById('smaForgeStatusValue');
+
+    if(selectedRecipe){
+      status.textContent=state.crafted.includes(selectedRecipe.id)
+        ?c.forgeDone
+        :c.forgeReady;
+    }else if(selected.length){
+      status.textContent=c.forgeMissing;
+    }else{
+      status.textContent=`${selected.length} ${c.selected}`;
+    }
+
+    document.getElementById('smaAssemble').textContent=
+      `${c.assemble} (${selected.length})`;
+
+    document.getElementById('smaClearSelection').textContent=c.forgeClear;
+    document.getElementById('smaAssemble').disabled=!selected.length;
+
+    // Résultat de la dernière création
+    const result=document.getElementById('smaAssemblyResult');
+    const latest=getRecipe(state.crafted[state.crafted.length-1]);
 
     if(latest){
       result.classList.add('is-visible');
@@ -1769,6 +2409,7 @@
       result.innerHTML=`
         <h4>${escapeHTML(c.discovered)} — ${escapeHTML(latest.name)}</h4>
         <p>${escapeHTML(latest[language])}</p>
+        <p><strong>${escapeHTML(recipeType(latest))}</strong></p>
         <p>
           <strong>${escapeHTML(c.cosmetic)} :</strong>
           ${escapeHTML(latest.cosmeticName)}
@@ -1787,24 +2428,84 @@
       result.innerHTML='';
     }
 
-    // Cosmetics
+    // Cartes de forge : le nom ouvre le dossier WIP.
+    document.getElementById('smaForgeList').innerHTML=
+      RECIPES.map(recipe=>{
+        const done=state.crafted.includes(recipe.id);
+        const missing=recipeMissing(recipe);
+        const ready=missing.length===0&&!done;
+
+        return `
+          <article class="sma-recipe ${done?'is-crafted':ready?'is-ready':''}">
+
+            <div class="sma-recipe-top">
+              <span class="sma-recipe-kind">
+                ${escapeHTML(recipeType(recipe))}
+              </span>
+
+              <span class="sma-recipe-state">
+                ${done?c.forgeDone:ready?c.forgeReady:c.forgeMissing}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              class="sma-recipe-name"
+              data-lore="${recipe.id}"
+              title="${escapeHTML(c.wip)}"
+            >
+              ${escapeHTML(recipe.name)} ↗
+            </button>
+
+            <p class="sma-recipe-desc">
+              ${escapeHTML(recipe[language])}
+            </p>
+
+            <div class="sma-recipe-parts">
+              ${recipe.parts.map(part=>{
+                const available=unlockedFragments().includes(part);
+
+                return `
+                  <span class="sma-recipe-part ${available?'':'is-missing'}">
+                    ${available?escapeHTML(FRAGMENTS[part].name):'???'}
+                  </span>
+                `;
+              }).join('')}
+            </div>
+
+            <button
+              type="button"
+              class="sma-recipe-action"
+              data-prepare="${recipe.id}"
+              ${done||!ready?'disabled':''}
+            >
+              ${done?c.forgeDone:c.forgeSelect}
+            </button>
+
+          </article>
+        `;
+      }).join('');
+
+    // Cosmétiques : uniquement ceux qui ont réellement été forgés.
     document.getElementById('smaCosmetics').innerHTML=
       state.crafted.length
         ?state.crafted.map(id=>{
-          const recipe=RECIPES.find(r=>r.id===id);
+          const recipe=getRecipe(id);
           if(!recipe)return '';
 
           const active=state.equipped===id;
 
           return `
-            <div class="sma-cosmetic">
+            <div class="sma-cosmetic ${active?'is-active':''}">
 
-              <strong>
-                ${escapeHTML(recipe.cosmeticName)}
-                ${active?' — '+escapeHTML(c.equipped):''}
-              </strong>
+              <div>
+                <strong>
+                  ${escapeHTML(recipe.cosmeticName)}
+                  ${active?' — '+escapeHTML(c.equipped):''}
+                </strong>
 
-              <p>${escapeHTML(recipe.cosmeticDesc)}</p>
+                <p>${escapeHTML(recipe.cosmeticDesc)}</p>
+              </div>
 
               <button
                 class="sma-equip"
@@ -1819,12 +2520,11 @@
         }).join('')
         :`<p class="sma-hint">${escapeHTML(c.noCosmetic)}</p>`;
 
-    // Sound
+    // Sons
     document.getElementById('smaSound').textContent=
       `${c.sound} : ${state.sound?c.soundOn:c.soundOff}`;
 
-    // MAAT ARCHIVE FIX
-    // L'archive n'existe pas dans le DOM avant le déblocage.
+    // Archive MAAT : elle n'existe pas tant que le secret n'est pas gagné.
     let archive=document.getElementById('smaArchive');
 
     if(isUnlocked('secret')&&state.secret===true){
@@ -1853,7 +2553,7 @@
       archive.remove();
     }
 
-    // Progress
+    // Progression
     const count=state.unlocked.length;
 
     document.getElementById('smaAchievementsCount').textContent=
@@ -1865,7 +2565,7 @@
     document.getElementById('smaAchievementsBadge').textContent=
       String(count);
 
-    // Toggle labels
+    // Boutons et petits libellés
     const toggle=document.getElementById('smaAchievementsToggle');
 
     toggle.title=c.open;
@@ -1878,7 +2578,7 @@
   }
 
   // ============================================================
-  // CURRENT PAGE
+  // PAGE ACTUELLE
   // ============================================================
 
   function currentPageId(){
@@ -1894,7 +2594,7 @@
   }
 
   // ============================================================
-  // PAGE TRACKING
+  // SUIVI DES PAGES
   // ============================================================
 
   function recordPage(id){
@@ -1923,7 +2623,7 @@
   }
 
   // ============================================================
-  // LINK TRACKING
+  // LIENS
   // ============================================================
 
   function trackLinks(){
@@ -1976,7 +2676,7 @@
   }
 
   // ============================================================
-  // SCROLL TRACKING
+  // DÉFILEMENT
   // ============================================================
 
   function trackScroll(){
@@ -2018,7 +2718,7 @@
   }
 
   // ============================================================
-  // TIME TRACKING
+  // TEMPS PASSÉ SUR LE PORTAIL
   // ============================================================
 
   function trackTime(){
@@ -2028,7 +2728,7 @@
   }
 
   // ============================================================
-  // VISIT TRACKING
+  // VISITES
   // ============================================================
 
   function trackVisits(){
@@ -2062,7 +2762,7 @@
   }
 
   // ============================================================
-  // SECRET WORD — MAAT
+  // MOT SECRET — MAAT
   // ============================================================
 
   function listenForSecret(){
@@ -2104,7 +2804,7 @@
   }
 
   // ============================================================
-  // LANGUAGE TRACKING
+  // LANGUE
   // ============================================================
 
   function observeLanguageToggle(){
@@ -2134,49 +2834,12 @@
           render();
         }
       }
-    });
-  }
 
-  // ============================================================
-  // CURSOR COSMETICS
-  // ============================================================
-
-  function cursorTrail(){
-    let last=0;
-
-    document.addEventListener('pointermove',event=>{
-      if(
-        !state.equipped||
-        matchMedia('(prefers-reduced-motion: reduce)').matches
-      ){
-        return;
+      if(event.key===STORAGE_KEY){
+        state=load();
+        render();
       }
-
-      const now=performance.now();
-
-      if(now-last<48)return;
-      last=now;
-
-      const particle=document.createElement('i');
-
-      particle.className='sma-cursor-particle';
-      particle.style.left=event.clientX+'px';
-      particle.style.top=event.clientY+'px';
-
-      particle.style.setProperty(
-        '--dx',
-        (Math.random()*34-17)+'px'
-      );
-
-      particle.style.setProperty(
-        '--dy',
-        (Math.random()*-35-8)+'px'
-      );
-
-      document.body.appendChild(particle);
-
-      setTimeout(()=>particle.remove(),800);
-    },{passive:true});
+    });
   }
 
   // ============================================================
@@ -2203,7 +2866,7 @@
   }
 
   // ============================================================
-  // PUBLIC API
+  // API DU SITE
   // ============================================================
 
   window.SiriusMaatAchievements={
@@ -2221,11 +2884,9 @@
     },
 
     open:()=>setOpen(true),
-
     close:()=>setOpen(false),
 
     transmute,
-
     assembleFragments:transmute,
 
     getAchievements:()=>{
@@ -2240,11 +2901,17 @@
       return RECIPES.map(recipe=>({
         id:recipe.id,
         name:recipe.name,
-        crafted:state.crafted.includes(recipe.id)
+        kind:recipe.kind,
+        crafted:state.crafted.includes(recipe.id),
+        available:recipeKnown(recipe)
       }));
     },
 
-    equip
+    equip,
+
+    openWip,
+
+    clearSelection
   };
 
   if(document.readyState==='loading'){
