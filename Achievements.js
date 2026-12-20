@@ -158,124 +158,161 @@
   const FRAGMENTS = {
     ium: {
       name:'Ium',
-      fr:'La matière première. Sans lui, aucune transmutation ne tient.',
-      en:'The prime matter. No transmutation holds without it.'
+      fr:'Ium est le premier morceau du puzzle. Les autres fragments peuvent discuter, lui doit être là.',
+      en:'Ium is the first piece of the puzzle. The other fragments can argue; this one has to be there.'
     },
     rog: {
       name:'Rog',
-      fr:'Une impulsion vive, précise et mobile.',
-      en:'A lively impulse: precise and swift.'
+      fr:'Rog n’a pas vraiment le sens de l’attente. Il veut déjà savoir ce qu’on fabrique.',
+      en:'Rog has very little patience. It already wants to know what you are making.'
     },
     gar: {
       name:'Gar',
-      fr:'Une structure stable qui maintient la cohésion.',
-      en:'A stable structure that holds everything together.'
+      fr:'Gar fait le travail que personne ne remarque : tenir les morceaux ensemble.',
+      en:'Gar does the job nobody notices: keeping all the pieces together.'
     },
     brut: {
       name:'Brut',
-      fr:'Une matière dense, taillée pour la connaissance.',
-      en:'Dense matter, shaped for knowledge.'
+      fr:'Brut aime les faits, les preuves et les choses qu’on peut examiner de près.',
+      en:'Brut likes facts, evidence, and things that can be examined properly.'
     },
     ettor: {
       name:'Ettor',
-      fr:'Une essence subtile, attentive aux idées.',
-      en:'A subtle essence, attuned to ideas.'
+      fr:'Ettor écoute avant de répondre. Ça lui donne souvent une longueur d’avance.',
+      en:'Ettor listens before answering. It often gets a head start that way.'
     },
     li: {
       name:'Li',
-      fr:'Une étincelle calme, gardienne des équilibres.',
-      en:'A quiet spark, keeper of balance.'
+      fr:'Li n’a pas besoin de faire du bruit pour remettre les choses à leur place.',
+      en:'Li does not need to make a fuss to put things back in balance.'
     },
     noio: {
       name:'Noio',
-      fr:'Une essence fluide qui relie les pensées.',
-      en:'A fluid essence that connects thoughts.'
+      fr:'Noio trouve des liens là où les autres voient juste des idées éparpillées.',
+      en:'Noio finds connections where everyone else sees scattered thoughts.'
     },
     rab: {
       name:'Rab',
-      fr:'Une braise de volonté et de présence.',
-      en:'An ember of will and presence.'
+      fr:'Rab tient bon. Même quand le reste commence à sérieusement douter.',
+      en:'Rab holds its ground, even when everything else starts having doubts.'
     },
     aram: {
       name:'Aram',
-      fr:'Une force intérieure qui donne de l’élan.',
-      en:'An inner force that grants momentum.'
+      fr:'Aram pousse à avancer. Parfois, il faudrait quand même regarder où l’on va.',
+      en:'Aram gives you a push. Sometimes, it would still be wise to look where you are going.'
     },
     gong: {
       name:'Gong',
-      fr:'Une matière puissante, marquée par une résonance sombre.',
-      en:'Powerful matter, marked by a dark resonance.'
+      fr:'Gong est lourd, bruyant, et attire parfois des ennuis qui n’étaient pas invités.',
+      en:'Gong is heavy, loud, and sometimes attracts trouble nobody invited.'
     },
     bhen: {
       name:'Bhen',
-      fr:'Une essence protectrice, dense et résistante.',
-      en:'A protective, dense and resilient essence.'
+      fr:'Bhen préfère prévenir les dégâts plutôt que raconter ensuite comment ils sont arrivés.',
+      en:'Bhen would rather prevent trouble than explain afterwards how it happened.'
     },
     laka: {
       name:'Laka',
-      fr:'Une matière d’ancrage et de stabilité.',
-      en:'A matter of anchoring and stability.'
+      fr:'Laka est le point d’appui. Sans lui, les bonnes intentions glissent vite.',
+      en:'Laka is the foothold. Without it, good intentions tend to slip.'
     },
     ash: {
       name:'Ash',
-      fr:'Une cendre ancienne qui conserve la mémoire du feu.',
-      en:'Ancient ash that preserves the memory of fire.'
+      fr:'Ash a connu le feu de près. Il n’a pas oublié, et il n’a aucune raison de le faire.',
+      en:'Ash has known fire up close. It has not forgotten, and sees no reason to.'
     },
     rarna: {
       name:'Rarna',
-      fr:'Une braise rare dont la chaleur persiste.',
-      en:'A rare ember whose warmth endures.'
+      fr:'Rarna refroidit en apparence. En apparence seulement.',
+      en:'Rarna looks cool. Only looks.'
     },
     krack: {
       name:'Krack',
-      fr:'Une impulsion explosive, vive et imprévisible.',
-      en:'An explosive impulse: lively and unpredictable.'
+      fr:'Krack a généralement une idée. Le problème, c’est ce qui arrive juste après.',
+      en:'Krack usually has an idea. The problem is what happens right afterwards.'
     },
     braham: {
       name:'Braham',
-      fr:'Une matière ardente qui transforme ce qu’elle touche.',
-      en:'Fiery matter that transforms what it touches.'
+      fr:'Braham met les idées à l’épreuve. Les établis s’en souviennent longtemps.',
+      en:'Braham puts ideas to the test. Workbenches remember it for a long time.'
     },
     sha: {
       name:'Sha',
-      fr:'Une essence ancienne, silencieuse et profonde.',
-      en:'An ancient, silent and profound essence.'
+      fr:'Sha parle peu. Ce n’est pas pour autant qu’il n’a rien à dire.',
+      en:'Sha does not say much. That does not mean it has nothing to say.'
     },
     ttrik: {
       name:'Ttrik',
-      fr:'Une vibration qui relie les forces opposées.',
-      en:'A vibration connecting opposing forces.'
+      fr:'Ttrik s’occupe des contradictions. Il en a, disons, l’habitude.',
+      en:'Ttrik deals with contradictions. It is, let us say, used to them.'
     },
     ali: {
       name:'Ali',
-      fr:'Un souffle de changement.',
-      en:'A breath of change.'
+      fr:'Ali ouvre une porte, puis une autre. Rester au même endroit l’ennuie.',
+      en:'Ali opens one door, then another. Staying in one place gets boring.'
     },
     lilo: {
       name:'Lilo',
-      fr:'Une lueur qui guide sans contraindre.',
-      en:'A light that guides without imposing.'
+      fr:'Lilo montre le chemin. Il ne va pas le parcourir à votre place.',
+      en:'Lilo shows the way. It will not walk it for you.'
     },
     raha: {
       name:'Raha',
-      fr:'Une essence d’accueil et d’ouverture.',
-      en:'An essence of welcome and openness.'
+      fr:'Raha a toujours de la place pour un fragment de plus autour de la table.',
+      en:'Raha always has room for one more fragment around the table.'
     },
     liloha: {
       name:'Liloha',
-      fr:'Une résonance qui rassemble les différences.',
-      en:'A resonance that gathers differences.'
+      fr:'Liloha rassemble les avis. Même ceux qui ne voulaient surtout pas se parler.',
+      en:'Liloha brings opinions together, including those that wanted nothing to do with each other.'
     },
     rilola: {
       name:'Rilola',
-      fr:'Une force d’harmonie et de transformation.',
-      en:'A force of harmony and transformation.'
+      fr:'Rilola essaie de garder tout le monde sur la même page. Ce n’est pas simple.',
+      en:'Rilola tries to keep everyone on the same page. It is not easy.'
     },
     grail: {
       name:'Grail',
-      fr:'Une trace de création ancienne.',
-      en:'A trace of ancient creation.'
+      fr:'Grail se souvient de choses que les archives n’ont même pas pensé à noter.',
+      en:'Grail remembers things the archives never even thought to write down.'
     }
+  };
+
+  // Chaque fragment a son mot à dire. Ils ne sont pas tous d'accord.
+  const FRAGMENT_VOICES = {
+    ium:['Doucement. Sans moi, vous n’irez nulle part.','Easy. You are not going anywhere without me.'],
+    rog:['On peut y aller ? On peut ?','Can we go? Can we?'],
+    gar:['Tu peux d’abord arrêter de trembler ?','Could you stop shaking first?'],
+    brut:['Quelqu’un a demandé une idée solide ?','Did someone ask for a solid idea?'],
+    ettor:['Une idée solide, c’est bien. Encore faut-il qu’elle soit juste.','A solid idea is nice. It still has to be right.'],
+    li:['Moins fort. Je réfléchis.','A little quieter. I am thinking.'],
+    noio:['Vous avez fini de vous chamailler ? Je vous relie.','Finished arguing? I will connect you.'],
+    rab:['Laissez, je m’en occupe.','Leave it. I will handle this.'],
+    aram:['Tu dis ça à chaque fois.','You say that every time.'],
+    gong:['J’ai entendu mon nom.','I heard my name.'],
+    bhen:['Et nous voilà repartis…','And here we go again…'],
+    laka:['Je maintiens que tout le monde devrait rester calme.','I still think everyone should calm down.'],
+    ash:['Ça sent le vieux feu.','Smells like an old fire.'],
+    rarna:['Et moi, je sens qu’on va recommencer.','And I have a feeling we will do this again.'],
+    krack:['J’ai une idée.','I have an idea.'],
+    braham:['Non.','No.'],
+    sha:['Vous êtes tous bruyants.','You are all very loud.'],
+    ttrik:['Pour une fois, je suis d’accord.','For once, I agree.'],
+    ali:['Et si on changeait de direction ?','What if we changed direction?'],
+    lilo:['Encore ?','Again?'],
+    raha:['Il y a de la place pour tout le monde.','There is room for everyone.'],
+    liloha:['C’est exactement ce que je disais.','That is exactly what I was saying.'],
+    rilola:['Vous pourriez au moins vous écouter.','You could at least listen to each other.'],
+    grail:['Je vous entends depuis bien avant votre arrivée.','I have heard you since long before you arrived.']
+  };
+
+  const FRAGMENT_PAIR_LINES = {
+    'krack|braham':['Krack : « J’ai une idée. » Braham : « Je sais. C’est ça qui m’inquiète. »','Krack: “I have an idea.” Braham: “I know. That is what worries me.”'],
+    'rog|gar':['Rog : « On y va ! » Gar : « On construit d’abord quelque chose qui tient. »','Rog: “Let’s go!” Gar: “First, let us build something that stays together.”'],
+    'sha|ttrik':['Sha : « Silence. » Ttrik : « Tu sais que ça ne marche jamais. »','Sha: “Silence.” Ttrik: “You know that never works.”'],
+    'ali|lilo':['Ali : « On change de route. » Lilo : « Tu pourrais prévenir avant ? »','Ali: “We are changing route.” Lilo: “Could you warn me first?”'],
+    'rab|aram':['Rab : « Je m’en occupe. » Aram : « Tu dis ça à chaque fois. »','Rab: “I will handle it.” Aram: “You say that every time.”'],
+    'ium|grail':['Ium : « Je suis le commencement. » Grail : « Pas le premier. »','Ium: “I am the beginning.” Grail: “Not the first.”']
   };
 
   // ============================================================
@@ -291,10 +328,10 @@
       parts:['ium','rog','gar'],
       name:'Rogarium',
       kind:'metal',
-      fr:'Le mouvement trouve sa forme. Une matière vive, précise, difficile à arrêter.',
-      en:'Movement finds its form. A lively, precise substance, difficult to stop.',
+      fr:'Le Rogarium est nerveux jusque dans sa structure. Une fois lancé, il n’a pas l’air de vouloir s’arrêter.',
+      en:'Rogarium is restless all the way through. Once it gets going, it does not seem interested in stopping.',
       cosmeticName:'Traînée de Rogarium',
-      cosmeticDesc:'Un sillage clair, rapide, ponctué d’étincelles blanches.',
+      cosmeticDesc:'Des lignes claires soulignent les bords du site ; sur ordinateur, de petites étincelles suivent aussi le curseur.',
       effect:'rogarium'
     },
     {
@@ -302,10 +339,10 @@
       parts:['ium','brut','ettor'],
       name:'Bretium',
       kind:'metal',
-      fr:'La connaissance prend corps. Sa structure conserve ce que la mémoire laisse filer.',
-      en:'Knowledge takes form. Its structure preserves what memory lets slip.',
+      fr:'Le Bretium retient les informations qu’on croyait perdues. Pratique, surtout quand quelqu’un affirme n’avoir jamais dit ça.',
+      en:'Bretium holds on to information people thought was lost. Useful, especially when someone claims they never said that.',
       cosmeticName:'Constellation de Bretium',
-      cosmeticDesc:'De petites étoiles froides se dispersent derrière le curseur.',
+      cosmeticDesc:'Une poussière d’étoiles froides apparaît dans le décor, avec quelques éclats au passage du curseur.',
       effect:'bretium'
     },
     {
@@ -313,10 +350,10 @@
       parts:['ium','li','noio'],
       name:'Linium',
       kind:'metal',
-      fr:'Un métal calme, sensible aux nuances et aux équilibres.',
-      en:'A quiet metal, sensitive to nuance and balance.',
+      fr:'Le Linium ne cherche pas à dominer les autres matières. Il cherche surtout à éviter qu’elles se disputent.',
+      en:'Linium does not try to dominate other materials. It mostly tries to stop them arguing.',
       cosmeticName:'Halo de Linium',
-      cosmeticDesc:'Un anneau violet pâle apparaît et s’efface doucement.',
+      cosmeticDesc:'Un halo violet très discret se pose sur les bords de la page et accompagne les changements de section.',
       effect:'linium'
     },
     {
@@ -324,10 +361,10 @@
       parts:['ium','rab','aram'],
       name:'Rabarium',
       kind:'metal',
-      fr:'La volonté s’y condense. Sa chaleur ne se laisse pas intimider.',
-      en:'Will condenses within it. Its heat does not yield easily.',
+      fr:'Le Rabarium garde une chaleur tenace. Rab ne parle pas fort, mais il ne lâche rien.',
+      en:'Rabarium keeps a stubborn heat. Rab does not speak loudly, but it does not give up.',
       cosmeticName:'Braises de Rabarium',
-      cosmeticDesc:'Des braises dorées remontent dans le sillage.',
+      cosmeticDesc:'Une lueur de braise réchauffe le bas de la page ; quelques particules montent au passage du curseur.',
       effect:'rabarium'
     },
     {
@@ -335,10 +372,10 @@
       parts:['ium','gong'],
       name:'Gongium',
       kind:'metal',
-      fr:'Une force lourde, traversée par une résonance qui n’aurait jamais dû s’y loger.',
-      en:'A heavy force, crossed by a resonance that should never have taken hold.',
+      fr:'Le Gongium est lourd, bruyant, et pas toujours très recommandable. On raconte qu’il attire ce qui aurait dû rester enfoui.',
+      en:'Gongium is heavy, loud, and not always a good influence. It is said to attract things that should have stayed buried.',
       cosmeticName:'Résonance de Gongium',
-      cosmeticDesc:'Une poussière sombre aux reflets violets accompagne le mouvement.',
+      cosmeticDesc:'Un voile violet sombre marque les contours du site, comme une présence qui reste en retrait.',
       effect:'gongium',
       special:'nemon'
     },
@@ -347,10 +384,10 @@
       parts:['ium','bhen','laka'],
       name:'Bhenlium',
       kind:'metal',
-      fr:'Une matière résistante, faite pour tenir lorsque tout le reste cède.',
-      en:'A resilient substance, made to hold when everything else gives way.',
+      fr:'Le Bhenlium ne promet pas de tout sauver. Il promet de tenir. C’est déjà beaucoup.',
+      en:'Bhenlium does not promise to save everything. It promises to hold. That is already quite a lot.',
       cosmeticName:'Égide de Bhenlium',
-      cosmeticDesc:'Des éclats géométriques pâles se forment autour du passage.',
+      cosmeticDesc:'Des lignes géométriques très fines encadrent le site, sans masquer le contenu.',
       effect:'bhenlium'
     },
     {
@@ -358,10 +395,10 @@
       parts:['ium','ash','rarna'],
       name:'Cristal divin d’Ashararna',
       kind:'crystal',
-      fr:'La cendre garde la mémoire du feu. La braise, elle, refuse de s’éteindre.',
-      en:'Ash remembers the fire. The ember refuses to die.',
+      fr:'Ashararna n’a jamais vraiment quitté le feu. Même refroidi, son cristal garde quelque chose qui crépite.',
+      en:'Ashararna never truly left the fire. Even when cool, its crystal keeps something crackling inside.',
       cosmeticName:'Cendres d’Ashararna',
-      cosmeticDesc:'Un voile de cendres lumineuses et de braises cuivrées.',
+      cosmeticDesc:'Une lueur cuivrée remonte doucement depuis le bas de l’écran, comme une braise sous la cendre.',
       effect:'ashararna'
     },
     {
@@ -369,10 +406,10 @@
       parts:['ium','krack','braham'],
       name:'Cristal divin de Krackabraham',
       kind:'crystal',
-      fr:'L’invention ne demande pas la permission. Elle transforme, éclate et recommence.',
-      en:'Invention asks for no permission. It transforms, bursts and begins again.',
+      fr:'On dit que Krackabraham a déjà fait exploser trois ateliers pour vérifier une idée. Il nie les deux premiers.',
+      en:'They say Krackabraham once blew up three workshops to test an idea. It denies the first two.',
       cosmeticName:'Éclats de Krackabraham',
-      cosmeticDesc:'De minuscules éclats dorés jaillissent à chaque mouvement.',
+      cosmeticDesc:'De fins éclats dorés apparaissent dans le décor, avec un motif anguleux qui rappelle les inventions de Krakabraham.',
       effect:'krackabraham'
     },
     {
@@ -380,10 +417,10 @@
       parts:['ium','sha','ttrik'],
       name:'Cristal divin de Sha-Tri',
       kind:'crystal',
-      fr:'Deux forces contraires, une même résonance. Rien ne s’efface, tout s’accorde.',
-      en:'Two opposing forces, one resonance. Nothing is erased; everything finds accord.',
+      fr:'Sha-Tri n’est pas d’accord avec lui-même. C’est probablement pour ça qu’il tient si bien.',
+      en:'Sha-Tri cannot even agree with itself. That may be why it holds together so well.',
       cosmeticName:'Onde de Sha-Tri',
-      cosmeticDesc:'Des anneaux fins se propagent autour du curseur.',
+      cosmeticDesc:'Des anneaux presque invisibles traversent le fond du site ; le curseur peut en laisser quelques-uns.',
       effect:'shatri'
     },
     {
@@ -391,10 +428,10 @@
       parts:['ium','ali','lilo','raha','liloha','rilola'],
       name:'Cristal divin d’Ali-Rahalilo',
       kind:'crystal',
-      fr:'Le changement n’exclut rien. Il ouvre un passage là où les autres voient une limite.',
-      en:'Change excludes nothing. It opens a path where others see a boundary.',
+      fr:'Le cristal d’Ali-Rahalilo change de teinte quand on le regarde trop longtemps. Ou alors c’est lui qui s’amuse.',
+      en:'Ali-Rahalilo’s crystal changes colour when you stare at it for too long. Or perhaps it is playing with you.',
       cosmeticName:'Souffle d’Ali-Rahalilo',
-      cosmeticDesc:'Un ruban bleu et or flotte brièvement derrière le curseur.',
+      cosmeticDesc:'Un voile bleu, violet et or traverse les bords de la page, même sur écran tactile.',
       effect:'ali-rahalilo'
     },
     {
@@ -402,10 +439,10 @@
       parts:['ium','grail'],
       name:'Cristal divin de Grail',
       kind:'crystal',
-      fr:'Une création ancienne. Sa mémoire dépasse la matière qui la porte.',
-      en:'An ancient creation. Its memory exceeds the matter that bears it.',
+      fr:'Le Grail porte une mémoire plus ancienne que les archives qui prétendent la raconter.',
+      en:'Grail carries a memory older than the archives that claim to tell its story.',
       cosmeticName:'Sceau de Grail',
-      cosmeticDesc:'Un sceau lumineux apparaît brièvement sous le curseur.',
+      cosmeticDesc:'Un sceau doré discret encadre le site, comme une marque laissée par une archive plus ancienne.',
       effect:'grail'
     }
   ];
@@ -442,8 +479,8 @@
       unknown:'Distinction inconnue',
       obtained:'Obtenu en : ',
       workshop:'CRISTALCHIMIE',
-      workshopTitle:'La forge des créations divines',
-      workshopText:'Réunissez les fragments exacts d’une recette. Ium est nécessaire à chaque transmutation.',
+      workshopTitle:'La Cristalothèque',
+      workshopText:'Ici, les fragments ne sont pas de simples pièces de collection. Assemblez la bonne combinaison et voyez ce qu’elle révèle.',
       selected:'sélectionnés',
       assemble:'Lancer la transmutation',
       needFragments:'Sélectionnez les fragments d’une recette.',
@@ -467,20 +504,20 @@
       baseHint:'Ium est nécessaire à toutes les transmutations. Les autres fragments doivent correspondre à une recette exacte.',
       resultNemon:'Un cristal de Némon est apparu. Sa surface semble retenir une présence consciente.',
       noCosmetic:'Aucun effet obtenu pour le moment.',
-      forgeStatus:'ÉTAT DE LA FORGE',
+      forgeStatus:'ÉTAT DE LA CRISTALLOTHÈQUE',
       forgeReady:'Recette disponible',
       forgeMissing:'Fragments manquants',
       forgeDone:'Création obtenue',
       forgeParts:'Fragments requis',
       forgeSelect:'Préparer cette recette',
-      forgeClear:'Vider la sélection',
+      forgeClear:'Effacer la sélection',
       forgeAvailable:'CRÉATIONS CONNUES',
       forgeUnknown:'Création non découverte',
       metal:'MÉTAL DIVIN',
       crystal:'CRISTAL DIVIN',
       wip:'DOSSIER EN PRÉPARATION',
       wipText:'Les archives consacrées à cette création ne sont pas encore ouvertes. Revenez lorsque le dossier sera achevé.',
-      wipClose:'Retour à la forge',
+      wipClose:'Retour à la Cristalothèque',
       activeEffect:'Effet actuellement actif',
       noActiveEffect:'Aucun effet actif',
       recipeCount:'créations',
@@ -516,8 +553,8 @@
       unknown:'Unknown achievement',
       obtained:'Obtained by: ',
       workshop:'CRYSTALCHEMY',
-      workshopTitle:'The forge of divine creations',
-      workshopText:'Gather the exact fragments of a recipe. Ium is required for every transmutation.',
+      workshopTitle:'The Crystal Archive',
+      workshopText:'These fragments are more than collectibles. Bring the right pieces together and see what they reveal.',
       selected:'selected',
       assemble:'Begin transmutation',
       needFragments:'Select the fragments of a recipe.',
@@ -541,7 +578,7 @@
       baseHint:'Ium is required for every transmutation. Other fragments must match an exact recipe.',
       resultNemon:'A Némon crystal has appeared. Its surface seems to hold a conscious presence.',
       noCosmetic:'No effects discovered yet.',
-      forgeStatus:'FORGE STATUS',
+      forgeStatus:'CRYSTAL ARCHIVE STATUS',
       forgeReady:'Recipe available',
       forgeMissing:'Missing fragments',
       forgeDone:'Creation obtained',
@@ -554,7 +591,7 @@
       crystal:'DIVINE CRYSTAL',
       wip:'RECORD IN PREPARATION',
       wipText:'The archives dedicated to this creation are not yet open. Return when the record is complete.',
-      wipClose:'Back to the forge',
+      wipClose:'Back to the Crystal Archive',
       activeEffect:'Currently active effect',
       noActiveEffect:'No active effect',
       recipeCount:'creations',
@@ -642,6 +679,7 @@
   let currentSort='original';
   let toastTimer=0;
   let secretBuffer='';
+  let developerBuffer='';
   let audio=null;
   let audioReady=false;
 
@@ -1183,7 +1221,7 @@
     margin-bottom:4px
   }
 
-  /* La forge, un peu plus proche d'un établi que d'un formulaire. */
+  /* La Cristalothèque : un lieu de collection, de lecture et de transmutation. */
   .sma-workshop{
     position:relative;
     margin-top:18px;
@@ -1730,6 +1768,124 @@
     .sma-wip-backdrop,.sma-wip-box{transition:none}
     .sma-cursor-particle{display:none}
   }
+
+  /* Le registre devient une vraie fenêtre plein écran. */
+  .sma-dock{z-index:10010}
+  .sma-panel{
+    position:fixed!important;
+    inset:0!important;
+    width:100vw!important;
+    max-height:100svh!important;
+    height:100svh!important;
+    border:0!important;
+    border-radius:0!important;
+    padding:clamp(22px,4vw,54px)!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    transform:translateY(22px) scale(.99)!important;
+    transform-origin:center;
+    background:
+      radial-gradient(ellipse at 50% -8%,#c9a96a20,transparent 48%),
+      radial-gradient(ellipse at 90% 80%,#253e6522,transparent 40%),
+      linear-gradient(145deg,#101e34,#060b16 72%)!important;
+    box-shadow:none!important;
+  }
+  .sma-panel.is-open{transform:none!important}
+  .sma-panel:before{
+    content:"";
+    position:fixed;
+    inset:14px;
+    border:1px solid #c9a96a25;
+    pointer-events:none;
+    z-index:0;
+  }
+  .sma-panel>*{position:relative;z-index:1}
+  .sma-head{
+    max-width:1180px;
+    margin:0 auto 18px;
+    padding-bottom:20px;
+    border-bottom:1px solid #c9a96a33;
+    align-items:flex-start;
+  }
+  .sma-title{font-size:clamp(28px,4vw,44px)}
+  .sma-progress,.sma-progress-label,.sma-controls,.sma-sort-row,
+  .sma-list,.sma-section,.sma-fragments,.sma-fragment-talk,
+  .sma-base,.sma-workshop,.sma-cosmetics,.sma-sound,.sma-hint,.sma-archive{
+    width:min(1180px,100%);
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  .sma-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px}
+  .sma-item{min-height:84px;padding:14px}
+  .sma-fragments{grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:10px}
+  .sma-fragment{min-height:82px;font-size:16px}
+  .sma-fragment-talk{
+    margin-top:12px!important;
+    min-height:48px;
+    padding:13px 16px;
+    border-left:2px solid #c9a96a;
+    background:linear-gradient(90deg,#c9a96a12,transparent);
+    color:#d9d0bd;
+    font:16px/1.45 'Crimson Pro',Georgia,serif;
+  }
+  .sma-workshop{padding:clamp(16px,3vw,30px);margin-top:28px}
+  .sma-forge-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .sma-recipe{padding:16px}
+  .sma-cosmetics{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+  .sma-close{
+    position:sticky;
+    top:0;
+    width:44px;height:44px;
+    border:1px solid #c9a96a66;
+    background:#0a1425;
+    color:#ead7a5;
+    flex:0 0 auto;
+    z-index:4;
+  }
+  .sma-toggle{z-index:10011}
+  .sma-wip-backdrop{z-index:10030}
+  body.sma-cosmetic-rogarium:after,
+  body.sma-cosmetic-bretium:after,
+  body.sma-cosmetic-linium:after,
+  body.sma-cosmetic-rabarium:after,
+  body.sma-cosmetic-gongium:after,
+  body.sma-cosmetic-bhenlium:after,
+  body.sma-cosmetic-ashararna:after,
+  body.sma-cosmetic-krackabraham:after,
+  body.sma-cosmetic-shatri:after,
+  body.sma-cosmetic-ali-rahalilo:after,
+  body.sma-cosmetic-grail:after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:9996;
+    pointer-events:none;
+    opacity:.2;
+    border:10px solid transparent;
+    animation:smaSiteAura 8s ease-in-out infinite alternate;
+  }
+  body.sma-cosmetic-rogarium:after{border-image:linear-gradient(130deg,#f5f7ff66,transparent 35%,#d9e8ff55) 1;background:linear-gradient(110deg,transparent 0 46%,#dceaff08 50%,transparent 54%)}
+  body.sma-cosmetic-bretium:after{border-image:linear-gradient(45deg,#9ec8ff66,transparent 40%,#dceaff55) 1;background-image:radial-gradient(#dceaff66 .7px,transparent .9px);background-size:34px 34px}
+  body.sma-cosmetic-linium:after{border-image:linear-gradient(90deg,#c7b7ff66,transparent 45%,#c7b7ff55) 1;background:radial-gradient(ellipse at 50% 0,#b9a7ff12,transparent 60%)}
+  body.sma-cosmetic-rabarium:after{border-image:linear-gradient(0deg,#ff9a3666,transparent 40%,#ffc36a55) 1;background:radial-gradient(ellipse at 50% 100%,#ff8a3612,transparent 55%)}
+  body.sma-cosmetic-gongium:after{border-image:linear-gradient(135deg,#8c54ad77,transparent 40%,#4b2b6a55) 1;background:radial-gradient(ellipse at 50% 50%,#8c54ad0d,transparent 70%)}
+  body.sma-cosmetic-bhenlium:after{border-image:linear-gradient(45deg,#a5d7bd66,transparent 40%,#d5e8d855) 1;background:linear-gradient(90deg,#a5d7bd08,transparent 25% 75%,#a5d7bd08)}
+  body.sma-cosmetic-ashararna:after{border-image:linear-gradient(0deg,#ff9a6177,transparent 35%,#d6b4a066) 1;background:radial-gradient(ellipse at 50% 100%,#ff9a6118,transparent 52%)}
+  body.sma-cosmetic-krackabraham:after{border-image:linear-gradient(135deg,#ffb32e77,transparent 40%,#ffe6a155) 1;background-image:linear-gradient(45deg,transparent 49.8%,#ffe6a10c 50%,transparent 50.2%);background-size:70px 70px}
+  body.sma-cosmetic-shatri:after{border-image:linear-gradient(90deg,#91e2ef66,transparent 40%,#91e2ef55) 1;background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 45px,#91e2ef09 46px 47px,transparent 48px 90px)}
+  body.sma-cosmetic-ali-rahalilo:after{border-image:linear-gradient(120deg,#a8d8ff77,#d5bfff44,#ead7a566) 1;background:linear-gradient(115deg,transparent 25%,#a8d8ff09 50%,transparent 75%)}
+  body.sma-cosmetic-grail:after{border-image:linear-gradient(45deg,#fff0c977,transparent 40%,#ead7a566) 1;background:radial-gradient(ellipse at 50% 0,#ead7a512,transparent 58%)}
+  @keyframes smaSiteAura{from{opacity:.11}to{opacity:.28}}
+  @media(max-width:600px){
+    .sma-panel{padding:18px 14px 28px!important}
+    .sma-panel:before{inset:6px}
+    .sma-head{padding-right:2px}
+    .sma-title{font-size:27px}
+    .sma-fragments{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .sma-forge-actions{flex-direction:column}
+    .sma-clear{width:100%}
+    .sma-wip-box{width:calc(100vw - 28px)}
+  }
   `;
 
   // ============================================================
@@ -1788,7 +1944,7 @@
         <div class="sma-list" id="smaAchievementsList"></div>
 
         <h3 class="sma-section" data-sma="fragments"></h3>
-        <div class="sma-fragments" id="smaFragmentsList"></div>
+        <div class="sma-fragments" id="smaFragmentsList"></div>\n        <div class="sma-fragment-talk" id="smaFragmentTalk" aria-live="polite"></div>
 
         <div class="sma-base">
           <strong data-sma="baseTitle"></strong>
@@ -1799,7 +1955,7 @@
 
           <div class="sma-workshop-head">
             <div class="sma-workshop-kicker" data-sma="workshop"></div>
-            <div class="sma-forge-mark">✧</div>
+            <div class="sma-forge-mark">◇</div>
           </div>
 
           <h3 class="sma-workshop-title" data-sma="workshopTitle"></h3>
@@ -1955,7 +2111,7 @@
       });
 
     document.addEventListener('keydown',event=>{
-      if(event.key==='Escape')closeWip();
+      if(event.key==='Escape'){closeWip();setOpen(false);}
     });
 
     render();
@@ -1974,8 +2130,15 @@
     panel.classList.toggle('is-open',open);
     panel.setAttribute('aria-hidden',String(!open));
     button.setAttribute('aria-expanded',String(open));
+    document.body.classList.toggle('sma-register-open',open);
+    document.body.style.overflow=open?'hidden':'';
 
-    if(open)playSound('click');
+    if(open){
+      playSound('click');
+      document.getElementById('smaAchievementsClose')?.focus({preventScroll:true});
+    }else{
+      button.focus({preventScroll:true});
+    }
   }
 
   // ============================================================
@@ -2177,6 +2340,7 @@
       }
     });
 
+    delete body.dataset.smaCosmetic;
     if(!state.equipped)return;
 
     const recipe=getRecipe(state.equipped);
@@ -2374,7 +2538,26 @@
         `;
       }).join('');
 
-    // Forge status
+    // Les fragments sélectionnés ont parfois une conversation en cours.
+    const talk=document.getElementById('smaFragmentTalk');
+    if(talk){
+      const chosen=(state.selectedFragments||[]).filter(id=>FRAGMENT_VOICES[id]);
+      if(!chosen.length){
+        talk.textContent=language==='fr'
+          ?'Sélectionnez un fragment. Il aura peut-être quelque chose à dire.'
+          :'Select a fragment. It may have something to say.';
+      }else if(chosen.length>=2){
+        const pair=[...chosen.slice(0,2)].sort().join('|');
+        const exchange=FRAGMENT_PAIR_LINES[pair];
+        talk.textContent=exchange
+          ?exchange[language==='fr'?0:1]
+          :chosen.slice(0,3).map(id=>FRAGMENT_VOICES[id][language==='fr'?0:1]).join('  ');
+      }else{
+        talk.textContent=FRAGMENT_VOICES[chosen[0]][language==='fr'?0:1];
+      }
+    }
+
+    // Cristalothèque status
     const selected=state.selectedFragments||[];
     const selectedRecipe=RECIPES.find(recipe=>
       [...recipe.parts].sort().join('|')===
@@ -2428,7 +2611,7 @@
       result.innerHTML='';
     }
 
-    // Cartes de forge : le nom ouvre le dossier WIP.
+    // Cartes de créations : le nom ouvre le dossier WIP.
     document.getElementById('smaForgeList').innerHTML=
       RECIPES.map(recipe=>{
         const done=state.crafted.includes(recipe.id);
@@ -2486,7 +2669,7 @@
         `;
       }).join('');
 
-    // Cosmétiques : uniquement ceux qui ont réellement été forgés.
+    // Effets : uniquement ceux qui ont réellement été obtenus.
     document.getElementById('smaCosmetics').innerHTML=
       state.crafted.length
         ?state.crafted.map(id=>{
@@ -2799,6 +2982,20 @@
 
         setOpen(true);
         toast(t().secretToast);
+      }
+
+      // Séquence de test : DEVELOPPER débloque les 24 distinctions.
+      developerBuffer=(developerBuffer+event.key.toUpperCase()).slice(-10);
+      if(developerBuffer==='DEVELOPPER'){
+        developerBuffer='';
+        IDS.forEach(id=>unlock(id));
+        state.secret=isUnlocked('secret');
+        save();
+        render();
+        setOpen(true);
+        toast(language==='fr'
+          ?'Mode développeur : les 24 distinctions sont débloquées.'
+          :'Developer mode: all 24 achievements are unlocked.');
       }
     });
   }
