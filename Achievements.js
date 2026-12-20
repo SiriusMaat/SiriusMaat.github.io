@@ -331,7 +331,7 @@
       fr:'Le Rogarium est nerveux jusque dans sa structure. Une fois lancé, il n’a pas l’air de vouloir s’arrêter.',
       en:'Rogarium is restless all the way through. Once it gets going, it does not seem interested in stopping.',
       cosmeticName:'Traînée de Rogarium',
-      cosmeticDesc:'Des lignes claires soulignent les bords du site ; sur ordinateur, de petites étincelles suivent aussi le curseur.',
+      cosmeticDesc:'Des impulsions lumineuses parcourent les bordures du site, comme des circuits qui s’éveillent. Un effet visible aussi sur écran tactile.',
       effect:'rogarium'
     },
     {
@@ -342,7 +342,7 @@
       fr:'Le Bretium retient les informations qu’on croyait perdues. Pratique, surtout quand quelqu’un affirme n’avoir jamais dit ça.',
       en:'Bretium holds on to information people thought was lost. Useful, especially when someone claims they never said that.',
       cosmeticName:'Constellation de Bretium',
-      cosmeticDesc:'Une poussière d’étoiles froides apparaît dans le décor, avec quelques éclats au passage du curseur.',
+      cosmeticDesc:'De petites constellations se relient lentement dans le fond. Des points froids dérivent sur toutes les pages.',
       effect:'bretium'
     },
     {
@@ -353,7 +353,7 @@
       fr:'Le Linium ne cherche pas à dominer les autres matières. Il cherche surtout à éviter qu’elles se disputent.',
       en:'Linium does not try to dominate other materials. It mostly tries to stop them arguing.',
       cosmeticName:'Halo de Linium',
-      cosmeticDesc:'Un halo violet très discret se pose sur les bords de la page et accompagne les changements de section.',
+      cosmeticDesc:'Des nappes violettes respirent lentement autour de l’écran ; les transitions prennent une teinte calme et équilibrée.',
       effect:'linium'
     },
     {
@@ -364,7 +364,7 @@
       fr:'Le Rabarium garde une chaleur tenace. Rab ne parle pas fort, mais il ne lâche rien.',
       en:'Rabarium keeps a stubborn heat. Rab does not speak loudly, but it does not give up.',
       cosmeticName:'Braises de Rabarium',
-      cosmeticDesc:'Une lueur de braise réchauffe le bas de la page ; quelques particules montent au passage du curseur.',
+      cosmeticDesc:'Des fusées dorées montent depuis les bords et éclatent en bouquets de braises, sur toutes les pages, ordinateur comme mobile.',
       effect:'rabarium'
     },
     {
@@ -375,7 +375,7 @@
       fr:'Le Gongium est lourd, bruyant, et pas toujours très recommandable. On raconte qu’il attire ce qui aurait dû rester enfoui.',
       en:'Gongium is heavy, loud, and not always a good influence. It is said to attract things that should have stayed buried.',
       cosmeticName:'Résonance de Gongium',
-      cosmeticDesc:'Un voile violet sombre marque les contours du site, comme une présence qui reste en retrait.',
+      cosmeticDesc:'L’écran s’assombrit légèrement. Des fissures violettes s’ouvrent puis se referment, avec une ombre qui semble observer depuis les marges.',
       effect:'gongium',
       special:'nemon'
     },
@@ -387,7 +387,7 @@
       fr:'Le Bhenlium ne promet pas de tout sauver. Il promet de tenir. C’est déjà beaucoup.',
       en:'Bhenlium does not promise to save everything. It promises to hold. That is already quite a lot.',
       cosmeticName:'Égide de Bhenlium',
-      cosmeticDesc:'Des lignes géométriques très fines encadrent le site, sans masquer le contenu.',
+      cosmeticDesc:'Des lignes protectrices se dessinent autour du contenu, puis se verrouillent en motifs géométriques.',
       effect:'bhenlium'
     },
     {
@@ -398,7 +398,7 @@
       fr:'Ashararna n’a jamais vraiment quitté le feu. Même refroidi, son cristal garde quelque chose qui crépite.',
       en:'Ashararna never truly left the fire. Even when cool, its crystal keeps something crackling inside.',
       cosmeticName:'Cendres d’Ashararna',
-      cosmeticDesc:'Une lueur cuivrée remonte doucement depuis le bas de l’écran, comme une braise sous la cendre.',
+      cosmeticDesc:'Des cendres cuivrées montent lentement, tandis qu’une chaleur diffuse traverse le bas de chaque page.',
       effect:'ashararna'
     },
     {
@@ -409,7 +409,7 @@
       fr:'On dit que Krackabraham a déjà fait exploser trois ateliers pour vérifier une idée. Il nie les deux premiers.',
       en:'They say Krackabraham once blew up three workshops to test an idea. It denies the first two.',
       cosmeticName:'Éclats de Krackabraham',
-      cosmeticDesc:'De fins éclats dorés apparaissent dans le décor, avec un motif anguleux qui rappelle les inventions de Krakabraham.',
+      cosmeticDesc:'Des éclairs géométriques dorés traversent brièvement les marges, comme une invention qui vient de fonctionner.',
       effect:'krackabraham'
     },
     {
@@ -420,7 +420,7 @@
       fr:'Sha-Tri n’est pas d’accord avec lui-même. C’est probablement pour ça qu’il tient si bien.',
       en:'Sha-Tri cannot even agree with itself. That may be why it holds together so well.',
       cosmeticName:'Onde de Sha-Tri',
-      cosmeticDesc:'Des anneaux presque invisibles traversent le fond du site ; le curseur peut en laisser quelques-uns.',
+      cosmeticDesc:'Des ondes concentriques traversent le décor par vagues, visibles même sans curseur.',
       effect:'shatri'
     },
     {
@@ -431,7 +431,7 @@
       fr:'Le cristal d’Ali-Rahalilo change de teinte quand on le regarde trop longtemps. Ou alors c’est lui qui s’amuse.',
       en:'Ali-Rahalilo’s crystal changes colour when you stare at it for too long. Or perhaps it is playing with you.',
       cosmeticName:'Souffle d’Ali-Rahalilo',
-      cosmeticDesc:'Un voile bleu, violet et or traverse les bords de la page, même sur écran tactile.',
+      cosmeticDesc:'Des courants bleus, violets et dorés glissent lentement d’un bord à l’autre, comme un souffle qui change la lumière.',
       effect:'ali-rahalilo'
     },
     {
@@ -442,7 +442,7 @@
       fr:'Le Grail porte une mémoire plus ancienne que les archives qui prétendent la raconter.',
       en:'Grail carries a memory older than the archives that claim to tell its story.',
       cosmeticName:'Sceau de Grail',
-      cosmeticDesc:'Un sceau doré discret encadre le site, comme une marque laissée par une archive plus ancienne.',
+      cosmeticDesc:'Un sceau ancien apparaît par intermittence dans le fond, accompagné de poussières dorées presque immobiles.',
       effect:'grail'
     }
   ];
@@ -523,7 +523,10 @@
       recipeCount:'créations',
       recipeDone:'obtenue',
       recipeNotDone:'à découvrir',
-      selectHint:'Choisissez les fragments dans le registre, ou préparez une recette ici.'
+      selectHint:'Choisissez les fragments dans le registre, ou préparez une recette ici.',
+      crystalAll:'Tout',crystalMetals:'Métaux',crystalDivine:'Cristaux',crystalReady:'Disponibles',
+      crystalProgress:'PROGRESSION DES TRANSMUTATIONS',crystalSearch:'Filtrer les créations',
+      crystalEmpty:'Aucune création dans cette catégorie.'
     },
 
     en:{
@@ -597,7 +600,10 @@
       recipeCount:'creations',
       recipeDone:'obtained',
       recipeNotDone:'undiscovered',
-      selectHint:'Choose fragments from the register, or prepare a recipe here.'
+      selectHint:'Choose fragments from the register, or prepare a recipe here.',
+      crystalAll:'All',crystalMetals:'Metals',crystalDivine:'Crystals',crystalReady:'Ready',
+      crystalProgress:'TRANSMUTATION PROGRESS',crystalSearch:'Filter creations',
+      crystalEmpty:'No creations in this category.'
     }
   };
 
@@ -677,6 +683,7 @@
 
   let currentFilter='all';
   let currentSort='original';
+  let crystalFilter='all';
   let toastTimer=0;
   let secretBuffer='';
   let developerBuffer='';
@@ -763,81 +770,33 @@
 
   function playSound(kind='click'){
     if(!state.sound)return;
-
     try{
       const Context=window.AudioContext||window.webkitAudioContext;
       if(!Context)return;
-
       audio=audio||new Context();
-
-      if(audio.state==='suspended'){
-        audio.resume();
-      }
-
+      if(audio.state==='suspended')audio.resume();
       const now=audio.currentTime;
-
-      const sets={
-        click:[
-          [440,.045,.018,'sine']
-        ],
-        select:[
-          [510,.055,.022,'sine'],
-          [690,.09,.014,'sine']
-        ],
-        success:[
-          [392,.08,.025,'sine'],
-          [523.25,.12,.023,'sine'],
-          [659.25,.17,.018,'sine']
-        ],
-        unlock:[
-          [440,.09,.025,'sine'],
-          [554.37,.14,.022,'sine'],
-          [659.25,.19,.02,'sine'],
-          [880,.25,.016,'sine']
-        ],
-        error:[
-          [210,.08,.018,'triangle'],
-          [165,.13,.012,'triangle']
-        ],
-        forge:[
-          [130,.12,.025,'triangle'],
-          [196,.16,.02,'sine'],
-          [392,.24,.014,'sine']
-        ]
+      const palettes={
+        click:[[392,.11,.012,'sine']],
+        select:[[440,.13,.014,'sine'],[587,.18,.009,'sine']],
+        success:[[392,.22,.014,'sine'],[523.25,.28,.012,'sine'],[659.25,.34,.009,'sine']],
+        unlock:[[349.23,.24,.012,'sine'],[440,.3,.013,'sine'],[587.33,.38,.012,'sine'],[783.99,.52,.008,'sine']],
+        error:[[196,.16,.009,'sine'],[174.61,.2,.007,'sine']],
+        forge:[[130.81,.38,.018,'triangle'],[196,.48,.012,'sine'],[261.63,.55,.009,'sine']],
+        open:[[261.63,.3,.009,'sine'],[392,.42,.008,'sine']]
       };
-
-      const notes=sets[kind]||sets.click;
-
+      const notes=palettes[kind]||palettes.click;
       notes.forEach(([frequency,duration,volume,type],index)=>{
         const oscillator=audio.createOscillator();
         const gain=audio.createGain();
-        const start=now+index*.105;
-
+        const start=now+index*.075;
         oscillator.type=type;
         oscillator.frequency.setValueAtTime(frequency,start);
-
-        if(kind==='forge'){
-          oscillator.frequency.exponentialRampToValueAtTime(
-            frequency*1.35,
-            start+duration
-          );
-        }
-
         gain.gain.setValueAtTime(.0001,start);
-        gain.gain.exponentialRampToValueAtTime(
-          volume,
-          start+.025
-        );
-        gain.gain.exponentialRampToValueAtTime(
-          .0001,
-          start+duration
-        );
-
-        oscillator.connect(gain);
-        gain.connect(audio.destination);
-
-        oscillator.start(start);
-        oscillator.stop(start+duration+.03);
+        gain.gain.exponentialRampToValueAtTime(volume,start+.045);
+        gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+        oscillator.connect(gain);gain.connect(audio.destination);
+        oscillator.start(start);oscillator.stop(start+duration+.04);
       });
     }catch(_){}
   }
@@ -1886,7 +1845,872 @@
     .sma-clear{width:100%}
     .sma-wip-box{width:calc(100vw - 28px)}
   }
-  `;
+  
+  /* ------------------------------------------------------------
+     Nouvelle Cristalothèque : fenêtre séparée, plus claire sur mobile.
+     ------------------------------------------------------------ */
+  .sma-open-workshop{
+    width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) 20px;
+    align-items:center;gap:12px;margin:18px 0 8px;padding:13px 14px;
+    border:1px solid #c9a96a77;background:
+      radial-gradient(circle at 12% 50%,#c9a96a22,transparent 35%),
+      linear-gradient(135deg,#142640,#091322);
+    color:#ead7a5;text-align:left;cursor:pointer;transition:.22s;
+  }
+  .sma-open-workshop:hover{border-color:#ead7a5;transform:translateY(-2px);box-shadow:0 9px 30px #c9a96a12}
+  .sma-open-workshop-mark{width:40px;height:40px;display:grid;place-items:center;
+    border:1px solid #c9a96a66;border-radius:50%;font:24px Cinzel}
+  .sma-open-workshop strong{display:block;font:500 14px Cinzel,Georgia,serif}
+  .sma-open-workshop small{display:block;margin-top:4px;color:#aeb8c7;
+    font:12px/1.35 'Crimson Pro',Georgia,serif}
+  .sma-open-workshop-arrow{font-size:19px;text-align:center}
+  .sma-workshop.is-detached{margin:0;padding:0;border:0;background:transparent;overflow:visible}
+  .sma-workshop.is-detached:before{display:none}
+  .sma-crystal-backdrop{
+    position:fixed;inset:0;z-index:10003;display:grid;place-items:center;
+    padding:clamp(8px,2vw,24px);background:#020712d9;backdrop-filter:blur(13px);
+    opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s,visibility .22s;
+  }
+  .sma-crystal-backdrop.is-open{opacity:1;visibility:visible;pointer-events:auto}
+  .sma-crystal-dialog{
+    width:min(100%,920px);height:min(900px,calc(100dvh - 28px));min-height:0;
+    display:flex;flex-direction:column;overflow:hidden;position:relative;
+    border:1px solid #c9a96a88;background:
+      radial-gradient(ellipse at 50% 0,#c9a96a17,transparent 52%),
+      linear-gradient(150deg,#12233b,#070d19 75%);
+    color:#eee9dc;box-shadow:0 28px 100px #000c;
+  }
+  .sma-crystal-top{flex:none;display:flex;justify-content:space-between;align-items:flex-start;
+    gap:16px;padding:20px 24px 15px;border-bottom:1px solid #c9a96a33}
+  .sma-crystal-eyebrow{color:#c9a96a;font:600 8px Montserrat;letter-spacing:.2em}
+  .sma-crystal-top h2{margin:7px 0 3px;color:#ead7a5;font:500 23px Cinzel,Georgia,serif}
+  .sma-crystal-top p{margin:0;max-width:650px;color:#aeb8c7;font:14px/1.35 'Crimson Pro',Georgia,serif}
+  .sma-crystal-close{flex:none;width:38px;height:38px;border:1px solid #c9a96a55;
+    background:#ffffff08;color:#ead7a5;font-size:25px;cursor:pointer}
+  .sma-crystal-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 24px 28px}
+  .sma-crystal-body .sma-workshop{margin:0}
+  .sma-crystal-body .sma-workshop-title,.sma-crystal-body .sma-workshop-text,
+  .sma-crystal-body .sma-workshop-head{display:none}
+  .sma-crystal-body .sma-forge-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sma-crystal-body .sma-recipe{padding:14px}
+  .sma-crystal-body .sma-recipe-desc{min-height:0}
+  .sma-crystal-body .sma-forge-actions{position:sticky;bottom:0;padding:10px;
+    margin:12px -4px 0;background:#091322ed;backdrop-filter:blur(8px);z-index:2}
+  body.sma-crystal-open{overflow:hidden}
+  .sma-fragment-talk{min-height:38px;margin:10px 0;padding:9px 11px;
+    border-left:2px solid #c9a96a66;background:#c9a96a08;color:#cbbd9d;
+    font:13px/1.4 'Crimson Pro',Georgia,serif}
+  .sma-panel button,.sma-crystal-dialog button{min-height:38px;touch-action:manipulation}
+  @media(max-width:650px){
+    .sma-dock{right:10px;bottom:10px}
+    .sma-panel{width:calc(100vw - 16px);max-height:calc(100dvh - 76px);padding:15px 12px 22px!important}
+    .sma-item{grid-template-columns:27px minmax(0,1fr);gap:8px;padding:9px}
+    .sma-state{grid-column:2;text-align:left}
+    .sma-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .sma-control{padding:9px 4px;font-size:8px}
+    .sma-sort-row{align-items:flex-start;flex-direction:column}
+    .sma-sort{width:100%;max-width:none;min-height:40px}
+    .sma-fragments{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .sma-fragment{min-height:54px;padding:8px 3px;font-size:12px}
+    .sma-crystal-backdrop{padding:0;place-items:stretch}
+    .sma-crystal-dialog{width:100%;height:100dvh;max-height:100dvh;border-left:0;border-right:0}
+    .sma-crystal-top{padding:15px 14px 12px}
+    .sma-crystal-top h2{font-size:19px}
+    .sma-crystal-top p{font-size:13px}
+    .sma-crystal-body{padding:12px 12px 24px}
+    .sma-crystal-body .sma-forge-list{grid-template-columns:1fr}
+    .sma-crystal-body .sma-forge-actions{flex-direction:column}
+    .sma-crystal-body .sma-clear{width:100%}
+    .sma-crystal-body .sma-forge-status{align-items:flex-start;flex-direction:column}
+    .sma-cosmetic{grid-template-columns:minmax(0,1fr);gap:8px}
+    .sma-cosmetic .sma-equip{width:100%}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .sma-crystal-backdrop,.sma-open-workshop{transition:none}
+  }
+
+  .sma-atmosphere-canvas{position:fixed;inset:0;z-index:9990;width:100%;height:100%;
+    pointer-events:none;overflow:hidden}
+  body.sma-cosmetic-gongium:before{
+    content:"";position:fixed;inset:0;z-index:9989;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 50%,transparent 25%,#12091d35 100%);
+    box-shadow:inset 0 0 110px #16091f55;animation:smaGongThreat 8s ease-in-out infinite alternate
+  }
+  @keyframes smaGongThreat{from{opacity:.35}to{opacity:.95}}
+  body.sma-cosmetic-rabarium:before{
+    content:"";position:fixed;inset:auto 0 0;height:22vh;z-index:9988;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 100%,#ff8c3320,transparent 72%)
+  }
+  body.sma-cosmetic-ali-rahalilo:before{
+    content:"";position:fixed;inset:0;z-index:9988;pointer-events:none;
+    background:linear-gradient(115deg,transparent 20%,#7fbaff08 45%,#d3aaff0b 60%,transparent 80%);
+    animation:smaWindVeil 13s ease-in-out infinite alternate
+  }
+  @keyframes smaWindVeil{from{transform:translateX(-5%)}to{transform:translateX(5%)}}
+
+  .sma-crystal-toolbar{display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin:0 0 14px;padding:0 0 13px;border-bottom:1px solid #c9a96a25}
+  .sma-crystal-filters{display:flex;flex-wrap:wrap;gap:6px}
+  .sma-crystal-filters button{min-height:35px;padding:7px 11px;border:1px solid #c9a96a33;
+    background:#ffffff06;color:#aeb8c7;font:8px Montserrat;letter-spacing:.07em;cursor:pointer}
+  .sma-crystal-filters button.is-active{border-color:#d9c28f;background:#c9a96a1b;color:#f0dfb5}
+  .sma-crystal-progress{color:#a28d62;font:8px Montserrat;letter-spacing:.1em;text-align:right}
+  .sma-crystal-empty{grid-column:1/-1;padding:24px;text-align:center;color:#aeb8c7;
+    font:15px 'Crimson Pro',Georgia,serif}
+  .sma-crystal-body .sma-forge-list{margin-top:0}
+  .sma-crystal-body .sma-recipe{display:flex;flex-direction:column;min-height:0}
+  .sma-crystal-body .sma-recipe-parts{margin-top:auto;padding-top:10px}
+  .sma-crystal-body .sma-recipe-action{margin-top:2px;min-height:39px}
+  .sma-crystal-body .sma-recipe-name{font-size:13px}
+  .sma-crystal-body .sma-recipe-kind{font-size:8px}
+  .sma-crystal-body .sma-recipe-state{font-size:8px}
+  .sma-crystal-body .sma-recipe.is-crafted:after{content:"";height:2px;margin-top:9px;
+    background:linear-gradient(90deg,#d9c28f,transparent)}
+  .sma-open-workshop:focus-visible,.sma-crystal-dialog button:focus-visible,
+  .sma-panel button:focus-visible{outline:2px solid #f2d99b;outline-offset:3px}
+  @media(max-width:650px){
+    .sma-crystal-toolbar{align-items:stretch;flex-direction:column}
+    .sma-crystal-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sma-crystal-filters button{min-height:40px}
+    .sma-crystal-progress{text-align:left}
+  }
+
+  /* ------------------------------------------------------------
+     Variations de lumière propres à chaque transmutation.
+     ------------------------------------------------------------ */
+  body.sma-cosmetic-rogarium{--sma-ambient:#8bc9ff}
+  body.sma-cosmetic-bretium{--sma-ambient:#9ec8ff}
+  body.sma-cosmetic-linium{--sma-ambient:#b9a7ff}
+  body.sma-cosmetic-rabarium{--sma-ambient:#ff9b45}
+  body.sma-cosmetic-gongium{--sma-ambient:#8c54ad}
+  body.sma-cosmetic-bhenlium{--sma-ambient:#9dcab2}
+  body.sma-cosmetic-ashararna{--sma-ambient:#e87542}
+  body.sma-cosmetic-krackabraham{--sma-ambient:#ffb52e}
+  body.sma-cosmetic-shatri{--sma-ambient:#75c8d4}
+  body.sma-cosmetic-ali-rahalilo{--sma-ambient:#b9dcff}
+  body.sma-cosmetic-grail{--sma-ambient:#d7b96f}
+  body[class*="sma-cosmetic-"] .sma-panel{border-color:color-mix(in srgb,var(--sma-ambient) 40%,transparent)}
+  body[class*="sma-cosmetic-"] .sma-toggle{box-shadow:0 0 22px color-mix(in srgb,var(--sma-ambient) 22%,transparent)}
+  body.sma-cosmetic-rogarium .sma-toggle{animation:smaRogPulse 3.2s ease-in-out infinite}
+  @keyframes smaRogPulse{0%,100%{box-shadow:0 0 10px #8bc9ff22}50%{box-shadow:0 0 26px #8bc9ff66}}
+  body.sma-cosmetic-bretium:before{content:"";position:fixed;inset:0;z-index:9987;pointer-events:none;
+    background-image:radial-gradient(#c8e2ff20 .7px,transparent 1px);
+    background-size:48px 48px;mask-image:linear-gradient(180deg,#000,transparent 80%)}
+  body.sma-cosmetic-linium:before{content:"";position:fixed;inset:0;z-index:9987;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 0,#a99ae80c,transparent 60%);
+    animation:smaLiniumBreath 9s ease-in-out infinite alternate}
+  @keyframes smaLiniumBreath{from{opacity:.4}to{opacity:1}}
+  body.sma-cosmetic-bhenlium:before{content:"";position:fixed;inset:12px;z-index:9987;pointer-events:none;
+    border:1px solid #9dcab21c;outline:1px solid #9dcab20b;outline-offset:5px}
+  body.sma-cosmetic-ashararna:before{content:"";position:fixed;inset:auto 0 0;height:40vh;z-index:9987;
+    pointer-events:none;background:linear-gradient(0deg,#e8754210,transparent)}
+  body.sma-cosmetic-krackabraham:before{content:"";position:fixed;inset:0;z-index:9987;pointer-events:none;
+    background:linear-gradient(118deg,transparent 0 49.8%,#ffcf5b0b 50%,transparent 50.2%);
+    animation:smaKrackFlash 11s steps(1,end) infinite}
+  @keyframes smaKrackFlash{0%,92%,100%{opacity:0}93%{opacity:1}94%{opacity:.1}95%{opacity:.8}96%{opacity:0}}
+  body.sma-cosmetic-shatri:before{content:"";position:fixed;inset:0;z-index:9987;pointer-events:none;
+    background:repeating-radial-gradient(ellipse at 50% 55%,transparent 0 120px,#75c8d408 121px 122px,transparent 124px 190px)}
+  body.sma-cosmetic-grail:before{content:"";position:fixed;inset:0;z-index:9987;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 0,#d7b96f0b,transparent 55%)}
+  @media(prefers-reduced-motion:reduce){
+    body.sma-cosmetic-rogarium .sma-toggle,body.sma-cosmetic-linium:before,
+    body.sma-cosmetic-ali-rahalilo:before,body.sma-cosmetic-gongium:before,
+    body.sma-cosmetic-krackabraham:before{animation:none!important}
+  }
+
+  /* circuit pulse : accents de l'interface, pas seulement des particules. */
+  body.sma-cosmetic-rogarium .sma-section {
+    text-shadow:0 0 12px #8bc9ff22;
+  }
+  body.sma-cosmetic-rogarium .sma-control.is-active {
+    box-shadow:0 0 13px #8bc9ff22;
+  }
+  body.sma-cosmetic-rogarium .sma-fragment.is-selected {
+    box-shadow:0 0 18px #8bc9ff30;
+  }
+  body.sma-cosmetic-rogarium .sma-open-workshop {
+    border-color:#8bc9ff66;
+    background-image:linear-gradient(115deg,#8bc9ff0b,transparent 60%);
+  }
+  body.sma-cosmetic-rogarium .sma-progress span {
+    background:linear-gradient(90deg,#8bc9ff88,#ead7a5);
+  }
+  body.sma-cosmetic-rogarium .sma-cosmetic.is-active {
+    border-color:#8bc9ff99;
+    box-shadow:inset 0 0 22px #8bc9ff0c;
+  }
+  body.sma-cosmetic-rogarium .sma-crystal-dialog {
+    border-color:#8bc9ff66;
+  }
+  body.sma-cosmetic-rogarium .sma-recipe.is-ready {
+    box-shadow:inset 0 0 18px #8bc9ff0c;
+  }
+  body.sma-cosmetic-rogarium .sma-recipe.is-crafted {
+    border-color:#8bc9ff77;
+  }
+  body.sma-cosmetic-rogarium .sma-assemble:not(:disabled) {
+    border-color:#8bc9ff88;
+  }
+  body.sma-cosmetic-rogarium .sma-fragment-talk {
+    border-left-color:#8bc9ff99;
+  }
+
+
+  /* archive stars : accents de l'interface, pas seulement des particules. */
+  body.sma-cosmetic-bretium .sma-section {
+    text-shadow:0 0 12px #9ec8ff22;
+  }
+  body.sma-cosmetic-bretium .sma-control.is-active {
+    box-shadow:0 0 13px #9ec8ff22;
+  }
+  body.sma-cosmetic-bretium .sma-fragment.is-selected {
+    box-shadow:0 0 18px #9ec8ff30;
+  }
+  body.sma-cosmetic-bretium .sma-open-workshop {
+    border-color:#9ec8ff66;
+    background-image:linear-gradient(115deg,#9ec8ff0b,transparent 60%);
+  }
+  body.sma-cosmetic-bretium .sma-progress span {
+    background:linear-gradient(90deg,#9ec8ff88,#ead7a5);
+  }
+  body.sma-cosmetic-bretium .sma-cosmetic.is-active {
+    border-color:#9ec8ff99;
+    box-shadow:inset 0 0 22px #9ec8ff0c;
+  }
+  body.sma-cosmetic-bretium .sma-crystal-dialog {
+    border-color:#9ec8ff66;
+  }
+  body.sma-cosmetic-bretium .sma-recipe.is-ready {
+    box-shadow:inset 0 0 18px #9ec8ff0c;
+  }
+  body.sma-cosmetic-bretium .sma-recipe.is-crafted {
+    border-color:#9ec8ff77;
+  }
+  body.sma-cosmetic-bretium .sma-assemble:not(:disabled) {
+    border-color:#9ec8ff88;
+  }
+  body.sma-cosmetic-bretium .sma-fragment-talk {
+    border-left-color:#9ec8ff99;
+  }
+
+
+  /* balance veil : accents de l'interface, pas seulement des particules. */
+  body.sma-cosmetic-linium .sma-section {
+    text-shadow:0 0 12px #b9a7ff22;
+  }
+  body.sma-cosmetic-linium .sma-control.is-active {
+    box-shadow:0 0 13px #b9a7ff22;
+  }
+  body.sma-cosmetic-linium .sma-fragment.is-selected {
+    box-shadow:0 0 18px #b9a7ff30;
+  }
+  body.sma-cosmetic-linium .sma-open-workshop {
+    border-color:#b9a7ff66;
+    background-image:linear-gradient(115deg,#b9a7ff0b,transparent 60%);
+  }
+  body.sma-cosmetic-linium .sma-progress span {
+    background:linear-gradient(90deg,#b9a7ff88,#ead7a5);
+  }
+  body.sma-cosmetic-linium .sma-cosmetic.is-active {
+    border-color:#b9a7ff99;
+    box-shadow:inset 0 0 22px #b9a7ff0c;
+  }
+  body.sma-cosmetic-linium .sma-crystal-dialog {
+    border-color:#b9a7ff66;
+  }
+  body.sma-cosmetic-linium .sma-recipe.is-ready {
+    box-shadow:inset 0 0 18px #b9a7ff0c;
+  }
+  body.sma-cosmetic-linium .sma-recipe.is-crafted {
+    border-color:#b9a7ff77;
+  }
+  body.sma-cosmetic-linium .sma-assemble:not(:disabled) {
+    border-color:#b9a7ff88;
+  }
+  body.sma-cosmetic-linium .sma-fragment-talk {
+    border-left-color:#b9a7ff99;
+  }
+
+
+  /* celebration sparks : accents de l'interface, pas seulement des particules. */
+  body.sma-cosmetic-rabarium .sma-section {
+    text-shadow:0 0 12px #ff9b4522;
+  }
+  body.sma-cosmetic-rabarium .sma-control.is-active {
+    box-shadow:0 0 13px #ff9b4522;
+  }
+  body.sma-cosmetic-rabarium .sma-fragment.is-selected {
+    box-shadow:0 0 18px #ff9b4530;
+  }
+  body.sma-cosmetic-rabarium .sma-open-workshop {
+    border-color:#ff9b4566;
+    background-image:linear-gradient(115deg,#ff9b450b,transparent 60%);
+  }
+  body.sma-cosmetic-rabarium .sma-progress span {
+    background:linear-gradient(90deg,#ff9b4588,#ead7a5);
+  }
+  body.sma-cosmetic-rabarium .sma-cosmetic.is-active {
+    border-color:#ff9b4599;
+    box-shadow:inset 0 0 22px #ff9b450c;
+  }
+  body.sma-cosmetic-rabarium .sma-crystal-dialog {
+    border-color:#ff9b4566;
+  }
+  body.sma-cosmetic-rabarium .sma-recipe.is-ready {
+    box-shadow:inset 0 0 18px #ff9b450c;
+  }
+  body.sma-cosmetic-rabarium .sma-recipe.is-crafted {
+    border-color:#ff9b4577;
+  }
+  body.sma-cosmetic-rabarium .sma-assemble:not(:disabled) {
+    border-color:#ff9b4588;
+  }
+  body.sma-cosmetic-rabarium .sma-fragment-talk {
+    border-left-color:#ff9b4599;
+  }
+
+
+  /* ominous pressure : accents de l'interface, pas seulement des particules. */
+  body.sma-cosmetic-gongium .sma-section {
+    text-shadow:0 0 12px #8c54ad22;
+  }
+  body.sma-cosmetic-gongium .sma-control.is-active {
+    box-shadow:0 0 13px #8c54ad22;
+  }
+  body.sma-cosmetic-gongium .sma-fragment.is-selected {
+    box-shadow:0 0 18px #8c54ad30;
+  }
+  body.sma-cosmetic-gongium .sma-open-workshop {
+    border-color:#8c54ad66;
+    background-image:linear-gradient(115deg,#8c54ad0b,transparent 60%);
+  }
+  body.sma-cosmetic-gongium .sma-progress span {
+    background:linear-gradient(90deg,#8c54ad88,#ead7a5);
+  }
+  body.sma-cosmetic-gongium .sma-cosmetic.is-active {
+    border-color:#8c54ad99;
+    box-shadow:inset 0 0 22px #8c54ad0c;
+  }
+  body.sma-cosmetic-gongium .sma-crystal-dialog {
+    border-color:#8c54ad66;
+  }
+  body.sma-cosmetic-gongium .sma-recipe.is-ready {
+    box-shadow:inset 0 0 18px #8c54ad0c;
+  }
+  body.sma-cosmetic-gongium .sma-recipe.is-crafted {
+    border-color:#8c54ad77;
+  }
+  body.sma-cosmetic-gongium .sma-assemble:not(:disabled) {
+    border-color:#8c54ad88;
+  }
+  body.sma-cosmetic-gongium .sma-fragment-talk {
+    border-left-color:#8c54ad99;
+  }
+
+
+  /* protective frame : accents de l'interface, pas seulement des particules. */
+  body.sma-cosmetic-bhenlium .sma-section {
+    text-shadow:0 0 12px #9dcab222;
+  }
+  body.sma-cosmetic-bhenlium .sma-control.is-active {
+    box-shadow:0 0 13px #9dcab222;
+  }
+  body.sma-cosmetic-bhenlium .sma-fragment.is-selected {
+    box-shadow:0 0 18px #9dcab230;
+  }
+  body.sma-cosmetic-bhenlium .sma-open-workshop {
+    border-color:#9dcab266;
+    background-image:linear-gradient(115deg,#9dcab20b,transparent 60%);
+  }
+  body.sma-cosmetic-bhenlium .sma-progress span {
+    background:linear-gradient(90deg,#9dcab288,#ead7a5);
+  }
+  body.sma-cosmetic-bhenlium .sma-cosmetic.is-active {
+    border-color:#9dcab299;
+    box-shadow:inset 0 0 22px #9dcab20c;
+  }
+  body.sma-cosmetic-bhenlium .sma-crystal-dialog {
+    border-color:#9dcab266;
+  }
+  body.sma-cosmetic-bhenlium .sma-recipe.is-ready {
+    box-shadow:inset 0 0 18px #9dcab20c;
+  }
+  body.sma-cosmetic-bhenlium .sma-recipe.is-crafted {
+    border-color:#9dcab277;
+  }
+  body.sma-cosmetic-bhenlium .sma-assemble:not(:disabled) {
+    border-color:#9dcab288;
+  }
+  body.sma-cosmetic-bhenlium .sma-fragment-talk {
+    border-left-color:#9dcab299;
+  }
+
+
+  /* rising embers : accents de l'interface, pas seulement des particules. */
+  body.sma-cosmetic-ashararna .sma-section {
+    text-shadow:0 0 12px #e8754222;
+  }
+  body.sma-cosmetic-ashararna .sma-control.is-active {
+    box-shadow:0 0 13px #e8754222;
+  }
+  body.sma-cosmetic-ashararna .sma-fragment.is-selected {
+    box-shadow:0 0 18px #e8754230;
+  }
+  body.sma-cosmetic-ashararna .sma-open-workshop {
+    border-color:#e8754266;
+    background-image:linear-gradient(115deg,#e875420b,transparent 60%);
+  }
+  body.sma-cosmetic-ashararna .sma-progress span {
+    background:linear-gradient(90deg,#e8754288,#ead7a5);
+  }
+  body.sma-cosmetic-ashararna .sma-cosmetic.is-active {
+    border-color:#e8754299;
+    box-shadow:inset 0 0 22px #e875420c;
+  }
+  body.sma-cosmetic-ashararna .sma-crystal-dialog {
+    border-color:#e8754266;
+  }
+  body.sma-cosmetic-ashararna .sma-recipe.is-ready {
+    box-shadow:inset 0 0 18px #e875420c;
+  }
+  body.sma-cosmetic-ashararna .sma-recipe.is-crafted {
+    border-color:#e8754277;
+  }
+  body.sma-cosmetic-ashararna .sma-assemble:not(:disabled) {
+    border-color:#e8754288;
+  }
+  body.sma-cosmetic-ashararna .sma-fragment-talk {
+    border-left-color:#e8754299;
+  }
+
+
+  /* invention flash : accents de l'interface, pas seulement des particules. */
+  body.sma-cosmetic-krackabraham .sma-section {
+    text-shadow:0 0 12px #ffb52e22;
+  }
+  body.sma-cosmetic-krackabraham .sma-control.is-active {
+    box-shadow:0 0 13px #ffb52e22;
+  }
+  body.sma-cosmetic-krackabraham .sma-fragment.is-selected {
+    box-shadow:0 0 18px #ffb52e30;
+  }
+  body.sma-cosmetic-krackabraham .sma-open-workshop {
+    border-color:#ffb52e66;
+    background-image:linear-gradient(115deg,#ffb52e0b,transparent 60%);
+  }
+  body.sma-cosmetic-krackabraham .sma-progress span {
+    background:linear-gradient(90deg,#ffb52e88,#ead7a5);
+  }
+  body.sma-cosmetic-krackabraham .sma-cosmetic.is-active {
+    border-color:#ffb52e99;
+    box-shadow:inset 0 0 22px #ffb52e0c;
+  }
+  body.sma-cosmetic-krackabraham .sma-crystal-dialog {
+    border-color:#ffb52e66;
+  }
+  body.sma-cosmetic-krackabraham .sma-recipe.is-ready {
+    box-shadow:inset 0 0 18px #ffb52e0c;
+  }
+  body.sma-cosmetic-krackabraham .sma-recipe.is-crafted {
+    border-color:#ffb52e77;
+  }
+  body.sma-cosmetic-krackabraham .sma-assemble:not(:disabled) {
+    border-color:#ffb52e88;
+  }
+  body.sma-cosmetic-krackabraham .sma-fragment-talk {
+    border-left-color:#ffb52e99;
+  }
+
+
+  /* resonance : accents de l'interface, pas seulement des particules. */
+  body.sma-cosmetic-shatri .sma-section {
+    text-shadow:0 0 12px #75c8d422;
+  }
+  body.sma-cosmetic-shatri .sma-control.is-active {
+    box-shadow:0 0 13px #75c8d422;
+  }
+  body.sma-cosmetic-shatri .sma-fragment.is-selected {
+    box-shadow:0 0 18px #75c8d430;
+  }
+  body.sma-cosmetic-shatri .sma-open-workshop {
+    border-color:#75c8d466;
+    background-image:linear-gradient(115deg,#75c8d40b,transparent 60%);
+  }
+  body.sma-cosmetic-shatri .sma-progress span {
+    background:linear-gradient(90deg,#75c8d488,#ead7a5);
+  }
+  body.sma-cosmetic-shatri .sma-cosmetic.is-active {
+    border-color:#75c8d499;
+    box-shadow:inset 0 0 22px #75c8d40c;
+  }
+  body.sma-cosmetic-shatri .sma-crystal-dialog {
+    border-color:#75c8d466;
+  }
+  body.sma-cosmetic-shatri .sma-recipe.is-ready {
+    box-shadow:inset 0 0 18px #75c8d40c;
+  }
+  body.sma-cosmetic-shatri .sma-recipe.is-crafted {
+    border-color:#75c8d477;
+  }
+  body.sma-cosmetic-shatri .sma-assemble:not(:disabled) {
+    border-color:#75c8d488;
+  }
+  body.sma-cosmetic-shatri .sma-fragment-talk {
+    border-left-color:#75c8d499;
+  }
+
+
+  /* moving air : accents de l'interface, pas seulement des particules. */
+  body.sma-cosmetic-ali-rahalilo .sma-section {
+    text-shadow:0 0 12px #b9dcff22;
+  }
+  body.sma-cosmetic-ali-rahalilo .sma-control.is-active {
+    box-shadow:0 0 13px #b9dcff22;
+  }
+  body.sma-cosmetic-ali-rahalilo .sma-fragment.is-selected {
+    box-shadow:0 0 18px #b9dcff30;
+  }
+  body.sma-cosmetic-ali-rahalilo .sma-open-workshop {
+    border-color:#b9dcff66;
+    background-image:linear-gradient(115deg,#b9dcff0b,transparent 60%);
+  }
+  body.sma-cosmetic-ali-rahalilo .sma-progress span {
+    background:linear-gradient(90deg,#b9dcff88,#ead7a5);
+  }
+  body.sma-cosmetic-ali-rahalilo .sma-cosmetic.is-active {
+    border-color:#b9dcff99;
+    box-shadow:inset 0 0 22px #b9dcff0c;
+  }
+  body.sma-cosmetic-ali-rahalilo .sma-crystal-dialog {
+    border-color:#b9dcff66;
+  }
+  body.sma-cosmetic-ali-rahalilo .sma-recipe.is-ready {
+    box-shadow:inset 0 0 18px #b9dcff0c;
+  }
+  body.sma-cosmetic-ali-rahalilo .sma-recipe.is-crafted {
+    border-color:#b9dcff77;
+  }
+  body.sma-cosmetic-ali-rahalilo .sma-assemble:not(:disabled) {
+    border-color:#b9dcff88;
+  }
+  body.sma-cosmetic-ali-rahalilo .sma-fragment-talk {
+    border-left-color:#b9dcff99;
+  }
+
+
+  /* ancient seal : accents de l'interface, pas seulement des particules. */
+  body.sma-cosmetic-grail .sma-section {
+    text-shadow:0 0 12px #d7b96f22;
+  }
+  body.sma-cosmetic-grail .sma-control.is-active {
+    box-shadow:0 0 13px #d7b96f22;
+  }
+  body.sma-cosmetic-grail .sma-fragment.is-selected {
+    box-shadow:0 0 18px #d7b96f30;
+  }
+  body.sma-cosmetic-grail .sma-open-workshop {
+    border-color:#d7b96f66;
+    background-image:linear-gradient(115deg,#d7b96f0b,transparent 60%);
+  }
+  body.sma-cosmetic-grail .sma-progress span {
+    background:linear-gradient(90deg,#d7b96f88,#ead7a5);
+  }
+  body.sma-cosmetic-grail .sma-cosmetic.is-active {
+    border-color:#d7b96f99;
+    box-shadow:inset 0 0 22px #d7b96f0c;
+  }
+  body.sma-cosmetic-grail .sma-crystal-dialog {
+    border-color:#d7b96f66;
+  }
+  body.sma-cosmetic-grail .sma-recipe.is-ready {
+    box-shadow:inset 0 0 18px #d7b96f0c;
+  }
+  body.sma-cosmetic-grail .sma-recipe.is-crafted {
+    border-color:#d7b96f77;
+  }
+  body.sma-cosmetic-grail .sma-assemble:not(:disabled) {
+    border-color:#d7b96f88;
+  }
+  body.sma-cosmetic-grail .sma-fragment-talk {
+    border-left-color:#d7b96f99;
+  }
+
+
+  /* Transitions de l'interface : lentes, nettes, sans secousses. */
+  .sma-item,
+  .sma-recipe,
+  .sma-cosmetic,
+  .sma-control,
+  .sma-sort,
+  .sma-fragment,
+  .sma-assemble,
+  .sma-clear,
+  .sma-equip {
+    -webkit-tap-highlight-color:transparent;
+  }
+  .sma-item,
+  .sma-recipe,
+  .sma-cosmetic {
+    transition:border-color .22s ease,background .22s ease,box-shadow .22s ease;
+  }
+  .sma-fragment:active:not(:disabled),
+  .sma-control:active,
+  .sma-equip:active,
+  .sma-recipe-action:active:not(:disabled) {
+    transform:scale(.975);
+  }
+  .sma-fragment:focus-visible,
+  .sma-control:focus-visible,
+  .sma-sort:focus-visible,
+  .sma-recipe-action:focus-visible,
+  .sma-recipe-name:focus-visible,
+  .sma-equip:focus-visible,
+  .sma-assemble:focus-visible,
+  .sma-clear:focus-visible {
+    outline:2px solid #ead7a5;
+    outline-offset:3px;
+  }
+  .sma-crystal-dialog,
+  .sma-panel {
+    scrollbar-color:#806c46 #081120;
+    scrollbar-width:thin;
+  }
+  .sma-crystal-dialog ::-webkit-scrollbar,
+  .sma-panel ::-webkit-scrollbar {
+    width:7px;
+    height:7px;
+  }
+  .sma-crystal-dialog ::-webkit-scrollbar-track,
+  .sma-panel ::-webkit-scrollbar-track {
+    background:#081120;
+  }
+  .sma-crystal-dialog ::-webkit-scrollbar-thumb,
+  .sma-panel ::-webkit-scrollbar-thumb {
+    background:#806c46;
+    border:2px solid #081120;
+  }
+  .sma-crystal-dialog ::-webkit-scrollbar-thumb:hover,
+  .sma-panel ::-webkit-scrollbar-thumb:hover {
+    background:#c9a96a;
+  }
+  .sma-crystal-body .sma-recipe-parts {
+    gap:5px;
+  }
+  .sma-crystal-body .sma-recipe-part {
+    line-height:1.3;
+  }
+  .sma-crystal-body .sma-recipe-part:not(.is-missing) {
+    background:#c9a96a0b;
+  }
+  .sma-crystal-body .sma-recipe-part.is-missing {
+    background:#9c62640a;
+  }
+  .sma-crystal-body .sma-recipe-action:disabled {
+    opacity:.5;
+  }
+  .sma-crystal-body .sma-recipe-action:not(:disabled):hover {
+    color:#fff0c9;
+  }
+  .sma-crystal-body .sma-recipe-name {
+    overflow-wrap:anywhere;
+  }
+  .sma-crystal-body .sma-recipe-desc {
+    overflow-wrap:anywhere;
+  }
+  .sma-crystal-body .sma-forge-list {
+    align-items:stretch;
+  }
+  .sma-crystal-body .sma-forge-status strong {
+    font-size:9px;
+  }
+  .sma-crystal-body .sma-result {
+    margin-bottom:14px;
+  }
+  .sma-crystal-body .sma-result h4 {
+    line-height:1.4;
+  }
+  .sma-crystal-body .sma-result p {
+    overflow-wrap:anywhere;
+  }
+  .sma-crystal-body .sma-result strong {
+    color:#ead7a5;
+  }
+  .sma-crystal-body .sma-forge-actions button {
+    min-height:43px;
+  }
+  .sma-crystal-body .sma-assemble {
+    font-weight:600;
+  }
+  .sma-crystal-body .sma-clear {
+    white-space:normal;
+  }
+  .sma-crystal-body .sma-forge-list:empty:after {
+    content:"";
+    display:block;
+    height:1px;
+    background:#c9a96a22;
+  }
+  .sma-crystal-body .sma-recipe-top {
+    min-height:18px;
+  }
+  .sma-crystal-body .sma-recipe-kind {
+    line-height:1.4;
+  }
+  .sma-crystal-body .sma-recipe-state {
+    line-height:1.4;
+  }
+  .sma-crystal-body .sma-recipe-parts .sma-recipe-part {
+    white-space:nowrap;
+  }
+  .sma-crystal-body .sma-recipe-action {
+    letter-spacing:.06em;
+  }
+  .sma-crystal-body .sma-recipe.is-ready .sma-recipe-state {
+    color:#d9c28f;
+  }
+  .sma-crystal-body .sma-recipe.is-crafted .sma-recipe-state {
+    color:#ead7a5;
+  }
+  .sma-crystal-body .sma-recipe:not(.is-ready):not(.is-crafted) .sma-recipe-state {
+    color:#a77c7c;
+  }
+  .sma-crystal-body .sma-recipe.is-crafted .sma-recipe-name {
+    color:#f0dfb5;
+  }
+  .sma-crystal-body .sma-recipe.is-crafted .sma-recipe-name:after {
+    content:"";
+    display:inline-block;
+    width:5px;
+    height:5px;
+    margin-left:6px;
+    border-radius:50%;
+    background:#d9c28f;
+    vertical-align:middle;
+  }
+  .sma-crystal-body .sma-recipe.is-ready .sma-recipe-name:hover {
+    text-decoration-thickness:1px;
+  }
+  .sma-crystal-top h2 {
+    overflow-wrap:anywhere;
+  }
+  .sma-crystal-top p {
+    max-width:68ch;
+  }
+  .sma-crystal-close:hover {
+    color:#fff0c9;
+    border-color:#ead7a5;
+    background:#c9a96a15;
+  }
+  .sma-crystal-close:active {
+    transform:scale(.94);
+  }
+  .sma-open-workshop:active {
+    transform:scale(.99);
+  }
+  .sma-open-workshop small {
+    max-width:68ch;
+  }
+  .sma-open-workshop-arrow {
+    color:#c9a96a;
+    transition:transform .2s;
+  }
+  .sma-open-workshop:hover .sma-open-workshop-arrow {
+    transform:translate(2px,-2px);
+  }
+  .sma-crystal-backdrop.is-open .sma-crystal-dialog {
+    animation:smaCrystalEnter .28s cubic-bezier(.2,.75,.25,1) both;
+  }
+  @keyframes smaCrystalEnter {
+    from {opacity:0;transform:translateY(12px) scale(.99)}
+    to {opacity:1;transform:translateY(0) scale(1)}
+  }
+  @media(max-width:420px) {
+    .sma-toggle {
+      width:45px;
+      height:45px;
+    }
+    .sma-count {
+      font-size:8px;
+    }
+    .sma-title {
+      font-size:23px;
+    }
+    .sma-progress-label {
+      font-size:8px;
+    }
+    .sma-fragment {
+      min-height:51px;
+    }
+    .sma-fragment small {
+      font-size:6px;
+    }
+    .sma-open-workshop {
+      grid-template-columns:36px minmax(0,1fr) 16px;
+      gap:9px;
+      padding:11px;
+    }
+    .sma-open-workshop-mark {
+      width:35px;
+      height:35px;
+      font-size:20px;
+    }
+    .sma-open-workshop strong {
+      font-size:12px;
+    }
+    .sma-open-workshop small {
+      font-size:11px;
+    }
+    .sma-crystal-top h2 {
+      font-size:18px;
+    }
+    .sma-crystal-filters button {
+      font-size:7px;
+      padding:7px 5px;
+    }
+  }
+  @media(min-width:651px) and (max-height:700px) {
+    .sma-crystal-dialog {
+      height:calc(100dvh - 18px);
+    }
+    .sma-crystal-top {
+      padding-top:12px;
+      padding-bottom:10px;
+    }
+    .sma-crystal-body {
+      padding-top:12px;
+    }
+    .sma-crystal-body .sma-recipe {
+      padding:10px;
+    }
+  }
+  @media(hover:none) {
+    .sma-open-workshop:hover {
+      transform:none;
+      box-shadow:none;
+    }
+    .sma-fragment:hover:not(:disabled) {
+      transform:none;
+    }
+    .sma-control:hover {
+      background:#ffffff08;
+    }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .sma-crystal-backdrop.is-open .sma-crystal-dialog {
+      animation:none;
+    }
+    .sma-item,
+    .sma-recipe,
+    .sma-cosmetic,
+    .sma-control,
+    .sma-fragment,
+    .sma-assemble,
+    .sma-clear,
+    .sma-equip {
+      transition:none;
+    }
+  }
+`;
 
   // ============================================================
   // INSTALLATION DU PANNEAU
@@ -1951,7 +2775,13 @@
           <span data-sma="baseHint"></span>
         </div>
 
-        <section class="sma-workshop">
+        <button class="sma-open-workshop" id="smaOpenWorkshop" type="button">
+          <span class="sma-open-workshop-mark">◇</span>
+          <span><strong data-sma="workshopTitle"></strong><small data-sma="workshopText"></small></span>
+          <span class="sma-open-workshop-arrow">↗</span>
+        </button>
+
+        <section class="sma-workshop" id="smaWorkshopContent">
 
           <div class="sma-workshop-head">
             <div class="sma-workshop-kicker" data-sma="workshop"></div>
@@ -2004,6 +2834,41 @@
 
     document.body.appendChild(dock);
 
+    // La Cristalothèque vit dans sa propre fenêtre, le registre reste léger.
+    const workshop=document.createElement('div');
+    workshop.className='sma-crystal-backdrop';
+    workshop.id='smaCrystalPopup';
+    workshop.setAttribute('aria-hidden','true');
+    workshop.innerHTML=`
+      <section class="sma-crystal-dialog" role="dialog" aria-modal="true"
+        aria-labelledby="smaCrystalHeading">
+        <header class="sma-crystal-top">
+          <div>
+            <div class="sma-crystal-eyebrow" data-sma="workshop"></div>
+            <h2 id="smaCrystalHeading" data-sma="workshopTitle"></h2>
+            <p data-sma="workshopText"></p>
+          </div>
+          <button class="sma-crystal-close" id="smaCrystalClose" type="button"
+            aria-label="Close">×</button>
+        </header>
+        <div class="sma-crystal-body" id="smaCrystalBody">
+          <div class="sma-crystal-toolbar" id="smaCrystalToolbar">
+            <div class="sma-crystal-filters">
+              <button type="button" data-crystal-filter="all"></button>
+              <button type="button" data-crystal-filter="metal"></button>
+              <button type="button" data-crystal-filter="crystal"></button>
+              <button type="button" data-crystal-filter="ready"></button>
+            </div>
+            <div class="sma-crystal-progress" id="smaCrystalProgress"></div>
+          </div>
+        </div>
+      </section>`;
+    document.body.appendChild(workshop);
+    document.getElementById('smaCrystalBody')
+      .appendChild(document.getElementById('smaWorkshopContent'));
+    document.getElementById('smaWorkshopContent').classList.add('is-detached');
+
+
     const toastElement=document.createElement('div');
     toastElement.className='sma-toast';
     toastElement.id='smaAchievementsToast';
@@ -2035,6 +2900,39 @@
 
     document.getElementById('smaAchievementsClose')
       .addEventListener('click',()=>setOpen(false));
+
+    document.getElementById('smaOpenWorkshop')
+      .addEventListener('click',openCrystalArchive);
+    document.getElementById('smaCrystalClose')
+      .addEventListener('click',closeCrystalArchive);
+    document.getElementById('smaCrystalPopup')
+      .addEventListener('click',event=>{
+        if(event.target.id==='smaCrystalPopup')closeCrystalArchive();
+      });
+    document.getElementById('smaCrystalPopup')
+      .addEventListener('keydown',event=>{
+        if(event.key!=='Tab')return;
+        const popup=event.currentTarget;
+        const focusables=[...popup.querySelectorAll(
+          'button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),[tabindex]:not([tabindex="-1"])'
+        )].filter(node=>node.offsetParent!==null);
+        if(!focusables.length)return;
+        const first=focusables[0];
+        const last=focusables[focusables.length-1];
+        if(event.shiftKey&&document.activeElement===first){
+          event.preventDefault();last.focus();
+        }else if(!event.shiftKey&&document.activeElement===last){
+          event.preventDefault();first.focus();
+        }
+      });
+    document.getElementById('smaCrystalToolbar')
+      .addEventListener('click',event=>{
+        const button=event.target.closest('[data-crystal-filter]');
+        if(!button)return;
+        crystalFilter=button.dataset.crystalFilter;
+        playSound('click');
+        render();
+      });
 
     document.getElementById('smaAchievementFilters')
       .addEventListener('click',event=>{
@@ -2111,7 +3009,7 @@
       });
 
     document.addEventListener('keydown',event=>{
-      if(event.key==='Escape'){closeWip();setOpen(false);}
+      if(event.key==='Escape'){closeWip();closeCrystalArchive();setOpen(false);}
     });
 
     render();
@@ -2142,6 +3040,30 @@
   }
 
   // ============================================================
+  // ============================================================
+  // CRISTALOTHÈQUE — fenêtre indépendante du registre
+  // ============================================================
+
+  function openCrystalArchive(){
+    const popup=document.getElementById('smaCrystalPopup');
+    if(!popup)return;
+    popup.classList.add('is-open');
+    popup.setAttribute('aria-hidden','false');
+    document.body.classList.add('sma-crystal-open');
+    const closeButton=document.getElementById('smaCrystalClose');
+    closeButton.setAttribute('aria-label',t().close);
+    document.getElementById('smaCrystalClose')?.focus({preventScroll:true});
+    playSound('open');
+  }
+
+  function closeCrystalArchive(){
+    const popup=document.getElementById('smaCrystalPopup');
+    if(!popup)return;
+    popup.classList.remove('is-open');
+    popup.setAttribute('aria-hidden','true');
+    document.body.classList.remove('sma-crystal-open');
+  }
+
   // POPUP WIP DES CRÉATIONS
   // ============================================================
 
@@ -2350,48 +3272,238 @@
     body.dataset.smaCosmetic=recipe.effect;
   }
 
-  function cursorTrail(){
-    let last=0;
+  // ============================================================
+  // AMBIANCES DES COSMÉTIQUES
+  // Le décor est dessiné sur un canvas plein écran : tactile compris.
+  // ============================================================
 
-    document.addEventListener('pointermove',event=>{
-      if(
-        !state.equipped||
-        matchMedia('(prefers-reduced-motion: reduce)').matches
-      ){
-        return;
+  let atmosphereCanvas=null;
+  let atmosphereContext=null;
+  let atmosphereFrame=0;
+  let atmosphereParticles=[];
+  let atmosphereLastSpawn=0;
+  let atmosphereWidth=0;
+  let atmosphereHeight=0;
+
+  const ATMOSPHERE_COLORS={
+    rogarium:['#e8f5ff','#8bc9ff','#d5a94f'],
+    bretium:['#dceaff','#9ec8ff','#fff1c5'],
+    linium:['#d8caff','#a99ae8','#f0eaff'],
+    rabarium:['#ffd18a','#ff9b45','#ffe7b5','#d65b3b'],
+    gongium:['#a77acb','#5c347d','#24142f','#d6b8ee'],
+    bhenlium:['#d8f2e2','#9dcab2','#ead7a5'],
+    ashararna:['#ffc18a','#e87542','#8f4530'],
+    krackabraham:['#ffe7a0','#ffb52e','#fff8d7'],
+    shatri:['#b5f3f5','#75c8d4','#e8ffff'],
+    'ali-rahalilo':['#b9dcff','#cdbaff','#ead7a5'],
+    grail:['#fff0c5','#d7b96f','#fffaf0']
+  };
+
+  function startAtmosphere(){
+    if(atmosphereCanvas)return;
+    atmosphereCanvas=document.createElement('canvas');
+    atmosphereCanvas.className='sma-atmosphere-canvas';
+    atmosphereCanvas.setAttribute('aria-hidden','true');
+    atmosphereContext=atmosphereCanvas.getContext('2d',{alpha:true});
+    if(!atmosphereContext)return;
+    document.body.appendChild(atmosphereCanvas);
+    resizeAtmosphere();
+    addEventListener('resize',resizeAtmosphere,{passive:true});
+    addEventListener('orientationchange',resizeAtmosphere,{passive:true});
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden){
+        cancelAnimationFrame(atmosphereFrame);
+      }else if(state.equipped){
+        atmosphereFrame=requestAnimationFrame(drawAtmosphere);
       }
+    });
+    atmosphereFrame=requestAnimationFrame(drawAtmosphere);
+  }
 
-      const recipe=getRecipe(state.equipped);
-      if(!recipe)return;
+  function resizeAtmosphere(){
+    if(!atmosphereCanvas)return;
+    const ratio=Math.min(devicePixelRatio||1,1.5);
+    atmosphereWidth=innerWidth;
+    atmosphereHeight=innerHeight;
+    atmosphereCanvas.width=Math.round(atmosphereWidth*ratio);
+    atmosphereCanvas.height=Math.round(atmosphereHeight*ratio);
+    atmosphereCanvas.style.width=atmosphereWidth+'px';
+    atmosphereCanvas.style.height=atmosphereHeight+'px';
+    atmosphereContext.setTransform(ratio,0,0,ratio,0,0);
+  }
 
-      const now=performance.now();
+  function activeAtmosphere(){
+    return state.equipped?getRecipe(state.equipped)?.effect||'':'';
+  }
 
-      // Pas besoin d'en semer cinquante par seconde.
-      if(now-last<55)return;
-      last=now;
+  function randomBetween(min,max){
+    return min+Math.random()*(max-min);
+  }
 
-      const particle=document.createElement('i');
+  function makeParticle(effect){
+    const colors=ATMOSPHERE_COLORS[effect]||['#ead7a5'];
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    const x=randomBetween(12,Math.max(13,atmosphereWidth-12));
+    const y=randomBetween(12,Math.max(13,atmosphereHeight-12));
+    const particle={effect,color,x,y,age:0,life:randomBetween(70,150),
+      size:randomBetween(1.2,3.4),vx:randomBetween(-.45,.45),
+      vy:randomBetween(-.8,-.15),phase:Math.random()*Math.PI*2};
+    switch(effect){
+      case 'rabarium':
+        particle.kind='rocket';particle.x=randomBetween(25,atmosphereWidth-25);
+        particle.y=atmosphereHeight+8;particle.vy=randomBetween(-5.4,-3.6);
+        particle.vx=randomBetween(-.8,.8);particle.life=randomBetween(45,75);
+        particle.size=randomBetween(2,3);break;
+      case 'gongium':
+        particle.kind='shade';particle.y=atmosphereHeight+30;
+        particle.vy=randomBetween(-.45,-.12);particle.size=randomBetween(18,42);
+        particle.life=randomBetween(100,180);break;
+      case 'bhenlium':
+        particle.kind='shield';particle.size=randomBetween(8,19);
+        particle.vy=randomBetween(-.15,.15);break;
+      case 'shatri':
+        particle.kind='wave';particle.size=randomBetween(5,14);
+        particle.life=randomBetween(85,145);break;
+      case 'grail':
+        particle.kind='seal';particle.size=randomBetween(8,18);
+        particle.life=randomBetween(110,180);break;
+      case 'krackabraham':
+        particle.kind='bolt';particle.size=randomBetween(8,20);
+        particle.life=randomBetween(22,42);break;
+      case 'linium':
+        particle.kind='halo';particle.size=randomBetween(9,22);break;
+      case 'bretium':
+        particle.kind='star';particle.size=randomBetween(1.5,3.2);break;
+      case 'rogarium':
+        particle.kind='pulse';particle.size=randomBetween(4,11);
+        particle.life=randomBetween(35,65);break;
+      case 'ashararna':
+        particle.kind='ember';particle.y=atmosphereHeight+10;
+        particle.vy=randomBetween(-1.2,-.35);particle.life=randomBetween(90,160);break;
+      default:
+        particle.kind='flow';particle.size=randomBetween(4,12);
+    }
+    return particle;
+  }
 
-      particle.className='sma-cursor-particle';
-      particle.dataset.effect=recipe.effect;
+  function spawnAtmosphere(effect,now){
+    const intervals={
+      rabarium:210,bretium:520,linium:680,gongium:520,bhenlium:650,
+      ashararna:260,krackabraham:430,shatri:720,'ali-rahalilo':420,grail:850,rogarium:360
+    };
+    const interval=intervals[effect]||500;
+    if(now-atmosphereLastSpawn<interval)return;
+    atmosphereLastSpawn=now;
+    const amount=effect==='rabarium'?1:1;
+    for(let i=0;i<amount;i++)atmosphereParticles.push(makeParticle(effect));
+    if(atmosphereParticles.length>95)atmosphereParticles.splice(0,atmosphereParticles.length-95);
+  }
 
-      particle.style.left=event.clientX+'px';
-      particle.style.top=event.clientY+'px';
+  function drawFirework(p,ctx,alpha){
+    if(p.kind==='rocket'){
+      ctx.globalAlpha=alpha;
+      ctx.fillStyle=p.color;
+      ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle=p.color;ctx.lineWidth=1.3;
+      ctx.beginPath();ctx.moveTo(p.x,p.y+4);ctx.lineTo(p.x-p.vx*2,p.y+15);ctx.stroke();
+      if(p.age>p.life*.68&&!p.burst){
+        p.burst=true;
+        const count=24+Math.floor(Math.random()*15);
+        for(let i=0;i<count;i++){
+          const angle=Math.PI*2*i/count+randomBetween(-.08,.08);
+          const speed=randomBetween(1.3,3.4);
+          atmosphereParticles.push({effect:'rabarium',kind:'spark',x:p.x,y:p.y,
+            vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+            age:0,life:randomBetween(34,58),size:randomBetween(1,2.7),
+            color:p.color,phase:0});
+        }
+      }
+      return;
+    }
+    if(p.kind==='spark'){
+      ctx.globalAlpha=alpha*(1-p.age/p.life);
+      ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=9;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+      ctx.shadowBlur=0;
+    }
+  }
 
-      particle.style.setProperty(
-        '--dx',
-        (Math.random()*42-21)+'px'
-      );
-
-      particle.style.setProperty(
-        '--dy',
-        (Math.random()*-42-7)+'px'
-      );
-
-      document.body.appendChild(particle);
-
-      setTimeout(()=>particle.remove(),850);
-    },{passive:true});
+  function drawAtmosphere(now){
+    if(!atmosphereContext||document.hidden)return;
+    const ctx=atmosphereContext;
+    ctx.clearRect(0,0,atmosphereWidth,atmosphereHeight);
+    const effect=activeAtmosphere();
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!effect||reduced){
+      atmosphereParticles=[];
+      atmosphereFrame=requestAnimationFrame(drawAtmosphere);
+      return;
+    }
+    spawnAtmosphere(effect,now);
+    const keep=[];
+    for(const p of atmosphereParticles){
+      p.age++;
+      p.x+=p.vx;
+      p.y+=p.vy;
+      const progress=p.age/p.life;
+      const alpha=Math.sin(Math.min(1,progress)*Math.PI)*.68;
+      if(p.kind==='rocket'){
+        drawFirework(p,ctx,alpha);
+        p.vy+=.035;
+      }else if(p.kind==='spark'){
+        drawFirework(p,ctx,alpha);
+        p.vy+=.035;p.vx*=.985;
+      }else if(p.kind==='shade'){
+        ctx.globalAlpha=alpha*.24;ctx.fillStyle=p.color;ctx.shadowColor=p.color;
+        ctx.shadowBlur=28;ctx.beginPath();ctx.ellipse(p.x,p.y,p.size*.55,p.size*1.5,
+          p.phase,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+      }else if(p.kind==='shield'){
+        ctx.globalAlpha=alpha*.65;ctx.strokeStyle=p.color;ctx.lineWidth=1;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.phase+p.age*.004);
+        ctx.beginPath();ctx.moveTo(0,-p.size);ctx.lineTo(p.size*.8,-p.size*.25);
+        ctx.lineTo(p.size*.55,p.size*.75);ctx.lineTo(0,p.size);
+        ctx.lineTo(-p.size*.55,p.size*.75);ctx.lineTo(-p.size*.8,-p.size*.25);
+        ctx.closePath();ctx.stroke();ctx.restore();
+      }else if(p.kind==='wave'||p.kind==='halo'){
+        ctx.globalAlpha=alpha*.5;ctx.strokeStyle=p.color;ctx.lineWidth=1;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.size+p.age*.38,0,Math.PI*2);ctx.stroke();
+        if(p.kind==='halo'){ctx.beginPath();ctx.arc(p.x,p.y,p.size*.55+p.age*.2,0,Math.PI*2);ctx.stroke();}
+      }else if(p.kind==='seal'){
+        ctx.globalAlpha=alpha*.48;ctx.strokeStyle=p.color;ctx.lineWidth=1;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.age*.003);
+        ctx.beginPath();ctx.arc(0,0,p.size,0,Math.PI*2);
+        ctx.moveTo(-p.size*.7,0);ctx.lineTo(p.size*.7,0);
+        ctx.moveTo(0,-p.size*.7);ctx.lineTo(0,p.size*.7);ctx.stroke();ctx.restore();
+      }else if(p.kind==='bolt'){
+        ctx.globalAlpha=alpha*.65;ctx.strokeStyle=p.color;ctx.lineWidth=1.4;
+        ctx.beginPath();ctx.moveTo(p.x-p.size*.4,p.y-p.size);
+        ctx.lineTo(p.x+p.size*.15,p.y-p.size*.2);
+        ctx.lineTo(p.x-p.size*.15,p.y+p.size*.1);
+        ctx.lineTo(p.x+p.size*.45,p.y+p.size);ctx.stroke();
+      }else if(p.kind==='star'){
+        ctx.globalAlpha=alpha;ctx.fillStyle=p.color;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+        if(p.age%20<10){ctx.strokeStyle=p.color;ctx.globalAlpha=alpha*.25;
+          ctx.beginPath();ctx.moveTo(p.x-18,p.y);ctx.lineTo(p.x+18,p.y);
+          ctx.moveTo(p.x,p.y-18);ctx.lineTo(p.x,p.y+18);ctx.stroke();}
+      }else if(p.kind==='pulse'){
+        ctx.globalAlpha=alpha*.6;ctx.strokeStyle=p.color;ctx.lineWidth=1.5;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.size+p.age*.5,0,Math.PI*2);ctx.stroke();
+      }else if(p.kind==='ember'){
+        ctx.globalAlpha=alpha;ctx.fillStyle=p.color;ctx.shadowColor=p.color;
+        ctx.shadowBlur=8;ctx.beginPath();ctx.ellipse(p.x,p.y,p.size*.55,p.size,0,0,Math.PI*2);
+        ctx.fill();ctx.shadowBlur=0;
+      }else{
+        ctx.globalAlpha=alpha*.5;ctx.strokeStyle=p.color;ctx.lineWidth=1.2;
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo(
+          p.x+Math.sin(p.age*.04)*p.size*2,p.y-p.size,p.x+p.size,p.y-p.size*2);
+        ctx.stroke();
+      }
+      if(p.age<p.life&&p.x>-60&&p.x<atmosphereWidth+60&&p.y>-60&&p.y<atmosphereHeight+60)keep.push(p);
+    }
+    atmosphereParticles=keep;
+    ctx.globalAlpha=1;
+    atmosphereFrame=requestAnimationFrame(drawAtmosphere);
   }
 
   // ============================================================
@@ -2403,6 +3515,11 @@
     if(!panel)return;
 
     const c=t();
+
+    document.querySelectorAll('#smaCrystalPopup [data-sma]').forEach(element=>{
+      const key=element.dataset.sma;
+      if(c[key]!==undefined)element.textContent=c[key];
+    });
 
     panel.querySelectorAll('[data-sma]').forEach(element=>{
       const key=element.dataset.sma;
@@ -2612,8 +3729,23 @@
     }
 
     // Cartes de créations : le nom ouvre le dossier WIP.
+    const visibleRecipes=RECIPES.filter(recipe=>{
+      if(crystalFilter==='metal')return recipe.kind==='metal';
+      if(crystalFilter==='crystal')return recipe.kind==='crystal';
+      if(crystalFilter==='ready')return recipeMissing(recipe).length===0&&!state.crafted.includes(recipe.id);
+      return true;
+    });
+    document.querySelectorAll('[data-crystal-filter]').forEach(button=>{
+      button.textContent=({
+        all:c.crystalAll,metal:c.crystalMetals,crystal:c.crystalDivine,ready:c.crystalReady
+      })[button.dataset.crystalFilter];
+      button.classList.toggle('is-active',button.dataset.crystalFilter===crystalFilter);
+    });
+    const craftedCount=state.crafted.length;
+    document.getElementById('smaCrystalProgress').textContent=
+      `${c.crystalProgress} · ${craftedCount} / ${RECIPES.length}`;
     document.getElementById('smaForgeList').innerHTML=
-      RECIPES.map(recipe=>{
+      visibleRecipes.length?visibleRecipes.map(recipe=>{
         const done=state.crafted.includes(recipe.id);
         const missing=recipeMissing(recipe);
         const ready=missing.length===0&&!done;
@@ -2667,7 +3799,7 @@
 
           </article>
         `;
-      }).join('');
+      }).join(''):`<p class="sma-crystal-empty">${escapeHTML(c.crystalEmpty)}</p>`;
 
     // Effets : uniquement ceux qui ont réellement été obtenus.
     document.getElementById('smaCosmetics').innerHTML=
@@ -3053,7 +4185,7 @@
     trackTime();
     listenForSecret();
     observeLanguageToggle();
-    cursorTrail();
+    startAtmosphere();
 
     addEventListener('pageshow',()=>{
       state=load();
