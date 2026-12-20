@@ -831,103 +831,6 @@
       .feature-grid > .feature-card{flex-basis:min(82vw,330px)}
       .krak-crystal{width:36px;height:46px}
     }
-
-
-    /* Carnet de découverte : discret, repliable et indépendant du contenu */
-    .discovery-dock{
-      position:fixed;right:20px;bottom:18px;z-index:42;
-      display:flex;flex-direction:column;align-items:flex-end;gap:10px;
-      font-family:var(--sans);pointer-events:none;
-    }
-    .discovery-toggle{
-      pointer-events:auto;width:48px;height:48px;border:1px solid rgba(201,169,106,.55);
-      border-radius:50%;background:rgba(8,15,32,.92);color:var(--gold2);
-      display:grid;place-items:center;cursor:pointer;
-      box-shadow:0 8px 28px #0007, inset 0 0 18px rgba(201,169,106,.08);
-      transition:transform .25s,border-color .25s,background .25s;
-      backdrop-filter:blur(12px);
-    }
-    .discovery-toggle:hover{transform:translateY(-3px);border-color:var(--gold);background:#142541}
-    .discovery-toggle svg{width:23px;height:23px;display:block}
-    .discovery-toggle .book-count{
-      position:absolute;right:-3px;top:-4px;min-width:17px;height:17px;padding:0 4px;
-      border-radius:20px;background:var(--gold);color:#111827;font:700 9px/17px var(--sans);
-      text-align:center;border:1px solid #080f20;
-    }
-    .discovery-panel{
-      pointer-events:auto;width:min(370px,calc(100vw - 28px));max-height:min(610px,calc(100svh - 112px));
-      overflow:auto;padding:23px 22px 20px;border:1px solid rgba(201,169,106,.48);
-      background:linear-gradient(150deg,rgba(19,35,60,.98),rgba(7,14,28,.985));
-      box-shadow:0 22px 75px #0009;backdrop-filter:blur(18px);
-      opacity:0;visibility:hidden;transform:translateY(12px) scale(.985);
-      transform-origin:bottom right;transition:opacity .22s,transform .22s,visibility .22s;
-    }
-    .discovery-panel.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
-    .discovery-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-    .discovery-kicker{font:600 8px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-    .discovery-title{margin:7px 0 4px;font:500 20px var(--display);color:var(--gold2)}
-    .discovery-subtitle{margin:0;color:#aeb8c7;font:14px/1.45 var(--serif)}
-    .discovery-close{border:0;background:transparent;color:#aeb8c7;font:23px var(--sans);cursor:pointer;padding:0 4px}
-    .discovery-close:hover{color:var(--gold2)}
-    .discovery-progress{height:4px;margin:17px 0 7px;background:#ffffff12;overflow:hidden}
-    .discovery-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8d6b39,var(--gold2));transition:width .35s}
-    .discovery-progress-label{display:flex;justify-content:space-between;color:#929eae;font:9px var(--sans);letter-spacing:.06em}
-    .discovery-section-title{margin:20px 0 10px;color:var(--gold2);font:600 9px var(--sans);letter-spacing:.15em;text-transform:uppercase}
-    .achievement-list{display:grid;gap:7px}
-    .achievement-item{display:grid;grid-template-columns:31px 1fr auto;align-items:center;gap:10px;padding:9px 10px;border:1px solid rgba(201,169,106,.12);background:#ffffff04}
-    .achievement-icon{width:29px;height:29px;display:grid;place-items:center;border:1px solid #777b841f;color:#5e6570;font:15px var(--serif);background:#080f2066}
-    .achievement-item.unlocked{border-color:rgba(201,169,106,.3);background:rgba(201,169,106,.055)}
-    .achievement-item.unlocked .achievement-icon{color:#171b22;background:var(--gold2);border-color:var(--gold2)}
-    .achievement-name{color:#d9dce2;font:500 11px var(--sans)}
-    .achievement-desc{margin-top:3px;color:#929cad;font:13px/1.35 var(--serif)}
-    .achievement-state{color:#747d8b;font:8px var(--sans);letter-spacing:.08em;text-transform:uppercase}
-    .achievement-item.unlocked .achievement-state{color:var(--gold2)}
-    .fragment-list{display:grid;gap:7px}
-    .fragment-item{padding:10px 12px;border-left:1px solid rgba(201,169,106,.4);background:#ffffff05;color:#aeb8c7;font:14px/1.45 var(--serif)}
-    .fragment-item.locked{color:#707b8b;font-style:italic}
-    .secret-archive{display:none;margin-top:16px;padding:13px;border:1px dashed rgba(201,169,106,.5);background:rgba(201,169,106,.06)}
-    .secret-archive.revealed{display:block;animation:archiveReveal .6s ease both}
-    .secret-archive strong{display:block;margin-bottom:6px;color:var(--gold2);font:500 12px var(--display)}
-    .secret-archive p{margin:0;color:#b9c2cf;font:14px/1.5 var(--serif)}
-    .discovery-hint{margin:16px 0 0;color:#7f8b9c;font:9px/1.5 var(--sans);letter-spacing:.04em}
-    .discovery-toast{
-      position:fixed;left:50%;bottom:24px;z-index:100;transform:translate(-50%,18px);
-      width:min(390px,calc(100vw - 34px));padding:13px 17px;text-align:center;
-      color:#eee4ce;background:rgba(12,24,43,.97);border:1px solid rgba(201,169,106,.55);
-      box-shadow:0 12px 40px #0008;font:14px/1.4 var(--serif);
-      opacity:0;visibility:hidden;transition:.25s;pointer-events:none;
-    }
-    .discovery-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-    @keyframes archiveReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-
-    /* Le cristal esquive le pointeur, mais marque parfois une pause */
-    .krak-crystal{
-      z-index:4;transition:left .34s cubic-bezier(.2,.8,.2,1),top .34s cubic-bezier(.2,.8,.2,1),
-        opacity .3s,filter .3s,transform .3s;
-      touch-action:manipulation;
-    }
-    .krak-crystal.fleeing{opacity:1;filter:drop-shadow(0 0 16px rgba(255,52,38,.9))}
-    .krak-crystal.stunned{animation:crystalStumble .7s ease-in-out 1;filter:drop-shadow(0 0 18px #ff6b43)}
-    @keyframes crystalStumble{
-      0%,100%{transform:rotate(0) scale(1)}
-      25%{transform:rotate(-18deg) scale(1.16)}
-      55%{transform:rotate(14deg) scale(.92)}
-    }
-    @media(max-width:560px){
-      .discovery-dock{right:12px;bottom:12px}
-      .discovery-toggle{width:44px;height:44px}
-      .discovery-panel{padding:19px 16px 17px}
-    }
-
-    @media(prefers-reduced-motion:reduce){
-      *,*:before,*:after{
-        scroll-behavior:auto!important;
-        animation-duration:.01ms!important;
-        transition-duration:.01ms!important;
-      }
-
-      .reveal{opacity:1;transform:none}
-    }
   </style>
 </head>
 
@@ -1206,39 +1109,6 @@
   <div class="krak-boom">BOOM<br>KRACKABRAHAM</div>
 </div>
 
-<!-- Carnet de découverte : reste accessible sans masquer la navigation -->
-<div class="discovery-dock" id="discoveryDock">
-  <section class="discovery-panel" id="discoveryPanel" aria-hidden="true" aria-label="Carnet de découverte">
-    <div class="discovery-head">
-      <div>
-        <div class="discovery-kicker" data-book="kicker">REGISTRE PERSONNEL</div>
-        <h2 class="discovery-title" data-book="title">Carnet de découverte</h2>
-        <p class="discovery-subtitle" data-book="subtitle">Les traces de votre passage sur Sirius’Maat.</p>
-      </div>
-      <button class="discovery-close" id="discoveryClose" type="button" aria-label="Fermer le carnet">×</button>
-    </div>
-    <div class="discovery-progress"><span id="discoveryProgressBar"></span></div>
-    <div class="discovery-progress-label"><span data-book="progress">Progression</span><span id="discoveryProgressText">0 / 6</span></div>
-    <h3 class="discovery-section-title" data-book="achievements">DISTINCTIONS</h3>
-    <div class="achievement-list" id="achievementList"></div>
-    <h3 class="discovery-section-title" data-book="fragments">FRAGMENTS DE CONNAISSANCE</h3>
-    <div class="fragment-list" id="fragmentList"></div>
-    <div class="secret-archive" id="secretArchive">
-      <strong data-book="archiveTitle">Archive scellée — Voix de Maat</strong>
-      <p data-book="archiveText">Le premier secret a été révélé. D'autres fragments attendent d'être réunis.</p>
-    </div>
-    <p class="discovery-hint" data-book="hint">Ce carnet est enregistré uniquement dans ce navigateur. Il peut être refermé à tout moment.</p>
-  </section>
-  <button class="discovery-toggle" id="discoveryToggle" type="button" aria-label="Ouvrir le carnet de découverte" aria-expanded="false" title="Carnet de découverte">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
-      <path d="M4 5.5v12M8 7h8M8 10h8M8 13h5"/>
-    </svg>
-    <span class="book-count" id="bookCount">0</span>
-  </button>
-</div>
-<div class="discovery-toast" id="discoveryToast" role="status" aria-live="polite"></div>
-
 <!-- Musique officielle -->
 <audio id="officialMusic" preload="auto">
   <source src="https://raw.githubusercontent.com/SiriusMaat/SiriusMaat.github.io/main/Th%C3%A8me%20SM7-Maat%20by%20Aliha%20Rahilo.mp3" type="audio/mpeg">
@@ -1453,49 +1323,6 @@
     }
   };
 
-  const bookCopy = {
-    fr: {
-      kicker:"REGISTRE PERSONNEL", title:"Carnet de découverte",
-      subtitle:"Les traces de votre passage sur Sirius’Maat.", progress:"Progression",
-      achievements:"DISTINCTIONS", fragments:"FRAGMENTS DE CONNAISSANCE",
-      hint:"Ce carnet est enregistré uniquement dans ce navigateur. Il peut être refermé à tout moment.",
-      close:"Fermer le carnet", open:"Ouvrir le carnet de découverte",
-      unlocked:"DÉBLOQUÉ", locked:"À DÉCOUVRIR",
-      archiveTitle:"Archive scellée — Voix de Maat",
-      archiveText:"Le premier sceau a cédé. Une archive oubliée répond désormais à votre présence.",
-      achievementsData:[
-        ["⌂","Premier pas","Explorez une première page, ailleurs que l’accueil.","Un monde ne se révèle qu’à ceux qui franchissent ses portes."],
-        ["◷","Gardien du calendrier","Consultez le calendrier d’Amarynthe.","Le temps laisse des traces, même lorsque personne ne les observe."],
-        ["⌛","Témoin des âges","Ouvrez la chronologie de Sirius’Maat.","Les histoires anciennes ne disparaissent jamais tout à fait."],
-        ["✧","Voyageur","Explorez trois pages différentes du portail.","Chaque détour ajoute une ligne à votre propre itinéraire."],
-        ["文","Deux voix","Passez du français à l’anglais, ou inversement.","Un même monde peut porter plusieurs voix."],
-        ["◇","Le mot juste","Découvrez le code caché du carnet.","Maat n’ouvre pas toutes ses portes avec une clé."]
-      ],
-      fragmentsLocked:"Fragment non découvert. Continuez à explorer.",
-      secretHint:"Un mot ancien se cache quelque part dans ce portail."
-    },
-    en: {
-      kicker:"PERSONAL REGISTER", title:"Discovery Journal",
-      subtitle:"A record of your passage through Sirius’Maat.", progress:"Progress",
-      achievements:"ACHIEVEMENTS", fragments:"KNOWLEDGE FRAGMENTS",
-      hint:"This journal is stored only in this browser. You can close it at any time.",
-      close:"Close journal", open:"Open discovery journal",
-      unlocked:"UNLOCKED", locked:"UNDISCOVERED",
-      archiveTitle:"Sealed archive — Voice of Maat",
-      archiveText:"The first seal has yielded. A forgotten archive now answers your presence.",
-      achievementsData:[
-        ["⌂","First Steps","Explore a page other than the homepage.","A world reveals itself only to those who cross its threshold."],
-        ["◷","Keeper of the Calendar","Visit the Calendar of Amarynthe.","Time leaves traces, even when no one is watching."],
-        ["⌛","Witness of Ages","Open the chronology of Sirius’Maat.","Old stories never quite disappear."],
-        ["✧","Wanderer","Explore three different pages of the portal.","Every detour adds a line to your own journey."],
-        ["文","Two Voices","Switch from English to French, or the other way around.","One world can speak in many voices."],
-        ["◇","The Right Word","Discover the journal’s hidden code.","Maat does not open every door with a key."]
-      ],
-      fragmentsLocked:"Undiscovered fragment. Keep exploring.",
-      secretHint:"An ancient word is hidden somewhere in this portal."
-    }
-  };
-
   /* Texte de présentation en anglais */
 
   const welcomeLeadEnglish = `
@@ -1553,141 +1380,12 @@
   let fadeOutStarted = false;
   let restartTimer = null;
 
-  /* Progression discrète et locale du visiteur */
-  const DISCOVERY_KEY = "siriusmaat-discovery-v1";
-  const achievementIds = ["first","calendar","chronology","wanderer","bilingual","secret"];
-  const defaultDiscovery = { pages:[], unlocked:[], secret:false };
-  let discovery = defaultDiscovery;
-  try {
-    const saved = JSON.parse(localStorage.getItem(DISCOVERY_KEY) || "null");
-    if (saved && typeof saved === "object") {
-      discovery = {
-        pages:Array.isArray(saved.pages) ? saved.pages : [],
-        unlocked:Array.isArray(saved.unlocked) ? saved.unlocked : [],
-        secret:saved.secret === true
-      };
-    }
-  } catch (error) {
-    discovery = {...defaultDiscovery, pages:[], unlocked:[]};
-  }
 
-  const discoveryPanel = document.getElementById("discoveryPanel");
-  const discoveryToggle = document.getElementById("discoveryToggle");
-  const discoveryToast = document.getElementById("discoveryToast");
-  let toastTimer = null;
-
-  function saveDiscovery() {
-    try { localStorage.setItem(DISCOVERY_KEY, JSON.stringify(discovery)); }
-    catch (error) { /* Le site reste utilisable si le stockage est indisponible. */ }
-  }
-
-  function showDiscoveryToast(message) {
-    discoveryToast.textContent = message;
-    discoveryToast.classList.add("show");
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => discoveryToast.classList.remove("show"), 3300);
-  }
-
-  function unlockAchievement(id) {
-    if (discovery.unlocked.includes(id)) return;
-    discovery.unlocked.push(id);
-    saveDiscovery();
-    renderDiscoveryBook();
-    const index = achievementIds.indexOf(id);
-    const copy = bookCopy[currentLanguage].achievementsData[index];
-    if (copy) showDiscoveryToast((currentLanguage === "fr" ? "Distinction débloquée : " : "Achievement unlocked: ") + copy[1]);
-  }
-
-  function recordPage(pageId) {
-    if (!pageId || pageId === "home") return;
-    if (!discovery.pages.includes(pageId)) discovery.pages.push(pageId);
-    unlockAchievement("first");
-    if (pageId === "calendar" || pageId === "Calendar.html") unlockAchievement("calendar");
-    if (pageId === "chronology" || pageId === "Chronology.html") unlockAchievement("chronology");
-    if (discovery.pages.length >= 3) unlockAchievement("wanderer");
-    saveDiscovery();
-    renderDiscoveryBook();
-  }
-
-  function renderDiscoveryBook() {
-    const copy = bookCopy[currentLanguage];
-    const list = document.getElementById("achievementList");
-    const fragments = document.getElementById("fragmentList");
-    if (!list || !fragments) return;
-
-    document.querySelectorAll("[data-book]").forEach(el => {
-      const key = el.dataset.book;
-      if (typeof copy[key] === "string") el.textContent = copy[key];
-    });
-
-    list.innerHTML = copy.achievementsData.map((item,index) => {
-      const unlocked = discovery.unlocked.includes(achievementIds[index]);
-      return `<div class="achievement-item ${unlocked ? "unlocked" : ""}">
-        <span class="achievement-icon" aria-hidden="true">${unlocked ? item[0] : "·"}</span>
-        <div><div class="achievement-name">${item[1]}</div><div class="achievement-desc">${unlocked ? item[2] : (currentLanguage === "fr" ? "À découvrir au fil de votre exploration." : "Discover it as you explore.")}</div></div>
-        <span class="achievement-state">${unlocked ? copy.unlocked : copy.locked}</span>
-      </div>`;
-    }).join("");
-
-    const fragmentIds = ["first","calendar","chronology","wanderer","bilingual"];
-    fragments.innerHTML = fragmentIds.map((id,index) => {
-      const item = copy.achievementsData[index];
-      const unlocked = discovery.unlocked.includes(id);
-      return `<div class="fragment-item ${unlocked ? "" : "locked"}">${unlocked ? item[3] : copy.fragmentsLocked}</div>`;
-    }).join("");
-
-    document.getElementById("discoveryProgressText").textContent = `${discovery.unlocked.length} / 6`;
-    document.getElementById("discoveryProgressBar").style.width = `${discovery.unlocked.length / 6 * 100}%`;
-    document.getElementById("bookCount").textContent = String(discovery.unlocked.length);
-    document.getElementById("secretArchive").classList.toggle("revealed", discovery.secret);
-    discoveryToggle.setAttribute("aria-label", copy.open);
-    discoveryToggle.title = copy.open;
-    document.getElementById("discoveryClose").setAttribute("aria-label", copy.close);
-  }
-
-  function setDiscoveryOpen(open) {
-    discoveryPanel.classList.toggle("open", open);
-    discoveryPanel.setAttribute("aria-hidden", String(!open));
-    discoveryToggle.setAttribute("aria-expanded", String(open));
-  }
-  discoveryToggle.addEventListener("click", () => setDiscoveryOpen(!discoveryPanel.classList.contains("open")));
-  document.getElementById("discoveryClose").addEventListener("click", () => setDiscoveryOpen(false));
-
-  /* Les pages internes sont consignées avant la navigation. Les pages à venir
-     peuvent utiliser data-progress-page="identifiant" sur leur lien. */
-  document.querySelectorAll('a[href]').forEach(link => {
-    const href = link.getAttribute("href") || "";
-    if (href.startsWith("#") || href.startsWith("http:") || href.startsWith("https:") || href.startsWith("mailto:")) return;
-    link.addEventListener("click", () => {
-      const explicit = link.dataset.progressPage;
-      const file = href.split("?")[0].split("#")[0].split("/").pop();
-      if (explicit) recordPage(explicit);
-      else if (file && file.toLowerCase() !== "index.html") recordPage(file);
-    });
-  });
-
-  /* Code secret : saisir MAAT au clavier, sans champ ni interface intrusive. */
-  let secretBuffer = "";
-  document.addEventListener("keydown", event => {
-    if (event.ctrlKey || event.altKey || event.metaKey || event.key.length !== 1) return;
-    secretBuffer = (secretBuffer + event.key.toUpperCase()).slice(-4);
-    if (secretBuffer === "MAAT" && !discovery.secret) {
-      discovery.secret = true;
-      unlockAchievement("secret");
-      saveDiscovery();
-      renderDiscoveryBook();
-      setDiscoveryOpen(true);
-      showDiscoveryToast(currentLanguage === "fr" ? "Le sceau a répondu. Une archive vient de s’ouvrir." : "The seal has answered. An archive has opened.");
-      secretBuffer = "";
-    }
-  });
 
   /* Traductions */
 
   function setLanguage(language) {
-    const languageChanged = currentLanguage !== language;
     currentLanguage = language;
-    if (languageChanged && typeof discovery !== "undefined") unlockAchievement("bilingual");
     localStorage.setItem("siriusmaat-language", language);
     document.documentElement.lang = language;
 
@@ -2215,7 +1913,6 @@
     localStorage.getItem(HIDE_MUSIC_KEY) === "true";
 
   setLanguage(currentLanguage);
-  renderDiscoveryBook();
   updateMusicToggle();
 
   /* Premier popup à l'arrivée sur le portail */
@@ -2231,6 +1928,8 @@
     }, 550);
   });
 </script>
+
+<script src="Achievements.js" defer></script>
 
 </body>
 </html>
