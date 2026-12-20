@@ -395,7 +395,105 @@
       margin:43px auto;
     }
 
-    /* Cartes : bande horizontale corrigée */
+    /* Catalogue d'articles */
+
+    .feature-browser{
+      width:100%;
+      max-width:100%;
+      margin:0 auto;
+    }
+
+    .feature-tools{
+      display:grid;
+      grid-template-columns:minmax(220px,1fr) minmax(220px,.85fr);
+      gap:14px;
+      margin:0 0 22px;
+    }
+
+    .feature-search-wrap{
+      position:relative;
+      min-width:0;
+    }
+
+    .feature-search-icon{
+      position:absolute;
+      top:50%;
+      left:17px;
+      transform:translateY(-50%);
+      color:var(--gold);
+      font:20px var(--serif);
+      pointer-events:none;
+    }
+
+    .feature-search{
+      display:block;
+      width:100%;
+      min-height:48px;
+      padding:0 17px 0 47px;
+      border:1px solid var(--line);
+      border-radius:0;
+      outline:none;
+      background:rgba(9,18,35,.78);
+      color:var(--ivory);
+      font:13px var(--sans);
+      letter-spacing:.025em;
+      transition:border-color .25s,background .25s,box-shadow .25s;
+    }
+
+    .feature-search::placeholder{
+      color:#8994a5;
+      opacity:1;
+    }
+
+    .feature-search:focus{
+      border-color:var(--gold);
+      background:rgba(16,29,52,.95);
+      box-shadow:0 0 0 3px rgba(201,169,106,.08);
+    }
+
+    .feature-select-wrap{
+      position:relative;
+      min-width:0;
+    }
+
+    .feature-select{
+      display:block;
+      width:100%;
+      min-height:48px;
+      padding:0 42px 0 16px;
+      border:1px solid var(--line);
+      border-radius:0;
+      outline:none;
+      appearance:none;
+      -webkit-appearance:none;
+      background:rgba(9,18,35,.78);
+      color:var(--gold2);
+      font:10px var(--sans);
+      letter-spacing:.08em;
+      cursor:pointer;
+      transition:border-color .25s,background .25s;
+    }
+
+    .feature-select:focus,
+    .feature-select:hover{
+      border-color:var(--gold);
+      background:rgba(16,29,52,.95);
+    }
+
+    .feature-select option{
+      background:#101d34;
+      color:var(--ivory);
+    }
+
+    .feature-select-arrow{
+      position:absolute;
+      top:50%;
+      right:17px;
+      transform:translateY(-50%);
+      color:var(--gold);
+      font:13px var(--sans);
+      pointer-events:none;
+    }
 
     .feature-grid{
       display:flex;
@@ -417,6 +515,7 @@
       scrollbar-color:rgba(201,169,106,.55) rgba(201,169,106,.08);
       -webkit-overflow-scrolling:touch;
       cursor:grab;
+      scroll-behavior:smooth;
     }
 
     .feature-grid:active{cursor:grabbing}
@@ -560,6 +659,101 @@
       border:0;
       padding:0;
     }
+
+    /* Commandes du catalogue */
+
+    .feature-navigation{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-top:4px;
+    }
+
+    .feature-navigation-left{
+      display:flex;
+      align-items:center;
+      gap:9px;
+    }
+
+    .feature-nav-button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:39px;
+      height:36px;
+      border:1px solid var(--line);
+      border-radius:0;
+      background:rgba(201,169,106,.045);
+      color:var(--gold2);
+      font:17px var(--sans);
+      cursor:pointer;
+      transition:background .25s,border-color .25s,color .25s;
+    }
+
+    .feature-nav-button:hover:not(:disabled){
+      background:rgba(201,169,106,.14);
+      border-color:var(--gold);
+      color:#fff0ca;
+    }
+
+    .feature-nav-button:disabled{
+      opacity:.3;
+      cursor:not-allowed;
+    }
+
+    .feature-autoplay{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      min-height:36px;
+      padding:0 13px;
+      border:1px solid var(--line);
+      border-radius:0;
+      background:rgba(201,169,106,.045);
+      color:var(--gold2);
+      font:600 8px var(--sans);
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      cursor:pointer;
+      transition:background .25s,border-color .25s;
+    }
+
+    .feature-autoplay:hover{
+      background:rgba(201,169,106,.14);
+      border-color:var(--gold);
+    }
+
+    .feature-autoplay-icon{
+      font-size:13px;
+      color:var(--gold);
+    }
+
+    .feature-counter{
+      color:#9ba5b5;
+      font:9px var(--sans);
+      letter-spacing:.13em;
+      text-align:right;
+      white-space:nowrap;
+    }
+
+    .feature-counter strong{
+      color:var(--gold2);
+      font-weight:600;
+    }
+
+    .feature-empty{
+      display:none;
+      padding:45px 20px;
+      border:1px solid var(--line);
+      background:rgba(9,18,35,.65);
+      color:#aeb7c5;
+      text-align:center;
+      font:16px/1.6 var(--serif);
+    }
+
+    .feature-empty.visible{display:block}
 
     .section-dark{
       background:linear-gradient(180deg,rgba(7,13,25,0),rgba(14,26,46,.55),rgba(7,13,25,0));
@@ -763,6 +957,25 @@
       .menu-btn{display:inline-block}
     }
 
+    @media(max-width:650px){
+      .feature-tools{
+        grid-template-columns:1fr;
+        gap:10px;
+      }
+
+      .feature-navigation{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+
+      .feature-navigation-right{
+        width:100%;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+      }
+    }
+
     @media(max-width:560px){
       .topbar{
         height:68px;
@@ -806,6 +1019,11 @@
       button.feature-card{
         flex-basis:min(82vw,330px);
         width:min(82vw,330px);
+      }
+
+      .feature-autoplay{
+        padding:0 10px;
+        font-size:7px;
       }
     }
 
@@ -975,79 +1193,168 @@
       <div class="section-heading reveal">
         <div class="eyebrow" data-i18n="exploreEyebrow">PARCOURIR LE MONDE</div>
         <h2 data-i18n="exploreTitle">Explorer Sirius’Maat</h2>
+        <p data-i18n="exploreDescription">Recherchez une page ou parcourez les articles du portail.</p>
       </div>
 
-      <div class="feature-grid" id="featureGrid">
+      <div class="feature-browser reveal">
 
-        <a class="feature-card reveal" href="Chronology.html">
-          <span class="card-kicker">01 / <span data-i18n="newsLabel">ACTUALITÉS</span></span>
-          <span class="card-symbol">⌛</span>
-          <h3 data-i18n="historyTitle">L’histoire de Maat</h3>
-          <p data-i18n="historyText">La chronologie complète du monde.</p>
-          <span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
-        </a>
+        <!-- Recherche et sélection directe -->
 
-        <a class="feature-card reveal" href="Calendar.html">
-          <span class="card-kicker">02 / <span data-i18n="calendarLabel">CALENDRIER</span></span>
-          <span class="card-symbol">✧</span>
-          <h3 data-i18n="calendarTitle">Calendrier d’Amarynthe</h3>
-          <p data-i18n="calendarText">Repères, dates et cycles du monde.</p>
-          <span class="card-link"><span data-i18n="exploreLink">Explorer</span> ↗</span>
-        </a>
+        <div class="feature-tools">
 
-        <button class="feature-card reveal" type="button" data-coming="koma">
-          <span class="card-kicker">03 / <span data-i18n="regionsLabel">RÉGIONS</span></span>
-          <span class="card-symbol">⌖</span>
-          <h3 data-i18n="komaTitle">Les légendes de la région du Koma</h3>
-          <p data-i18n="komaText">Récits et mystères d’une région à découvrir.</p>
-          <span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
-        </button>
+          <div class="feature-search-wrap">
+            <span class="feature-search-icon" aria-hidden="true">⌕</span>
+            <input
+              class="feature-search"
+              id="featureSearch"
+              type="search"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="Rechercher un article..."
+              aria-label="Rechercher un article"
+              autocomplete="off"
+            >
+          </div>
 
-        <button class="feature-card reveal" type="button" data-coming="manarier">
-          <span class="card-kicker">04 / <span data-i18n="heritageLabel">PATRIMOINE</span></span>
-          <span class="card-symbol">◇</span>
-          <h3 data-i18n="manarierTitle">Le Manarier</h3>
-          <p data-i18n="manarierText">Une forteresse dont les dimensions défient l’imagination.</p>
-          <span class="card-link"><span data-i18n="discoverMore">En savoir plus</span> ↗</span>
-        </button>
+          <div class="feature-select-wrap">
+            <select
+              class="feature-select"
+              id="featureSelect"
+              aria-label="Choisir un article"
+            >
+              <option value="" data-i18n="chooseArticle">Choisir un article</option>
+            </select>
+            <span class="feature-select-arrow" aria-hidden="true">⌄</span>
+          </div>
 
-        <button class="feature-card reveal" type="button" data-coming="gagnemons">
-          <span class="card-kicker">05 / <span data-i18n="secretsLabel">SECRETS DU MONDE</span></span>
-          <span class="card-symbol">✦</span>
-          <h3 data-i18n="gagnemonsTitle">Les Gag’Némons</h3>
-          <p data-i18n="gagnemonsText">Montagnes anciennes, Némons conscients et secrets de la Cristalchimie.</p>
-          <span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
-        </button>
+        </div>
 
-        <a class="feature-card reveal" href="BenieLa.html">
-          <span class="card-kicker">06 / <span data-i18n="bestiaryLabel">BESTIAIRE</span></span>
-          <span class="card-symbol">❖</span>
-          <h3 data-i18n="benielaTitle">Les Bénie’La</h3>
-          <p data-i18n="benielaText">Une Bénie’La, c’est quoi ? C’est toute la question.</p>
-          <span class="card-link"><span data-i18n="discoverMore">En savoir plus</span> ↗</span>
-        </a>
+        <!-- Cartes du portail -->
+
+        <div class="feature-grid" id="featureGrid">
+
+          <a class="feature-card" href="Chronology.html">
+            <span class="card-kicker">01 / <span data-i18n="newsLabel">ACTUALITÉS</span></span>
+            <span class="card-symbol">⌛</span>
+            <h3 data-i18n="historyTitle">L’histoire de Maat</h3>
+            <p data-i18n="historyText">La chronologie complète du monde.</p>
+            <span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
+          </a>
+
+          <a class="feature-card" href="Calendar.html">
+            <span class="card-kicker">02 / <span data-i18n="calendarLabel">CALENDRIER</span></span>
+            <span class="card-symbol">✧</span>
+            <h3 data-i18n="calendarTitle">Calendrier d’Amarynthe</h3>
+            <p data-i18n="calendarText">Repères, dates et cycles du monde.</p>
+            <span class="card-link"><span data-i18n="exploreLink">Explorer</span> ↗</span>
+          </a>
+
+          <button class="feature-card" type="button" data-coming="koma">
+            <span class="card-kicker">03 / <span data-i18n="regionsLabel">RÉGIONS</span></span>
+            <span class="card-symbol">⌖</span>
+            <h3 data-i18n="komaTitle">Les légendes de la région du Koma</h3>
+            <p data-i18n="komaText">Récits et mystères d’une région à découvrir.</p>
+            <span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
+          </button>
+
+          <button class="feature-card" type="button" data-coming="manarier">
+            <span class="card-kicker">04 / <span data-i18n="heritageLabel">PATRIMOINE</span></span>
+            <span class="card-symbol">◇</span>
+            <h3 data-i18n="manarierTitle">Le Manarier</h3>
+            <p data-i18n="manarierText">Une forteresse dont les dimensions défient l’imagination.</p>
+            <span class="card-link"><span data-i18n="discoverMore">En savoir plus</span> ↗</span>
+          </button>
+
+          <button class="feature-card" type="button" data-coming="gagnemons">
+            <span class="card-kicker">05 / <span data-i18n="secretsLabel">SECRETS DU MONDE</span></span>
+            <span class="card-symbol">✦</span>
+            <h3 data-i18n="gagnemonsTitle">Les Gag’Némons</h3>
+            <p data-i18n="gagnemonsText">Montagnes anciennes, Némons conscients et secrets de la Cristalchimie.</p>
+            <span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
+          </button>
+
+          <a class="feature-card" href="BenieLa.html">
+            <span class="card-kicker">06 / <span data-i18n="bestiaryLabel">BESTIAIRE</span></span>
+            <span class="card-symbol">❖</span>
+            <h3 data-i18n="benielaTitle">Les Bénie’La</h3>
+            <p data-i18n="benielaText">Une Bénie’La, c’est quoi ? C’est toute la question.</p>
+            <span class="card-link"><span data-i18n="discoverMore">En savoir plus</span> ↗</span>
+          </a>
+
+          <!--
+            MODÈLE DE CARTE — À COPIER POUR AJOUTER UNE NOUVELLE PAGE
+
+            1. Copie le bloc <a> ci-dessous dans .feature-grid.
+            2. Remplace le numéro, les textes, le symbole et le fichier HTML.
+            3. Ajoute les traductions dans translations.fr et translations.en.
+            4. Pour une page déjà publiée, garde un lien <a href="...">.
+               Pour une page pas encore publiée, utilise le modèle
+               <button data-coming="identifiant"> et ajoute son message
+               dans comingMessages (FR + EN).
+
+            Les nouvelles cartes sont automatiquement ajoutées :
+            - à la recherche ;
+            - au menu de sélection ;
+            - au défilement automatique ;
+            - à la navigation précédente / suivante.
+
+            <a class="feature-card" href="MaNouvellePage.html">
+              <span class="card-kicker">07 / <span data-i18n="nouveauLabel">CATÉGORIE</span></span>
+              <span class="card-symbol" aria-hidden="true">✧</span>
+              <h3 data-i18n="nouveauTitre">Titre de la page</h3>
+              <p data-i18n="nouveauTexte">Description courte de la page.</p>
+              <span class="card-link"><span data-i18n="exploreLink">Explorer</span> ↗</span>
+            </a>
+          -->
+
+        </div>
+
+        <div class="feature-empty" id="featureEmpty" data-i18n="noSearchResults">
+          Aucun article ne correspond à votre recherche.
+        </div>
+
+        <!-- Navigation du catalogue -->
+
+        <div class="feature-navigation">
+
+          <div class="feature-navigation-left">
+
+            <button
+              class="feature-nav-button"
+              id="featurePrevious"
+              type="button"
+              aria-label="Article précédent"
+              title="Article précédent"
+            >←</button>
+
+            <button
+              class="feature-nav-button"
+              id="featureNext"
+              type="button"
+              aria-label="Article suivant"
+              title="Article suivant"
+            >→</button>
+
+            <button
+              class="feature-autoplay"
+              id="featureAutoplay"
+              type="button"
+              aria-pressed="true"
+            >
+              <span class="feature-autoplay-icon" id="featureAutoplayIcon">Ⅱ</span>
+              <span id="featureAutoplayText" data-i18n="pauseScroll">Mettre en pause</span>
+            </button>
+
+          </div>
+
+          <div class="feature-navigation-right">
+            <div class="feature-counter" id="featureCounter" aria-live="polite">
+              <strong>01</strong> / 06
+            </div>
+          </div>
+
+        </div>
 
       </div>
-
-      <!--
-        MODÈLE DE CARTE — À COPIER POUR AJOUTER UNE NOUVELLE PAGE
-
-        1. Copie le bloc <a> ci-dessous dans .feature-grid.
-        2. Remplace le numéro, les textes, le symbole et le fichier HTML.
-        3. Ajoute les traductions dans translations.fr et translations.en.
-        4. Pour une page déjà publiée, garde un lien <a href="...">.
-           Pour une page pas encore publiée, utilise le modèle
-           <button data-coming="identifiant"> et ajoute son message
-           dans comingMessages (FR + EN).
-
-        <a class="feature-card reveal" href="MaNouvellePage.html">
-          <span class="card-kicker">07 / <span data-i18n="nouveauLabel">CATÉGORIE</span></span>
-          <span class="card-symbol" aria-hidden="true">✧</span>
-          <h3 data-i18n="nouveauTitre">Titre de la page</h3>
-          <p data-i18n="nouveauTexte">Description courte de la page.</p>
-          <span class="card-link"><span data-i18n="exploreLink">Explorer</span> ↗</span>
-        </a>
-      -->
 
     </div>
   </section>
@@ -1153,6 +1460,14 @@
 
       exploreEyebrow:"PARCOURIR LE MONDE",
       exploreTitle:"Explorer Sirius’Maat",
+      exploreDescription:"Recherchez une page ou parcourez les articles du portail.",
+      searchPlaceholder:"Rechercher un article...",
+      chooseArticle:"Choisir un article",
+      noSearchResults:"Aucun article ne correspond à votre recherche.",
+      previousArticle:"Article précédent",
+      nextArticle:"Article suivant",
+      pauseScroll:"Mettre en pause",
+      resumeScroll:"Reprendre le défilement",
 
       newsLabel:"ACTUALITÉS",
       historyTitle:"L’histoire de Maat",
@@ -1233,6 +1548,14 @@
 
       exploreEyebrow:"TRAVEL THE WORLD",
       exploreTitle:"Explore Sirius’Maat",
+      exploreDescription:"Search for a page or browse the portal's articles.",
+      searchPlaceholder:"Search for an article...",
+      chooseArticle:"Choose an article",
+      noSearchResults:"No articles match your search.",
+      previousArticle:"Previous article",
+      nextArticle:"Next article",
+      pauseScroll:"Pause scrolling",
+      resumeScroll:"Resume scrolling",
 
       newsLabel:"LATEST",
       historyTitle:"The History of Maat",
@@ -1369,6 +1692,15 @@
       }
     });
 
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+      const key = el.dataset.i18nPlaceholder;
+      const value = translations[language][key];
+
+      if (typeof value === "string") {
+        el.placeholder = value;
+      }
+    });
+
     document.getElementById("welcomeLead").innerHTML =
       language === "fr" ? welcomeLeadFrenchHTML : welcomeLeadEnglish;
 
@@ -1403,6 +1735,7 @@
     }
 
     updateMusicToggle();
+    updateFeatureBrowser();
   }
 
   function updateMusicToggle() {
@@ -1706,19 +2039,382 @@
     });
   });
 
-  /* Krakabraham est initialisé par SiriusMaat.js. */
-
-  /* La molette verticale fait aussi défiler les cartes horizontalement. */
+  /* Catalogue d'articles : recherche, sélection et défilement */
 
   const featureStrip = document.getElementById("featureGrid");
+  const featureSearch = document.getElementById("featureSearch");
+  const featureSelect = document.getElementById("featureSelect");
+  const featurePrevious = document.getElementById("featurePrevious");
+  const featureNext = document.getElementById("featureNext");
+  const featureAutoplay = document.getElementById("featureAutoplay");
+  const featureAutoplayText = document.getElementById("featureAutoplayText");
+  const featureAutoplayIcon = document.getElementById("featureAutoplayIcon");
+  const featureCounter = document.getElementById("featureCounter");
+  const featureEmpty = document.getElementById("featureEmpty");
+
+  const FEATURE_AUTOPLAY_DELAY = 4500;
+  const FEATURE_RESUME_DELAY = 5000;
+
+  let allFeatureCards = [];
+  let visibleFeatureCards = [];
+  let currentFeatureIndex = 0;
+
+  let featureTimer = null;
+  let featureResumeTimer = null;
+
+  let featureAutoplayEnabled = true;
+  let featureInteractionPaused = false;
+
+  let featureScrollFrame = null;
 
   if (featureStrip) {
+    allFeatureCards = Array.from(
+      featureStrip.querySelectorAll(".feature-card")
+    );
+
+    visibleFeatureCards = [...allFeatureCards];
+
+    /* Normalisation du texte pour une recherche plus souple */
+
+    function normalizeSearchText(value) {
+      return value
+        .toLocaleLowerCase(currentLanguage)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[’']/g, "")
+        .trim();
+    }
+
+    /* Retourne le titre d'une carte */
+
+    function getFeatureTitle(card) {
+      const title = card.querySelector("h3");
+      return title ? title.textContent.trim() : "";
+    }
+
+    /* Retourne les informations utiles à la recherche */
+
+    function getFeatureSearchContent(card) {
+      return normalizeSearchText(card.textContent);
+    }
+
+    /* Met à jour le menu de sélection */
+
+    function updateFeatureSelect() {
+      const previousValue = featureSelect.value;
+
+      featureSelect.innerHTML = "";
+
+      const defaultOption = document.createElement("option");
+      defaultOption.value = "";
+      defaultOption.textContent =
+        translations[currentLanguage].chooseArticle;
+
+      featureSelect.appendChild(defaultOption);
+
+      visibleFeatureCards.forEach((card, index) => {
+        const option = document.createElement("option");
+
+        option.value = String(index);
+        option.textContent = getFeatureTitle(card);
+
+        featureSelect.appendChild(option);
+      });
+
+      if (
+        previousValue !== "" &&
+        Number(previousValue) < visibleFeatureCards.length
+      ) {
+        featureSelect.value = previousValue;
+      } else if (visibleFeatureCards.length > 0) {
+        featureSelect.value = String(currentFeatureIndex);
+      }
+    }
+
+    /* Met à jour le compteur et les commandes */
+
+    function updateFeatureControls() {
+      const total = visibleFeatureCards.length;
+
+      if (total === 0) {
+        featureCounter.innerHTML = "<strong>00</strong> / 00";
+
+        featurePrevious.disabled = true;
+        featureNext.disabled = true;
+        featureSelect.disabled = true;
+
+        return;
+      }
+
+      const current = currentFeatureIndex + 1;
+
+      featureCounter.innerHTML =
+        `<strong>${String(current).padStart(2,"0")}</strong> / ${String(total).padStart(2,"0")}`;
+
+      featurePrevious.disabled = total <= 1;
+      featureNext.disabled = total <= 1;
+      featureSelect.disabled = total === 0;
+
+      featureSelect.value = String(currentFeatureIndex);
+    }
+
+    /* Affiche la carte sélectionnée */
+
+    function goToFeature(index, smooth = true) {
+      if (visibleFeatureCards.length === 0) return;
+
+      const total = visibleFeatureCards.length;
+
+      currentFeatureIndex = ((index % total) + total) % total;
+
+      const card = visibleFeatureCards[currentFeatureIndex];
+
+      featureStrip.scrollTo({
+        left: card.offsetLeft,
+        behavior: smooth ? "smooth" : "auto"
+      });
+
+      updateFeatureControls();
+    }
+
+    /* Arrête temporairement le défilement automatique */
+
+    function stopFeatureTimer() {
+      if (featureTimer) {
+        clearTimeout(featureTimer);
+        featureTimer = null;
+      }
+    }
+
+    function stopFeatureResumeTimer() {
+      if (featureResumeTimer) {
+        clearTimeout(featureResumeTimer);
+        featureResumeTimer = null;
+      }
+    }
+
+    /* Programme le passage à la carte suivante */
+
+    function scheduleFeatureAdvance() {
+      stopFeatureTimer();
+
+      if (
+        !featureAutoplayEnabled ||
+        featureInteractionPaused ||
+        visibleFeatureCards.length <= 1
+      ) {
+        return;
+      }
+
+      featureTimer = window.setTimeout(() => {
+        goToFeature(currentFeatureIndex + 1, true);
+        scheduleFeatureAdvance();
+      }, FEATURE_AUTOPLAY_DELAY);
+    }
+
+    /* Actualise le bouton de lecture automatique */
+
+    function updateFeatureAutoplayButton() {
+      const isPlaying = featureAutoplayEnabled;
+
+      featureAutoplay.setAttribute(
+        "aria-pressed",
+        String(isPlaying)
+      );
+
+      featureAutoplayIcon.textContent = isPlaying ? "Ⅱ" : "▶";
+
+      featureAutoplayText.textContent = isPlaying
+        ? translations[currentLanguage].pauseScroll
+        : translations[currentLanguage].resumeScroll;
+    }
+
+    /* Une interaction suspend le défilement pendant quelques secondes */
+
+    function pauseFeatureForInteraction() {
+      featureInteractionPaused = true;
+
+      stopFeatureTimer();
+      stopFeatureResumeTimer();
+
+      if (!featureAutoplayEnabled) return;
+
+      featureResumeTimer = window.setTimeout(() => {
+        featureInteractionPaused = false;
+        featureResumeTimer = null;
+        scheduleFeatureAdvance();
+      }, FEATURE_RESUME_DELAY);
+    }
+
+    /* Reconstruit le catalogue après une recherche ou une traduction */
+
+    function updateFeatureBrowser() {
+      if (!featureStrip) return;
+
+      const query = normalizeSearchText(featureSearch.value);
+
+      visibleFeatureCards = allFeatureCards.filter(card => {
+        const matches = getFeatureSearchContent(card).includes(query);
+
+        card.style.display = matches ? "" : "none";
+
+        return matches;
+      });
+
+      currentFeatureIndex = 0;
+
+      featureEmpty.classList.toggle(
+        "visible",
+        visibleFeatureCards.length === 0
+      );
+
+      featureStrip.style.display =
+        visibleFeatureCards.length === 0 ? "none" : "flex";
+
+      updateFeatureSelect();
+      updateFeatureControls();
+      updateFeatureAutoplayButton();
+
+      if (visibleFeatureCards.length > 0) {
+        goToFeature(0, false);
+      }
+
+      scheduleFeatureAdvance();
+    }
+
+    /* Recherche instantanée */
+
+    featureSearch.addEventListener("input", () => {
+      pauseFeatureForInteraction();
+      updateFeatureBrowser();
+    });
+
+    /* Sélection directe d'une carte */
+
+    featureSelect.addEventListener("change", () => {
+      const selectedIndex = Number(featureSelect.value);
+
+      if (!Number.isInteger(selectedIndex)) return;
+
+      pauseFeatureForInteraction();
+      goToFeature(selectedIndex, true);
+    });
+
+    /* Navigation précédente */
+
+    featurePrevious.addEventListener("click", () => {
+      pauseFeatureForInteraction();
+      goToFeature(currentFeatureIndex - 1, true);
+    });
+
+    /* Navigation suivante */
+
+    featureNext.addEventListener("click", () => {
+      pauseFeatureForInteraction();
+      goToFeature(currentFeatureIndex + 1, true);
+    });
+
+    /* Activation ou désactivation du défilement automatique */
+
+    featureAutoplay.addEventListener("click", () => {
+      featureAutoplayEnabled = !featureAutoplayEnabled;
+
+      stopFeatureTimer();
+      stopFeatureResumeTimer();
+
+      featureInteractionPaused = false;
+
+      updateFeatureAutoplayButton();
+
+      if (featureAutoplayEnabled) {
+        scheduleFeatureAdvance();
+      }
+    });
+
+    /* Pause pendant que le visiteur utilise la section */
+
+    featureStrip.addEventListener("pointerenter", () => {
+      stopFeatureTimer();
+      stopFeatureResumeTimer();
+    });
+
+    featureStrip.addEventListener("pointerleave", () => {
+      if (!featureAutoplayEnabled) return;
+
+      featureInteractionPaused = false;
+      scheduleFeatureAdvance();
+    });
+
+    featureStrip.addEventListener("focusin", () => {
+      stopFeatureTimer();
+      stopFeatureResumeTimer();
+    });
+
+    featureStrip.addEventListener("focusout", () => {
+      if (!featureAutoplayEnabled) return;
+
+      featureInteractionPaused = false;
+      scheduleFeatureAdvance();
+    });
+
+    featureStrip.addEventListener("touchstart", () => {
+      stopFeatureTimer();
+      stopFeatureResumeTimer();
+    }, {passive:true});
+
+    featureStrip.addEventListener("touchend", () => {
+      if (!featureAutoplayEnabled) return;
+
+      featureInteractionPaused = false;
+      scheduleFeatureAdvance();
+    }, {passive:true});
+
+    /* La molette verticale fait aussi défiler les cartes horizontalement */
+
     featureStrip.addEventListener("wheel", event => {
       if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
         event.preventDefault();
+
         featureStrip.scrollLeft += event.deltaY;
+
+        pauseFeatureForInteraction();
       }
     }, {passive:false});
+
+    /* Le compteur suit aussi les déplacements manuels */
+
+    featureStrip.addEventListener("scroll", () => {
+      if (featureScrollFrame) {
+        cancelAnimationFrame(featureScrollFrame);
+      }
+
+      featureScrollFrame = requestAnimationFrame(() => {
+        if (visibleFeatureCards.length === 0) return;
+
+        const scrollPosition = featureStrip.scrollLeft;
+
+        let nearestIndex = 0;
+        let nearestDistance = Infinity;
+
+        visibleFeatureCards.forEach((card, index) => {
+          const distance = Math.abs(card.offsetLeft - scrollPosition);
+
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearestIndex = index;
+          }
+        });
+
+        currentFeatureIndex = nearestIndex;
+        updateFeatureControls();
+
+        featureScrollFrame = null;
+      });
+    }, {passive:true});
+
+    /* Initialisation du catalogue */
+
+    updateFeatureBrowser();
   }
 
   /* Menu mobile */
