@@ -17,6 +17,7 @@
 // Krakabraham : cristal farceur, tours aléatoires et explosions « BOM ».
 import "./Bomkrackabraham.js";
 import "./Achievements.js";
+import "./LoreWindows.js";
 // Futurs modules globaux à ajouter ici :
 // import "./NomDuModule.js";
 // import "./AutreModule.js";
