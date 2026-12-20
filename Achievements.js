@@ -263,12 +263,12 @@
     ash: {
       name:'Ash',
       fr:'Ash connaît les courants cachés. Il sait qu’une eau calme peut déplacer des montagnes.',
-      en:'Ash has known fire up close. It has not forgotten, and sees no reason to.'
+      en:'Ash knows the hidden currents. It knows that calm water can move mountains.'
     },
     rarna: {
       name:'Rarna',
       fr:'Rarna glisse entre les doigts et revient toujours, comme une marée.',
-      en:'Rarna looks cool. Only looks.'
+      en:'Rarna slips through your fingers and always returns, like a tide.'
     },
     krack: {
       name:'Krack',
@@ -568,7 +568,12 @@
       treeArchive:'CRISTAUX DÉCOUVERTS',
       treeAvailable:'Branche éveillée',
       treeLocked:'Branche endormie',
-      treeMobile:'Sur téléphone : maintiens le fragment, puis fais-le glisser sur un emplacement.'
+      treeMobile:'Sur téléphone : maintiens le fragment, puis fais-le glisser sur un emplacement.',
+      treeRootTitle:'Ium — noyau primordial',
+      treeRootHint:'Dépose Ium au centre. Il alimentera les veines de l’arbre et permettra aux autres fragments de résonner.',
+      treeRootDrop:'Déposer Ium au centre',
+      treeRootReady:'Noyau éveillé · les veines sont alimentées',
+      workshopCTA:'Devenir un Crystalchimiste'
     },
 
     en:{
@@ -643,7 +648,12 @@
       treeArchive:'DISCOVERED CRYSTALS',
       treeAvailable:'Awakened branch',
       treeLocked:'Sleeping branch',
-      treeMobile:'On mobile: hold a fragment, then drag it onto a socket.'
+      treeMobile:'On mobile: hold a fragment, then drag it onto a socket.',
+      treeRootTitle:'Ium — primordial core',
+      treeRootHint:'Drop Ium in the centre. It will feed the tree veins and allow the other fragments to resonate.',
+      treeRootDrop:'Drop Ium in the centre',
+      treeRootReady:'Core awakened · the veins are powered',
+      workshopCTA:'Become a Crystalchemist'
     }
   };
 
@@ -666,6 +676,7 @@
     lastVisit:'',
     visitDays:[],
     treePlacements:{},
+    iumPlaced:false,
     treeMoves:0,
     wrongDrops:0,
     bookToggles:0,
@@ -709,6 +720,7 @@
         scroll90:Array.isArray(value.scroll90)?[...new Set(value.scroll90)]:[],
         visitDays:Array.isArray(value.visitDays)?[...new Set(value.visitDays)]:[],
             treePlacements,
+        iumPlaced:Boolean(value.iumPlaced)||Object.values(treePlacements).some(parts=>Array.isArray(parts)&&parts[0]==='ium')||crafted.length>0,
         treeMoves:Number(value.treeMoves)||0,
         wrongDrops:Number(value.wrongDrops)||0,
         bookToggles:Number(value.bookToggles)||0,
@@ -934,923 +946,1645 @@
 
   const css=`
   .sma-dock{
+
     position:fixed;
+
     right:20px;
+
     bottom:18px;
+
     z-index:9998;
+
     display:flex;
+
     flex-direction:column;
+
     align-items:flex-end;
+
     gap:10px;
+
     font-family:Montserrat,Arial,sans-serif;
+
     pointer-events:none
+
   }
 
   .sma-toggle{
+
     position:relative;
+
     pointer-events:auto;
+
     width:49px;
+
     height:49px;
+
     border:1px solid #c9a96a99;
+
     border-radius:50%;
+
     background:#080f20f5;
+
     color:#ead7a5;
+
     display:grid;
+
     place-items:center;
+
     cursor:pointer;
+
     box-shadow:0 8px 28px #0007;
+
     transition:transform .25s,border-color .25s,box-shadow .25s
+
   }
 
   .sma-toggle:hover{
+
     transform:translateY(-3px);
+
     border-color:#ead7a5;
+
     box-shadow:0 10px 32px #c9a96a25
+
   }
 
-  .sma-toggle svg{width:23px;height:23px}
+  .sma-toggle svg{
+  width:23px;
+  height:23px
+  }
 
   .sma-count{
+
     position:absolute;
+
     right:-3px;
+
     top:-4px;
+
     min-width:17px;
+
     height:17px;
+
     padding:0 4px;
+
     border-radius:20px;
+
     background:#c9a96a;
+
     color:#111827;
+
     font:700 9px/17px Montserrat;
+
     text-align:center
+
   }
 
   .sma-panel{
+
     pointer-events:auto;
+
     width:min(490px,calc(100vw - 28px));
+
     max-height:min(820px,calc(100svh - 100px));
+
     overflow:auto;
+
     padding:23px;
+
     border:1px solid #c9a96a77;
+
     background:
       radial-gradient(ellipse at 50% 0%,#c9a96a12,transparent 48%),
       linear-gradient(150deg,#13233cf7,#070e1cfb);
+
     color:#eee9dc;
+
     box-shadow:0 22px 75px #0009;
+
     backdrop-filter:blur(18px);
+
     opacity:0;
+
     visibility:hidden;
+
     transform:translateY(12px) scale(.985);
+
     transform-origin:bottom right;
+
     transition:.24s
+
   }
 
   .sma-panel.is-open{
+
     opacity:1;
+
     visibility:visible;
+
     transform:none
+
   }
 
   .sma-head{
+
     display:flex;
+
     justify-content:space-between;
+
     gap:12px
+
   }
 
   .sma-kicker,.sma-section,.sma-workshop-kicker{
+
     color:#c9a96a;
+
     font:600 8px Montserrat;
+
     letter-spacing:.18em
+
   }
 
   .sma-title{
+
     margin:7px 0 4px;
+
     font:500 21px Cinzel,Georgia,serif;
+
     color:#ead7a5
+
   }
 
   .sma-subtitle{
+
     margin:0;
+
     color:#aeb8c7;
+
     font:14px 'Crimson Pro',Georgia,serif
+
   }
 
   .sma-close{
+
     border:0;
+
     background:none;
+
     color:#aeb8c7;
+
     font-size:24px;
+
     cursor:pointer
+
   }
 
   .sma-progress{
+
     height:4px;
+
     margin:17px 0 7px;
+
     background:#ffffff12
+
   }
 
   .sma-progress span{
+
     display:block;
+
     height:100%;
+
     background:linear-gradient(90deg,#8d6b39,#ead7a5);
+
     transition:width .3s
+
   }
 
   .sma-progress-label{
+
     display:flex;
+
     justify-content:space-between;
+
     color:#929eae;
+
     font:9px Montserrat;
+
     letter-spacing:.06em
+
   }
 
   .sma-controls{
+
     display:flex;
+
     gap:7px;
+
     margin:17px 0 12px;
+
     flex-wrap:wrap
+
   }
 
   .sma-control,.sma-sort{
+
     border:1px solid #c9a96a33;
+
     background:#ffffff08;
+
     color:#aeb8c7;
+
     padding:7px 9px;
+
     font:9px Montserrat;
+
     cursor:pointer
+
   }
 
   .sma-control.is-active,.sma-control:hover{
+
     border-color:#c9a96a;
+
     color:#ead7a5;
+
     background:#c9a96a12
+
   }
 
   .sma-sort-row{
+
     display:flex;
+
     align-items:center;
+
     justify-content:space-between;
+
     gap:8px;
+
     margin:4px 0 10px
+
   }
 
   .sma-sort-label{
+
     color:#8f9aaa;
+
     font:8px Montserrat;
+
     letter-spacing:.12em
+
   }
 
   .sma-sort{
+
     max-width:190px;
+
     background:#101d32;
+
     color:#d9dce2
+
   }
 
-  .sma-list{display:grid;gap:7px}
+  .sma-list{
+  display:grid;
+  gap:7px
+  }
 
   .sma-item{
+
     display:grid;
+
     grid-template-columns:31px 1fr auto;
+
     align-items:center;
+
     gap:10px;
+
     padding:10px;
+
     border:1px solid #c9a96a20;
+
     background:#ffffff04
+
   }
 
   .sma-item.is-unlocked{
+
     border-color:#c9a96a55;
+
     background:#c9a96a0d
+
   }
 
   .sma-icon{
+
     width:29px;
+
     height:29px;
+
     display:grid;
+
     place-items:center;
+
     color:#667080;
+
     background:#080f2066
+
   }
 
   .sma-item.is-unlocked .sma-icon{
+
     color:#171b22;
+
     background:#ead7a5
+
   }
 
   .sma-name{
+
     color:#d9dce2;
+
     font:500 11px Montserrat
+
   }
 
   .sma-desc{
+
     margin-top:4px;
+
     color:#aeb8c7;
+
     font:13px/1.35 'Crimson Pro',Georgia,serif
+
   }
 
   .sma-obtained{
+
     margin-top:7px;
+
     padding-top:6px;
+
     border-top:1px solid #c9a96a29;
+
     color:#d9c28f;
+
     font:12px/1.4 'Crimson Pro',Georgia,serif
+
   }
 
   .sma-state{
+
     color:#747d8b;
+
     font:8px Montserrat;
+
     text-align:right
+
   }
 
   .sma-empty{
+
     padding:15px 10px;
+
     text-align:center;
+
     color:#8e99a9;
+
     font:14px 'Crimson Pro',Georgia,serif
+
   }
 
-  .sma-section{margin:22px 0 10px}
+  .sma-section{
+  margin:22px 0 10px
+  }
 
   .sma-fragments{
+
     display:grid;
+
     grid-template-columns:repeat(4,minmax(0,1fr));
+
     gap:7px
+
   }
 
   .sma-fragment{
+
     min-height:58px;
+
     padding:9px 7px;
+
     border:1px solid #c9a96a44;
+
     background:linear-gradient(145deg,#c9a96a18,#ffffff04);
+
     color:#ead7a5;
+
     text-align:center;
+
     font:13px Cinzel,Georgia,serif;
+
     cursor:pointer;
+
     transition:.18s
+
   }
 
   .sma-fragment:hover:not(:disabled){
+
     transform:translateY(-2px);
+
     border-color:#ead7a5
+
   }
 
   .sma-fragment.is-selected{
+
     border-color:#fff1ba;
+
     background:#ead7a52b;
+
     box-shadow:0 0 16px #ead7a522
+
   }
 
   .sma-fragment:disabled{
+
     opacity:.28;
+
     cursor:default
+
   }
 
   .sma-fragment small{
+
     display:block;
+
     margin-top:5px;
+
     color:#9d8a61;
+
     font:7px Montserrat;
+
     letter-spacing:.08em
+
   }
 
   .sma-base{
+
     margin:12px 0;
+
     padding:11px;
+
     border-left:2px solid #c9a96a;
+
     background:#c9a96a0b;
+
     color:#bfc7d2;
+
     font:13px/1.45 'Crimson Pro',Georgia,serif
+
   }
 
   .sma-base strong{
+
     display:block;
+
     color:#ead7a5;
+
     font:12px Cinzel;
+
     margin-bottom:4px
+
   }
 
   /* La Cristalothèque : un lieu de collection, de lecture et de transmutation. */
   .sma-workshop{
+
     position:relative;
+
     margin-top:18px;
+
     padding:16px;
+
     border:1px solid #c9a96a66;
+
     background:
       radial-gradient(ellipse at 50% 0%,#c9a96a20,transparent 65%),
       linear-gradient(145deg,#0b1729,#070d19);
+
     overflow:hidden
+
   }
 
   .sma-workshop:before{
+
     content:"";
+
     position:absolute;
+
     inset:5px;
+
     border:1px solid #c9a96a16;
+
     pointer-events:none
+
   }
 
   .sma-workshop-head{
+
     position:relative;
+
     display:flex;
+
     align-items:center;
+
     justify-content:space-between;
+
     gap:10px
+
   }
 
   .sma-forge-mark{
+
     width:37px;
+
     height:37px;
+
     display:grid;
+
     place-items:center;
+
     border:1px solid #c9a96a55;
+
     color:#ead7a5;
+
     background:#c9a96a0c;
+
     font:20px Cinzel;
+
     box-shadow:0 0 22px #c9a96a0d
+
   }
 
   .sma-workshop-title{
+
     position:relative;
+
     margin:10px 0 5px;
+
     color:#ead7a5;
+
     font:500 18px Cinzel,Georgia,serif
+
   }
 
   .sma-workshop-text{
+
     position:relative;
+
     margin:0 0 15px;
+
     color:#aeb8c7;
+
     font:14px/1.45 'Crimson Pro',Georgia,serif
+
   }
 
   .sma-forge-status{
+
     position:relative;
+
     display:flex;
+
     justify-content:space-between;
+
     align-items:center;
+
     gap:8px;
+
     padding:9px 10px;
+
     margin-bottom:12px;
+
     border:1px solid #c9a96a24;
+
     background:#ffffff05;
+
     color:#aeb8c7;
+
     font:8px Montserrat;
+
     letter-spacing:.08em
+
   }
 
   .sma-forge-status strong{
+
     color:#ead7a5;
+
     font-weight:500
+
   }
 
   .sma-forge-actions{
+
     position:relative;
+
     display:flex;
+
     gap:7px
+
   }
 
   .sma-assemble,.sma-clear,.sma-equip{
+
     padding:11px 12px;
+
     border:1px solid #c9a96a88;
+
     background:#c9a96a17;
+
     color:#ead7a5;
+
     font:9px Montserrat;
+
     letter-spacing:.1em;
+
     cursor:pointer;
+
     transition:background .2s,border-color .2s,transform .2s
+
   }
 
-  .sma-assemble{flex:1}
+  .sma-assemble{
+  flex:1
+  }
 
   .sma-clear{
+
     border-color:#ffffff22;
+
     color:#aeb8c7;
+
     background:#ffffff07
+
   }
 
   .sma-assemble:hover:not(:disabled),
   .sma-equip:hover,
   .sma-clear:hover{
+
     background:#c9a96a30;
+
     border-color:#ead7a5
+
   }
 
   .sma-assemble:active:not(:disabled),
   .sma-equip:active{
+
     transform:scale(.985)
+
   }
 
   .sma-assemble:disabled{
+
     opacity:.35;
+
     cursor:not-allowed
+
   }
 
   .sma-result{
+
     display:none;
+
     position:relative;
+
     margin-top:13px;
+
     padding:14px;
+
     border:1px dashed #c9a96a88;
+
     background:#c9a96a0b;
+
     animation:smaReveal .5s ease both
+
   }
 
-  .sma-result.is-visible{display:block}
+  .sma-result.is-visible{
+  display:block
+  }
 
   .sma-result h4{
+
     margin:0 0 8px;
+
     color:#ead7a5;
+
     font:500 15px Cinzel
+
   }
 
   .sma-result p{
+
     margin:5px 0;
+
     color:#c5cbd4;
+
     font:14px/1.45 'Crimson Pro',Georgia,serif
+
   }
 
   .sma-forge-list{
+
     display:grid;
+
     grid-template-columns:repeat(2,minmax(0,1fr));
+
     gap:8px;
+
     margin-top:12px
+
   }
 
   .sma-recipe{
+
     position:relative;
+
     min-width:0;
+
     padding:11px;
+
     border:1px solid #c9a96a29;
+
     background:linear-gradient(145deg,#ffffff08,#ffffff02);
+
     transition:border-color .2s,background .2s
+
   }
 
   .sma-recipe.is-ready{
+
     border-color:#c9a96a66;
+
     background:linear-gradient(145deg,#c9a96a13,#ffffff03)
+
   }
 
   .sma-recipe.is-crafted{
+
     border-color:#d9c28f88;
+
     background:linear-gradient(145deg,#c9a96a1c,#ffffff04)
+
   }
 
   .sma-recipe-top{
+
     display:flex;
+
     justify-content:space-between;
+
     align-items:center;
+
     gap:6px;
+
     margin-bottom:8px
+
   }
 
   .sma-recipe-kind{
+
     color:#9e8c65;
+
     font:7px Montserrat;
+
     letter-spacing:.1em
+
   }
 
   .sma-recipe-state{
+
     color:#8f9aaa;
+
     font:7px Montserrat;
+
     text-align:right
+
   }
 
   .sma-recipe-name{
+
     display:block;
+
     width:100%;
+
     padding:0;
+
     border:0;
+
     background:none;
+
     color:#ead7a5;
+
     text-align:left;
+
     font:500 12px/1.4 Cinzel,Georgia,serif;
+
     cursor:pointer
+
   }
 
   .sma-recipe-name:hover{
+
     color:#fff0c9;
+
     text-decoration:underline;
+
     text-decoration-color:#c9a96a88;
+
     text-underline-offset:3px
+
   }
 
   .sma-recipe-desc{
+
     min-height:36px;
+
     margin:6px 0 9px;
+
     color:#aeb8c7;
+
     font:12px/1.35 'Crimson Pro',Georgia,serif
+
   }
 
   .sma-recipe-parts{
+
     display:flex;
+
     flex-wrap:wrap;
+
     gap:4px;
+
     margin-bottom:9px
+
   }
 
   .sma-recipe-part{
+
     padding:4px 5px;
+
     border:1px solid #c9a96a28;
+
     color:#bcae8e;
+
     font:7px Montserrat
+
   }
 
   .sma-recipe-part.is-missing{
+
     border-color:#9c626244;
+
     color:#a77c7c
+
   }
 
   .sma-recipe-action{
+
     width:100%;
+
     padding:7px 8px;
+
     border:1px solid #c9a96a44;
+
     background:#c9a96a0b;
+
     color:#d9c28f;
+
     font:8px Montserrat;
+
     cursor:pointer
+
   }
 
   .sma-recipe-action:hover:not(:disabled){
+
     background:#c9a96a22;
+
     border-color:#c9a96a88
+
   }
 
   .sma-recipe-action:disabled{
+
     opacity:.35;
+
     cursor:not-allowed
+
   }
 
-  .sma-cosmetics{display:grid;gap:8px}
+  .sma-cosmetics{
+  display:grid;
+  gap:8px
+  }
 
   .sma-cosmetic{
+
     display:grid;
+
     grid-template-columns:1fr auto;
+
     align-items:center;
+
     gap:10px;
+
     padding:12px;
+
     border:1px solid #c9a96a33;
+
     background:#ffffff06;
+
     transition:border-color .2s,background .2s
+
   }
 
   .sma-cosmetic.is-active{
+
     border-color:#d9c28f99;
+
     background:#c9a96a12
+
   }
 
   .sma-cosmetic strong{
+
     display:block;
+
     color:#ead7a5;
+
     font:11px Montserrat
+
   }
 
   .sma-cosmetic p{
+
     margin:5px 0 0;
+
     color:#aeb8c7;
+
     font:13px/1.35 'Crimson Pro',Georgia,serif
+
   }
 
   .sma-cosmetic .sma-equip{
+
     min-width:85px
+
   }
 
   .sma-sound{
+
     margin-top:15px;
+
     width:100%;
+
     padding:9px;
+
     border:1px solid #ffffff20;
+
     background:#ffffff08;
+
     color:#aeb8c7;
+
     font:8px Montserrat;
+
     letter-spacing:.1em;
+
     cursor:pointer
+
   }
 
   .sma-archive{
+
     margin-top:16px;
+
     padding:13px;
+
     border:1px dashed #c9a96a88;
+
     background:#c9a96a0e
+
   }
 
   .sma-archive strong{
+
     display:block;
+
     color:#ead7a5;
+
     font:12px Cinzel
+
   }
 
   .sma-archive p,.sma-hint{
+
     color:#aeb8c7;
+
     font:13px/1.45 'Crimson Pro',Georgia,serif
+
   }
 
   .sma-hint{
+
     margin:15px 0 0;
+
     color:#7f8b9c;
+
     font:9px Montserrat
+
   }
 
   .sma-toast{
+
     position:fixed;
+
     left:50%;
+
     bottom:24px;
+
     z-index:10000;
+
     transform:translate(-50%,18px);
+
     width:min(390px,calc(100vw - 34px));
+
     padding:13px 17px;
+
     text-align:center;
+
     color:#eee4ce;
+
     background:#0c182bf7;
+
     border:1px solid #c9a96a88;
+
     box-shadow:0 12px 40px #0008;
+
     font:14px 'Crimson Pro',Georgia,serif;
+
     opacity:0;
+
     visibility:hidden;
+
     transition:.25s;
+
     pointer-events:none
+
   }
 
   .sma-toast.is-visible{
+
     opacity:1;
+
     visibility:visible;
+
     transform:translate(-50%,0)
+
   }
 
   /* Les effets ne sont pas tous la même petite boule, cette fois. */
   .sma-cursor-particle{
+
     position:fixed;
+
     z-index:9997;
+
     pointer-events:none;
+
     width:7px;
+
     height:7px;
+
     opacity:.9;
+
     animation:smaParticle .8s ease-out forwards
+
   }
 
   .sma-cursor-particle[data-effect="rogarium"]{
+
     width:3px;
+
     height:13px;
+
     border-radius:4px;
+
     background:#fff;
+
     box-shadow:0 0 9px #fff;
+
     transform:rotate(35deg)
+
   }
 
   .sma-cursor-particle[data-effect="bretium"]{
+
     width:5px;
+
     height:5px;
+
     background:#dceaff;
+
     box-shadow:0 0 10px #9ec8ff;
+
     transform:rotate(45deg)
+
   }
 
   .sma-cursor-particle[data-effect="linium"]{
+
     width:9px;
+
     height:9px;
+
     border:1px solid #c7b7ff;
+
     border-radius:50%;
+
     background:transparent;
+
     box-shadow:0 0 9px #b9a7ff
+
   }
 
   .sma-cursor-particle[data-effect="rabarium"]{
+
     width:5px;
+
     height:9px;
+
     border-radius:70% 30% 65% 35%;
+
     background:#ffc36a;
+
     box-shadow:0 0 10px #ff8a36
+
   }
 
   .sma-cursor-particle[data-effect="gongium"]{
+
     width:8px;
+
     height:8px;
+
     border-radius:50%;
+
     background:#8c54ad;
+
     box-shadow:0 0 12px #8c54ad
+
   }
 
   .sma-cursor-particle[data-effect="bhenlium"]{
+
     width:7px;
+
     height:7px;
+
     border:1px solid #d5e8d8;
+
     background:#a5d7bd55;
+
     transform:rotate(45deg)
+
   }
 
   .sma-cursor-particle[data-effect="ashararna"]{
+
     width:5px;
+
     height:10px;
+
     border-radius:50%;
+
     background:#d6b4a0;
+
     box-shadow:0 0 10px #ff9a61
+
   }
 
   .sma-cursor-particle[data-effect="krackabraham"]{
+
     width:5px;
+
     height:5px;
+
     background:#ffe6a1;
+
     box-shadow:0 0 13px #ffb32e;
+
     transform:rotate(45deg)
+
   }
 
   .sma-cursor-particle[data-effect="shatri"]{
+
     width:10px;
+
     height:10px;
+
     border:1px solid #91e2ef;
+
     border-radius:50%;
+
     background:transparent;
+
     box-shadow:0 0 10px #91e2ef
+
   }
 
   .sma-cursor-particle[data-effect="ali-rahalilo"]{
+
     width:4px;
+
     height:13px;
+
     border-radius:50%;
+
     background:linear-gradient(#a8d8ff,#d5bfff,#ead7a5);
+
     box-shadow:0 0 12px #d5bfff
+
   }
 
   .sma-cursor-particle[data-effect="grail"]{
+
     width:8px;
+
     height:8px;
+
     border:1px solid #fff0c9;
+
     background:#ead7a566;
+
     box-shadow:0 0 12px #ead7a5;
+
     transform:rotate(45deg)
+
   }
 
   @keyframes smaReveal{
-    from{opacity:0;transform:translateY(7px)}
-    to{opacity:1;transform:none}
+
+    from{
+  opacity:0;
+  transform:translateY(7px)
+  }
+    to{
+  opacity:1;
+  transform:none
+  }
+
   }
 
   @keyframes smaParticle{
+
     0%{
+
       opacity:0;
+
       transform:translate(0,0) scale(.55)
-    }
-    18%{opacity:.95}
+
+  }
+    18%{
+  opacity:.95
+  }
     100%{
+
       opacity:0;
+
       transform:translate(var(--dx),var(--dy)) scale(.12)
-    }
+
+  }
+
   }
 
   /* Fenêtre WIP */
   .sma-wip-backdrop{
+
     position:fixed;
+
     inset:0;
+
     z-index:10020;
+
     display:grid;
+
     place-items:center;
+
     padding:20px;
+
     background:#020611c9;
+
     backdrop-filter:blur(8px);
+
     opacity:0;
+
     visibility:hidden;
+
     transition:.2s
+
   }
 
   .sma-wip-backdrop.is-open{
+
     opacity:1;
+
     visibility:visible
+
   }
 
   .sma-wip-box{
+
     position:relative;
+
     width:min(390px,100%);
+
     padding:25px;
+
     border:1px solid #c9a96a88;
+
     background:
       radial-gradient(ellipse at 50% 0%,#c9a96a1c,transparent 65%),
       linear-gradient(145deg,#13233c,#080f20);
+
     box-shadow:0 25px 90px #000b;
+
     transform:translateY(8px);
+
     transition:transform .25s
+
   }
 
   .sma-wip-backdrop.is-open .sma-wip-box{
+
     transform:none
+
   }
 
   .sma-wip-kicker{
+
     color:#c9a96a;
+
     font:8px Montserrat;
+
     letter-spacing:.2em
+
   }
 
   .sma-wip-title{
+
     margin:12px 0 8px;
+
     color:#ead7a5;
+
     font:500 19px Cinzel,Georgia,serif
+
   }
 
   .sma-wip-text{
+
     margin:0 0 18px;
+
     color:#b8c1ce;
+
     font:15px/1.5 'Crimson Pro',Georgia,serif
+
   }
 
   .sma-wip-close{
+
     width:100%;
+
     padding:11px;
+
     border:1px solid #c9a96a88;
+
     background:#c9a96a15;
+
     color:#ead7a5;
+
     font:9px Montserrat;
+
     letter-spacing:.12em;
+
     cursor:pointer
+
   }
 
   @media(max-width:560px){
-    .sma-dock{right:12px;bottom:12px}
-    .sma-toggle{width:44px;height:44px}
-    .sma-panel{padding:18px 15px}
-    .sma-fragments{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .sma-forge-list{grid-template-columns:1fr}
-    .sma-recipe-desc{min-height:0}
+
+    .sma-dock{
+  right:12px;
+  bottom:12px
+  }
+    .sma-toggle{
+  width:44px;
+  height:44px
+  }
+    .sma-panel{
+  padding:18px 15px
+  }
+    .sma-fragments{
+  grid-template-columns:repeat(3,minmax(0,1fr))
+  }
+    .sma-forge-list{
+  grid-template-columns:1fr
+  }
+    .sma-recipe-desc{
+  min-height:0
+  }
+
   }
 
   @media(prefers-reduced-motion:reduce){
+
     .sma-panel,.sma-toggle,.sma-fragment,.sma-toast,
-    .sma-wip-backdrop,.sma-wip-box{transition:none}
-    .sma-cursor-particle{display:none}
+    .sma-wip-backdrop,.sma-wip-box{
+  transition:none
+  }
+    .sma-cursor-particle{
+  display:none
+  }
+
   }
 
   /* Le registre devient une vraie fenêtre plein écran. */
-  .sma-dock{z-index:10010}
+  .sma-dock{
+  z-index:10010
+  }
   .sma-panel{
+
     position:fixed!important;
+
     inset:0!important;
+
     width:100vw!important;
+
     max-height:100svh!important;
+
     height:100svh!important;
+
     border:0!important;
+
     border-radius:0!important;
+
     padding:clamp(22px,4vw,54px)!important;
+
     overflow-y:auto!important;
+
     overscroll-behavior:contain;
+
     transform:translateY(22px) scale(.99)!important;
+
     transform-origin:center;
+
     background:
       radial-gradient(ellipse at 50% -8%,#c9a96a20,transparent 48%),
       radial-gradient(ellipse at 90% 80%,#253e6522,transparent 40%),
       linear-gradient(145deg,#101e34,#060b16 72%)!important;
+
     box-shadow:none!important;
+
   }
-  .sma-panel.is-open{transform:none!important}
+  .sma-panel.is-open{
+  transform:none!important
+  }
   .sma-panel:before{
+
     content:"";
+
     position:fixed;
+
     inset:14px;
+
     border:1px solid #c9a96a25;
+
     pointer-events:none;
+
     z-index:0;
+
   }
-  .sma-panel>*{position:relative;z-index:1}
+  .sma-panel>*{
+  position:relative;
+  z-index:1
+  }
   .sma-head{
+
     max-width:1180px;
+
     margin:0 auto 18px;
+
     padding-bottom:20px;
+
     border-bottom:1px solid #c9a96a33;
+
     align-items:flex-start;
+
   }
-  .sma-title{font-size:clamp(28px,4vw,44px)}
+  .sma-title{
+  font-size:clamp(28px,4vw,44px)
+  }
   .sma-progress,.sma-progress-label,.sma-controls,.sma-sort-row,
   .sma-list,.sma-section,.sma-fragments,.sma-fragment-talk,
   .sma-base,.sma-workshop,.sma-cosmetics,.sma-sound,.sma-hint,.sma-archive{
+
     width:min(1180px,100%);
+
     margin-left:auto!important;
+
     margin-right:auto!important;
+
   }
-  .sma-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px}
-  .sma-item{min-height:84px;padding:14px}
-  .sma-fragments{grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:10px}
-  .sma-fragment{min-height:82px;font-size:16px}
+  .sma-list{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));
+  gap:10px
+  }
+  .sma-item{
+  min-height:84px;
+  padding:14px
+  }
+  .sma-fragments{
+  grid-template-columns:repeat(auto-fit,minmax(82px,1fr));
+  gap:10px
+  }
+  .sma-fragment{
+  min-height:82px;
+  font-size:16px
+  }
   .sma-fragment-talk{
+
     margin-top:12px!important;
+
     min-height:48px;
+
     padding:13px 16px;
+
     border-left:2px solid #c9a96a;
+
     background:linear-gradient(90deg,#c9a96a12,transparent);
+
     color:#d9d0bd;
+
     font:16px/1.45 'Crimson Pro',Georgia,serif;
+
   }
-  .sma-workshop{padding:clamp(16px,3vw,30px);margin-top:28px}
-  .sma-forge-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-  .sma-recipe{padding:16px}
-  .sma-cosmetics{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+  .sma-workshop{
+  padding:clamp(16px,3vw,30px);
+  margin-top:28px
+  }
+  .sma-forge-list{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))
+  }
+  .sma-recipe{
+  padding:16px
+  }
+  .sma-cosmetics{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))
+  }
   .sma-close{
+
     position:sticky;
+
     top:0;
-    width:44px;height:44px;
+
+    width:44px;
+  height:44px;
+
     border:1px solid #c9a96a66;
+
     background:#0a1425;
+
     color:#ead7a5;
+
     flex:0 0 auto;
+
     z-index:4;
+
   }
-  .sma-toggle{z-index:10011}
-  .sma-wip-backdrop{z-index:10030}
+  .sma-toggle{
+  z-index:10011
+  }
+  .sma-wip-backdrop{
+  z-index:10030
+  }
   body.sma-cosmetic-rogarium:after,
   body.sma-cosmetic-bretium:after,
   body.sma-cosmetic-linium:after,
@@ -1862,627 +2596,1390 @@
   body.sma-cosmetic-shatri:after,
   body.sma-cosmetic-ali-rahalilo:after,
   body.sma-cosmetic-grail:after{
+
     content:"";
+
     position:fixed;
+
     inset:0;
+
     z-index:9996;
+
     pointer-events:none;
+
     opacity:.2;
+
     border:10px solid transparent;
+
     animation:smaSiteAura 8s ease-in-out infinite alternate;
+
   }
-  body.sma-cosmetic-rogarium:after{border-image:linear-gradient(130deg,#f5f7ff66,transparent 35%,#d9e8ff55) 1;background:linear-gradient(110deg,transparent 0 46%,#dceaff08 50%,transparent 54%)}
-  body.sma-cosmetic-bretium:after{border-image:linear-gradient(45deg,#9ec8ff66,transparent 40%,#dceaff55) 1;background-image:radial-gradient(#dceaff66 .7px,transparent .9px);background-size:34px 34px}
-  body.sma-cosmetic-linium:after{border-image:linear-gradient(90deg,#c7b7ff66,transparent 45%,#c7b7ff55) 1;background:radial-gradient(ellipse at 50% 0,#b9a7ff12,transparent 60%)}
-  body.sma-cosmetic-rabarium:after{border-image:linear-gradient(0deg,#ff9a3666,transparent 40%,#ffc36a55) 1;background:radial-gradient(ellipse at 50% 100%,#ff8a3612,transparent 55%)}
-  body.sma-cosmetic-gongium:after{border-image:linear-gradient(135deg,#8c54ad77,transparent 40%,#4b2b6a55) 1;background:radial-gradient(ellipse at 50% 50%,#8c54ad0d,transparent 70%)}
-  body.sma-cosmetic-bhenlium:after{border-image:linear-gradient(45deg,#a5d7bd66,transparent 40%,#d5e8d855) 1;background:linear-gradient(90deg,#a5d7bd08,transparent 25% 75%,#a5d7bd08)}
-  body.sma-cosmetic-ashararna:after{border-image:linear-gradient(0deg,#ff9a6177,transparent 35%,#d6b4a066) 1;background:radial-gradient(ellipse at 50% 100%,#ff9a6118,transparent 52%)}
-  body.sma-cosmetic-krackabraham:after{border-image:linear-gradient(135deg,#ffb32e77,transparent 40%,#ffe6a155) 1;background-image:linear-gradient(45deg,transparent 49.8%,#ffe6a10c 50%,transparent 50.2%);background-size:70px 70px}
-  body.sma-cosmetic-shatri:after{border-image:linear-gradient(90deg,#91e2ef66,transparent 40%,#91e2ef55) 1;background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 45px,#91e2ef09 46px 47px,transparent 48px 90px)}
-  body.sma-cosmetic-ali-rahalilo:after{border-image:linear-gradient(120deg,#a8d8ff77,#d5bfff44,#ead7a566) 1;background:linear-gradient(115deg,transparent 25%,#a8d8ff09 50%,transparent 75%)}
-  body.sma-cosmetic-grail:after{border-image:linear-gradient(45deg,#fff0c977,transparent 40%,#ead7a566) 1;background:radial-gradient(ellipse at 50% 0,#ead7a512,transparent 58%)}
-  @keyframes smaSiteAura{from{opacity:.11}to{opacity:.28}}
+  body.sma-cosmetic-rogarium:after{
+  border-image:linear-gradient(130deg,#f5f7ff66,transparent 35%,#d9e8ff55) 1;
+  background:linear-gradient(110deg,transparent 0 46%,#dceaff08 50%,transparent 54%)
+  }
+  body.sma-cosmetic-bretium:after{
+  border-image:linear-gradient(45deg,#9ec8ff66,transparent 40%,#dceaff55) 1;
+  background-image:radial-gradient(#dceaff66 .7px,transparent .9px);
+  background-size:34px 34px
+  }
+  body.sma-cosmetic-linium:after{
+  border-image:linear-gradient(90deg,#c7b7ff66,transparent 45%,#c7b7ff55) 1;
+  background:radial-gradient(ellipse at 50% 0,#b9a7ff12,transparent 60%)
+  }
+  body.sma-cosmetic-rabarium:after{
+  border-image:linear-gradient(0deg,#ff9a3666,transparent 40%,#ffc36a55) 1;
+  background:radial-gradient(ellipse at 50% 100%,#ff8a3612,transparent 55%)
+  }
+  body.sma-cosmetic-gongium:after{
+  border-image:linear-gradient(135deg,#8c54ad77,transparent 40%,#4b2b6a55) 1;
+  background:radial-gradient(ellipse at 50% 50%,#8c54ad0d,transparent 70%)
+  }
+  body.sma-cosmetic-bhenlium:after{
+  border-image:linear-gradient(45deg,#a5d7bd66,transparent 40%,#d5e8d855) 1;
+  background:linear-gradient(90deg,#a5d7bd08,transparent 25% 75%,#a5d7bd08)
+  }
+  body.sma-cosmetic-ashararna:after{
+  border-image:linear-gradient(0deg,#ff9a6177,transparent 35%,#d6b4a066) 1;
+  background:radial-gradient(ellipse at 50% 100%,#ff9a6118,transparent 52%)
+  }
+  body.sma-cosmetic-krackabraham:after{
+  border-image:linear-gradient(135deg,#ffb32e77,transparent 40%,#ffe6a155) 1;
+  background-image:linear-gradient(45deg,transparent 49.8%,#ffe6a10c 50%,transparent 50.2%);
+  background-size:70px 70px
+  }
+  body.sma-cosmetic-shatri:after{
+  border-image:linear-gradient(90deg,#91e2ef66,transparent 40%,#91e2ef55) 1;
+  background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 45px,#91e2ef09 46px 47px,transparent 48px 90px)
+  }
+  body.sma-cosmetic-ali-rahalilo:after{
+  border-image:linear-gradient(120deg,#a8d8ff77,#d5bfff44,#ead7a566) 1;
+  background:linear-gradient(115deg,transparent 25%,#a8d8ff09 50%,transparent 75%)
+  }
+  body.sma-cosmetic-grail:after{
+  border-image:linear-gradient(45deg,#fff0c977,transparent 40%,#ead7a566) 1;
+  background:radial-gradient(ellipse at 50% 0,#ead7a512,transparent 58%)
+  }
+  @keyframes smaSiteAura{
+  from{
+  opacity:.11
+  }to{
+  opacity:.28
+  }
+  }
   @media(max-width:600px){
-    .sma-panel{padding:18px 14px 28px!important}
-    .sma-panel:before{inset:6px}
-    .sma-head{padding-right:2px}
-    .sma-title{font-size:27px}
-    .sma-fragments{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .sma-forge-actions{flex-direction:column}
-    .sma-clear{width:100%}
-    .sma-wip-box{width:calc(100vw - 28px)}
+
+    .sma-panel{
+  padding:18px 14px 28px!important
   }
-  
+    .sma-panel:before{
+  inset:6px
+  }
+    .sma-head{
+  padding-right:2px
+  }
+    .sma-title{
+  font-size:27px
+  }
+    .sma-fragments{
+  grid-template-columns:repeat(3,minmax(0,1fr))
+  }
+    .sma-forge-actions{
+  flex-direction:column
+  }
+    .sma-clear{
+  width:100%
+  }
+    .sma-wip-box{
+  width:calc(100vw - 28px)
+  }
+
+  }
+
   /* ------------------------------------------------------------
      Nouvelle Cristalothèque : fenêtre séparée, plus claire sur mobile.
      ------------------------------------------------------------ */
   .sma-open-workshop{
-    width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) 20px;
-    align-items:center;gap:12px;margin:18px 0 8px;padding:13px 14px;
-    border:1px solid #c9a96a77;background:
+
+    width:100%;
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) 20px;
+
+    align-items:center;
+  gap:12px;
+  margin:18px 0 8px;
+  padding:13px 14px;
+
+    border:1px solid #c9a96a77;
+  background:
       radial-gradient(circle at 12% 50%,#c9a96a22,transparent 35%),
       linear-gradient(135deg,#142640,#091322);
-    color:#ead7a5;text-align:left;cursor:pointer;transition:.22s;
+
+    color:#ead7a5;
+  text-align:left;
+  cursor:pointer;
+  transition:.22s;
+
   }
-  .sma-open-workshop:hover{border-color:#ead7a5;transform:translateY(-2px);box-shadow:0 9px 30px #c9a96a12}
-  .sma-open-workshop-mark{width:40px;height:40px;display:grid;place-items:center;
-    border:1px solid #c9a96a66;border-radius:50%;font:24px Cinzel}
-  .sma-open-workshop strong{display:block;font:500 14px Cinzel,Georgia,serif}
-  .sma-open-workshop small{display:block;margin-top:4px;color:#aeb8c7;
-    font:12px/1.35 'Crimson Pro',Georgia,serif}
-  .sma-open-workshop-arrow{font-size:19px;text-align:center}
-  .sma-workshop.is-detached{margin:0;padding:0;border:0;background:transparent;overflow:visible}
-  .sma-workshop.is-detached:before{display:none}
+  .sma-open-workshop:hover{
+  border-color:#ead7a5;
+  transform:translateY(-2px);
+  box-shadow:0 9px 30px #c9a96a12
+  }
+  .sma-open-workshop-mark{
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+
+    border:1px solid #c9a96a66;
+  border-radius:50%;
+  font:24px Cinzel
+  }
+  .sma-open-workshop strong{
+  display:block;
+  font:500 14px Cinzel,Georgia,serif
+  }
+  .sma-open-workshop small{
+  display:block;
+  margin-top:4px;
+  color:#aeb8c7;
+
+    font:12px/1.35 'Crimson Pro',Georgia,serif
+  }
+  .sma-open-workshop-arrow{
+  font-size:19px;
+  text-align:center
+  }
+  .sma-workshop.is-detached{
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  overflow:visible
+  }
+  .sma-workshop.is-detached:before{
+  display:none
+  }
   .sma-crystal-backdrop{
-    position:fixed;inset:0;z-index:10003;display:grid;place-items:center;
-    padding:clamp(8px,2vw,24px);background:#020712d9;backdrop-filter:blur(13px);
-    opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s,visibility .22s;
+
+    position:fixed;
+  inset:0;
+  z-index:10003;
+  display:grid;
+  place-items:center;
+
+    padding:clamp(8px,2vw,24px);
+  background:#020712d9;
+  backdrop-filter:blur(13px);
+
+    opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .22s,visibility .22s;
+
   }
-  .sma-crystal-backdrop.is-open{opacity:1;visibility:visible;pointer-events:auto}
+  .sma-crystal-backdrop.is-open{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto
+  }
   .sma-crystal-dialog{
-    width:min(100%,920px);height:min(900px,calc(100dvh - 28px));min-height:0;
-    display:flex;flex-direction:column;overflow:hidden;position:relative;
-    border:1px solid #c9a96a88;background:
+
+    width:min(100%,920px);
+  height:min(900px,calc(100dvh - 28px));
+  min-height:0;
+
+    display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  position:relative;
+
+    border:1px solid #c9a96a88;
+  background:
       radial-gradient(ellipse at 50% 0,#c9a96a17,transparent 52%),
       linear-gradient(150deg,#12233b,#070d19 75%);
-    color:#eee9dc;box-shadow:0 28px 100px #000c;
+
+    color:#eee9dc;
+  box-shadow:0 28px 100px #000c;
+
   }
-  .sma-crystal-top{flex:none;display:flex;justify-content:space-between;align-items:flex-start;
-    gap:16px;padding:20px 24px 15px;border-bottom:1px solid #c9a96a33}
-  .sma-crystal-eyebrow{color:#c9a96a;font:600 8px Montserrat;letter-spacing:.2em}
-  .sma-crystal-top h2{margin:7px 0 3px;color:#ead7a5;font:500 23px Cinzel,Georgia,serif}
-  .sma-crystal-top p{margin:0;max-width:650px;color:#aeb8c7;font:14px/1.35 'Crimson Pro',Georgia,serif}
-  .sma-crystal-close{flex:none;width:38px;height:38px;border:1px solid #c9a96a55;
-    background:#ffffff08;color:#ead7a5;font-size:25px;cursor:pointer}
-  .sma-crystal-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 24px 28px}
-  .sma-crystal-body .sma-workshop{margin:0}
+  .sma-crystal-top{
+  flex:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+
+    gap:16px;
+  padding:20px 24px 15px;
+  border-bottom:1px solid #c9a96a33
+  }
+  .sma-crystal-eyebrow{
+  color:#c9a96a;
+  font:600 8px Montserrat;
+  letter-spacing:.2em
+  }
+  .sma-crystal-top h2{
+  margin:7px 0 3px;
+  color:#ead7a5;
+  font:500 23px Cinzel,Georgia,serif
+  }
+  .sma-crystal-top p{
+  margin:0;
+  max-width:650px;
+  color:#aeb8c7;
+  font:14px/1.35 'Crimson Pro',Georgia,serif
+  }
+  .sma-crystal-close{
+  flex:none;
+  width:38px;
+  height:38px;
+  border:1px solid #c9a96a55;
+
+    background:#ffffff08;
+  color:#ead7a5;
+  font-size:25px;
+  cursor:pointer
+  }
+  .sma-crystal-body{
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:18px 24px 28px
+  }
+  .sma-crystal-body .sma-workshop{
+  margin:0
+  }
   .sma-crystal-body .sma-workshop-title,.sma-crystal-body .sma-workshop-text,
-  .sma-crystal-body .sma-workshop-head{display:none}
-  .sma-crystal-body .sma-forge-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sma-crystal-body .sma-recipe{padding:14px}
-  .sma-crystal-body .sma-recipe-desc{min-height:0}
-  .sma-crystal-body .sma-forge-actions{position:sticky;bottom:0;padding:10px;
-    margin:12px -4px 0;background:#091322ed;backdrop-filter:blur(8px);z-index:2}
-  body.sma-crystal-open{overflow:hidden}
-  .sma-fragment-talk{min-height:38px;margin:10px 0;padding:9px 11px;
-    border-left:2px solid #c9a96a66;background:#c9a96a08;color:#cbbd9d;
-    font:13px/1.4 'Crimson Pro',Georgia,serif}
-  .sma-panel button,.sma-crystal-dialog button{min-height:38px;touch-action:manipulation}
+  .sma-crystal-body .sma-workshop-head{
+  display:none
+  }
+  .sma-crystal-body .sma-forge-list{
+  grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .sma-crystal-body .sma-recipe{
+  padding:14px
+  }
+  .sma-crystal-body .sma-recipe-desc{
+  min-height:0
+  }
+  .sma-crystal-body .sma-forge-actions{
+  position:sticky;
+  bottom:0;
+  padding:10px;
+
+    margin:12px -4px 0;
+  background:#091322ed;
+  backdrop-filter:blur(8px);
+  z-index:2
+  }
+  body.sma-crystal-open{
+  overflow:hidden
+  }
+  .sma-fragment-talk{
+  min-height:38px;
+  margin:10px 0;
+  padding:9px 11px;
+
+    border-left:2px solid #c9a96a66;
+  background:#c9a96a08;
+  color:#cbbd9d;
+
+    font:13px/1.4 'Crimson Pro',Georgia,serif
+  }
+  .sma-panel button,.sma-crystal-dialog button{
+  min-height:38px;
+  touch-action:manipulation
+  }
   @media(max-width:650px){
-    .sma-dock{right:10px;bottom:10px}
-    .sma-panel{width:calc(100vw - 16px);max-height:calc(100dvh - 76px);padding:15px 12px 22px!important}
-    .sma-item{grid-template-columns:27px minmax(0,1fr);gap:8px;padding:9px}
-    .sma-state{grid-column:2;text-align:left}
-    .sma-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-    .sma-control{padding:9px 4px;font-size:8px}
-    .sma-sort-row{align-items:flex-start;flex-direction:column}
-    .sma-sort{width:100%;max-width:none;min-height:40px}
-    .sma-fragments{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-    .sma-fragment{min-height:54px;padding:8px 3px;font-size:12px}
-    .sma-crystal-backdrop{padding:0;place-items:stretch}
-    .sma-crystal-dialog{width:100%;height:100dvh;max-height:100dvh;border-left:0;border-right:0}
-    .sma-crystal-top{padding:15px 14px 12px}
-    .sma-crystal-top h2{font-size:19px}
-    .sma-crystal-top p{font-size:13px}
-    .sma-crystal-body{padding:12px 12px 24px}
-    .sma-crystal-body .sma-forge-list{grid-template-columns:1fr}
-    .sma-crystal-body .sma-forge-actions{flex-direction:column}
-    .sma-crystal-body .sma-clear{width:100%}
-    .sma-crystal-body .sma-forge-status{align-items:flex-start;flex-direction:column}
-    .sma-cosmetic{grid-template-columns:minmax(0,1fr);gap:8px}
-    .sma-cosmetic .sma-equip{width:100%}
+
+    .sma-dock{
+  right:10px;
+  bottom:10px
+  }
+    .sma-panel{
+  width:calc(100vw - 16px);
+  max-height:calc(100dvh - 76px);
+  padding:15px 12px 22px!important
+  }
+    .sma-item{
+  grid-template-columns:27px minmax(0,1fr);
+  gap:8px;
+  padding:9px
+  }
+    .sma-state{
+  grid-column:2;
+  text-align:left
+  }
+    .sma-controls{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr))
+  }
+    .sma-control{
+  padding:9px 4px;
+  font-size:8px
+  }
+    .sma-sort-row{
+  align-items:flex-start;
+  flex-direction:column
+  }
+    .sma-sort{
+  width:100%;
+  max-width:none;
+  min-height:40px
+  }
+    .sma-fragments{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px
+  }
+    .sma-fragment{
+  min-height:54px;
+  padding:8px 3px;
+  font-size:12px
+  }
+    .sma-crystal-backdrop{
+  padding:0;
+  place-items:stretch
+  }
+    .sma-crystal-dialog{
+  width:100%;
+  height:100dvh;
+  max-height:100dvh;
+  border-left:0;
+  border-right:0
+  }
+    .sma-crystal-top{
+  padding:15px 14px 12px
+  }
+    .sma-crystal-top h2{
+  font-size:19px
+  }
+    .sma-crystal-top p{
+  font-size:13px
+  }
+    .sma-crystal-body{
+  padding:12px 12px 24px
+  }
+    .sma-crystal-body .sma-forge-list{
+  grid-template-columns:1fr
+  }
+    .sma-crystal-body .sma-forge-actions{
+  flex-direction:column
+  }
+    .sma-crystal-body .sma-clear{
+  width:100%
+  }
+    .sma-crystal-body .sma-forge-status{
+  align-items:flex-start;
+  flex-direction:column
+  }
+    .sma-cosmetic{
+  grid-template-columns:minmax(0,1fr);
+  gap:8px
+  }
+    .sma-cosmetic .sma-equip{
+  width:100%
+  }
+
   }
   @media(prefers-reduced-motion:reduce){
-    .sma-crystal-backdrop,.sma-open-workshop{transition:none}
+
+    .sma-crystal-backdrop,.sma-open-workshop{
+  transition:none
   }
 
-  .sma-atmosphere-canvas{position:fixed;inset:0;z-index:9990;width:100%;height:100%;
-    pointer-events:none;overflow:hidden}
-  body.sma-cosmetic-gongium:before{
-    content:"";position:fixed;inset:0;z-index:9989;pointer-events:none;
-    background:radial-gradient(ellipse at 50% 50%,transparent 25%,#12091d35 100%);
-    box-shadow:inset 0 0 110px #16091f55;animation:smaGongThreat 8s ease-in-out infinite alternate
   }
-  @keyframes smaGongThreat{from{opacity:.35}to{opacity:.95}}
+
+  .sma-atmosphere-canvas{
+  position:fixed;
+  inset:0;
+  z-index:9990;
+  width:100%;
+  height:100%;
+
+    pointer-events:none;
+  overflow:hidden
+  }
+  body.sma-cosmetic-gongium:before{
+
+    content:"";
+  position:fixed;
+  inset:0;
+  z-index:9989;
+  pointer-events:none;
+
+    background:radial-gradient(ellipse at 50% 50%,transparent 25%,#12091d35 100%);
+
+    box-shadow:inset 0 0 110px #16091f55;
+  animation:smaGongThreat 8s ease-in-out infinite alternate
+
+  }
+  @keyframes smaGongThreat{
+  from{
+  opacity:.35
+  }to{
+  opacity:.95
+  }
+  }
   body.sma-cosmetic-rabarium:before{
-    content:"";position:fixed;inset:auto 0 0;height:22vh;z-index:9988;pointer-events:none;
+
+    content:"";
+  position:fixed;
+  inset:auto 0 0;
+  height:22vh;
+  z-index:9988;
+  pointer-events:none;
+
     background:radial-gradient(ellipse at 50% 100%,#ff8c3320,transparent 72%)
+
   }
   body.sma-cosmetic-ali-rahalilo:before{
-    content:"";position:fixed;inset:0;z-index:9988;pointer-events:none;
-    background:linear-gradient(115deg,transparent 20%,#7fbaff08 45%,#d3aaff0b 60%,transparent 80%);
-    animation:smaWindVeil 13s ease-in-out infinite alternate
-  }
-  @keyframes smaWindVeil{from{transform:translateX(-5%)}to{transform:translateX(5%)}}
 
-  .sma-crystal-toolbar{display:flex;align-items:center;justify-content:space-between;
-    gap:12px;margin:0 0 14px;padding:0 0 13px;border-bottom:1px solid #c9a96a25}
-  .sma-crystal-filters{display:flex;flex-wrap:wrap;gap:6px}
-  .sma-crystal-filters button{min-height:35px;padding:7px 11px;border:1px solid #c9a96a33;
-    background:#ffffff06;color:#aeb8c7;font:8px Montserrat;letter-spacing:.07em;cursor:pointer}
-  .sma-crystal-filters button.is-active{border-color:#d9c28f;background:#c9a96a1b;color:#f0dfb5}
-  .sma-crystal-progress{color:#a28d62;font:8px Montserrat;letter-spacing:.1em;text-align:right}
-  .sma-crystal-empty{grid-column:1/-1;padding:24px;text-align:center;color:#aeb8c7;
-    font:15px 'Crimson Pro',Georgia,serif}
-  .sma-crystal-body .sma-forge-list{margin-top:0}
-  .sma-crystal-body .sma-recipe{display:flex;flex-direction:column;min-height:0}
-  .sma-crystal-body .sma-recipe-parts{margin-top:auto;padding-top:10px}
-  .sma-crystal-body .sma-recipe-action{margin-top:2px;min-height:39px}
-  .sma-crystal-body .sma-recipe-name{font-size:13px}
-  .sma-crystal-body .sma-recipe-kind{font-size:8px}
-  .sma-crystal-body .sma-recipe-state{font-size:8px}
-  .sma-crystal-body .sma-recipe.is-crafted:after{content:"";height:2px;margin-top:9px;
-    background:linear-gradient(90deg,#d9c28f,transparent)}
+    content:"";
+  position:fixed;
+  inset:0;
+  z-index:9988;
+  pointer-events:none;
+
+    background:linear-gradient(115deg,transparent 20%,#7fbaff08 45%,#d3aaff0b 60%,transparent 80%);
+
+    animation:smaWindVeil 13s ease-in-out infinite alternate
+
+  }
+  @keyframes smaWindVeil{
+  from{
+  transform:translateX(-5%)
+  }to{
+  transform:translateX(5%)
+  }
+  }
+
+  .sma-crystal-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+    gap:12px;
+  margin:0 0 14px;
+  padding:0 0 13px;
+  border-bottom:1px solid #c9a96a25
+  }
+  .sma-crystal-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px
+  }
+  .sma-crystal-filters button{
+  min-height:35px;
+  padding:7px 11px;
+  border:1px solid #c9a96a33;
+
+    background:#ffffff06;
+  color:#aeb8c7;
+  font:8px Montserrat;
+  letter-spacing:.07em;
+  cursor:pointer
+  }
+  .sma-crystal-filters button.is-active{
+  border-color:#d9c28f;
+  background:#c9a96a1b;
+  color:#f0dfb5
+  }
+  .sma-crystal-progress{
+  color:#a28d62;
+  font:8px Montserrat;
+  letter-spacing:.1em;
+  text-align:right
+  }
+  .sma-crystal-empty{
+  grid-column:1/-1;
+  padding:24px;
+  text-align:center;
+  color:#aeb8c7;
+
+    font:15px 'Crimson Pro',Georgia,serif
+  }
+  .sma-crystal-body .sma-forge-list{
+  margin-top:0
+  }
+  .sma-crystal-body .sma-recipe{
+  display:flex;
+  flex-direction:column;
+  min-height:0
+  }
+  .sma-crystal-body .sma-recipe-parts{
+  margin-top:auto;
+  padding-top:10px
+  }
+  .sma-crystal-body .sma-recipe-action{
+  margin-top:2px;
+  min-height:39px
+  }
+  .sma-crystal-body .sma-recipe-name{
+  font-size:13px
+  }
+  .sma-crystal-body .sma-recipe-kind{
+  font-size:8px
+  }
+  .sma-crystal-body .sma-recipe-state{
+  font-size:8px
+  }
+  .sma-crystal-body .sma-recipe.is-crafted:after{
+  content:"";
+  height:2px;
+  margin-top:9px;
+
+    background:linear-gradient(90deg,#d9c28f,transparent)
+  }
   .sma-open-workshop:focus-visible,.sma-crystal-dialog button:focus-visible,
-  .sma-panel button:focus-visible{outline:2px solid #f2d99b;outline-offset:3px}
+  .sma-panel button:focus-visible{
+  outline:2px solid #f2d99b;
+  outline-offset:3px
+  }
   @media(max-width:650px){
-    .sma-crystal-toolbar{align-items:stretch;flex-direction:column}
-    .sma-crystal-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-    .sma-crystal-filters button{min-height:40px}
-    .sma-crystal-progress{text-align:left}
+
+    .sma-crystal-toolbar{
+  align-items:stretch;
+  flex-direction:column
+  }
+    .sma-crystal-filters{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+    .sma-crystal-filters button{
+  min-height:40px
+  }
+    .sma-crystal-progress{
+  text-align:left
+  }
+
   }
 
   /* ------------------------------------------------------------
      Variations de lumière propres à chaque transmutation.
      ------------------------------------------------------------ */
-  body.sma-cosmetic-rogarium{--sma-ambient:#8bc9ff}
-  body.sma-cosmetic-bretium{--sma-ambient:#9ec8ff}
-  body.sma-cosmetic-linium{--sma-ambient:#b9a7ff}
-  body.sma-cosmetic-rabarium{--sma-ambient:#ff9b45}
-  body.sma-cosmetic-gongium{--sma-ambient:#8c54ad}
-  body.sma-cosmetic-bhenlium{--sma-ambient:#9dcab2}
-  body.sma-cosmetic-ashararna{--sma-ambient:#e87542}
-  body.sma-cosmetic-krackabraham{--sma-ambient:#ffb52e}
-  body.sma-cosmetic-shatri{--sma-ambient:#75c8d4}
-  body.sma-cosmetic-ali-rahalilo{--sma-ambient:#b9dcff}
-  body.sma-cosmetic-grail{--sma-ambient:#d7b96f}
-  body[class*="sma-cosmetic-"] .sma-panel{border-color:color-mix(in srgb,var(--sma-ambient) 40%,transparent)}
-  body[class*="sma-cosmetic-"] .sma-toggle{box-shadow:0 0 22px color-mix(in srgb,var(--sma-ambient) 22%,transparent)}
-  body.sma-cosmetic-rogarium .sma-toggle{animation:smaRogPulse 3.2s ease-in-out infinite}
-  @keyframes smaRogPulse{0%,100%{box-shadow:0 0 10px #8bc9ff22}50%{box-shadow:0 0 26px #8bc9ff66}}
-  body.sma-cosmetic-bretium:before{content:"";position:fixed;inset:0;z-index:9987;pointer-events:none;
+  body.sma-cosmetic-rogarium{
+  --sma-ambient:#8bc9ff
+  }
+  body.sma-cosmetic-bretium{
+  --sma-ambient:#9ec8ff
+  }
+  body.sma-cosmetic-linium{
+  --sma-ambient:#b9a7ff
+  }
+  body.sma-cosmetic-rabarium{
+  --sma-ambient:#ff9b45
+  }
+  body.sma-cosmetic-gongium{
+  --sma-ambient:#8c54ad
+  }
+  body.sma-cosmetic-bhenlium{
+  --sma-ambient:#9dcab2
+  }
+  body.sma-cosmetic-ashararna{
+  --sma-ambient:#e87542
+  }
+  body.sma-cosmetic-krackabraham{
+  --sma-ambient:#ffb52e
+  }
+  body.sma-cosmetic-shatri{
+  --sma-ambient:#75c8d4
+  }
+  body.sma-cosmetic-ali-rahalilo{
+  --sma-ambient:#b9dcff
+  }
+  body.sma-cosmetic-grail{
+  --sma-ambient:#d7b96f
+  }
+  body[class*="sma-cosmetic-"] .sma-panel{
+  border-color:color-mix(in srgb,var(--sma-ambient) 40%,transparent)
+  }
+  body[class*="sma-cosmetic-"] .sma-toggle{
+  box-shadow:0 0 22px color-mix(in srgb,var(--sma-ambient) 22%,transparent)
+  }
+  body.sma-cosmetic-rogarium .sma-toggle{
+  animation:smaRogPulse 3.2s ease-in-out infinite
+  }
+  @keyframes smaRogPulse{
+  0%,100%{
+  box-shadow:0 0 10px #8bc9ff22
+  }50%{
+  box-shadow:0 0 26px #8bc9ff66
+  }
+  }
+  body.sma-cosmetic-bretium:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:9987;
+  pointer-events:none;
+
     background-image:radial-gradient(#c8e2ff20 .7px,transparent 1px);
-    background-size:48px 48px;mask-image:linear-gradient(180deg,#000,transparent 80%)}
-  body.sma-cosmetic-linium:before{content:"";position:fixed;inset:0;z-index:9987;pointer-events:none;
+
+    background-size:48px 48px;
+  mask-image:linear-gradient(180deg,#000,transparent 80%)
+  }
+  body.sma-cosmetic-linium:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:9987;
+  pointer-events:none;
+
     background:radial-gradient(ellipse at 50% 0,#a99ae80c,transparent 60%);
-    animation:smaLiniumBreath 9s ease-in-out infinite alternate}
-  @keyframes smaLiniumBreath{from{opacity:.4}to{opacity:1}}
-  body.sma-cosmetic-bhenlium:before{content:"";position:fixed;inset:12px;z-index:9987;pointer-events:none;
-    border:1px solid #9dcab21c;outline:1px solid #9dcab20b;outline-offset:5px}
-  body.sma-cosmetic-ashararna:before{content:"";position:fixed;inset:auto 0 0;height:40vh;z-index:9987;
-    pointer-events:none;background:linear-gradient(0deg,#e8754210,transparent)}
-  body.sma-cosmetic-krackabraham:before{content:"";position:fixed;inset:0;z-index:9987;pointer-events:none;
+
+    animation:smaLiniumBreath 9s ease-in-out infinite alternate
+  }
+  @keyframes smaLiniumBreath{
+  from{
+  opacity:.4
+  }to{
+  opacity:1
+  }
+  }
+  body.sma-cosmetic-bhenlium:before{
+  content:"";
+  position:fixed;
+  inset:12px;
+  z-index:9987;
+  pointer-events:none;
+
+    border:1px solid #9dcab21c;
+  outline:1px solid #9dcab20b;
+  outline-offset:5px
+  }
+  body.sma-cosmetic-ashararna:before{
+  content:"";
+  position:fixed;
+  inset:auto 0 0;
+  height:40vh;
+  z-index:9987;
+
+    pointer-events:none;
+  background:linear-gradient(0deg,#e8754210,transparent)
+  }
+  body.sma-cosmetic-krackabraham:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:9987;
+  pointer-events:none;
+
     background:linear-gradient(118deg,transparent 0 49.8%,#ffcf5b0b 50%,transparent 50.2%);
-    animation:smaKrackFlash 11s steps(1,end) infinite}
-  @keyframes smaKrackFlash{0%,92%,100%{opacity:0}93%{opacity:1}94%{opacity:.1}95%{opacity:.8}96%{opacity:0}}
-  body.sma-cosmetic-shatri:before{content:"";position:fixed;inset:0;z-index:9987;pointer-events:none;
-    background:repeating-radial-gradient(ellipse at 50% 55%,transparent 0 120px,#75c8d408 121px 122px,transparent 124px 190px)}
-  body.sma-cosmetic-grail:before{content:"";position:fixed;inset:0;z-index:9987;pointer-events:none;
-    background:radial-gradient(ellipse at 50% 0,#d7b96f0b,transparent 55%)}
+
+    animation:smaKrackFlash 11s steps(1,end) infinite
+  }
+  @keyframes smaKrackFlash{
+  0%,92%,100%{
+  opacity:0
+  }93%{
+  opacity:1
+  }94%{
+  opacity:.1
+  }95%{
+  opacity:.8
+  }96%{
+  opacity:0
+  }
+  }
+  body.sma-cosmetic-shatri:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:9987;
+  pointer-events:none;
+
+    background:repeating-radial-gradient(ellipse at 50% 55%,transparent 0 120px,#75c8d408 121px 122px,transparent 124px 190px)
+  }
+  body.sma-cosmetic-grail:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:9987;
+  pointer-events:none;
+
+    background:radial-gradient(ellipse at 50% 0,#d7b96f0b,transparent 55%)
+  }
   @media(prefers-reduced-motion:reduce){
+
     body.sma-cosmetic-rogarium .sma-toggle,body.sma-cosmetic-linium:before,
     body.sma-cosmetic-ali-rahalilo:before,body.sma-cosmetic-gongium:before,
-    body.sma-cosmetic-krackabraham:before{animation:none!important}
+    body.sma-cosmetic-krackabraham:before{
+  animation:none!important
+  }
+
   }
 
   /* circuit pulse : accents de l'interface, pas seulement des particules. */
   body.sma-cosmetic-rogarium .sma-section {
+
     text-shadow:0 0 12px #8bc9ff22;
+
   }
   body.sma-cosmetic-rogarium .sma-control.is-active {
+
     box-shadow:0 0 13px #8bc9ff22;
+
   }
   body.sma-cosmetic-rogarium .sma-fragment.is-selected {
+
     box-shadow:0 0 18px #8bc9ff30;
+
   }
   body.sma-cosmetic-rogarium .sma-open-workshop {
+
     border-color:#8bc9ff66;
+
     background-image:linear-gradient(115deg,#8bc9ff0b,transparent 60%);
+
   }
   body.sma-cosmetic-rogarium .sma-progress span {
+
     background:linear-gradient(90deg,#8bc9ff88,#ead7a5);
+
   }
   body.sma-cosmetic-rogarium .sma-cosmetic.is-active {
+
     border-color:#8bc9ff99;
+
     box-shadow:inset 0 0 22px #8bc9ff0c;
+
   }
   body.sma-cosmetic-rogarium .sma-crystal-dialog {
+
     border-color:#8bc9ff66;
+
   }
   body.sma-cosmetic-rogarium .sma-recipe.is-ready {
+
     box-shadow:inset 0 0 18px #8bc9ff0c;
+
   }
   body.sma-cosmetic-rogarium .sma-recipe.is-crafted {
+
     border-color:#8bc9ff77;
+
   }
   body.sma-cosmetic-rogarium .sma-assemble:not(:disabled) {
+
     border-color:#8bc9ff88;
+
   }
   body.sma-cosmetic-rogarium .sma-fragment-talk {
-    border-left-color:#8bc9ff99;
-  }
 
+    border-left-color:#8bc9ff99;
+
+  }
 
   /* archive stars : accents de l'interface, pas seulement des particules. */
   body.sma-cosmetic-bretium .sma-section {
+
     text-shadow:0 0 12px #9ec8ff22;
+
   }
   body.sma-cosmetic-bretium .sma-control.is-active {
+
     box-shadow:0 0 13px #9ec8ff22;
+
   }
   body.sma-cosmetic-bretium .sma-fragment.is-selected {
+
     box-shadow:0 0 18px #9ec8ff30;
+
   }
   body.sma-cosmetic-bretium .sma-open-workshop {
+
     border-color:#9ec8ff66;
+
     background-image:linear-gradient(115deg,#9ec8ff0b,transparent 60%);
+
   }
   body.sma-cosmetic-bretium .sma-progress span {
+
     background:linear-gradient(90deg,#9ec8ff88,#ead7a5);
+
   }
   body.sma-cosmetic-bretium .sma-cosmetic.is-active {
+
     border-color:#9ec8ff99;
+
     box-shadow:inset 0 0 22px #9ec8ff0c;
+
   }
   body.sma-cosmetic-bretium .sma-crystal-dialog {
+
     border-color:#9ec8ff66;
+
   }
   body.sma-cosmetic-bretium .sma-recipe.is-ready {
+
     box-shadow:inset 0 0 18px #9ec8ff0c;
+
   }
   body.sma-cosmetic-bretium .sma-recipe.is-crafted {
+
     border-color:#9ec8ff77;
+
   }
   body.sma-cosmetic-bretium .sma-assemble:not(:disabled) {
+
     border-color:#9ec8ff88;
+
   }
   body.sma-cosmetic-bretium .sma-fragment-talk {
-    border-left-color:#9ec8ff99;
-  }
 
+    border-left-color:#9ec8ff99;
+
+  }
 
   /* balance veil : accents de l'interface, pas seulement des particules. */
   body.sma-cosmetic-linium .sma-section {
+
     text-shadow:0 0 12px #b9a7ff22;
+
   }
   body.sma-cosmetic-linium .sma-control.is-active {
+
     box-shadow:0 0 13px #b9a7ff22;
+
   }
   body.sma-cosmetic-linium .sma-fragment.is-selected {
+
     box-shadow:0 0 18px #b9a7ff30;
+
   }
   body.sma-cosmetic-linium .sma-open-workshop {
+
     border-color:#b9a7ff66;
+
     background-image:linear-gradient(115deg,#b9a7ff0b,transparent 60%);
+
   }
   body.sma-cosmetic-linium .sma-progress span {
+
     background:linear-gradient(90deg,#b9a7ff88,#ead7a5);
+
   }
   body.sma-cosmetic-linium .sma-cosmetic.is-active {
+
     border-color:#b9a7ff99;
+
     box-shadow:inset 0 0 22px #b9a7ff0c;
+
   }
   body.sma-cosmetic-linium .sma-crystal-dialog {
+
     border-color:#b9a7ff66;
+
   }
   body.sma-cosmetic-linium .sma-recipe.is-ready {
+
     box-shadow:inset 0 0 18px #b9a7ff0c;
+
   }
   body.sma-cosmetic-linium .sma-recipe.is-crafted {
+
     border-color:#b9a7ff77;
+
   }
   body.sma-cosmetic-linium .sma-assemble:not(:disabled) {
+
     border-color:#b9a7ff88;
+
   }
   body.sma-cosmetic-linium .sma-fragment-talk {
-    border-left-color:#b9a7ff99;
-  }
 
+    border-left-color:#b9a7ff99;
+
+  }
 
   /* celebration sparks : accents de l'interface, pas seulement des particules. */
   body.sma-cosmetic-rabarium .sma-section {
+
     text-shadow:0 0 12px #ff9b4522;
+
   }
   body.sma-cosmetic-rabarium .sma-control.is-active {
+
     box-shadow:0 0 13px #ff9b4522;
+
   }
   body.sma-cosmetic-rabarium .sma-fragment.is-selected {
+
     box-shadow:0 0 18px #ff9b4530;
+
   }
   body.sma-cosmetic-rabarium .sma-open-workshop {
+
     border-color:#ff9b4566;
+
     background-image:linear-gradient(115deg,#ff9b450b,transparent 60%);
+
   }
   body.sma-cosmetic-rabarium .sma-progress span {
+
     background:linear-gradient(90deg,#ff9b4588,#ead7a5);
+
   }
   body.sma-cosmetic-rabarium .sma-cosmetic.is-active {
+
     border-color:#ff9b4599;
+
     box-shadow:inset 0 0 22px #ff9b450c;
+
   }
   body.sma-cosmetic-rabarium .sma-crystal-dialog {
+
     border-color:#ff9b4566;
+
   }
   body.sma-cosmetic-rabarium .sma-recipe.is-ready {
+
     box-shadow:inset 0 0 18px #ff9b450c;
+
   }
   body.sma-cosmetic-rabarium .sma-recipe.is-crafted {
+
     border-color:#ff9b4577;
+
   }
   body.sma-cosmetic-rabarium .sma-assemble:not(:disabled) {
+
     border-color:#ff9b4588;
+
   }
   body.sma-cosmetic-rabarium .sma-fragment-talk {
-    border-left-color:#ff9b4599;
-  }
 
+    border-left-color:#ff9b4599;
+
+  }
 
   /* ominous pressure : accents de l'interface, pas seulement des particules. */
   body.sma-cosmetic-gongium .sma-section {
+
     text-shadow:0 0 12px #8c54ad22;
+
   }
   body.sma-cosmetic-gongium .sma-control.is-active {
+
     box-shadow:0 0 13px #8c54ad22;
+
   }
   body.sma-cosmetic-gongium .sma-fragment.is-selected {
+
     box-shadow:0 0 18px #8c54ad30;
+
   }
   body.sma-cosmetic-gongium .sma-open-workshop {
+
     border-color:#8c54ad66;
+
     background-image:linear-gradient(115deg,#8c54ad0b,transparent 60%);
+
   }
   body.sma-cosmetic-gongium .sma-progress span {
+
     background:linear-gradient(90deg,#8c54ad88,#ead7a5);
+
   }
   body.sma-cosmetic-gongium .sma-cosmetic.is-active {
+
     border-color:#8c54ad99;
+
     box-shadow:inset 0 0 22px #8c54ad0c;
+
   }
   body.sma-cosmetic-gongium .sma-crystal-dialog {
+
     border-color:#8c54ad66;
+
   }
   body.sma-cosmetic-gongium .sma-recipe.is-ready {
+
     box-shadow:inset 0 0 18px #8c54ad0c;
+
   }
   body.sma-cosmetic-gongium .sma-recipe.is-crafted {
+
     border-color:#8c54ad77;
+
   }
   body.sma-cosmetic-gongium .sma-assemble:not(:disabled) {
+
     border-color:#8c54ad88;
+
   }
   body.sma-cosmetic-gongium .sma-fragment-talk {
-    border-left-color:#8c54ad99;
-  }
 
+    border-left-color:#8c54ad99;
+
+  }
 
   /* protective frame : accents de l'interface, pas seulement des particules. */
   body.sma-cosmetic-bhenlium .sma-section {
+
     text-shadow:0 0 12px #9dcab222;
+
   }
   body.sma-cosmetic-bhenlium .sma-control.is-active {
+
     box-shadow:0 0 13px #9dcab222;
+
   }
   body.sma-cosmetic-bhenlium .sma-fragment.is-selected {
+
     box-shadow:0 0 18px #9dcab230;
+
   }
   body.sma-cosmetic-bhenlium .sma-open-workshop {
+
     border-color:#9dcab266;
+
     background-image:linear-gradient(115deg,#9dcab20b,transparent 60%);
+
   }
   body.sma-cosmetic-bhenlium .sma-progress span {
+
     background:linear-gradient(90deg,#9dcab288,#ead7a5);
+
   }
   body.sma-cosmetic-bhenlium .sma-cosmetic.is-active {
+
     border-color:#9dcab299;
+
     box-shadow:inset 0 0 22px #9dcab20c;
+
   }
   body.sma-cosmetic-bhenlium .sma-crystal-dialog {
+
     border-color:#9dcab266;
+
   }
   body.sma-cosmetic-bhenlium .sma-recipe.is-ready {
+
     box-shadow:inset 0 0 18px #9dcab20c;
+
   }
   body.sma-cosmetic-bhenlium .sma-recipe.is-crafted {
+
     border-color:#9dcab277;
+
   }
   body.sma-cosmetic-bhenlium .sma-assemble:not(:disabled) {
+
     border-color:#9dcab288;
+
   }
   body.sma-cosmetic-bhenlium .sma-fragment-talk {
-    border-left-color:#9dcab299;
-  }
 
+    border-left-color:#9dcab299;
+
+  }
 
   /* rising embers : accents de l'interface, pas seulement des particules. */
   body.sma-cosmetic-ashararna .sma-section {
+
     text-shadow:0 0 12px #e8754222;
+
   }
   body.sma-cosmetic-ashararna .sma-control.is-active {
+
     box-shadow:0 0 13px #e8754222;
+
   }
   body.sma-cosmetic-ashararna .sma-fragment.is-selected {
+
     box-shadow:0 0 18px #e8754230;
+
   }
   body.sma-cosmetic-ashararna .sma-open-workshop {
+
     border-color:#e8754266;
+
     background-image:linear-gradient(115deg,#e875420b,transparent 60%);
+
   }
   body.sma-cosmetic-ashararna .sma-progress span {
+
     background:linear-gradient(90deg,#e8754288,#ead7a5);
+
   }
   body.sma-cosmetic-ashararna .sma-cosmetic.is-active {
+
     border-color:#e8754299;
+
     box-shadow:inset 0 0 22px #e875420c;
+
   }
   body.sma-cosmetic-ashararna .sma-crystal-dialog {
+
     border-color:#e8754266;
+
   }
   body.sma-cosmetic-ashararna .sma-recipe.is-ready {
+
     box-shadow:inset 0 0 18px #e875420c;
+
   }
   body.sma-cosmetic-ashararna .sma-recipe.is-crafted {
+
     border-color:#e8754277;
+
   }
   body.sma-cosmetic-ashararna .sma-assemble:not(:disabled) {
+
     border-color:#e8754288;
+
   }
   body.sma-cosmetic-ashararna .sma-fragment-talk {
-    border-left-color:#e8754299;
-  }
 
+    border-left-color:#e8754299;
+
+  }
 
   /* invention flash : accents de l'interface, pas seulement des particules. */
   body.sma-cosmetic-krackabraham .sma-section {
+
     text-shadow:0 0 12px #ffb52e22;
+
   }
   body.sma-cosmetic-krackabraham .sma-control.is-active {
+
     box-shadow:0 0 13px #ffb52e22;
+
   }
   body.sma-cosmetic-krackabraham .sma-fragment.is-selected {
+
     box-shadow:0 0 18px #ffb52e30;
+
   }
   body.sma-cosmetic-krackabraham .sma-open-workshop {
+
     border-color:#ffb52e66;
+
     background-image:linear-gradient(115deg,#ffb52e0b,transparent 60%);
+
   }
   body.sma-cosmetic-krackabraham .sma-progress span {
+
     background:linear-gradient(90deg,#ffb52e88,#ead7a5);
+
   }
   body.sma-cosmetic-krackabraham .sma-cosmetic.is-active {
+
     border-color:#ffb52e99;
+
     box-shadow:inset 0 0 22px #ffb52e0c;
+
   }
   body.sma-cosmetic-krackabraham .sma-crystal-dialog {
+
     border-color:#ffb52e66;
+
   }
   body.sma-cosmetic-krackabraham .sma-recipe.is-ready {
+
     box-shadow:inset 0 0 18px #ffb52e0c;
+
   }
   body.sma-cosmetic-krackabraham .sma-recipe.is-crafted {
+
     border-color:#ffb52e77;
+
   }
   body.sma-cosmetic-krackabraham .sma-assemble:not(:disabled) {
+
     border-color:#ffb52e88;
+
   }
   body.sma-cosmetic-krackabraham .sma-fragment-talk {
-    border-left-color:#ffb52e99;
-  }
 
+    border-left-color:#ffb52e99;
+
+  }
 
   /* resonance : accents de l'interface, pas seulement des particules. */
   body.sma-cosmetic-shatri .sma-section {
+
     text-shadow:0 0 12px #75c8d422;
+
   }
   body.sma-cosmetic-shatri .sma-control.is-active {
+
     box-shadow:0 0 13px #75c8d422;
+
   }
   body.sma-cosmetic-shatri .sma-fragment.is-selected {
+
     box-shadow:0 0 18px #75c8d430;
+
   }
   body.sma-cosmetic-shatri .sma-open-workshop {
+
     border-color:#75c8d466;
+
     background-image:linear-gradient(115deg,#75c8d40b,transparent 60%);
+
   }
   body.sma-cosmetic-shatri .sma-progress span {
+
     background:linear-gradient(90deg,#75c8d488,#ead7a5);
+
   }
   body.sma-cosmetic-shatri .sma-cosmetic.is-active {
+
     border-color:#75c8d499;
+
     box-shadow:inset 0 0 22px #75c8d40c;
+
   }
   body.sma-cosmetic-shatri .sma-crystal-dialog {
+
     border-color:#75c8d466;
+
   }
   body.sma-cosmetic-shatri .sma-recipe.is-ready {
+
     box-shadow:inset 0 0 18px #75c8d40c;
+
   }
   body.sma-cosmetic-shatri .sma-recipe.is-crafted {
+
     border-color:#75c8d477;
+
   }
   body.sma-cosmetic-shatri .sma-assemble:not(:disabled) {
+
     border-color:#75c8d488;
+
   }
   body.sma-cosmetic-shatri .sma-fragment-talk {
-    border-left-color:#75c8d499;
-  }
 
+    border-left-color:#75c8d499;
+
+  }
 
   /* moving air : accents de l'interface, pas seulement des particules. */
   body.sma-cosmetic-ali-rahalilo .sma-section {
+
     text-shadow:0 0 12px #b9dcff22;
+
   }
   body.sma-cosmetic-ali-rahalilo .sma-control.is-active {
+
     box-shadow:0 0 13px #b9dcff22;
+
   }
   body.sma-cosmetic-ali-rahalilo .sma-fragment.is-selected {
+
     box-shadow:0 0 18px #b9dcff30;
+
   }
   body.sma-cosmetic-ali-rahalilo .sma-open-workshop {
+
     border-color:#b9dcff66;
+
     background-image:linear-gradient(115deg,#b9dcff0b,transparent 60%);
+
   }
   body.sma-cosmetic-ali-rahalilo .sma-progress span {
+
     background:linear-gradient(90deg,#b9dcff88,#ead7a5);
+
   }
   body.sma-cosmetic-ali-rahalilo .sma-cosmetic.is-active {
+
     border-color:#b9dcff99;
+
     box-shadow:inset 0 0 22px #b9dcff0c;
+
   }
   body.sma-cosmetic-ali-rahalilo .sma-crystal-dialog {
+
     border-color:#b9dcff66;
+
   }
   body.sma-cosmetic-ali-rahalilo .sma-recipe.is-ready {
+
     box-shadow:inset 0 0 18px #b9dcff0c;
+
   }
   body.sma-cosmetic-ali-rahalilo .sma-recipe.is-crafted {
+
     border-color:#b9dcff77;
+
   }
   body.sma-cosmetic-ali-rahalilo .sma-assemble:not(:disabled) {
+
     border-color:#b9dcff88;
+
   }
   body.sma-cosmetic-ali-rahalilo .sma-fragment-talk {
-    border-left-color:#b9dcff99;
-  }
 
+    border-left-color:#b9dcff99;
+
+  }
 
   /* ancient seal : accents de l'interface, pas seulement des particules. */
   body.sma-cosmetic-grail .sma-section {
+
     text-shadow:0 0 12px #d7b96f22;
+
   }
   body.sma-cosmetic-grail .sma-control.is-active {
+
     box-shadow:0 0 13px #d7b96f22;
+
   }
   body.sma-cosmetic-grail .sma-fragment.is-selected {
+
     box-shadow:0 0 18px #d7b96f30;
+
   }
   body.sma-cosmetic-grail .sma-open-workshop {
+
     border-color:#d7b96f66;
+
     background-image:linear-gradient(115deg,#d7b96f0b,transparent 60%);
+
   }
   body.sma-cosmetic-grail .sma-progress span {
+
     background:linear-gradient(90deg,#d7b96f88,#ead7a5);
+
   }
   body.sma-cosmetic-grail .sma-cosmetic.is-active {
+
     border-color:#d7b96f99;
+
     box-shadow:inset 0 0 22px #d7b96f0c;
+
   }
   body.sma-cosmetic-grail .sma-crystal-dialog {
+
     border-color:#d7b96f66;
+
   }
   body.sma-cosmetic-grail .sma-recipe.is-ready {
+
     box-shadow:inset 0 0 18px #d7b96f0c;
+
   }
   body.sma-cosmetic-grail .sma-recipe.is-crafted {
+
     border-color:#d7b96f77;
+
   }
   body.sma-cosmetic-grail .sma-assemble:not(:disabled) {
+
     border-color:#d7b96f88;
+
   }
   body.sma-cosmetic-grail .sma-fragment-talk {
-    border-left-color:#d7b96f99;
-  }
 
+    border-left-color:#d7b96f99;
+
+  }
 
   /* Transitions de l'interface : lentes, nettes, sans secousses. */
   .sma-item,
@@ -2494,18 +3991,24 @@
   .sma-assemble,
   .sma-clear,
   .sma-equip {
+
     -webkit-tap-highlight-color:transparent;
+
   }
   .sma-item,
   .sma-recipe,
   .sma-cosmetic {
+
     transition:border-color .22s ease,background .22s ease,box-shadow .22s ease;
+
   }
   .sma-fragment:active:not(:disabled),
   .sma-control:active,
   .sma-equip:active,
   .sma-recipe-action:active:not(:disabled) {
+
     transform:scale(.975);
+
   }
   .sma-fragment:focus-visible,
   .sma-control:focus-visible,
@@ -2515,238 +4018,406 @@
   .sma-equip:focus-visible,
   .sma-assemble:focus-visible,
   .sma-clear:focus-visible {
+
     outline:2px solid #ead7a5;
+
     outline-offset:3px;
+
   }
   .sma-crystal-dialog,
   .sma-panel {
+
     scrollbar-color:#806c46 #081120;
+
     scrollbar-width:thin;
+
   }
   .sma-crystal-dialog ::-webkit-scrollbar,
   .sma-panel ::-webkit-scrollbar {
+
     width:7px;
+
     height:7px;
+
   }
   .sma-crystal-dialog ::-webkit-scrollbar-track,
   .sma-panel ::-webkit-scrollbar-track {
+
     background:#081120;
+
   }
   .sma-crystal-dialog ::-webkit-scrollbar-thumb,
   .sma-panel ::-webkit-scrollbar-thumb {
+
     background:#806c46;
+
     border:2px solid #081120;
+
   }
   .sma-crystal-dialog ::-webkit-scrollbar-thumb:hover,
   .sma-panel ::-webkit-scrollbar-thumb:hover {
+
     background:#c9a96a;
+
   }
   .sma-crystal-body .sma-recipe-parts {
+
     gap:5px;
+
   }
   .sma-crystal-body .sma-recipe-part {
+
     line-height:1.3;
+
   }
   .sma-crystal-body .sma-recipe-part:not(.is-missing) {
+
     background:#c9a96a0b;
+
   }
   .sma-crystal-body .sma-recipe-part.is-missing {
+
     background:#9c62640a;
+
   }
   .sma-crystal-body .sma-recipe-action:disabled {
+
     opacity:.5;
+
   }
   .sma-crystal-body .sma-recipe-action:not(:disabled):hover {
+
     color:#fff0c9;
+
   }
   .sma-crystal-body .sma-recipe-name {
+
     overflow-wrap:anywhere;
+
   }
   .sma-crystal-body .sma-recipe-desc {
+
     overflow-wrap:anywhere;
+
   }
   .sma-crystal-body .sma-forge-list {
+
     align-items:stretch;
+
   }
   .sma-crystal-body .sma-forge-status strong {
+
     font-size:9px;
+
   }
   .sma-crystal-body .sma-result {
+
     margin-bottom:14px;
+
   }
   .sma-crystal-body .sma-result h4 {
+
     line-height:1.4;
+
   }
   .sma-crystal-body .sma-result p {
+
     overflow-wrap:anywhere;
+
   }
   .sma-crystal-body .sma-result strong {
+
     color:#ead7a5;
+
   }
   .sma-crystal-body .sma-forge-actions button {
+
     min-height:43px;
+
   }
   .sma-crystal-body .sma-assemble {
+
     font-weight:600;
+
   }
   .sma-crystal-body .sma-clear {
+
     white-space:normal;
+
   }
   .sma-crystal-body .sma-forge-list:empty:after {
+
     content:"";
+
     display:block;
+
     height:1px;
+
     background:#c9a96a22;
+
   }
   .sma-crystal-body .sma-recipe-top {
+
     min-height:18px;
+
   }
   .sma-crystal-body .sma-recipe-kind {
+
     line-height:1.4;
+
   }
   .sma-crystal-body .sma-recipe-state {
+
     line-height:1.4;
+
   }
   .sma-crystal-body .sma-recipe-parts .sma-recipe-part {
+
     white-space:nowrap;
+
   }
   .sma-crystal-body .sma-recipe-action {
+
     letter-spacing:.06em;
+
   }
   .sma-crystal-body .sma-recipe.is-ready .sma-recipe-state {
+
     color:#d9c28f;
+
   }
   .sma-crystal-body .sma-recipe.is-crafted .sma-recipe-state {
+
     color:#ead7a5;
+
   }
   .sma-crystal-body .sma-recipe:not(.is-ready):not(.is-crafted) .sma-recipe-state {
+
     color:#a77c7c;
+
   }
   .sma-crystal-body .sma-recipe.is-crafted .sma-recipe-name {
+
     color:#f0dfb5;
+
   }
   .sma-crystal-body .sma-recipe.is-crafted .sma-recipe-name:after {
+
     content:"";
+
     display:inline-block;
+
     width:5px;
+
     height:5px;
+
     margin-left:6px;
+
     border-radius:50%;
+
     background:#d9c28f;
+
     vertical-align:middle;
+
   }
   .sma-crystal-body .sma-recipe.is-ready .sma-recipe-name:hover {
+
     text-decoration-thickness:1px;
+
   }
   .sma-crystal-top h2 {
+
     overflow-wrap:anywhere;
+
   }
   .sma-crystal-top p {
+
     max-width:68ch;
+
   }
   .sma-crystal-close:hover {
+
     color:#fff0c9;
+
     border-color:#ead7a5;
+
     background:#c9a96a15;
+
   }
   .sma-crystal-close:active {
+
     transform:scale(.94);
+
   }
   .sma-open-workshop:active {
+
     transform:scale(.99);
+
   }
   .sma-open-workshop small {
+
     max-width:68ch;
+
   }
   .sma-open-workshop-arrow {
+
     color:#c9a96a;
+
     transition:transform .2s;
+
   }
   .sma-open-workshop:hover .sma-open-workshop-arrow {
+
     transform:translate(2px,-2px);
+
   }
   .sma-crystal-backdrop.is-open .sma-crystal-dialog {
+
     animation:smaCrystalEnter .28s cubic-bezier(.2,.75,.25,1) both;
+
   }
   @keyframes smaCrystalEnter {
-    from {opacity:0;transform:translateY(12px) scale(.99)}
-    to {opacity:1;transform:translateY(0) scale(1)}
+
+    from {
+  opacity:0;
+  transform:translateY(12px) scale(.99)
+  }
+    to {
+  opacity:1;
+  transform:translateY(0) scale(1)
+  }
+
   }
   @media(max-width:420px) {
+
     .sma-toggle {
+
       width:45px;
+
       height:45px;
-    }
+
+  }
     .sma-count {
+
       font-size:8px;
-    }
+
+  }
     .sma-title {
+
       font-size:23px;
-    }
+
+  }
     .sma-progress-label {
+
       font-size:8px;
-    }
+
+  }
     .sma-fragment {
+
       min-height:51px;
-    }
+
+  }
     .sma-fragment small {
+
       font-size:6px;
-    }
+
+  }
     .sma-open-workshop {
+
       grid-template-columns:36px minmax(0,1fr) 16px;
+
       gap:9px;
+
       padding:11px;
-    }
+
+  }
     .sma-open-workshop-mark {
+
       width:35px;
+
       height:35px;
+
       font-size:20px;
-    }
+
+  }
     .sma-open-workshop strong {
+
       font-size:12px;
-    }
+
+  }
     .sma-open-workshop small {
+
       font-size:11px;
-    }
+
+  }
     .sma-crystal-top h2 {
+
       font-size:18px;
-    }
+
+  }
     .sma-crystal-filters button {
+
       font-size:7px;
+
       padding:7px 5px;
-    }
+
+  }
+
   }
   @media(min-width:651px) and (max-height:700px) {
+
     .sma-crystal-dialog {
+
       height:calc(100dvh - 18px);
-    }
+
+  }
     .sma-crystal-top {
+
       padding-top:12px;
+
       padding-bottom:10px;
-    }
+
+  }
     .sma-crystal-body {
+
       padding-top:12px;
-    }
+
+  }
     .sma-crystal-body .sma-recipe {
+
       padding:10px;
-    }
+
+  }
+
   }
   @media(hover:none) {
+
     .sma-open-workshop:hover {
+
       transform:none;
+
       box-shadow:none;
-    }
+
+  }
     .sma-fragment:hover:not(:disabled) {
+
       transform:none;
-    }
+
+  }
     .sma-control:hover {
+
       background:#ffffff08;
-    }
+
+  }
+
   }
   @media(prefers-reduced-motion:reduce) {
+
     .sma-crystal-backdrop.is-open .sma-crystal-dialog {
+
       animation:none;
-    }
+
+  }
     .sma-item,
     .sma-recipe,
     .sma-cosmetic,
@@ -2755,276 +4426,1508 @@
     .sma-assemble,
     .sma-clear,
     .sma-equip {
+
       transition:none;
-    }
+
+  }
+
   }
 
   /* Le registre reste volontairement petit : c'est un livre, pas un tableau de bord. */
   .sma-panel{
+
     width:min(390px,calc(100vw - 24px));
+
     max-height:min(72vh,680px);
+
     padding:16px;
+
     border-radius:3px 14px 3px 14px;
+
     box-shadow:0 18px 55px #000a, inset 0 0 0 1px #c9a96a12;
+
   }
-  .sma-panel .sma-title{font-size:19px}
-  .sma-panel .sma-progress{margin:12px 0 6px}
-  .sma-panel .sma-controls{margin:12px 0 9px}
-  .sma-panel .sma-item{padding:8px;gap:8px;grid-template-columns:27px 1fr auto}
-  .sma-panel .sma-icon{width:25px;height:25px}
-  .sma-panel .sma-name{font-size:10px}
-  .sma-panel .sma-desc{font-size:12px}
-  .sma-panel .sma-obtained{font-size:11px}
+  .sma-panel .sma-title{
+  font-size:19px
+  }
+  .sma-panel .sma-progress{
+  margin:12px 0 6px
+  }
+  .sma-panel .sma-controls{
+  margin:12px 0 9px
+  }
+  .sma-panel .sma-item{
+  padding:8px;
+  gap:8px;
+  grid-template-columns:27px 1fr auto
+  }
+  .sma-panel .sma-icon{
+  width:25px;
+  height:25px
+  }
+  .sma-panel .sma-name{
+  font-size:10px
+  }
+  .sma-panel .sma-desc{
+  font-size:12px
+  }
+  .sma-panel .sma-obtained{
+  font-size:11px
+  }
   .sma-panel .sma-open-workshop{
-    display:flex;align-items:center;gap:10px;width:100%;
-    margin-top:14px;padding:10px 11px;text-align:left;
-    border:1px solid #c9a96a66;border-radius:2px 10px 2px 10px;
+
+    display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+
+    margin-top:14px;
+  padding:10px 11px;
+  text-align:left;
+
+    border:1px solid #c9a96a66;
+  border-radius:2px 10px 2px 10px;
+
     background:linear-gradient(110deg,#c9a96a17,#ffffff04);
-    color:#ead7a5;cursor:pointer;transition:.2s;
+
+    color:#ead7a5;
+  cursor:pointer;
+  transition:.2s;
+
   }
   .sma-panel .sma-open-workshop:hover{
-    border-color:#ead7a5;transform:translateY(-2px);
+
+    border-color:#ead7a5;
+  transform:translateY(-2px);
+
     box-shadow:0 8px 24px #c9a96a18;
+
   }
-  .sma-open-workshop-mark{font:24px Cinzel;color:#ead7a5}
-  .sma-open-workshop strong{display:block;font:11px Cinzel;letter-spacing:.08em}
-  .sma-open-workshop small{display:block;margin-top:3px;color:#9eabba;font:12px 'Crimson Pro',Georgia,serif}
-  .sma-open-workshop-arrow{margin-left:auto;color:#c9a96a;font-size:18px}
-  .sma-panel .sma-hint{margin:9px 0 0;font-size:10px}
+  .sma-open-workshop-mark{
+  font:24px Cinzel;
+  color:#ead7a5
+  }
+  .sma-open-workshop strong{
+  display:block;
+  font:11px Cinzel;
+  letter-spacing:.08em
+  }
+  .sma-open-workshop small{
+  display:block;
+  margin-top:3px;
+  color:#9eabba;
+  font:12px 'Crimson Pro',Georgia,serif
+  }
+  .sma-open-workshop-arrow{
+  margin-left:auto;
+  color:#c9a96a;
+  font-size:18px
+  }
+  .sma-panel .sma-hint{
+  margin:9px 0 0;
+  font-size:10px
+  }
 
   /* Table d'assemblage : l'arbre est le coeur de la Cristalothèque. */
   .sma-crystal-dialog{
+
     width:min(1180px,calc(100vw - 28px));
+
     height:min(900px,calc(100dvh - 34px));
+
     max-height:calc(100dvh - 34px);
+
     border:1px solid #c9a96a88;
+
     border-radius:4px 18px 4px 18px;
+
     background:
       radial-gradient(ellipse at 50% 0%,#d7b96f16,transparent 48%),
       radial-gradient(ellipse at 80% 70%,#234c6540,transparent 55%),
       linear-gradient(145deg,#101e34,#050b16 78%);
+
     box-shadow:0 28px 100px #000d,0 0 55px #c9a96a12;
+
   }
-  .sma-crystal-top{padding:20px 24px 14px;border-bottom:1px solid #c9a96a25}
-  .sma-crystal-top h2{font-size:23px;letter-spacing:.08em}
-  .sma-crystal-top p{max-width:700px}
-  .sma-crystal-body{padding:16px 22px 24px}
-  .sma-crystal-toolbar{margin-bottom:8px}
-  .sma-crystal-progress{font:9px Montserrat;letter-spacing:.15em;color:#d9c28f}
+  .sma-crystal-top{
+  padding:20px 24px 14px;
+  border-bottom:1px solid #c9a96a25
+  }
+  .sma-crystal-top h2{
+  font-size:23px;
+  letter-spacing:.08em
+  }
+  .sma-crystal-top p{
+  max-width:700px
+  }
+  .sma-crystal-body{
+  padding:16px 22px 24px
+  }
+  .sma-crystal-toolbar{
+  margin-bottom:8px
+  }
+  .sma-crystal-progress{
+  font:9px Montserrat;
+  letter-spacing:.15em;
+  color:#d9c28f
+  }
   .sma-tree-intro{
-    max-width:900px;margin:4px auto 17px;text-align:center;
-    color:#b6c1ce;font:15px/1.45 'Crimson Pro',Georgia,serif;
+
+    max-width:900px;
+  margin:4px auto 17px;
+  text-align:center;
+
+    color:#b6c1ce;
+  font:15px/1.45 'Crimson Pro',Georgia,serif;
+
   }
   .sma-tree-layout{
-    display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:18px;
+
+    display:grid;
+  grid-template-columns:minmax(0,1fr) 245px;
+  gap:18px;
+
     align-items:start;
+
   }
   .sma-tree-board-wrap{
-    position:relative;isolation:isolate;min-height:450px;padding:17px 14px;
+
+    position:relative;
+  isolation:isolate;
+  min-height:450px;
+  padding:17px 14px;
+
     border:1px solid #c9a96a2c;
+
     background:
       radial-gradient(ellipse at 50% 50%,#c9a96a0c,transparent 65%),
       linear-gradient(180deg,#0c1a2caa,#07101cdd);
+
     overflow:hidden;
+
   }
   .sma-tree-board-wrap:before,.sma-tree-board-wrap:after{
-    content:"";position:absolute;pointer-events:none;z-index:-1;
-    left:50%;top:0;bottom:0;width:1px;
+
+    content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:-1;
+
+    left:50%;
+  top:0;
+  bottom:0;
+  width:1px;
+
     background:linear-gradient(transparent,#c9a96a55 12%,#c9a96a22 85%,transparent);
+
   }
   .sma-tree-board-wrap:after{
-    left:calc(50% - 5px);width:11px;opacity:.12;
+
+    left:calc(50% - 5px);
+  width:11px;
+  opacity:.12;
+
     background:linear-gradient(90deg,transparent,#c9a96a,transparent);
+
     filter:blur(5px);
+
   }
   .sma-tree-board{
-    position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;z-index:1;
+
+    position:relative;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+
+    gap:12px;
+  z-index:1;
+
   }
   .sma-tree-branch{
-    position:relative;min-width:0;padding:12px;
+
+    position:relative;
+  min-width:0;
+  padding:12px;
+
     border:1px solid #c9a96a35;
+
     background:linear-gradient(145deg,#14243aee,#081322f2);
+
     box-shadow:0 7px 18px #0004;
+
     transition:border-color .25s,background .25s,box-shadow .25s;
+
   }
   .sma-tree-branch:before{
-    content:"";position:absolute;top:22px;width:18px;height:1px;
+
+    content:"";
+  position:absolute;
+  top:22px;
+  width:18px;
+  height:1px;
+
     background:#c9a96a55;
+
   }
-  .sma-tree-branch:nth-child(odd):before{right:-19px}
-  .sma-tree-branch:nth-child(even):before{left:-19px}
-  .sma-tree-branch.is-sleeping{opacity:.45;filter:saturate(.45)}
-  .sma-tree-branch.is-awake{border-color:#c9a96a77;box-shadow:0 0 20px #c9a96a0b}
+  .sma-tree-branch:nth-child(odd):before{
+  right:-19px
+  }
+  .sma-tree-branch:nth-child(even):before{
+  left:-19px
+  }
+  .sma-tree-branch.is-sleeping{
+  opacity:.45;
+  filter:saturate(.45)
+  }
+  .sma-tree-branch.is-awake{
+  border-color:#c9a96a77;
+  box-shadow:0 0 20px #c9a96a0b
+  }
   .sma-tree-branch.is-crafted{
-    border-color:#e5d19b;background:linear-gradient(145deg,#3c3425aa,#101b2b);
+
+    border-color:#e5d19b;
+  background:linear-gradient(145deg,#3c3425aa,#101b2b);
+
     box-shadow:0 0 24px #d7b96f1c,inset 0 0 24px #d7b96f0b;
+
   }
-  .sma-tree-branch-head{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+  .sma-tree-branch-head{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:11px
+  }
   .sma-tree-branch-rune{
-    flex:0 0 29px;width:29px;height:29px;display:grid;place-items:center;
-    border:1px solid #c9a96a55;color:#d9c28f;font:19px Cinzel;
+
+    flex:0 0 29px;
+  width:29px;
+  height:29px;
+  display:grid;
+  place-items:center;
+
+    border:1px solid #c9a96a55;
+  color:#d9c28f;
+  font:19px Cinzel;
+
     background:#c9a96a0c;
+
   }
-  .sma-tree-branch-copy{min-width:0;flex:1}
-  .sma-tree-branch-copy small{display:block;color:#9d8c67;font:7px Montserrat;letter-spacing:.14em}
+  .sma-tree-branch-copy{
+  min-width:0;
+  flex:1
+  }
+  .sma-tree-branch-copy small{
+  display:block;
+  color:#9d8c67;
+  font:7px Montserrat;
+  letter-spacing:.14em
+  }
   .sma-tree-branch-copy strong{
-    display:block;margin-top:4px;color:#ead7a5;
-    font:11px Cinzel,Georgia,serif;overflow-wrap:anywhere;
+
+    display:block;
+  margin-top:4px;
+  color:#ead7a5;
+
+    font:11px Cinzel,Georgia,serif;
+  overflow-wrap:anywhere;
+
   }
-  .sma-tree-branch-progress{color:#bba879;font:9px Montserrat}
-  .sma-tree-sockets{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .sma-tree-branch-progress{
+  color:#bba879;
+  font:9px Montserrat
+  }
+  .sma-tree-sockets{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px
+  }
   .sma-tree-socket{
-    position:relative;min-width:62px;min-height:59px;flex:1 1 62px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    padding:6px 4px;border:1px dashed #8e9aa84a;
-    background:#02081366;color:#8392a5;text-align:center;
+
+    position:relative;
+  min-width:62px;
+  min-height:59px;
+  flex:1 1 62px;
+
+    display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+
+    padding:6px 4px;
+  border:1px dashed #8e9aa84a;
+
+    background:#02081366;
+  color:#8392a5;
+  text-align:center;
+
     transition:.18s;
+
   }
   .sma-tree-socket:after{
-    content:"";position:absolute;right:-7px;top:50%;width:7px;height:1px;
+
+    content:"";
+  position:absolute;
+  right:-7px;
+  top:50%;
+  width:7px;
+  height:1px;
+
     background:#c9a96a38;
+
   }
-  .sma-tree-socket:last-child:after{display:none}
-  .sma-tree-socket.is-open{border-color:#c9a96a77;background:#c9a96a09;color:#c9b98f}
+  .sma-tree-socket:last-child:after{
+  display:none
+  }
+  .sma-tree-socket.is-open{
+  border-color:#c9a96a77;
+  background:#c9a96a09;
+  color:#c9b98f
+  }
   .sma-tree-socket.is-target{
-    border-style:solid;border-color:#fff0b8;background:#d9c28f22;
-    box-shadow:0 0 20px #ead7a544;transform:scale(1.04);
+
+    border-style:solid;
+  border-color:#fff0b8;
+  background:#d9c28f22;
+
+    box-shadow:0 0 20px #ead7a544;
+  transform:scale(1.04);
+
   }
   .sma-tree-socket.is-filled{
-    border-style:solid;border-color:#e2d09a;background:
+
+    border-style:solid;
+  border-color:#e2d09a;
+  background:
       radial-gradient(circle at 50% 35%,#ead7a52b,transparent 70%),#c9a96a0d;
-    color:#f1dfae;box-shadow:inset 0 0 14px #e7d19c12,0 0 12px #c9a96a12;
+
+    color:#f1dfae;
+  box-shadow:inset 0 0 14px #e7d19c12,0 0 12px #c9a96a12;
+
   }
-  .sma-tree-socket-number{font:10px Cinzel;color:#bba879}
-  .sma-tree-socket small{font:6px Montserrat;letter-spacing:.08em}
-  .sma-tree-socket strong{font:9px Cinzel;color:#f0dfb5;overflow-wrap:anywhere}
-  .sma-tree-socket-crystal{font-size:16px;color:#fff0bd;text-shadow:0 0 12px #ead7a5}
+  .sma-tree-socket-number{
+  font:10px Cinzel;
+  color:#bba879
+  }
+  .sma-tree-socket small{
+  font:6px Montserrat;
+  letter-spacing:.08em
+  }
+  .sma-tree-socket strong{
+  font:9px Cinzel;
+  color:#f0dfb5;
+  overflow-wrap:anywhere
+  }
+  .sma-tree-socket-crystal{
+  font-size:16px;
+  color:#fff0bd;
+  text-shadow:0 0 12px #ead7a5
+  }
   .sma-tree-branch-note{
-    margin:9px 0 0;color:#8f9dad;font:11px 'Crimson Pro',Georgia,serif;
+
+    margin:9px 0 0;
+  color:#8f9dad;
+  font:11px 'Crimson Pro',Georgia,serif;
+
   }
   .sma-tree-shelf-wrap{
-    position:sticky;top:0;padding:14px;border:1px solid #c9a96a3b;
+
+    position:sticky;
+  top:0;
+  padding:14px;
+  border:1px solid #c9a96a3b;
+
     background:linear-gradient(160deg,#17263a,#091321);
+
   }
-  .sma-tree-shelf-wrap .sma-section{margin:0 0 8px}
-  .sma-tree-drag-hint{margin:0 0 11px;color:#93a1b2;font:12px/1.35 'Crimson Pro',Georgia,serif}
-  .sma-fragments-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .sma-tree-shelf-wrap .sma-section{
+  margin:0 0 8px
+  }
+  .sma-tree-drag-hint{
+  margin:0 0 11px;
+  color:#93a1b2;
+  font:12px/1.35 'Crimson Pro',Georgia,serif
+  }
+  .sma-fragments-shelf{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px
+  }
   .sma-tree-fragment{
-    min-width:0;min-height:65px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:2px;padding:7px 5px;border:1px solid #c9a96a55;
+
+    min-width:0;
+  min-height:65px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+    gap:2px;
+  padding:7px 5px;
+  border:1px solid #c9a96a55;
+
     background:linear-gradient(145deg,#c9a96a19,#ffffff04);
-    color:#ead7a5;cursor:grab;touch-action:none;user-select:none;
+
+    color:#ead7a5;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+
     transition:transform .15s,border-color .15s,box-shadow .15s;
+
   }
-  .sma-tree-fragment:active{cursor:grabbing}
-  .sma-tree-fragment:hover{border-color:#f0dca7;box-shadow:0 0 16px #c9a96a20;transform:translateY(-2px)}
-  .sma-tree-fragment.is-dragging{opacity:.24}
-  .sma-tree-fragment-glyph{font:18px Cinzel;text-shadow:0 0 12px #ead7a5}
-  .sma-tree-fragment strong{font:11px Cinzel;overflow-wrap:anywhere}
-  .sma-tree-fragment small{font:6px Montserrat;letter-spacing:.14em;color:#9c8b66}
-  .sma-tree-empty{grid-column:1/-1;color:#8795a6;text-align:center;font:13px 'Crimson Pro',Georgia,serif}
+  .sma-tree-fragment:active{
+  cursor:grabbing
+  }
+  .sma-tree-fragment:hover{
+  border-color:#f0dca7;
+  box-shadow:0 0 16px #c9a96a20;
+  transform:translateY(-2px)
+  }
+  .sma-tree-fragment.is-dragging{
+  opacity:.24
+  }
+  .sma-tree-fragment-glyph{
+  font:18px Cinzel;
+  text-shadow:0 0 12px #ead7a5
+  }
+  .sma-tree-fragment strong{
+  font:11px Cinzel;
+  overflow-wrap:anywhere
+  }
+  .sma-tree-fragment small{
+  font:6px Montserrat;
+  letter-spacing:.14em;
+  color:#9c8b66
+  }
+  .sma-tree-empty{
+  grid-column:1/-1;
+  color:#8795a6;
+  text-align:center;
+  font:13px 'Crimson Pro',Georgia,serif
+  }
   .sma-fragment-talk{
-    margin-top:12px;padding:10px;border-left:2px solid #c9a96a77;
-    background:#c9a96a0a;color:#b9c2ce;font:13px/1.4 'Crimson Pro',Georgia,serif;
+
+    margin-top:12px;
+  padding:10px;
+  border-left:2px solid #c9a96a77;
+
+    background:#c9a96a0a;
+  color:#b9c2ce;
+  font:13px/1.4 'Crimson Pro',Georgia,serif;
+
   }
   .sma-drag-ghost{
-    position:fixed;z-index:100000;left:0;top:0;pointer-events:none;
-    transform:translate(-50%,-50%) scale(1.08);opacity:.96;
-    border-color:#fff0b8!important;box-shadow:0 0 28px #ead7a566!important;
+
+    position:fixed;
+  z-index:100000;
+  left:0;
+  top:0;
+  pointer-events:none;
+
+    transform:translate(-50%,-50%) scale(1.08);
+  opacity:.96;
+
+    border-color:#fff0b8!important;
+  box-shadow:0 0 28px #ead7a566!important;
+
   }
   .sma-tree-result{
-    display:none;align-items:center;gap:14px;margin:17px 0 10px;padding:14px;
-    border:1px solid #e2cf98;background:
+
+    display:none;
+  align-items:center;
+  gap:14px;
+  margin:17px 0 10px;
+  padding:14px;
+
+    border:1px solid #e2cf98;
+  background:
       radial-gradient(circle at 18% 50%,#e5ce8b24,transparent 40%),#c9a96a0b;
+
     box-shadow:0 0 28px #c9a96a13;
+
   }
-  .sma-tree-result.is-visible{display:flex;animation:smaReveal .65s ease both}
+  .sma-tree-result.is-visible{
+  display:flex;
+  animation:smaReveal .65s ease both
+  }
   .sma-tree-result-seal{
-    flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;
-    border:1px solid #e5d19b;border-radius:50%;color:#fff0bd;
-    font:29px Cinzel;text-shadow:0 0 18px #ead7a5;
+
+    flex:0 0 48px;
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+
+    border:1px solid #e5d19b;
+  border-radius:50%;
+  color:#fff0bd;
+
+    font:29px Cinzel;
+  text-shadow:0 0 18px #ead7a5;
+
     box-shadow:0 0 20px #d7b96f33,inset 0 0 16px #d7b96f22;
+
     animation:smaCrystalPulse 2.8s ease-in-out infinite;
+
   }
-  .sma-tree-result small{display:block;color:#c9a96a;font:8px Montserrat;letter-spacing:.16em}
-  .sma-tree-result strong{display:block;margin:5px 0;color:#f0dfb5;font:17px Cinzel}
-  .sma-tree-result p{margin:4px 0;color:#b7c2ce;font:14px/1.4 'Crimson Pro',Georgia,serif}
-  .sma-tree-result span{color:#c9b98f;font:9px Montserrat}
-  .sma-crystal-cosmetics{margin-top:18px;padding-top:14px;border-top:1px solid #c9a96a29}
-  .sma-crystal-cosmetics>.sma-section{margin:0 0 10px}
+  .sma-tree-result small{
+  display:block;
+  color:#c9a96a;
+  font:8px Montserrat;
+  letter-spacing:.16em
+  }
+  .sma-tree-result strong{
+  display:block;
+  margin:5px 0;
+  color:#f0dfb5;
+  font:17px Cinzel
+  }
+  .sma-tree-result p{
+  margin:4px 0;
+  color:#b7c2ce;
+  font:14px/1.4 'Crimson Pro',Georgia,serif
+  }
+  .sma-tree-result span{
+  color:#c9b98f;
+  font:9px Montserrat
+  }
+  .sma-crystal-cosmetics{
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid #c9a96a29
+  }
+  .sma-crystal-cosmetics>.sma-section{
+  margin:0 0 10px
+  }
   @keyframes smaCrystalPulse{
-    0%,100%{transform:scale(.96);box-shadow:0 0 14px #d7b96f22,inset 0 0 12px #d7b96f15}
-    50%{transform:scale(1.06);box-shadow:0 0 30px #f0dfb566,inset 0 0 20px #d7b96f35}
+
+    0%,100%{
+  transform:scale(.96);
+  box-shadow:0 0 14px #d7b96f22,inset 0 0 12px #d7b96f15
+  }
+    50%{
+  transform:scale(1.06);
+  box-shadow:0 0 30px #f0dfb566,inset 0 0 20px #d7b96f35
+  }
+
   }
 
   /* Signatures des cosmétiques : chaque cristal transforme aussi l'interface. */
   body.sma-cosmetic-ashararna .sma-crystal-dialog,
   body.sma-cosmetic-ashararna .sma-panel{
+
     border-color:#65d6ee99;
+
     background-image:radial-gradient(ellipse at 50% 0%,#55cde833,transparent 55%),linear-gradient(150deg,#0d2c43f7,#06121ffb);
+
   }
   body.sma-cosmetic-ashararna .sma-tree-branch.is-crafted,
   body.sma-cosmetic-ashararna .sma-tree-socket.is-filled{
-    border-color:#8deeff;box-shadow:0 0 22px #55cde833,inset 0 0 18px #55cde822;
+
+    border-color:#8deeff;
+  box-shadow:0 0 22px #55cde833,inset 0 0 18px #55cde822;
+
   }
   body.sma-cosmetic-shatri .sma-crystal-dialog,
   body.sma-cosmetic-shatri .sma-panel{
+
     border-color:#c6a77b99;
+
     background-image:radial-gradient(ellipse at 50% 100%,#8c674533,transparent 55%),linear-gradient(150deg,#2a2119f7,#0c1018fb);
+
   }
   body.sma-cosmetic-shatri .sma-tree-branch.is-crafted{
-    border-color:#e2c49a;box-shadow:inset 0 0 25px #c6a77b1c,0 0 20px #c6a77b22;
+
+    border-color:#e2c49a;
+  box-shadow:inset 0 0 25px #c6a77b1c,0 0 20px #c6a77b22;
+
   }
-  body.sma-cosmetic-rabarium .sma-tree-result-seal{animation:smaCrystalPulse .9s ease-in-out infinite}
+  body.sma-cosmetic-rabarium .sma-tree-result-seal{
+  animation:smaCrystalPulse .9s ease-in-out infinite
+  }
   body.sma-cosmetic-gongium .sma-crystal-dialog{
+
     box-shadow:0 0 0 2px #321c48,0 25px 100px #000f,0 0 55px #8f54b833;
+
   }
   body.sma-cosmetic-gongium .sma-tree-branch.is-awake{
-    border-color:#8f62ae;box-shadow:inset 0 0 25px #633b7b22;
+
+    border-color:#8f62ae;
+  box-shadow:inset 0 0 25px #633b7b22;
+
   }
   body.sma-cosmetic-krackabraham .sma-tree-result-seal{
+
     animation:smaCrystalPulse .7s ease-in-out infinite;
+
     box-shadow:0 0 35px #ffca4b88;
+
   }
-  body.sma-cosmetic-bretium .sma-tree-branch{background-image:linear-gradient(145deg,#162c49ee,#091525f2)}
-  body.sma-cosmetic-linium .sma-tree-branch.is-awake{box-shadow:0 0 24px #b99aff20,inset 0 0 20px #b99aff12}
-  body.sma-cosmetic-rogarium .sma-tree-socket.is-open{border-style:solid;box-shadow:inset 0 0 10px #8bc9ff22}
-  body.sma-cosmetic-bhenlium .sma-tree-board-wrap{border-color:#9dcab288;box-shadow:inset 0 0 25px #9dcab222}
-  body.sma-cosmetic-ali-rahalilo .sma-crystal-dialog{background-image:radial-gradient(ellipse at 15% 20%,#5c8cc833,transparent 40%),radial-gradient(ellipse at 85% 80%,#9a79c833,transparent 45%),linear-gradient(145deg,#101e34,#050b16 78%)}
-  body.sma-cosmetic-grail .sma-tree-result{border-color:#f1dfae;box-shadow:0 0 35px #ead7a533}
+  body.sma-cosmetic-bretium .sma-tree-branch{
+  background-image:linear-gradient(145deg,#162c49ee,#091525f2)
+  }
+  body.sma-cosmetic-linium .sma-tree-branch.is-awake{
+  box-shadow:0 0 24px #b99aff20,inset 0 0 20px #b99aff12
+  }
+  body.sma-cosmetic-rogarium .sma-tree-socket.is-open{
+  border-style:solid;
+  box-shadow:inset 0 0 10px #8bc9ff22
+  }
+  body.sma-cosmetic-bhenlium .sma-tree-board-wrap{
+  border-color:#9dcab288;
+  box-shadow:inset 0 0 25px #9dcab222
+  }
+  body.sma-cosmetic-ali-rahalilo .sma-crystal-dialog{
+  background-image:radial-gradient(ellipse at 15% 20%,#5c8cc833,transparent 40%),radial-gradient(ellipse at 85% 80%,#9a79c833,transparent 45%),linear-gradient(145deg,#101e34,#050b16 78%)
+  }
+  body.sma-cosmetic-grail .sma-tree-result{
+  border-color:#f1dfae;
+  box-shadow:0 0 35px #ead7a533
+  }
 
   @media(max-width:760px){
-    .sma-panel{width:min(370px,calc(100vw - 20px));max-height:min(76vh,680px);padding:13px}
-    .sma-tree-layout{grid-template-columns:1fr}
-    .sma-tree-shelf-wrap{position:relative;order:-1}
-    .sma-fragments-shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .sma-tree-board{grid-template-columns:1fr}
-    .sma-tree-board-wrap{min-height:0;padding:12px 9px}
+
+    .sma-panel{
+  width:min(370px,calc(100vw - 20px));
+  max-height:min(76vh,680px);
+  padding:13px
+  }
+    .sma-tree-layout{
+  grid-template-columns:1fr
+  }
+    .sma-tree-shelf-wrap{
+  position:relative;
+  order:-1
+  }
+    .sma-fragments-shelf{
+  grid-template-columns:repeat(4,minmax(0,1fr))
+  }
+    .sma-tree-board{
+  grid-template-columns:1fr
+  }
+    .sma-tree-board-wrap{
+  min-height:0;
+  padding:12px 9px
+  }
     .sma-tree-branch:nth-child(odd):before,.sma-tree-branch:nth-child(even):before{
-      left:50%;right:auto;top:-13px;width:1px;height:13px;
-    }
-    .sma-tree-branch:first-child:before{display:none}
-    .sma-crystal-dialog{width:calc(100vw - 12px);height:calc(100dvh - 12px);max-height:calc(100dvh - 12px)}
-    .sma-crystal-top{padding:14px 14px 10px}
-    .sma-crystal-top h2{font-size:19px}
-    .sma-crystal-body{padding:12px 12px 18px}
-    .sma-tree-intro{font-size:13px;margin-bottom:12px}
-    .sma-tree-fragment{min-height:57px}
-    .sma-tree-socket{min-width:54px;min-height:54px}
-    .sma-tree-result{padding:10px}
-    .sma-tree-result-seal{width:40px;height:40px;flex-basis:40px;font-size:24px}
+
+      left:50%;
+  right:auto;
+  top:-13px;
+  width:1px;
+  height:13px;
+
+  }
+    .sma-tree-branch:first-child:before{
+  display:none
+  }
+    .sma-crystal-dialog{
+  width:calc(100vw - 12px);
+  height:calc(100dvh - 12px);
+  max-height:calc(100dvh - 12px)
+  }
+    .sma-crystal-top{
+  padding:14px 14px 10px
+  }
+    .sma-crystal-top h2{
+  font-size:19px
+  }
+    .sma-crystal-body{
+  padding:12px 12px 18px
+  }
+    .sma-tree-intro{
+  font-size:13px;
+  margin-bottom:12px
+  }
+    .sma-tree-fragment{
+  min-height:57px
+  }
+    .sma-tree-socket{
+  min-width:54px;
+  min-height:54px
+  }
+    .sma-tree-result{
+  padding:10px
+  }
+    .sma-tree-result-seal{
+  width:40px;
+  height:40px;
+  flex-basis:40px;
+  font-size:24px
+  }
+
   }
   @media(max-width:390px){
-    .sma-fragments-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .sma-tree-branch{padding:9px}
-    .sma-tree-socket{min-width:48px;flex-basis:48px}
-    .sma-panel .sma-item{grid-template-columns:24px 1fr}
-    .sma-panel .sma-state{grid-column:2;text-align:left}
+
+    .sma-fragments-shelf{
+  grid-template-columns:repeat(3,minmax(0,1fr))
+  }
+    .sma-tree-branch{
+  padding:9px
+  }
+    .sma-tree-socket{
+  min-width:48px;
+  flex-basis:48px
+  }
+    .sma-panel .sma-item{
+  grid-template-columns:24px 1fr
+  }
+    .sma-panel .sma-state{
+  grid-column:2;
+  text-align:left
+  }
+
   }
   @media(prefers-reduced-motion:reduce){
-    .sma-tree-result-seal{animation:none!important}
-    .sma-tree-branch,.sma-tree-socket,.sma-tree-fragment{transition:none}
+
+    .sma-tree-result-seal{
+  animation:none!important
+  }
+    .sma-tree-branch,.sma-tree-socket,.sma-tree-fragment{
+  transition:none
+  }
+
+  }
+
+  /* ============================================================
+     ULTRA MAX — REGISTRE FLOTTANT + ARBRE DE RÉSONANCE
+     Ces règles remplacent volontairement les anciens styles plein écran.
+     ============================================================ */
+  .sma-dock{
+
+    position:fixed!important;
+
+    right:20px!important;
+
+    bottom:18px!important;
+
+    z-index:10010!important;
+
+    width:auto!important;
+
+    height:auto!important;
+
+    pointer-events:none!important;
+
+  }
+  .sma-toggle{
+
+    position:relative!important;
+
+    z-index:10012!important;
+
+    width:54px!important;
+
+    height:54px!important;
+
+    border:1px solid #d8bd7c!important;
+
+    border-radius:50%!important;
+
+    background:radial-gradient(circle at 35% 25%,#304765,#091322 72%)!important;
+
+    color:#f2dfae!important;
+
+    box-shadow:0 0 0 4px #c9a96a12,0 9px 34px #000b,0 0 28px #d9b76b20!important;
+
+    pointer-events:auto!important;
+
+  }
+  .sma-toggle:before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-5px;
+
+    border:1px solid #c9a96a42;
+
+    border-radius:50%;
+
+    animation:smaBookHalo 5s ease-in-out infinite;
+
+    pointer-events:none;
+
+  }
+  @keyframes smaBookHalo{
+  0%,100%{
+  transform:scale(.96);
+  opacity:.35
+  }50%{
+  transform:scale(1.08);
+  opacity:.9
+  }
+  }
+  .sma-panel{
+
+    position:fixed!important;
+
+    inset:auto 20px 84px auto!important;
+
+    width:min(470px,calc(100vw - 28px))!important;
+
+    height:auto!important;
+
+    max-height:min(76dvh,760px)!important;
+
+    min-height:0!important;
+
+    overflow-x:hidden!important;
+
+    overflow-y:auto!important;
+
+    overscroll-behavior:contain!important;
+
+    padding:20px!important;
+
+    border:1px solid #c9a96a88!important;
+
+    border-radius:3px 18px 3px 18px!important;
+
+    background:radial-gradient(ellipse at 50% 0,#c9a96a18,transparent 55%),linear-gradient(155deg,#14243aFA,#07101dfc 72%)!important;
+
+    box-shadow:0 24px 90px #000c,0 0 40px #c9a96a12!important;
+
+    backdrop-filter:blur(18px)!important;
+
+    opacity:0!important;
+
+    visibility:hidden!important;
+
+    pointer-events:none!important;
+
+    transform:translateY(14px) scale(.975)!important;
+
+    transform-origin:bottom right!important;
+
+    transition:opacity .22s ease,transform .22s ease,visibility .22s ease!important;
+
+  }
+  .sma-panel.is-open{
+
+    opacity:1!important;
+
+    visibility:visible!important;
+
+    pointer-events:auto!important;
+
+    transform:translateY(0) scale(1)!important;
+
+  }
+  .sma-panel:before{
+
+    position:absolute!important;
+
+    inset:7px!important;
+
+    border:1px solid #c9a96a20!important;
+
+    border-radius:2px 13px 2px 13px!important;
+
+    pointer-events:none!important;
+
+  }
+  .sma-panel>*{
+  position:relative;
+  z-index:1
+  }
+  .sma-head{
+  margin:0 0 12px!important;
+  padding:0 0 12px!important
+  }
+  .sma-title{
+  font-size:24px!important
+  }
+  .sma-progress,.sma-progress-label,.sma-controls,.sma-sort-row,
+  .sma-list,.sma-section,.sma-fragment-talk,.sma-hint,.sma-archive{
+
+    width:100%!important;
+
+    max-width:none!important;
+
+  }
+  .sma-list{
+  grid-template-columns:1fr!important;
+  gap:7px!important
+  }
+  .sma-item{
+  min-height:0!important;
+  padding:10px!important
+  }
+  .sma-open-workshop{
+
+    margin:15px 0 3px!important;
+
+    border-radius:2px 12px 2px 12px!important;
+
+    background:radial-gradient(circle at 12% 50%,#d6b66a24,transparent 40%),linear-gradient(135deg,#1a304b,#091423)!important;
+
+  }
+  .sma-open-workshop strong{
+  font-size:13px!important;
+  letter-spacing:.035em
+  }
+  .sma-open-workshop small{
+  font-size:12px!important
+  }
+  .sma-close{
+  position:relative!important;
+  top:auto!important;
+  width:34px!important;
+  height:34px!important
+  }
+  body.sma-register-open{
+  overflow:auto!important
+  }
+  body.sma-register-open .sma-panel{
+  overscroll-behavior:contain
+  }
+
+  /* La Cristalothèque demeure une vraie fenêtre modale, jamais un bloc sous la page. */
+  .sma-crystal-backdrop{
+
+    position:fixed!important;
+
+    inset:0!important;
+
+    z-index:10030!important;
+
+    display:grid!important;
+
+    place-items:center!important;
+
+    padding:clamp(10px,2vw,28px)!important;
+
+    background:radial-gradient(ellipse at 50% 45%,#14253bc9,#020611ef 75%)!important;
+
+    backdrop-filter:blur(15px)!important;
+
+  }
+  .sma-crystal-dialog{
+
+    width:min(1180px,100%)!important;
+
+    height:min(920px,calc(100dvh - 28px))!important;
+
+    max-height:calc(100dvh - 28px)!important;
+
+    border-radius:4px 18px 4px 18px!important;
+
+    box-shadow:0 30px 120px #000e,0 0 60px #c9a96a12!important;
+
+  }
+  .sma-crystal-top{
+  padding:19px 24px 15px!important
+  }
+  .sma-crystal-body{
+  padding:18px 22px 30px!important
+  }
+  .sma-crystal-top h2{
+  font-size:clamp(20px,2.2vw,29px)!important
+  }
+  .sma-crystal-close{
+  border-radius:2px 9px 2px 9px!important
+  }
+  .sma-tree-intro{
+  max-width:900px!important;
+  margin:2px auto 18px!important
+  }
+  .sma-tree-layout{
+  display:block!important
+  }
+  .sma-tree-board-wrap{
+
+    min-height:760px!important;
+
+    padding:25px 22px 30px!important;
+
+    border:1px solid #c9a96a4a!important;
+
+    border-radius:3px 18px 3px 18px!important;
+
+    background:
+      radial-gradient(ellipse at 50% 12%,#e5c87b13,transparent 28%),
+      radial-gradient(ellipse at 50% 50%,#4d85b012,transparent 65%),
+      linear-gradient(180deg,#0c1a2ddd,#050c17f5)!important;
+
+    box-shadow:inset 0 0 80px #0008,0 15px 45px #0005!important;
+
+  }
+  .sma-tree-board-wrap:before{
+
+    left:50%!important;
+  top:0!important;
+  bottom:0!important;
+  width:2px!important;
+
+    background:linear-gradient(transparent,#c9a96a1c 8%,#8fc8e766 48%,#c9a96a25 90%,transparent)!important;
+
+    animation:smaVeinFlow 4.8s linear infinite!important;
+
+  }
+  .sma-tree-board-wrap:after{
+
+    left:5%!important;
+  right:5%!important;
+  top:40%!important;
+  bottom:auto!important;
+
+    width:auto!important;
+  height:2px!important;
+
+    background:linear-gradient(90deg,transparent,#8fc8e744 18%,#d6bd7a66 50%,#8fc8e744 82%,transparent)!important;
+
+    filter:blur(1px)!important;
+
+  }
+  @keyframes smaVeinFlow{
+  0%{
+  filter:brightness(.65);
+  background-position:0 0
+  }50%{
+  filter:brightness(1.7)
+  }100%{
+  filter:brightness(.65)
+  }
+  }
+  .sma-tree-board{
+    position:relative!important;
+    display:block!important;
+    z-index:2!important;
+  }
+  .sma-tree-branches{
+    position:relative!important;
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    align-items:stretch!important;
+    gap:18px!important;
+    z-index:2!important;
+  }
+  .sma-tree-core{
+
+    position:relative!important;
+
+    grid-column:2!important;
+
+    grid-row:1!important;
+
+    min-height:210px!important;
+
+    display:flex!important;
+
+    flex-direction:column!important;
+
+    align-items:center!important;
+
+    justify-content:center!important;
+
+    isolation:isolate!important;
+
+    margin:0 auto 28px!important;
+
+    width:min(100%,300px)!important;
+
+    text-align:center!important;
+
+  }
+  .sma-tree-core-orbit{
+
+    position:absolute!important;
+
+    left:50%!important;
+  top:42%!important;
+
+    width:170px!important;
+  height:170px!important;
+
+    border:1px solid #d9bd7960!important;
+
+    border-radius:50%!important;
+
+    transform:translate(-50%,-50%) rotateX(64deg)!important;
+
+    box-shadow:0 0 25px #c9a96a13,inset 0 0 22px #c9a96a0c!important;
+
+    pointer-events:none!important;
+
+  }
+  .sma-orbit-one{
+  animation:smaOrbitTurn 18s linear infinite!important
+  }
+  .sma-orbit-two{
+  width:218px!important;
+  height:218px!important;
+  border-color:#82b9d83d!important;
+  transform:translate(-50%,-50%) rotateX(64deg) rotate(35deg)!important;
+  animation:smaOrbitTurn 26s linear infinite reverse!important
+  }
+  @keyframes smaOrbitTurn{
+  to{
+  rotate:360deg
+  }
+  }
+  .sma-tree-core-crystal{
+
+    position:relative!important;
+  z-index:3!important;
+  pointer-events:auto!important;
+
+    width:116px!important;
+  height:116px!important;
+
+    display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:4px!important;
+
+    padding:12px!important;
+
+    border:1px solid #c9a96a9c!important;
+
+    clip-path:polygon(50% 0,88% 17%,100% 50%,83% 88%,50% 100%,12% 83%,0 50%,17% 12%)!important;
+
+    background:radial-gradient(circle at 50% 35%,#f0d89b38,#19314b 52%,#08111e 82%)!important;
+
+    color:#f5e5b9!important;
+
+    box-shadow:0 0 32px #d8bd7c35,inset 0 0 26px #c9a96a20!important;
+
+    cursor:default!important;
+
+    transition:filter .3s,transform .3s,box-shadow .3s!important;
+
+  }
+  .sma-tree-core-crystal.is-target{
+  filter:brightness(1.65)!important;
+  transform:scale(1.1)!important;
+  box-shadow:0 0 60px #e8d69a!important
+  }
+  .sma-tree-core.is-powered .sma-tree-core-crystal{
+  background:radial-gradient(circle at 50% 35%,#fff1c9a0,#4c7894 42%,#101d31 80%)!important;
+  box-shadow:0 0 48px #a9dfff55,inset 0 0 32px #fff4d533!important
+  }
+  .sma-tree-core-glyph{
+  font-size:28px!important;
+  line-height:1!important;
+  text-shadow:0 0 18px #fff0b8!important
+  }
+  .sma-tree-core-crystal strong{
+  font:600 13px Cinzel,Georgia,serif!important;
+  letter-spacing:.08em!important
+  }
+  .sma-tree-core-crystal small{
+  max-width:100px!important;
+  color:#c9d8e4!important;
+  font:6px Montserrat,sans-serif!important;
+  letter-spacing:.08em!important;
+  line-height:1.35!important
+  }
+  .sma-tree-core-hint{
+  position:relative;
+  z-index:2;
+  max-width:255px;
+  margin:13px auto 0!important;
+  color:#aebdca!important;
+  font:12px/1.4 'Crimson Pro',Georgia,serif!important
+  }
+  .sma-tree-branch{
+
+    position:relative!important;
+
+    min-width:0!important;
+
+    min-height:145px!important;
+
+    padding:13px!important;
+
+    border:1px solid #7ca9c13d!important;
+
+    border-radius:2px 12px 2px 12px!important;
+
+    background:linear-gradient(145deg,#142b43f2,#071321f5)!important;
+
+    box-shadow:inset 0 0 25px #78b9d308,0 8px 22px #0006!important;
+
+    overflow:visible!important;
+
+  }
+  .sma-tree-branch:before{
+
+    content:""!important;
+
+    position:absolute!important;
+
+    top:-19px!important;
+  left:50%!important;
+  right:auto!important;
+
+    width:1px!important;
+  height:19px!important;
+
+    background:linear-gradient(transparent,#79c4e9a8)!important;
+
+    box-shadow:0 0 8px #8ed9ff55!important;
+
+  }
+  .sma-tree-branch:after{
+
+    content:""!important;
+  position:absolute!important;
+  inset:0!important;
+
+    border:1px solid transparent!important;
+  pointer-events:none!important;
+
+    background:linear-gradient(110deg,transparent 15%,#8ed9ff18 50%,transparent 85%)!important;
+
+    opacity:.35!important;
+  animation:smaBranchCurrent 5.5s ease-in-out infinite!important;
+
+  }
+  @keyframes smaBranchCurrent{
+  0%,100%{
+  opacity:.12
+  }50%{
+  opacity:.62
+  }
+  }
+  .sma-tree-branch.is-awake{
+  border-color:#c9a96a9c!important;
+  box-shadow:0 0 28px #c9a96a18,inset 0 0 22px #d9c17b0c!important
+  }
+  .sma-tree-branch.is-crafted{
+  border-color:#f0d99a!important;
+  background:linear-gradient(145deg,#3d3b31,#0e1d2d)!important;
+  box-shadow:0 0 35px #e6ce8d2a,inset 0 0 30px #e6ce8d16!important
+  }
+  .sma-tree-branch-head{
+  position:relative;
+  z-index:1;
+  margin-bottom:10px!important
+  }
+  .sma-tree-branch-rune{
+  border-radius:50%!important;
+  background:radial-gradient(circle,#c9a96a22,#071321)!important
+  }
+  .sma-tree-sockets{
+  position:relative;
+  z-index:1;
+  gap:7px!important
+  }
+  .sma-tree-socket{
+
+    min-width:55px!important;
+  min-height:56px!important;
+  flex:1 1 55px!important;
+
+    border-radius:2px 9px 2px 9px!important;
+
+    border-color:#719bb54f!important;
+
+    background:linear-gradient(145deg,#071321,#0b1a2a)!important;
+
+  }
+  .sma-tree-socket:after{
+  display:none!important
+  }
+  .sma-tree-socket.is-unpowered{
+  opacity:.32!important;
+  filter:saturate(.35)!important
+  }
+  .sma-tree-socket.is-powered.is-open{
+  border-color:#8bcbe6a8!important;
+  box-shadow:inset 0 0 18px #6bb8e51a!important
+  }
+  .sma-tree-socket.is-target{
+  border-color:#fff0b8!important;
+  box-shadow:0 0 28px #a9e6ff66!important
+  }
+  .sma-tree-socket.is-filled{
+  border-color:#e5d39a!important;
+  background:radial-gradient(circle at 50% 30%,#e7d39c38,transparent 75%),#0b1b2b!important;
+  box-shadow:0 0 20px #c9a96a20,inset 0 0 15px #c9a96a16!important
+  }
+  .sma-tree-socket.is-filled:before{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border:1px solid #c9a96a44;
+  border-radius:3px 10px 3px 10px;
+  animation:smaSocketPulse 2.8s ease-in-out infinite;
+  pointer-events:none
+  }
+  @keyframes smaSocketPulse{
+  0%,100%{
+  opacity:.2;
+  transform:scale(.98)
+  }50%{
+  opacity:.85;
+  transform:scale(1.04)
+  }
+  }
+  .sma-tree-shelf-wrap{
+
+    position:relative!important;
+  top:auto!important;
+
+    display:grid!important;
+  grid-template-columns:1fr!important;
+
+    margin-top:20px!important;
+  padding:15px!important;
+
+    border:1px solid #c9a96a4a!important;
+  border-radius:3px 13px 3px 13px!important;
+
+    background:linear-gradient(145deg,#152941,#081321)!important;
+
+  }
+  .sma-fragments-shelf{
+  grid-template-columns:repeat(auto-fill,minmax(90px,1fr))!important;
+  gap:9px!important
+  }
+  .sma-tree-fragment{
+
+    position:relative!important;
+  min-height:72px!important;
+
+    border:1px solid #c9a96a70!important;
+  border-radius:3px 10px 3px 10px!important;
+
+    background:radial-gradient(circle at 50% 10%,#d8c08022,transparent 60%),linear-gradient(145deg,#152a41,#071321)!important;
+
+    box-shadow:inset 0 0 18px #c9a96a0a!important;
+
+  }
+  .sma-tree-fragment[data-tree-fragment="ium"]{
+  border-color:#e8d59a!important;
+  box-shadow:0 0 22px #d8bd7c22,inset 0 0 22px #d8bd7c16!important
+  }
+  .sma-tree-fragment[data-tree-fragment="ium"] .sma-tree-fragment-glyph{
+  color:#fff1bd;
+  font-size:23px!important
+  }
+  .sma-tree-fragment:hover{
+  transform:translateY(-3px) scale(1.025)!important
+  }
+  .sma-tree-result{
+  border-radius:3px 14px 3px 14px!important
+  }
+  .sma-crystal-cosmetics{
+  margin-top:22px!important
+  }
+  .sma-cosmetic{
+  border-radius:3px 12px 3px 12px!important
+  }
+  .sma-sound{
+  border-radius:3px 10px 3px 10px!important
+  }
+  .sma-drag-ghost{
+  border-radius:3px 10px 3px 10px!important
+  }
+  @media(max-width:900px){
+
+    .sma-tree-board-wrap{
+  min-height:0!important;
+  padding:20px 12px!important
+  }
+    .sma-tree-branches{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important
+  }
+    .sma-tree-core{
+  grid-column:1/-1!important;
+  grid-row:auto!important;
+  margin-bottom:20px!important
+  }
+    .sma-tree-branch:before{
+  top:-13px!important;
+  height:13px!important
+  }
+
+  }
+  @media(max-width:650px){
+
+    .sma-dock{
+  right:12px!important;
+  bottom:12px!important
+  }
+    .sma-toggle{
+  width:50px!important;
+  height:50px!important
+  }
+    .sma-panel{
+  inset:auto 10px 72px auto!important;
+  width:min(440px,calc(100vw - 20px))!important;
+  max-height:min(76dvh,680px)!important;
+  padding:15px!important
+  }
+    .sma-panel:before{
+  inset:5px!important
+  }
+    .sma-title{
+  font-size:21px!important
+  }
+    .sma-crystal-backdrop{
+  padding:0!important;
+  place-items:stretch!important
+  }
+    .sma-crystal-dialog{
+  width:100%!important;
+  height:100dvh!important;
+  max-height:100dvh!important;
+  border:0!important;
+  border-radius:0!important
+  }
+    .sma-crystal-top{
+  padding:14px!important
+  }
+    .sma-crystal-body{
+  padding:12px!important
+  }
+    .sma-tree-branches{
+  grid-template-columns:1fr!important;
+  gap:12px!important
+  }
+    .sma-tree-core{
+  grid-column:1!important;
+  min-height:190px!important;
+  margin-bottom:14px!important
+  }
+    .sma-tree-branch{
+  min-height:0!important
+  }
+    .sma-tree-branch:before{
+  top:-13px!important;
+  left:50%!important;
+  height:13px!important
+  }
+    .sma-tree-core-orbit{
+  width:145px!important;
+  height:145px!important
+  }
+    .sma-orbit-two{
+  width:184px!important;
+  height:184px!important
+  }
+    .sma-fragments-shelf{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important
+  }
+
+  }
+  @media(prefers-reduced-motion:reduce){
+
+    .sma-toggle:before,.sma-tree-core-orbit,.sma-tree-branch:after,.sma-tree-socket.is-filled:before{
+  animation:none!important
+  }
+    .sma-tree-board-wrap:before{
+  animation:none!important
+  }
+
   }
 
 `;
@@ -3076,7 +5979,7 @@
         <div class="sma-list" id="smaAchievementsList"></div>
         <button class="sma-open-workshop" id="smaOpenWorkshop" type="button">
           <span class="sma-open-workshop-mark">◇</span>
-          <span><strong data-sma="workshopTitle"></strong><small data-sma="workshopText"></small></span>
+          <span><strong data-sma="workshopCTA"></strong><small data-sma="workshopText"></small></span>
           <span class="sma-open-workshop-arrow">↗</span>
         </button>
         <p class="sma-hint" data-sma="hint"></p>
@@ -3267,7 +6170,7 @@
     }
     button.setAttribute('aria-expanded',String(open));
     document.body.classList.toggle('sma-register-open',open);
-    document.body.style.overflow=open?'hidden':'';
+    if(!document.body.classList.contains('sma-crystal-open'))document.body.style.overflow='';
 
     if(open){
       playSound('click');
@@ -3285,6 +6188,13 @@
   function openCrystalArchive(){
     const popup=document.getElementById('smaCrystalPopup');
     if(!popup)return;
+    const panel=document.getElementById('smaAchievementsPanel');
+    if(panel?.classList.contains('is-open')){
+      panel.classList.remove('is-open');
+      panel.setAttribute('aria-hidden','true');
+      document.getElementById('smaAchievementsToggle')?.setAttribute('aria-expanded','false');
+      document.body.classList.remove('sma-register-open');
+    }
     popup.classList.add('is-open');
     popup.setAttribute('aria-hidden','false');
     document.body.classList.add('sma-crystal-open');
@@ -3301,7 +6211,7 @@
     popup.classList.remove('is-open');
     popup.setAttribute('aria-hidden','true');
     document.body.classList.remove('sma-crystal-open');
-    document.body.style.overflow=document.getElementById('smaAchievementsPanel')?.classList.contains('is-open')?'hidden':'';
+    document.body.style.overflow='';
   }
 
   // POPUP WIP DES CRÉATIONS
@@ -3341,19 +6251,23 @@
 
   function cleanTreePlacements(){
     const clean={};
+    state.iumPlaced=Boolean(state.iumPlaced)||
+      state.crafted.length>0||
+      Object.values(state.treePlacements||{}).some(parts=>Array.isArray(parts)&&parts[0]==='ium');
     for(const recipe of RECIPES){
       const raw=state.treePlacements?.[recipe.id];
       if(state.crafted.includes(recipe.id)){
         clean[recipe.id]=[...recipe.parts];
         continue;
       }
-      if(!Array.isArray(raw))continue;
-      clean[recipe.id]=recipe.parts.map((expected,index)=>{
-        const value=raw[index];
-        return value===expected?value:null;
-      });
+      const placements=Array.isArray(raw)
+        ?recipe.parts.map((expected,index)=>raw[index]===expected?expected:null)
+        :recipe.parts.map(()=>null);
+      if(state.iumPlaced)placements[0]='ium';
+      clean[recipe.id]=placements;
     }
     state.treePlacements=clean;
+    save();
   }
 
   function branchPlacements(recipe){
@@ -3363,9 +6277,26 @@
       :recipe.parts.map(()=>null);
   }
 
+  function placeIumCore(){
+    if(state.iumPlaced||!unlockedFragments().includes('ium'))return false;
+    state.iumPlaced=true;
+    for(const recipe of RECIPES){
+      const placements=branchPlacements(recipe);
+      placements[0]='ium';
+      state.treePlacements[recipe.id]=placements;
+    }
+    state.treeMoves=(Number(state.treeMoves)||0)+1;
+    save();
+    playSound('forge');
+    if(state.treeMoves>=10)unlock('tree-savant');
+    render();
+    toast(t().treeRootReady);
+    return true;
+  }
+
   function placeTreeFragment(recipeId,slotIndex,fragmentId){
     const recipe=getRecipe(recipeId);
-    if(!recipe||!unlockedFragments().includes(fragmentId))return false;
+    if(!recipe||!state.iumPlaced||!unlockedFragments().includes(fragmentId))return false;
     if(state.crafted.includes(recipeId))return false;
 
     const expected=recipe.parts[Number(slotIndex)];
@@ -3402,7 +6333,7 @@
   function resetTreeBranch(recipeId){
     const recipe=getRecipe(recipeId);
     if(!recipe||state.crafted.includes(recipeId))return;
-    state.treePlacements[recipeId]=recipe.parts.map(()=>null);
+    state.treePlacements[recipeId]=recipe.parts.map((part,index)=>index===0&&state.iumPlaced?'ium':null);
     save();
     playSound('click');
     render();
@@ -3478,9 +6409,11 @@
     ghost.style.left=event.clientX+'px';
     ghost.style.top=event.clientY+'px';
     const target=document.elementFromPoint(event.clientX,event.clientY);
-    document.querySelectorAll('.sma-tree-socket.is-target').forEach(node=>node.classList.remove('is-target'));
+    document.querySelectorAll('.sma-tree-socket.is-target,.sma-tree-core-crystal.is-target').forEach(node=>node.classList.remove('is-target'));
+    const root=target?.closest('[data-tree-root-drop]');
     const socket=target?.closest('[data-tree-recipe][data-tree-slot]');
-    if(socket&&!socket.classList.contains('is-filled'))socket.classList.add('is-target');
+    if(root&&!state.iumPlaced&&activeTreeDrag.id==='ium')root.classList.add('is-target');
+    if(socket&&!socket.classList.contains('is-filled')&&state.iumPlaced)socket.classList.add('is-target');
   }
 
   function endTreeDrag(event){
@@ -3491,17 +6424,19 @@
       drag.source.classList.remove('is-dragging');
       drag.ghost.remove();
       activeTreeDrag=null;
-      document.querySelectorAll('.sma-tree-socket.is-target').forEach(node=>node.classList.remove('is-target'));
+      document.querySelectorAll('.sma-tree-socket.is-target,.sma-tree-core-crystal.is-target').forEach(node=>node.classList.remove('is-target'));
       return;
     }
     const target=document.elementFromPoint(event.clientX,event.clientY);
+    const root=target?.closest('[data-tree-root-drop]');
     const socket=target?.closest('[data-tree-recipe][data-tree-slot]');
-    if(socket){
+    if(root&&drag.id==='ium')placeIumCore();
+    else if(socket&&state.iumPlaced){
       placeTreeFragment(socket.dataset.treeRecipe,Number(socket.dataset.treeSlot),drag.id);
     }
     drag.source.classList.remove('is-dragging');
     drag.ghost.remove();
-    document.querySelectorAll('.sma-tree-socket.is-target').forEach(node=>node.classList.remove('is-target'));
+    document.querySelectorAll('.sma-tree-socket.is-target,.sma-tree-core-crystal.is-target').forEach(node=>node.classList.remove('is-target'));
     activeTreeDrag=null;
   }
 
@@ -4043,25 +6978,40 @@
 
     const tree=document.getElementById('smaCrystalTree');
     if(tree){
-      tree.innerHTML=RECIPES.map((recipe,index)=>{
+      const rootReady=Boolean(state.iumPlaced);
+      const rootFragment=available.includes('ium');
+      const rootMarkup=`
+        <section class="sma-tree-core ${rootReady?'is-powered':''} ${rootFragment?'is-available':''}"
+          data-tree-root="ium" aria-label="${escapeHTML(c.treeRootTitle)}">
+          <div class="sma-tree-core-orbit sma-orbit-one"></div>
+          <div class="sma-tree-core-orbit sma-orbit-two"></div>
+          <div class="sma-tree-core-crystal" data-tree-root-drop="ium">
+            <span class="sma-tree-core-glyph">${rootReady?'✦':'◇'}</span>
+            <strong>${rootReady?'Ium':escapeHTML(c.treeRootTitle)}</strong>
+            <small>${rootReady?escapeHTML(c.treeRootReady):escapeHTML(c.treeRootDrop)}</small>
+          </div>
+          <p class="sma-tree-core-hint">${escapeHTML(c.treeRootHint)}</p>
+        </section>`;
+      tree.innerHTML=rootMarkup+'<div class="sma-tree-branches">'+RECIPES.map((recipe,index)=>{
         const placements=branchPlacements(recipe);
         const done=state.crafted.includes(recipe.id);
         const known=recipeKnown(recipe);
         const hasAny=recipe.parts.some(part=>available.includes(part));
         const visible=done||known||hasAny;
-        const progress=placements.filter(Boolean).length;
+        const progress=placements.slice(1).filter(Boolean).length+(rootReady?1:0);
         const label=done?recipe.name:known?recipe.name:c.treeUnknown;
-        const sockets=recipe.parts.map((expected,slot)=>{
+        const sockets=recipe.parts.slice(1).map((expected,visibleSlot)=>{
+          const slot=visibleSlot+1;
           const placed=placements[slot];
-          const isOpen=available.includes(expected);
+          const isOpen=rootReady&&available.includes(expected);
           const filled=Boolean(placed);
           return `
-            <div class="sma-tree-socket ${filled?'is-filled':''} ${isOpen?'is-open':'is-sealed'}"
+            <div class="sma-tree-socket ${filled?'is-filled':''} ${isOpen?'is-open':'is-sealed'} ${rootReady?'is-powered':'is-unpowered'}"
               data-tree-recipe="${recipe.id}" data-tree-slot="${slot}"
-              aria-label="${escapeHTML(c.treeDrop)} ${slot+1}">
+              aria-label="${escapeHTML(c.treeDrop)} ${slot}">
               ${filled
                 ?`<span class="sma-tree-socket-crystal">✧</span><strong>${escapeHTML(FRAGMENTS[placed].name)}</strong>`
-                :`<span class="sma-tree-socket-number">${String(slot+1).padStart(2,'0')}</span><small>${isOpen?escapeHTML(c.treeDrop):'◇'}</small>`
+                :`<span class="sma-tree-socket-number">${String(slot).padStart(2,'0')}</span><small>${isOpen?escapeHTML(c.treeDrop):'◇'}</small>`
               }
             </div>
           `;
@@ -4086,7 +7036,7 @@
             `}
           </article>
         `;
-      }).join('');
+      }).join('')+'</div>';
     }
 
     const craftedCount=state.crafted.length;
@@ -4546,3 +7496,141 @@
   }
 
 })();
+
+/* ============================================================================
+   GUIDE DE MAINTENANCE — SIRIUS’MAAT / REGISTRE & CRISTALOTHÈQUE
+   ============================================================================
+
+   ARCHITECTURE GÉNÉRALE
+   ---------------------------------------------------------------------------
+   Le registre est monté dans le document au chargement.
+   Son bouton-livre reste fixé au coin inférieur droit.
+   Le panneau des distinctions est une fenêtre flottante indépendante.
+   La Cristalothèque est une seconde fenêtre, modale et indépendante.
+   L'ouverture de la Cristalothèque ferme d'abord le registre.
+   Le site situé derrière la fenêtre reste présent et n'est pas remplacé.
+
+   PERSISTANCE
+   ---------------------------------------------------------------------------
+   STORAGE_KEY conserve les distinctions, les fragments, les cristaux,
+   les effets cosmétiques, les préférences sonores et les placements.
+   LANGUAGE_KEY reste la clé linguistique du portail.
+   Les clés historiques ne sont pas renommées afin de préserver les données.
+   Les tableaux sont filtrés avant leur réutilisation.
+   Les identifiants de recettes inconnus ne sont jamais réinjectés.
+   Les emplacements de branches sont reconstruits à partir des recettes exactes.
+   Ium est mémorisé comme noyau partagé de l'arbre.
+
+   DISTINCTIONS
+   ---------------------------------------------------------------------------
+   Les définitions d'ACHIEVEMENTS restent la source de vérité.
+   Chaque entrée conserve son identifiant, son glyphe, ses deux langues,
+   ses textes de découverte et, lorsqu'il existe, son fragment associé.
+   Le registre ne révèle pas le nom ni le texte d'une distinction verrouillée.
+   Les tris ne modifient jamais l'ordre canonique des données.
+   Le classement récent s'appuie sur l'ordre d'obtention sauvegardé.
+   Les filtres n'affectent que l'affichage courant.
+
+   FRAGMENTS
+   ---------------------------------------------------------------------------
+   Les fragments sont des découvertes liées aux distinctions.
+   Un fragment n'est pas un cristal final.
+   Les descriptions des fragments restent dans FRAGMENTS.
+   Les voix individuelles restent dans FRAGMENT_VOICES.
+   Les échanges particuliers restent dans FRAGMENT_PAIR_LINES.
+   Ces textes sont des éléments de personnalité d'interface.
+   Ils ne changent pas les règles de transmutation.
+
+   CRISTALCHIMIE
+   ---------------------------------------------------------------------------
+   Toutes les créations définies dans RECIPES sont des cristaux.
+   Les recettes demeurent strictes : aucun assemblage approximatif.
+   Chaque recette est un ensemble ordonné de fragments.
+   Le premier élément de chaque recette est Ium.
+   Ium est représenté une seule fois dans l'arbre comme noyau commun.
+   Une fois le noyau alimenté, chaque branche expose ses autres sockets.
+   Le placement d'un fragment erroné ne modifie pas la recette.
+   Une recette achevée déclenche createCrystal une seule fois.
+   Une création connue ne peut pas être forgée une seconde fois.
+
+   ARBRE DE RÉSONANCE
+   ---------------------------------------------------------------------------
+   Le noyau est au centre de la composition.
+   Les branches rayonnent autour de ce noyau.
+   Les veines graphiques sont décoratives et ne remplacent pas les règles.
+   Leur intensité visuelle augmente lorsque le noyau est alimenté.
+   Les sockets restent associés à un identifiant de recette et à un index.
+   Les index de sockets conservent leur position d'origine dans parts.
+   Les branches peuvent être réinitialisées sans retirer le noyau commun.
+   Les créations terminées restent visibles comme branches éveillées.
+
+   INTERACTION DE GLISSEMENT
+   ---------------------------------------------------------------------------
+   Le système utilise Pointer Events pour souris, stylet et tactile.
+   Le fragment fantôme suit le pointeur pendant le déplacement.
+   Les cibles valides sont signalées avant le relâchement.
+   Un fragment ne peut être placé que dans un socket correspondant.
+   Ium ne peut être déposé que sur le noyau central.
+   Les autres fragments ne peuvent être déposés qu'après l'éveil du noyau.
+   Les erreurs sont comptabilisées sans corrompre les placements existants.
+   Le système de glissement reste utilisable sur écran tactile.
+
+   FENÊTRES ET NAVIGATION
+   ---------------------------------------------------------------------------
+   Le registre ne couvre jamais la page entière.
+   Son contenu possède son propre défilement interne.
+   Le défilement du site demeure possible lorsque le registre est ouvert.
+   Le bouton de Cristalothèque se trouve sous les distinctions.
+   Son activation ferme le registre et ouvre la fenêtre modale.
+   La fenêtre modale possède son propre défilement interne.
+   Un clic sur le voile extérieur ferme la Cristalothèque.
+   La touche Échap ferme les fenêtres ouvertes.
+   Le bouton-livre reste accessible lorsque les fenêtres sont fermées.
+
+   LANGUES
+   ---------------------------------------------------------------------------
+   Les chaînes de l'interface sont définies dans TEXT.fr et TEXT.en.
+   Tout nouveau libellé d'interface doit être ajouté dans les deux objets.
+   Les noms propres de Sirius’Maat ne sont pas traduits automatiquement.
+   Les noms de cristaux restent ceux définis dans RECIPES.
+   Les descriptions existantes ne sont pas reformulées par le moteur.
+
+   EFFETS COSMÉTIQUES
+   ---------------------------------------------------------------------------
+   Les effets sont activés après obtention d'un cristal.
+   L'effet équipé est conservé dans state.equipped.
+   applyCosmetic retire uniquement les classes sma-cosmetic-*.
+   Les classes étrangères au système ne sont pas touchées.
+   Les animations de fond respectent prefers-reduced-motion.
+   Les effets ne changent ni les recettes ni les distinctions.
+
+   SONS
+   ---------------------------------------------------------------------------
+   Les sons sont synthétisés localement avec l'API AudioContext.
+   Aucun fichier audio externe n'est chargé.
+   Le navigateur peut attendre une première interaction utilisateur.
+   Le réglage sonore est sauvegardé dans le navigateur.
+   La désactivation sonore peut débloquer la distinction prévue.
+
+   COMPATIBILITÉ
+   ---------------------------------------------------------------------------
+   Le script ne requiert aucune bibliothèque externe.
+   Les fonctionnalités principales reposent sur JavaScript standard.
+   Le stockage est local au navigateur et à son origine.
+   Un changement de navigateur ne transfère pas automatiquement les données.
+   Le fichier peut être conservé avec l'extension TXT pour téléchargement.
+   Pour l'exécuter sur le site, son contenu doit être chargé comme script.
+   La balise script du site doit pointer vers le fichier JavaScript publié.
+
+   NOTES DE MODIFICATION
+   ---------------------------------------------------------------------------
+   Les textes de lore des fragments et des cristaux ont été conservés.
+   Les descriptions cosmétiques existantes ont été conservées.
+   Les noms et compositions de RECIPES ont été conservés.
+   Les distinctions existantes ont été conservées.
+   Les corrections apportées concernent l'interface, le noyau Ium,
+   les placements partagés et la présentation des circuits de l'arbre.
+
+   FIN DU GUIDE DE MAINTENANCE
+   ============================================================================
+*/
