@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#080f20">
   <meta name="description" content="Sirius’Maat — un monde aux montagnes démesurées, aux peuples anciens et aux histoires innombrables.">
   <title>Sirius’Maat — Portail officiel</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,6 +35,7 @@
 
     body{
       margin:0;
+      min-height:100vh;
       color:var(--ivory);
       background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);
       font-family:var(--serif);
@@ -126,7 +128,8 @@
       transition:.25s;
     }
 
-    .music-toggle:hover,.music-toggle[aria-pressed="true"]{
+    .music-toggle:hover,
+    .music-toggle[aria-pressed="true"]{
       background:rgba(201,169,106,.1);
       border-color:var(--gold);
     }
@@ -392,16 +395,21 @@
       margin:43px auto;
     }
 
-    /* Cartes */
+    /* Cartes : bande horizontale corrigée */
 
-    /* Cartes : bande horizontale défilante (souris, trackpad et tactile) */
     .feature-grid{
       display:flex;
       align-items:stretch;
+      flex-wrap:nowrap;
       gap:18px;
+      width:100%;
+      max-width:100%;
+      min-width:0;
+      height:auto;
       overflow-x:auto;
       overflow-y:hidden;
       padding:8px 2px 22px;
+      margin:0;
       scroll-snap-type:x mandatory;
       scroll-padding-inline:2px;
       overscroll-behavior-inline:contain;
@@ -410,33 +418,55 @@
       -webkit-overflow-scrolling:touch;
       cursor:grab;
     }
+
     .feature-grid:active{cursor:grabbing}
+
     .feature-grid::-webkit-scrollbar{height:6px}
-    .feature-grid::-webkit-scrollbar-track{background:rgba(201,169,106,.08)}
+
+    .feature-grid::-webkit-scrollbar-track{
+      background:rgba(201,169,106,.08);
+    }
+
     .feature-grid::-webkit-scrollbar-thumb{
       background:rgba(201,169,106,.48);
       border-radius:20px;
     }
-    .feature-grid::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+    .feature-grid::-webkit-scrollbar-thumb:hover{
+      background:var(--gold);
+    }
+
     .feature-grid > .feature-card{
       flex:0 0 clamp(270px,31vw,350px);
+      width:clamp(270px,31vw,350px);
       min-width:0;
+      max-width:none;
+      min-height:245px;
+      height:auto;
+      margin:0;
       scroll-snap-align:start;
       scroll-snap-stop:normal;
     }
 
     .feature-card{
       position:relative;
+      display:block;
+      flex-shrink:0;
       min-height:245px;
       padding:27px 27px 25px;
       border:1px solid rgba(201,169,106,.2);
+      border-radius:0;
       background:linear-gradient(145deg,rgba(20,36,64,.78),rgba(9,18,35,.86));
       overflow:hidden;
       transition:transform .3s,border-color .3s,background .3s;
       cursor:pointer;
       text-align:left;
       color:inherit;
-      display:block;
+      font-family:var(--serif);
+      line-height:normal;
+      appearance:none;
+      -webkit-appearance:none;
+      outline-offset:4px;
     }
 
     .feature-card:after{
@@ -458,7 +488,18 @@
       background:linear-gradient(145deg,rgba(30,49,79,.9),rgba(9,18,35,.94));
     }
 
+    .feature-card:focus-visible{
+      outline:2px solid var(--gold);
+      outline-offset:4px;
+    }
+
+    .feature-card > *{
+      position:relative;
+      z-index:1;
+    }
+
     .card-kicker{
+      display:block;
       color:var(--gold);
       font:9px var(--sans);
       letter-spacing:.2em;
@@ -499,7 +540,26 @@
       transition:transform .2s;
     }
 
-    .feature-card:hover .card-link span{transform:translateX(5px)}
+    .feature-card:hover .card-link span{
+      transform:translateX(5px);
+    }
+
+    /* Les boutons-cartes ne doivent pas hériter d'un rendu natif */
+
+    button.feature-card{
+      width:clamp(270px,31vw,350px);
+      min-width:0;
+      max-width:none;
+      color:inherit;
+      text-align:left;
+      white-space:normal;
+      box-shadow:none;
+    }
+
+    button.feature-card::-moz-focus-inner{
+      border:0;
+      padding:0;
+    }
 
     .section-dark{
       background:linear-gradient(180deg,rgba(7,13,25,0),rgba(14,26,46,.55),rgba(7,13,25,0));
@@ -550,7 +610,7 @@
       margin:0 auto 21px;
     }
 
-    /* Fenêtres */
+    /* Fenêtres modales */
 
     .modal-backdrop{
       position:fixed;
@@ -563,12 +623,14 @@
       backdrop-filter:blur(10px);
       opacity:0;
       visibility:hidden;
+      pointer-events:none;
       transition:opacity .35s,visibility .35s;
     }
 
     .modal-backdrop.show{
       opacity:1;
       visibility:visible;
+      pointer-events:auto;
     }
 
     .modal{
@@ -583,7 +645,9 @@
       transition:transform .4s;
     }
 
-    .modal-backdrop.show .modal{transform:translateY(0) scale(1)}
+    .modal-backdrop.show .modal{
+      transform:translateY(0) scale(1);
+    }
 
     .modal-ornament{
       width:46px;
@@ -700,22 +764,60 @@
     }
 
     @media(max-width:560px){
-      .topbar{height:68px;padding:0 17px}
+      .topbar{
+        height:68px;
+        padding:0 17px;
+      }
+
       .top-actions{gap:6px}
       .brand{min-width:0}
       .nav{top:68px}
-      .brand-name{font-size:13px;letter-spacing:.12em}
+
+      .brand-name{
+        font-size:13px;
+        letter-spacing:.12em;
+      }
+
       .brand-sub{font-size:7px}
-      .lang-btn,.menu-btn{padding:8px 10px;font-size:9px}
-      .music-toggle{min-width:34px;min-height:32px;padding:6px 8px}
-      .hero{min-height:91svh;padding-top:115px}
+
+      .lang-btn,.menu-btn{
+        padding:8px 10px;
+        font-size:9px;
+      }
+
+      .music-toggle{
+        min-width:34px;
+        min-height:32px;
+        padding:6px 8px;
+      }
+
+      .hero{
+        min-height:91svh;
+        padding-top:115px;
+      }
+
       .section{padding:76px 19px}
+
       .welcome-copy,.welcome-lead{font-size:17px}
+
       .modal{padding:38px 24px 28px}
+
+      .feature-grid > .feature-card,
+      button.feature-card{
+        flex-basis:min(82vw,330px);
+        width:min(82vw,330px);
+      }
     }
 
-    @media(max-width:560px){
-      .feature-grid > .feature-card{flex-basis:min(82vw,330px)}
+    @media(prefers-reduced-motion:reduce){
+      *,
+      *:before,
+      *:after{
+        scroll-behavior:auto!important;
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+      }
     }
   </style>
 </head>
@@ -741,6 +843,7 @@
     <button class="music-toggle" id="musicToggle" type="button" aria-label="Activer la musique" aria-pressed="false" title="Activer la musique">
       <span class="music-icon" aria-hidden="true">♫</span>
     </button>
+
     <button class="lang-btn" id="langToggle" type="button" aria-label="Passer en anglais">EN</button>
     <button class="menu-btn" id="menuToggle" type="button" data-i18n="menu">MENU</button>
   </div>
@@ -756,11 +859,13 @@
           <stop offset=".55" stop-color="#17243a"/>
           <stop offset="1" stop-color="#080f20"/>
         </linearGradient>
+
         <linearGradient id="peak" x1="0" y1="0" x2="1" y2="1">
           <stop stop-color="#71829a"/>
           <stop offset=".5" stop-color="#263c5b"/>
           <stop offset="1" stop-color="#101d33"/>
         </linearGradient>
+
         <radialGradient id="moon">
           <stop stop-color="#f1dfb6" stop-opacity=".25"/>
           <stop offset="1" stop-color="#f1dfb6" stop-opacity="0"/>
@@ -801,6 +906,7 @@
     <div class="hero-content">
       <div class="eyebrow" data-i18n="heroEyebrow">PORTAIL OFFICIEL</div>
       <h1>SIRIUS’MAAT</h1>
+
       <p class="hero-quote" data-i18n="heroQuote">« Voir le monde dans un grain de sable et le ciel dans une fleur sauvage. »</p>
 
       <div class="hero-actions">
@@ -808,6 +914,7 @@
           <span data-i18n="discoverWorld">Découvrir le monde</span>
           <span aria-hidden="true">↗</span>
         </a>
+
         <a class="button secondary" href="#discover" data-i18n="exploreLore">Explorer le lore</a>
       </div>
     </div>
@@ -825,12 +932,10 @@
         <h2 data-i18n="welcomeTitle">Bienvenue sur Sirius’Maat</h2>
       </div>
 
-      <!-- Premier paragraphe toujours visible -->
       <div class="welcome-lead reveal" id="welcomeLead">
         <p>Il existe plusieurs façons d’écrire le nom de ce monde. Les érudits préfèrent <strong>Sirius’Ma’at</strong>, convaincus que l’apostrophe n’est pas là par hasard. Les capitaines marchands choisissent <strong>Sirius-Maat</strong>, plus simple à graver sur une coque ou un contrat. À Pararyie, capitale Auraan, on dit <strong>Siriusmate</strong>, d’un seul souffle.</p>
       </div>
 
-      <!-- Suite de la présentation dépliable -->
       <details class="welcome-details reveal" id="welcomeDetails">
         <summary data-i18n="welcomeToggle">Lire la suite</summary>
 
@@ -872,17 +977,16 @@
         <h2 data-i18n="exploreTitle">Explorer Sirius’Maat</h2>
       </div>
 
-      <div class="feature-grid">
+      <div class="feature-grid" id="featureGrid">
 
         <a class="feature-card reveal" href="Chronology.html">
-  <span class="card-kicker">01 / <span data-i18n="newsLabel">ACTUALITÉS</span></span>
-  <span class="card-symbol">⌛</span>
-  <h3 data-i18n="historyTitle">L’histoire de Maat</h3>
-  <p data-i18n="historyText">La chronologie complète du monde.</p>
-  <span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
-</a>
+          <span class="card-kicker">01 / <span data-i18n="newsLabel">ACTUALITÉS</span></span>
+          <span class="card-symbol">⌛</span>
+          <h3 data-i18n="historyTitle">L’histoire de Maat</h3>
+          <p data-i18n="historyText">La chronologie complète du monde.</p>
+          <span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
+        </a>
 
-        <!-- Le calendrier mène désormais à sa propre page -->
         <a class="feature-card reveal" href="Calendar.html">
           <span class="card-kicker">02 / <span data-i18n="calendarLabel">CALENDRIER</span></span>
           <span class="card-symbol">✧</span>
@@ -915,13 +1019,13 @@
           <span class="card-link"><span data-i18n="readMore">Lire la suite</span> ↗</span>
         </button>
 
-<a class="feature-card reveal" href="BenieLa.html">
+        <a class="feature-card reveal" href="BenieLa.html">
           <span class="card-kicker">06 / <span data-i18n="bestiaryLabel">BESTIAIRE</span></span>
           <span class="card-symbol">❖</span>
           <h3 data-i18n="benielaTitle">Les Bénie’La</h3>
           <p data-i18n="benielaText">Une Bénie’La, c’est quoi ? C’est toute la question.</p>
           <span class="card-link"><span data-i18n="discoverMore">En savoir plus</span> ↗</span>
-        </button>
+        </a>
 
       </div>
 
@@ -932,8 +1036,8 @@
         2. Remplace le numéro, les textes, le symbole et le fichier HTML.
         3. Ajoute les traductions dans translations.fr et translations.en.
         4. Pour une page déjà publiée, garde un lien <a href="...">.
-           Pour une page pas encore publiée, tu peux utiliser le modèle
-           <button data-coming="identifiant"> et ajouter son message
+           Pour une page pas encore publiée, utilise le modèle
+           <button data-coming="identifiant"> et ajoute son message
            dans comingMessages (FR + EN).
 
         <a class="feature-card reveal" href="MaNouvellePage.html">
@@ -944,6 +1048,7 @@
           <span class="card-link"><span data-i18n="exploreLink">Explorer</span> ↗</span>
         </a>
       -->
+
     </div>
   </section>
 
@@ -964,11 +1069,13 @@
 </footer>
 
 <!-- Musique officielle -->
+
 <audio id="officialMusic" preload="auto">
   <source src="https://raw.githubusercontent.com/SiriusMaat/SiriusMaat.github.io/main/Th%C3%A8me%20SM7-Maat%20by%20Aliha%20Rahilo.mp3" type="audio/mpeg">
 </audio>
 
 <!-- Popup de construction -->
+
 <div class="modal-backdrop" id="constructionModal" role="dialog" aria-modal="true" aria-labelledby="constructionTitle">
   <div class="modal">
     <button class="modal-close" id="closeConstruction" type="button" aria-label="Fermer">×</button>
@@ -976,33 +1083,40 @@
     <h2 id="constructionTitle" data-i18n="constructionTitle">Sirius’Maat est en construction</h2>
     <p data-i18n="constructionText">Le portail ouvre progressivement ses portes. Certaines sections sont encore en préparation ; elles seront accessibles au fil de leur développement.</p>
     <button class="button" id="constructionOk" type="button" data-i18n="understood">Compris</button>
+
     <label class="modal-preference">
       <input type="checkbox" id="hideConstruction">
       <span data-i18n="dontShowAgain">Ne plus afficher</span>
     </label>
+
     <span class="modal-note" data-i18n="constructionNote">Merci de votre visite</span>
   </div>
 </div>
 
 <!-- Popup de musique -->
+
 <div class="modal-backdrop" id="musicModal" role="dialog" aria-modal="true" aria-labelledby="musicTitle">
   <div class="modal">
     <div class="modal-ornament"></div>
     <h2 id="musicTitle" data-i18n="musicTitle">Une immersion totale ?</h2>
     <p data-i18n="musicText">Pour une immersion totale dans l’univers de Sirius’Maat, souhaitez-vous écouter son thème musical officiel pendant votre visite ?</p>
+
     <div class="music-actions">
       <button class="button" id="musicYes" type="button" data-i18n="musicYes">Oui, avec plaisir</button>
       <button class="button secondary" id="musicNo" type="button" data-i18n="musicNo">Non, merci</button>
     </div>
+
     <label class="modal-preference">
       <input type="checkbox" id="hideMusic">
       <span data-i18n="dontShowAgain">Ne plus afficher</span>
     </label>
+
     <span class="modal-note" data-i18n="musicNote">Votre choix vous appartient</span>
   </div>
 </div>
 
 <!-- Popup des sections à venir -->
+
 <div class="modal-backdrop" id="comingModal" role="dialog" aria-modal="true" aria-labelledby="comingTitle">
   <div class="modal">
     <button class="modal-close" id="closeComing" type="button" aria-label="Fermer">×</button>
@@ -1177,7 +1291,7 @@
     }
   };
 
-  /* Texte de présentation en anglais */
+  /* Présentation anglaise */
 
   const welcomeLeadEnglish = `
     <p>There are several ways to write the name of this world. Scholars prefer <strong>Sirius’Ma’at</strong>, convinced that the apostrophe is no accident. Merchant captains choose <strong>Sirius-Maat</strong>, easier to carve onto a hull or write into a contract. In Pararyie, the Auraan capital, people say <strong>Siriusmate</strong>, in a single breath.</p>
@@ -1207,11 +1321,17 @@
     <p>So gather your belongings, check your equipment and learn about local customs. At the very least, learn the name of your destination: it would be a shame to cross half the world only to discover that you and your guide were talking about two different cities.</p>
   `;
 
+  /* Langue et préférences persistantes */
+
   let currentLanguage = localStorage.getItem("siriusmaat-language");
 
   if (!["fr","en"].includes(currentLanguage)) {
     currentLanguage = "fr";
   }
+
+  const MUSIC_CHOICE_KEY = "siriusmaat-music-choice";
+  const HIDE_CONSTRUCTION_KEY = "siriusmaat-hide-construction";
+  const HIDE_MUSIC_KEY = "siriusmaat-hide-music";
 
   const langToggle = document.getElementById("langToggle");
   const comingModal = document.getElementById("comingModal");
@@ -1222,9 +1342,6 @@
   const hideConstructionChoice = document.getElementById("hideConstruction");
   const hideMusicChoice = document.getElementById("hideMusic");
 
-  const HIDE_CONSTRUCTION_KEY = "siriusmaat-hide-construction";
-  const HIDE_MUSIC_KEY = "siriusmaat-hide-music";
-
   const welcomeLeadFrenchHTML = document.getElementById("welcomeLead").innerHTML;
   const welcomeFrenchHTML = document.getElementById("officialText").innerHTML;
 
@@ -1234,11 +1351,11 @@
   let fadeOutStarted = false;
   let restartTimer = null;
 
-
-
   /* Traductions */
 
   function setLanguage(language) {
+    if (!translations[language]) return;
+
     currentLanguage = language;
     localStorage.setItem("siriusmaat-language", language);
     document.documentElement.lang = language;
@@ -1251,8 +1368,6 @@
         el.textContent = value;
       }
     });
-
-    /* Présentation : paragraphe visible et suite dépliable */
 
     document.getElementById("welcomeLead").innerHTML =
       language === "fr" ? welcomeLeadFrenchHTML : welcomeLeadEnglish;
@@ -1278,16 +1393,21 @@
     );
 
     document.getElementById("comingText").textContent =
-      translations[language].comingMessages[activeComing] || "";
+      activeComing
+        ? (translations[language].comingMessages[activeComing] || "")
+        : "";
 
     if (comingModal.classList.contains("show")) {
       document.getElementById("comingTitle").textContent =
         translations[language].comingTitle;
     }
+
+    updateMusicToggle();
   }
 
   function updateMusicToggle() {
     const isPlaying = !music.paused && !music.ended;
+
     const label = isPlaying
       ? translations[currentLanguage].musicDisable
       : translations[currentLanguage].musicEnable;
@@ -1299,17 +1419,20 @@
 
   langToggle.addEventListener("click", () => {
     setLanguage(currentLanguage === "fr" ? "en" : "fr");
-    updateMusicToggle();
   });
 
-  /* Gestion des fenêtres */
+  /* Gestion des fenêtres modales */
 
   function showModal(el) {
+    if (!el) return;
+
     el.classList.add("show");
     document.body.style.overflow = "hidden";
   }
 
   function hideModal(el) {
+    if (!el) return;
+
     el.classList.remove("show");
 
     if (![constructionModal, musicModal, comingModal]
@@ -1318,7 +1441,7 @@
     }
   }
 
-  /* La fermeture du popup de construction ouvre celui de la musique */
+  /* Construction puis proposition musicale */
 
   function closeConstructionAndAskMusic() {
     if (hideConstructionChoice.checked) {
@@ -1328,7 +1451,12 @@
     hideModal(constructionModal);
 
     window.setTimeout(() => {
-      if (localStorage.getItem(HIDE_MUSIC_KEY) !== "true") {
+      const savedChoice = localStorage.getItem(MUSIC_CHOICE_KEY);
+
+      if (
+        localStorage.getItem(HIDE_MUSIC_KEY) !== "true" &&
+        !savedChoice
+      ) {
         showModal(musicModal);
       }
     }, 380);
@@ -1344,11 +1472,18 @@
     closeConstructionAndAskMusic
   );
 
+  constructionModal.addEventListener("click", event => {
+    if (event.target === constructionModal) {
+      closeConstructionAndAskMusic();
+    }
+  });
+
   /* Audio : fondu progressif */
 
   function fadeVolume(targetVolume, duration, onComplete) {
     if (fadeFrame) {
       cancelAnimationFrame(fadeFrame);
+      fadeFrame = null;
     }
 
     const startVolume = music.volume;
@@ -1442,7 +1577,7 @@
   music.addEventListener("pause", updateMusicToggle);
   music.addEventListener("ended", updateMusicToggle);
 
-  /* Prépare le fondu de sortie à la fin du morceau */
+  /* Fondu de sortie à la fin du morceau */
 
   music.addEventListener("timeupdate", () => {
     if (!musicAccepted || !Number.isFinite(music.duration)) return;
@@ -1455,7 +1590,7 @@
     }
   });
 
-  /* À la fin du morceau : pause de 5 secondes, puis reprise */
+  /* Pause de cinq secondes, puis reprise */
 
   music.addEventListener("ended", () => {
     if (!musicAccepted) return;
@@ -1470,6 +1605,7 @@
 
     restartTimer = window.setTimeout(() => {
       restartTimer = null;
+
       if (!musicAccepted) return;
 
       music.currentTime = 0;
@@ -1479,32 +1615,48 @@
       }).catch(error => {
         console.error("Impossible de relancer la musique :", error);
         musicAccepted = false;
+        updateMusicToggle();
       });
     }, 5000);
   });
 
-  /* Réponse Oui */
+  /* Réponse Oui : le choix est conservé pour les autres pages */
 
   document.getElementById("musicYes").addEventListener("click", () => {
+    localStorage.setItem(MUSIC_CHOICE_KEY, "yes");
+
     if (hideMusicChoice.checked) {
       localStorage.setItem(HIDE_MUSIC_KEY, "true");
     }
+
     hideModal(musicModal);
     startMusic();
   });
 
-  /* Réponse Non */
+  /* Réponse Non : le refus est également conservé */
 
   document.getElementById("musicNo").addEventListener("click", () => {
+    localStorage.setItem(MUSIC_CHOICE_KEY, "no");
+
     if (hideMusicChoice.checked) {
       localStorage.setItem(HIDE_MUSIC_KEY, "true");
     }
+
     hideModal(musicModal);
     musicAccepted = false;
     updateMusicToggle();
   });
 
-  /* Arrêt propre si le visiteur quitte la page */
+  musicModal.addEventListener("click", event => {
+    if (event.target === musicModal) {
+      localStorage.setItem(MUSIC_CHOICE_KEY, "no");
+      hideModal(musicModal);
+      musicAccepted = false;
+      updateMusicToggle();
+    }
+  });
+
+  /* Arrêt propre lorsque le visiteur quitte la page */
 
   window.addEventListener("pagehide", () => {
     musicAccepted = false;
@@ -1516,6 +1668,7 @@
 
     if (fadeFrame) {
       cancelAnimationFrame(fadeFrame);
+      fadeFrame = null;
     }
 
     music.pause();
@@ -1533,8 +1686,8 @@
     () => hideModal(comingModal)
   );
 
-  comingModal.addEventListener("click", e => {
-    if (e.target === comingModal) {
+  comingModal.addEventListener("click", event => {
+    if (event.target === comingModal) {
       hideModal(comingModal);
     }
   });
@@ -1547,16 +1700,18 @@
         translations[currentLanguage].comingTitle;
 
       document.getElementById("comingText").textContent =
-        translations[currentLanguage].comingMessages[activeComing];
+        translations[currentLanguage].comingMessages[activeComing] || "";
 
       showModal(comingModal);
     });
   });
 
-  /* Krakabraham est désormais initialisé par SiriusMaat.js. */
+  /* Krakabraham est initialisé par SiriusMaat.js. */
 
   /* La molette verticale fait aussi défiler les cartes horizontalement. */
-  const featureStrip = document.querySelector(".feature-grid");
+
+  const featureStrip = document.getElementById("featureGrid");
+
   if (featureStrip) {
     featureStrip.addEventListener("wheel", event => {
       if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
@@ -1572,12 +1727,14 @@
   const mainNav = document.getElementById("mainNav");
 
   menuToggle.addEventListener("click", () => {
-    mainNav.classList.toggle("open");
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
   });
 
   mainNav.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
     });
   });
 
@@ -1596,25 +1753,39 @@
     observer.observe(el);
   });
 
-  /* Initialisation */
+  /* Initialisation des préférences */
 
   hideConstructionChoice.checked =
     localStorage.getItem(HIDE_CONSTRUCTION_KEY) === "true";
+
   hideMusicChoice.checked =
     localStorage.getItem(HIDE_MUSIC_KEY) === "true";
 
   setLanguage(currentLanguage);
   updateMusicToggle();
 
-  /* Premier popup à l'arrivée sur le portail */
+  /* Premier affichage du portail */
 
   window.addEventListener("load", () => {
     window.setTimeout(() => {
+      const savedMusicChoice = localStorage.getItem(MUSIC_CHOICE_KEY);
+
       if (localStorage.getItem(HIDE_CONSTRUCTION_KEY) !== "true") {
         showModal(constructionModal);
-      } else if (localStorage.getItem(HIDE_MUSIC_KEY) !== "true") {
+      } else if (
+        localStorage.getItem(HIDE_MUSIC_KEY) !== "true" &&
+        !savedMusicChoice
+      ) {
         showModal(musicModal);
+      } else if (savedMusicChoice === "yes") {
+        /*
+          Le choix Oui est conservé.
+          Le navigateur peut toutefois exiger une interaction utilisateur
+          avant d'autoriser la lecture audio sur une nouvelle page.
+        */
+        musicAccepted = false;
       }
+
       updateMusicToggle();
     }, 550);
   });
