@@ -284,6 +284,8 @@
     .section{padding:105px 24px}
 
     .section-inner{
+      position:relative;
+      z-index:5;
       width:min(1160px,100%);
       margin:auto;
     }
@@ -392,15 +394,40 @@
 
     /* Cartes */
 
+    /* Cartes : bande horizontale défilante (souris, trackpad et tactile) */
     .feature-grid{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
+      display:flex;
+      align-items:stretch;
       gap:18px;
+      overflow-x:auto;
+      overflow-y:hidden;
+      padding:8px 2px 22px;
+      scroll-snap-type:x mandatory;
+      scroll-padding-inline:2px;
+      overscroll-behavior-inline:contain;
+      scrollbar-width:thin;
+      scrollbar-color:rgba(201,169,106,.55) rgba(201,169,106,.08);
+      -webkit-overflow-scrolling:touch;
+      cursor:grab;
+    }
+    .feature-grid:active{cursor:grabbing}
+    .feature-grid::-webkit-scrollbar{height:6px}
+    .feature-grid::-webkit-scrollbar-track{background:rgba(201,169,106,.08)}
+    .feature-grid::-webkit-scrollbar-thumb{
+      background:rgba(201,169,106,.48);
+      border-radius:20px;
+    }
+    .feature-grid::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+    .feature-grid > .feature-card{
+      flex:0 0 clamp(270px,31vw,350px);
+      min-width:0;
+      scroll-snap-align:start;
+      scroll-snap-stop:normal;
     }
 
     .feature-card{
       position:relative;
-      min-height:225px;
+      min-height:245px;
       padding:27px 27px 25px;
       border:1px solid rgba(201,169,106,.2);
       background:linear-gradient(145deg,rgba(20,36,64,.78),rgba(9,18,35,.86));
@@ -473,11 +500,6 @@
     }
 
     .feature-card:hover .card-link span{transform:translateX(5px)}
-
-    .feature-card.wide{
-      grid-column:span 2;
-      min-height:205px;
-    }
 
     .section-dark{
       background:linear-gradient(180deg,rgba(7,13,25,0),rgba(14,26,46,.55),rgba(7,13,25,0));
@@ -675,8 +697,6 @@
 
       .nav.open{display:flex}
       .menu-btn{display:inline-block}
-      .feature-grid{grid-template-columns:repeat(2,1fr)}
-      .feature-card.wide{grid-column:span 2}
     }
 
     @media(max-width:560px){
@@ -689,11 +709,127 @@
       .lang-btn,.menu-btn{padding:8px 10px;font-size:9px}
       .music-toggle{min-width:34px;min-height:32px;padding:6px 8px}
       .hero{min-height:91svh;padding-top:115px}
-      .feature-grid{grid-template-columns:1fr}
-      .feature-card.wide{grid-column:auto}
       .section{padding:76px 19px}
       .welcome-copy,.welcome-lead{font-size:17px}
       .modal{padding:38px 24px 28px}
+    }
+
+    /* Le petit cristal rouge de Krakabraham */
+    .krak-crystal{
+      position:fixed;
+      z-index:4;
+      left:0;
+      top:0;
+      width:43px;
+      height:54px;
+      padding:0;
+      border:0;
+      background:transparent;
+      cursor:pointer;
+      opacity:.82;
+      filter:drop-shadow(0 0 8px rgba(231,35,29,.42));
+      transform:translate3d(18px,42vh,0) rotate(-9deg);
+      transition:left 1.7s cubic-bezier(.22,.7,.2,1),
+                 top 1.7s cubic-bezier(.22,.7,.2,1),
+                 opacity .5s,filter .5s,transform .5s;
+      animation:crystalFloat 3.8s ease-in-out infinite;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .krak-crystal:hover,.krak-crystal:focus-visible{
+      opacity:1;
+      filter:drop-shadow(0 0 14px rgba(255,52,38,.8));
+      outline:none;
+    }
+    .krak-crystal svg{display:block;width:100%;height:100%;overflow:visible}
+    .krak-crystal.spinning{
+      z-index:90;
+      animation:crystalRoll 1.25s cubic-bezier(.35,.05,.65,1) forwards;
+      pointer-events:none;
+    }
+    .krak-crystal.vanished{opacity:0;visibility:hidden}
+    @keyframes crystalFloat{
+      0%,100%{margin-top:0}
+      50%{margin-top:-8px}
+    }
+    @keyframes crystalRoll{
+      0%{transform:translate3d(0,0,0) rotate(0) scale(1);opacity:1}
+      25%{transform:translate3d(22vw,-13vh,0) rotate(260deg) scale(1.08)}
+      52%{transform:translate3d(48vw,8vh,0) rotate(620deg) scale(.92)}
+      78%{transform:translate3d(72vw,-5vh,0) rotate(980deg) scale(1.12)}
+      100%{transform:translate3d(48vw,3vh,0) rotate(1440deg) scale(.08);opacity:0}
+    }
+    .krak-blast{
+      position:fixed;
+      inset:0;
+      z-index:85;
+      overflow:hidden;
+      pointer-events:none;
+      opacity:0;
+      background:radial-gradient(circle at 50% 48%,rgba(255,92,20,.16),rgba(7,10,18,.08) 35%,transparent 72%);
+    }
+    .krak-blast.fire-now{animation:blastFlash 1.8s ease-out forwards}
+    .krak-boom{
+      position:absolute;
+      left:50%;
+      top:46%;
+      width:min(90vw,760px);
+      transform:translate(-50%,-50%) scale(.45);
+      color:#fff0c4;
+      text-align:center;
+      font:700 clamp(28px,7vw,76px)/1.05 var(--display);
+      letter-spacing:.08em;
+      text-shadow:0 0 8px #fff,0 0 22px #ff8a19,0 0 55px #f22b0c,0 8px 30px #000;
+      opacity:0;
+    }
+    .krak-blast.fire-now .krak-boom{animation:boomText 1.65s cubic-bezier(.15,.8,.2,1) forwards}
+    .krak-ring{
+      position:absolute;
+      left:50%;top:48%;
+      width:18px;height:18px;
+      border:5px solid #ffb13b;
+      border-radius:50%;
+      box-shadow:0 0 25px #ff4b12,inset 0 0 15px #ff4b12;
+      transform:translate(-50%,-50%);
+      opacity:0;
+    }
+    .krak-blast.fire-now .krak-ring{animation:shockwave 1.15s ease-out forwards}
+    .krak-particle{
+      position:absolute;
+      left:50%;top:48%;
+      width:var(--size,8px);height:var(--size,8px);
+      border-radius:50% 50% 50% 0;
+      background:linear-gradient(135deg,#fff0a0 0%,#ff9b22 45%,#d9230b 100%);
+      box-shadow:0 0 12px #ff5a16,0 0 25px #e52b0c;
+      opacity:0;
+      transform:translate(-50%,-50%);
+    }
+    .krak-blast.fire-now .krak-particle{animation:emberBurst var(--duration,1.1s) cubic-bezier(.12,.65,.25,1) forwards}
+    @keyframes blastFlash{
+      0%{opacity:0;background:transparent}
+      8%{opacity:1;background:radial-gradient(circle at 50% 48%,rgba(255,235,165,.82),rgba(255,76,12,.45) 17%,rgba(7,10,18,.08) 55%,transparent 75%)}
+      24%{opacity:.9}
+      100%{opacity:0;background:transparent}
+    }
+    @keyframes boomText{
+      0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-5deg)}
+      18%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(2deg)}
+      34%{transform:translate(-50%,-50%) scale(.96) rotate(-1deg)}
+      65%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+      100%{opacity:0;transform:translate(-50%,-56%) scale(1.08)}
+    }
+    @keyframes shockwave{
+      0%{opacity:1;width:18px;height:18px;border-width:10px}
+      100%{opacity:0;width:min(150vw,1500px);height:min(150vw,1500px);border-width:1px}
+    }
+    @keyframes emberBurst{
+      0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}
+      12%{opacity:1}
+      100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.08) rotate(540deg)}
+    }
+
+    @media(max-width:560px){
+      .feature-grid > .feature-card{flex-basis:min(82vw,330px)}
+      .krak-crystal{width:36px;height:46px}
     }
 
     @media(prefers-reduced-motion:reduce){
@@ -858,7 +994,6 @@
       <div class="section-heading reveal">
         <div class="eyebrow" data-i18n="exploreEyebrow">PARCOURIR LE MONDE</div>
         <h2 data-i18n="exploreTitle">Explorer Sirius’Maat</h2>
-        <p data-i18n="exploreIntro">Des chroniques anciennes aux peuples qui façonnent le présent, chaque entrée ouvre une nouvelle piste.</p>
       </div>
 
       <div class="feature-grid">
@@ -913,6 +1048,26 @@
         </button>
 
       </div>
+
+      <!--
+        MODÈLE DE CARTE — À COPIER POUR AJOUTER UNE NOUVELLE PAGE
+
+        1. Copie le bloc <a> ci-dessous dans .feature-grid.
+        2. Remplace le numéro, les textes, le symbole et le fichier HTML.
+        3. Ajoute les traductions dans translations.fr et translations.en.
+        4. Pour une page déjà publiée, garde un lien <a href="...">.
+           Pour une page pas encore publiée, tu peux utiliser le modèle
+           <button data-coming="identifiant"> et ajouter son message
+           dans comingMessages (FR + EN).
+
+        <a class="feature-card reveal" href="MaNouvellePage.html">
+          <span class="card-kicker">07 / <span data-i18n="nouveauLabel">CATÉGORIE</span></span>
+          <span class="card-symbol" aria-hidden="true">✧</span>
+          <h3 data-i18n="nouveauTitre">Titre de la page</h3>
+          <p data-i18n="nouveauTexte">Description courte de la page.</p>
+          <span class="card-link"><span data-i18n="exploreLink">Explorer</span> ↗</span>
+        </a>
+      -->
     </div>
   </section>
 
@@ -931,6 +1086,38 @@
   <p data-i18n="footerLine">Portail officiel de l’univers Sirius’Maat.</p>
   <p class="legal-notice" data-i18n="legalNotice">© Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z</p>
 </footer>
+
+<!-- Cristal de Krakabraham : petit secret interactif -->
+<button class="krak-crystal" id="krakCrystal" type="button"
+        aria-label="Cristal rouge mystérieux — cliquer pour découvrir" title="...">
+  <svg viewBox="0 0 64 78" aria-hidden="true">
+    <defs>
+      <linearGradient id="krakGem" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffb0a0"/>
+        <stop offset=".24" stop-color="#f04432"/>
+        <stop offset=".62" stop-color="#a90f19"/>
+        <stop offset="1" stop-color="#420813"/>
+      </linearGradient>
+      <linearGradient id="krakFacet" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#ffd0b4" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#e52b25" stop-opacity=".05"/>
+      </linearGradient>
+    </defs>
+    <path d="M32 3 53 17 59 43 43 72 19 69 5 43 11 17Z" fill="url(#krakGem)" stroke="#ff8870" stroke-width="1.5"/>
+    <path d="M32 3 32 39 11 17Z" fill="url(#krakFacet)" opacity=".9"/>
+    <path d="M32 3 53 17 32 39Z" fill="#ff6a50" opacity=".55"/>
+    <path d="M11 17 32 39 5 43Z" fill="#7b0c1b" opacity=".55"/>
+    <path d="M53 17 59 43 32 39Z" fill="#d8212c" opacity=".7"/>
+    <path d="M5 43 32 39 19 69Z" fill="#650b19" opacity=".75"/>
+    <path d="M32 39 59 43 43 72Z" fill="#8e1020" opacity=".8"/>
+    <path d="M32 39 43 72 19 69Z" fill="#c51c27" opacity=".65"/>
+    <path d="M18 19 27 11" stroke="#ffe0ca" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  </svg>
+</button>
+<div class="krak-blast" id="krakBlast" aria-hidden="true">
+  <div class="krak-ring"></div>
+  <div class="krak-boom">BOUM !<br>KRACKABRAHAM !</div>
+</div>
 
 <!-- Musique officielle -->
 <audio id="officialMusic" preload="auto">
@@ -1008,7 +1195,6 @@
 
       exploreEyebrow:"PARCOURIR LE MONDE",
       exploreTitle:"Explorer Sirius’Maat",
-      exploreIntro:"Des chroniques anciennes aux peuples qui façonnent le présent, chaque entrée ouvre une nouvelle piste.",
 
       newsLabel:"ACTUALITÉS",
       historyTitle:"L’histoire de Maat",
@@ -1089,7 +1275,6 @@
 
       exploreEyebrow:"TRAVEL THE WORLD",
       exploreTitle:"Explore Sirius’Maat",
-      exploreIntro:"From ancient chronicles to the peoples shaping the present, every entry opens another path.",
 
       newsLabel:"LATEST",
       historyTitle:"The History of Maat",
@@ -1521,6 +1706,131 @@
       showModal(comingModal);
     });
   });
+
+  /* Cristal de Krakabraham : déplacements discrets et explosion au clic */
+  const krakCrystal = document.getElementById("krakCrystal");
+  const krakBlast = document.getElementById("krakBlast");
+  let crystalTimer = null;
+  let crystalUsed = false;
+
+  function moveCrystal() {
+    if (crystalTimer) clearTimeout(crystalTimer);
+    if (crystalUsed || krakCrystal.classList.contains("spinning")) return;
+
+    const margin = 10;
+    const x = Math.random() < .5
+      ? margin + Math.random() * 34
+      : Math.max(margin, window.innerWidth - 54 - Math.random() * 34);
+    const y = margin + Math.random() * Math.max(120, window.innerHeight - 90);
+
+    krakCrystal.style.left = `${x}px`;
+    krakCrystal.style.top = `${y}px`;
+    krakCrystal.style.transform = `rotate(${Math.round(Math.random()*28-14)}deg)`;
+    krakCrystal.style.opacity = String(.56 + Math.random() * .32);
+
+    crystalTimer = window.setTimeout(moveCrystal, 6500 + Math.random() * 6500);
+  }
+
+  function playKrakabrahamBoom() {
+    // Son bref généré localement : aucun fichier audio externe.
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      const context = new AudioContextClass();
+      const now = context.currentTime;
+
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = "sawtooth";
+      oscillator.frequency.setValueAtTime(92, now);
+      oscillator.frequency.exponentialRampToValueAtTime(28, now + .62);
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(.48, now + .025);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + .72);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(now);
+      oscillator.stop(now + .75);
+
+      const length = Math.floor(context.sampleRate * .34);
+      const buffer = context.createBuffer(1, length, context.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) {
+        data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+      }
+      const noise = context.createBufferSource();
+      const noiseGain = context.createGain();
+      const filter = context.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 520;
+      noise.buffer = buffer;
+      noiseGain.gain.setValueAtTime(.0001, now);
+      noiseGain.gain.exponentialRampToValueAtTime(.32, now + .012);
+      noiseGain.gain.exponentialRampToValueAtTime(.0001, now + .34);
+      noise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(context.destination);
+      noise.start(now);
+      noise.stop(now + .35);
+      window.setTimeout(() => context.close(), 1100);
+    } catch (error) {
+      // L'animation visuelle fonctionne même si l'audio est indisponible.
+    }
+  }
+
+  function triggerKrakabraham() {
+    if (crystalUsed) return;
+    crystalUsed = true;
+    if (crystalTimer) clearTimeout(crystalTimer);
+
+    krakCrystal.classList.add("spinning");
+    krakCrystal.setAttribute("aria-hidden", "true");
+    krakCrystal.disabled = true;
+
+    window.setTimeout(() => {
+      krakCrystal.classList.add("vanished");
+      krakBlast.querySelectorAll(".krak-particle").forEach(particle => particle.remove());
+
+      for (let i = 0; i < 34; i++) {
+        const particle = document.createElement("span");
+        const angle = (Math.PI * 2 * i / 34) + (Math.random() - .5) * .3;
+        const distance = 110 + Math.random() * Math.min(360, window.innerWidth * .38);
+        particle.className = "krak-particle";
+        particle.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+        particle.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+        particle.style.setProperty("--size", `${4 + Math.random() * 12}px`);
+        particle.style.setProperty("--duration", `${.75 + Math.random() * .7}s`);
+        krakBlast.appendChild(particle);
+      }
+
+      krakBlast.classList.remove("fire-now");
+      void krakBlast.offsetWidth;
+      krakBlast.classList.add("fire-now");
+      playKrakabrahamBoom();
+
+      window.setTimeout(() => {
+        krakBlast.classList.remove("fire-now");
+        krakBlast.querySelectorAll(".krak-particle").forEach(particle => particle.remove());
+      }, 2100);
+    }, 1220);
+  }
+
+  krakCrystal.addEventListener("click", triggerKrakabraham);
+  window.addEventListener("resize", () => {
+    if (!crystalUsed) moveCrystal();
+  });
+  moveCrystal();
+
+  /* La molette verticale fait aussi défiler les cartes horizontalement. */
+  const featureStrip = document.querySelector(".feature-grid");
+  if (featureStrip) {
+    featureStrip.addEventListener("wheel", event => {
+      if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+        event.preventDefault();
+        featureStrip.scrollLeft += event.deltaY;
+      }
+    }, {passive:false});
+  }
 
   /* Menu mobile */
 
