@@ -625,70 +625,6 @@ footer .legal-notice{
 }
 
 
-/* Sirius'Maat — shared discovery booklet (site-wide component) */
-.discovery-launcher{
-  position:fixed;right:24px;bottom:24px;z-index:90;
-  width:54px;height:54px;border:1px solid rgba(201,169,106,.72);
-  border-radius:50%;background:linear-gradient(145deg,#192b49,#0a1428);
-  color:var(--gold2);box-shadow:0 8px 30px rgba(0,0,0,.38),0 0 22px rgba(201,169,106,.12);
-  display:grid;place-items:center;cursor:pointer;
-  font:24px/1 var(--serif);transition:transform .2s,border-color .2s,box-shadow .2s;
-}
-.discovery-launcher:hover{transform:translateY(-3px);border-color:var(--gold2);box-shadow:0 10px 34px rgba(0,0,0,.48),0 0 28px rgba(201,169,106,.2)}
-.discovery-launcher .discovery-count{
-  position:absolute;right:-3px;top:-3px;min-width:19px;height:19px;padding:0 4px;
-  display:grid;place-items:center;border-radius:20px;background:var(--gold);color:#101827;
-  font:700 9px var(--sans);border:2px solid var(--night);
-}
-.discovery-panel{
-  position:fixed;right:24px;bottom:90px;z-index:91;width:min(365px,calc(100vw - 30px));
-  max-height:min(620px,calc(100vh - 125px));overflow:auto;
-  padding:22px;border:1px solid rgba(201,169,106,.55);
-  background:radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 62%),linear-gradient(145deg,#142541,#091326 80%);
-  box-shadow:0 22px 75px rgba(0,0,0,.58);color:var(--ivory);
-  opacity:0;visibility:hidden;transform:translateY(10px) scale(.985);
-  transition:opacity .22s,visibility .22s,transform .22s;
-}
-.discovery-panel.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
-.discovery-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.discovery-panel-kicker{margin:0 0 5px;color:var(--gold);font:600 9px var(--sans);letter-spacing:.2em;text-transform:uppercase}
-.discovery-panel h2{margin:0;color:var(--gold2);font:500 22px var(--display)}
-.discovery-close{border:0;background:transparent;color:var(--muted);font:24px/1 var(--sans);cursor:pointer}
-.discovery-close:hover{color:var(--gold2)}
-.discovery-intro{margin:14px 0;color:#c8ced8;font:15px/1.5 var(--serif)}
-.discovery-local-note{margin:0 0 16px;padding:10px 12px;border-left:2px solid var(--gold);background:rgba(201,169,106,.07);color:#aeb8c8;font:11px/1.55 var(--sans)}
-.discovery-progress-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 7px;color:var(--gold2);font:600 9px var(--sans);letter-spacing:.1em;text-transform:uppercase}
-.discovery-progress-track{height:4px;background:rgba(255,255,255,.09);overflow:hidden}
-.discovery-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#8c7040,var(--gold2));transition:width .3s}
-.discovery-achievements{display:grid;gap:8px;margin-top:15px}
-.discovery-achievement{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:9px;padding:9px 10px;border:1px solid rgba(201,169,106,.13);background:rgba(255,255,255,.025)}
-.discovery-achievement.unlocked{border-color:rgba(201,169,106,.38);background:rgba(201,169,106,.07)}
-.discovery-achievement-icon{color:#748096;font:18px var(--serif);text-align:center}
-.discovery-achievement.unlocked .discovery-achievement-icon{color:var(--gold2)}
-.discovery-achievement strong{display:block;color:#e8dfcf;font:500 12px var(--display)}
-.discovery-achievement small{display:block;margin-top:2px;color:#929cad;font:10px/1.4 var(--sans)}
-.discovery-achievement-status{color:#8792a3;font:9px var(--sans);letter-spacing:.08em;text-transform:uppercase}
-.discovery-achievement.unlocked .discovery-achievement-status{color:var(--gold2)}
-.discovery-fragments{margin-top:17px;padding-top:14px;border-top:1px solid var(--line)}
-.discovery-fragments h3{margin:0 0 8px;color:var(--gold2);font:500 13px var(--display)}
-.discovery-fragment{padding:7px 9px;margin-top:5px;background:rgba(255,255,255,.025);color:#c6cbd4;font:11px/1.45 var(--serif);border-left:1px solid rgba(201,169,106,.42)}
-.discovery-secret{display:none;margin-top:13px;padding:12px;border:1px solid rgba(201,169,106,.48);text-align:center;background:rgba(201,169,106,.06)}
-.discovery-secret.visible{display:block}
-.discovery-secret strong{display:block;color:var(--gold2);font:500 12px var(--display)}
-.discovery-secret span{display:block;margin-top:5px;color:#b8c0cd;font:11px/1.5 var(--serif)}
-.discovery-toast{
-  position:fixed;right:24px;bottom:90px;z-index:95;max-width:min(330px,calc(100vw - 35px));
-  padding:13px 16px;border:1px solid rgba(201,169,106,.58);background:#101d34;
-  color:var(--gold2);font:500 12px/1.5 var(--sans);box-shadow:0 12px 35px rgba(0,0,0,.4);
-  opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s;
-}
-.discovery-toast.show{opacity:1;transform:translateY(0)}
-@media(max-width:640px){
- .discovery-launcher{right:15px;bottom:15px;width:49px;height:49px}
- .discovery-panel{right:15px;bottom:75px;padding:17px}
- .discovery-toast{right:15px;bottom:75px}
-}
-
 </style>
 </head>
 
@@ -1163,25 +1099,6 @@ footer .legal-notice{
 </div>
 
 
-<!-- Shared Sirius'Maat discovery booklet: same component and storage key on every page -->
-<button class="discovery-launcher" id="discoveryLauncher" type="button"
-  aria-label="Ouvrir le carnet de découvertes" aria-controls="discoveryPanel" aria-expanded="false">
-  <span aria-hidden="true">⌑</span><span class="discovery-count" id="discoveryCount">0</span>
-</button>
-<aside class="discovery-panel" id="discoveryPanel" aria-label="Carnet de découvertes" aria-hidden="true">
-  <div class="discovery-panel-head">
-    <div><p class="discovery-panel-kicker" id="discoveryKicker">ARCHIVES PERSONNELLES</p><h2 id="discoveryTitle">Carnet de découvertes</h2></div>
-    <button class="discovery-close" id="discoveryClose" type="button" aria-label="Fermer le carnet">×</button>
-  </div>
-  <p class="discovery-intro" id="discoveryIntro">Chaque page peut révéler un fragment. Explorez Sirius’Maat et rassemblez les traces de vos découvertes.</p>
-  <p class="discovery-local-note" id="discoveryLocalNote">Votre progression est enregistrée uniquement sur ce navigateur. Si les données du site sont effacées, vos découvertes seront perdues. Elles ne sont pas synchronisées entre appareils.</p>
-  <div class="discovery-progress-line"><span id="discoveryProgressLabel">Progression</span><span id="discoveryProgressValue">0 / 6</span></div>
-  <div class="discovery-progress-track"><div class="discovery-progress-fill" id="discoveryProgressFill"></div></div>
-  <div class="discovery-achievements" id="discoveryAchievements"></div>
-  <div class="discovery-fragments"><h3 id="discoveryFragmentsTitle">Fragments retrouvés</h3><div id="discoveryFragments"></div></div>
-  <div class="discovery-secret" id="discoverySecret"><strong id="discoverySecretTitle">Archive scellée — Voix de Maat</strong><span id="discoverySecretText">Une archive dissimulée a répondu à votre découverte.</span></div>
-</aside>
-<div class="discovery-toast" id="discoveryToast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
@@ -1343,7 +1260,6 @@ footer .legal-notice{
       : "This entry is currently being written. Detailed information will be added soon.";
 
     linkEntities();
-    if (typeof renderDiscovery === "function") renderDiscovery();
   }
 
   function linkEntities() {
@@ -1465,8 +1381,6 @@ footer .legal-notice{
 
   languageButton.addEventListener("click", function () {
     setLanguage(currentLanguage === "fr" ? "en" : "fr");
-    if (typeof unlockDiscovery === "function") unlockDiscovery("two-voices");
-    if (typeof renderDiscovery === "function") renderDiscovery();
   });
 
   openAllButton.addEventListener("click", function () {
@@ -1477,143 +1391,11 @@ footer .legal-notice{
   });
 
 
-  /* Shared discovery state. Keep this key identical on Index, Calendar and Chronology. */
-  const discoveryStorageKey = "siriusmaat-discovery-v1";
-  const discoveryPage = document.body.getAttribute("data-progress-page") || "chronology";
-  const discoveryCopy = {
-    fr: {
-      kicker:"ARCHIVES PERSONNELLES", title:"Carnet de découvertes",
-      intro:"Chaque page peut révéler un fragment. Explorez Sirius’Maat et rassemblez les traces de vos découvertes.",
-      local:"Votre progression est enregistrée uniquement sur ce navigateur. Si les données du site sont effacées, vos découvertes seront perdues. Elles ne sont pas synchronisées entre appareils.",
-      progress:"Progression", fragments:"Fragments retrouvés", locked:"À découvrir", unlocked:"Découvert",
-      secretTitle:"Archive scellée — Voix de Maat", secretText:"Une archive dissimulée a répondu à votre découverte.",
-      achievements:[
-        ["first-step","Premier pas","Ouvrir une première page autre que l’accueil."],
-        ["calendar","Gardien du calendrier","Consulter le Calendrier."],
-        ["chronology","Témoin des âges","Consulter la Chronologie."],
-        ["wanderer","Voyageur","Explorer trois pages distinctes."],
-        ["two-voices","Deux voix","Passer du français à l’anglais, ou inversement."],
-        ["right-word","Le mot juste","Découvrir le mot caché." ]
-      ],
-      fragmentsText:["Toute histoire commence par un pas.","Le temps conserve ce que les peuples oublient.","Les âges ne disparaissent jamais tout à fait.","Les chemins relient les fragments épars.","Deux langues, une même mémoire.","L’équilibre se cache parfois dans un mot."]
-    },
-    en: {
-      kicker:"PERSONAL ARCHIVES", title:"Discovery Journal",
-      intro:"Every page may reveal a fragment. Explore Sirius’Maat and gather the traces of your discoveries.",
-      local:"Your progress is stored only in this browser. If this site's data is cleared, your discoveries will be lost. Progress is not synchronized between devices.",
-      progress:"Progress", fragments:"Recovered fragments", locked:"Undiscovered", unlocked:"Discovered",
-      secretTitle:"Sealed Archive — Voice of Maat", secretText:"A hidden archive has answered your discovery.",
-      achievements:[
-        ["first-step","First Steps","Open your first page other than the home page."],
-        ["calendar","Keeper of the Calendar","Visit the Calendar."],
-        ["chronology","Witness of Ages","Visit the Chronology."],
-        ["wanderer","Wanderer","Explore three distinct pages."],
-        ["two-voices","Two Voices","Switch from French to English, or vice versa."],
-        ["right-word","The Right Word","Discover the hidden word."]
-      ],
-      fragmentsText:["Every story begins with a step.","Time preserves what peoples forget.","Ages never truly disappear.","Paths connect scattered fragments.","Two languages, one memory.","Balance sometimes hides in a word."]
-    }
-  };
-  function readDiscoveryState(){
-    try{
-      const parsed=JSON.parse(localStorage.getItem(discoveryStorageKey)||"{}");
-      return {
-        achievements:Array.isArray(parsed.achievements)?parsed.achievements:[],
-        pages:Array.isArray(parsed.pages)?parsed.pages:[],
-        fragments:Array.isArray(parsed.fragments)?parsed.fragments:[],
-        secret:!!parsed.secret,
-        version:1
-      };
-    }catch(e){return {achievements:[],pages:[],fragments:[],secret:false,version:1};}
-  }
-  let discoveryState=readDiscoveryState();
-  function saveDiscoveryState(){
-    try{localStorage.setItem(discoveryStorageKey,JSON.stringify(discoveryState));}catch(e){}
-  }
-  const discoveryLauncher=document.getElementById("discoveryLauncher");
-  const discoveryPanel=document.getElementById("discoveryPanel");
-  const discoveryClose=document.getElementById("discoveryClose");
-  const discoveryToast=document.getElementById("discoveryToast");
-  let discoveryToastTimer;
-  function showDiscoveryToast(message){
-    discoveryToast.textContent=message;discoveryToast.classList.add("show");
-    clearTimeout(discoveryToastTimer);
-    discoveryToastTimer=setTimeout(()=>discoveryToast.classList.remove("show"),3200);
-  }
-  function unlockDiscovery(id){
-    if(discoveryState.achievements.includes(id))return;
-    discoveryState.achievements.push(id);
-    const index=discoveryCopy.fr.achievements.findIndex(item=>item[0]===id);
-    if(index>=0&&!discoveryState.fragments.includes(id))discoveryState.fragments.push(id);
-    saveDiscoveryState();renderDiscovery();
-    const c=discoveryCopy[currentLanguage]||discoveryCopy.fr;
-    const item=c.achievements.find(entry=>entry[0]===id);
-    if(item)showDiscoveryToast((currentLanguage==="fr"?"Découverte débloquée : ":"Discovery unlocked: ")+item[1]);
-  }
-  function recordDiscoveryPage(page){
-    if(!page)return;
-    if(!discoveryState.pages.includes(page))discoveryState.pages.push(page);
-    if(page==="chronology")unlockDiscovery("chronology");
-    if(page==="calendar")unlockDiscovery("calendar");
-    if(discoveryState.pages.length>=3)unlockDiscovery("wanderer");
-    saveDiscoveryState();renderDiscovery();
-  }
-  function renderDiscovery(){
-    const c=discoveryCopy[currentLanguage]||discoveryCopy.fr;
-    document.getElementById("discoveryKicker").textContent=c.kicker;
-    document.getElementById("discoveryTitle").textContent=c.title;
-    document.getElementById("discoveryIntro").textContent=c.intro;
-    document.getElementById("discoveryLocalNote").textContent=c.local;
-    document.getElementById("discoveryProgressLabel").textContent=c.progress;
-    document.getElementById("discoveryFragmentsTitle").textContent=c.fragments;
-    const count=discoveryState.achievements.length;
-    document.getElementById("discoveryCount").textContent=count;
-    document.getElementById("discoveryProgressValue").textContent=count+" / 6";
-    document.getElementById("discoveryProgressFill").style.width=(count/6*100)+"%";
-    document.getElementById("discoveryAchievements").innerHTML=c.achievements.map((item,i)=>{
-      const done=discoveryState.achievements.includes(item[0]);
-      return '<div class="discovery-achievement '+(done?'unlocked':'')+'"><span class="discovery-achievement-icon">'+(done?'✧':'◇')+'</span><span><strong>'+item[1]+'</strong><small>'+item[2]+'</small></span><span class="discovery-achievement-status">'+(done?c.unlocked:c.locked)+'</span></div>';
-    }).join("");
-    const fragments=c.achievements.filter(item=>discoveryState.fragments.includes(item[0]));
-    document.getElementById("discoveryFragments").innerHTML=fragments.length?fragments.map(item=>{
-      const i=c.achievements.findIndex(x=>x[0]===item[0]);
-      return '<div class="discovery-fragment">'+c.fragmentsText[i]+'</div>';
-    }).join(""):'<div class="discovery-fragment">'+(currentLanguage==="fr"?"Aucun fragment retrouvé pour le moment.":"No fragments recovered yet.")+'</div>';
-    document.getElementById("discoverySecret").classList.toggle("visible",discoveryState.secret);
-    document.getElementById("discoverySecretTitle").textContent=c.secretTitle;
-    document.getElementById("discoverySecretText").textContent=c.secretText;
-  }
-  function openDiscovery(){
-    discoveryPanel.classList.add("open");discoveryPanel.setAttribute("aria-hidden","false");
-    discoveryLauncher.setAttribute("aria-expanded","true");discoveryClose.focus();
-  }
-  function closeDiscovery(){
-    discoveryPanel.classList.remove("open");discoveryPanel.setAttribute("aria-hidden","true");
-    discoveryLauncher.setAttribute("aria-expanded","false");discoveryLauncher.focus();
-  }
-  discoveryLauncher.addEventListener("click",()=>discoveryPanel.classList.contains("open")?closeDiscovery():openDiscovery());
-  discoveryClose.addEventListener("click",closeDiscovery);
-  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&discoveryPanel.classList.contains("open"))closeDiscovery();});
-  recordDiscoveryPage(discoveryPage);
-  let discoveryWord="";
-  document.addEventListener("keydown",event=>{
-    if(event.ctrlKey||event.altKey||event.metaKey||event.key.length!==1)return;
-    discoveryWord=(discoveryWord+event.key.toUpperCase()).slice(-4);
-    if(discoveryWord==="MAAT"){
-      discoveryState.secret=true;unlockDiscovery("right-word");saveDiscoveryState();renderDiscovery();
-      showDiscoveryToast(currentLanguage==="fr"?"Une archive secrète s'est ouverte.":"A hidden archive has opened.");
-      discoveryWord="";
-    }
-  });
-  window.addEventListener("storage",event=>{
-    if(event.key===discoveryStorageKey){discoveryState=readDiscoveryState();renderDiscovery();}
-    if(event.key===languageKey&&["fr","en"].includes(event.newValue))setLanguage(event.newValue);
-  });
-
   setLanguage(currentLanguage);
-  renderDiscovery();
 })();
 </script>
+
+<script src="Achievements.js" defer></script>
 
 </body>
 </html>
