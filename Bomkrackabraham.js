@@ -755,7 +755,8 @@
     "Une petite étincelle ne fait jamais de mal.",
     "Vous n'avez rien vu. Mais vous avez tout vu.",
     "Voilà. C'était la version d'essai.",
-    "Je vous avais promis un tour. Je tiens mes promesses !"
+    "Je vous avais promis un tour. Je tiens mes promesses !",
+    "Si tu est au volant tu est un cerf. Un cerveau lent."
   ];
 
   const jokes = [
