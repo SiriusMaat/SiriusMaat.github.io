@@ -2,511 +2,883 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Les migrations des Bénie’La</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080f20">
+  <meta name="description" content="Les migrations des Bénie’La — recherches d'Oshycawe, disciple de Doc’Rogar, Frère du Ciel.">
+  <title>Les migrations des Bénie’La — Sirius’Maat</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Crimson+Pro:wght@400;500;600&family=Manrope:wght@400;600&display=swap');
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-#oshycawe {
-  --gold: #d5b36a;
-  --pale: #f0dfb6;
+  <style>
+    :root {
+      --night:#080f20;
+      --night2:#0d1930;
+      --panel:#101d34;
+      --panel2:#142541;
+      --gold:#c9a96a;
+      --gold2:#ead7a5;
+      --ivory:#eee9dc;
+      --muted:#a9b1bf;
+      --line:rgba(201,169,106,.24);
+      --serif:"Crimson Pro",Georgia,serif;
+      --display:"Cinzel",Georgia,serif;
+      --sans:"Montserrat",Arial,sans-serif;
+    }
 
-  color: #e8e5dc;
-  background:
-    radial-gradient(ellipse at 50% 0%, #1a3b52 0%, transparent 45%),
-    radial-gradient(ellipse at 90% 85%, #8b69301a, transparent 35%),
-    linear-gradient(145deg, #071321, #10283a 60%, #081522);
+    * { box-sizing:border-box; }
 
-  font: 18px/1.7 'Crimson Pro', Georgia, serif;
-  max-width: 950px;
-  margin: auto;
-  padding: clamp(22px, 5vw, 52px);
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:90px;
+    }
 
-  border: 1px solid #d5b36a55;
-  border-radius: 18px;
-  box-shadow: 0 20px 60px #0007;
+    body {
+      margin:0;
+      min-height:100vh;
+      color:var(--ivory);
+      background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);
+      font-family:var(--serif);
+      overflow-x:hidden;
+    }
 
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
+    body:before {
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      opacity:.12;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+    }
 
-#oshycawe * {
-  box-sizing: border-box;
-}
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
 
-/* En-tête original */
+    /* Navigation générale */
 
-#oshycawe header {
-  text-align: center;
-  position: relative;
-  z-index: 1;
-}
+    .topbar {
+      position:sticky;
+      top:0;
+      z-index:30;
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 clamp(20px,5vw,78px);
+      background:rgba(6,12,24,.88);
+      border-bottom:1px solid rgba(201,169,106,.16);
+      backdrop-filter:blur(18px);
+    }
 
-#oshycawe .eyebrow {
-  font: 600 10px Manrope, sans-serif;
-  letter-spacing: .25em;
-  text-transform: uppercase;
-  color: var(--gold);
+    .brand {
+      display:flex;
+      align-items:center;
+      min-width:220px;
+    }
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 13px;
-}
+    .brand-name {
+      font:600 16px var(--display);
+      letter-spacing:.2em;
+      color:var(--gold2);
+    }
 
-#oshycawe .eyebrow::before,
-#oshycawe .eyebrow::after {
-  content: "";
-  width: 35px;
-  height: 1px;
-  background: #d5b36a66;
-}
+    .brand-sub {
+      display:block;
+      margin-top:5px;
+      font:8px var(--sans);
+      letter-spacing:.25em;
+      color:#929cad;
+    }
 
-#oshycawe h1 {
-  font: 500 clamp(26px, 4vw, 39px)/1.25 Cinzel, serif;
-  color: var(--pale);
-  margin: 19px 0 10px;
-  letter-spacing: .025em;
-  text-shadow: 0 3px 20px #d5b36a22;
-}
+    .top-actions {
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
 
-#oshycawe .subtitle {
-  font-style: italic;
-  color: #c5cbd0;
-  font-size: 19px;
-  margin: 0 auto;
-  max-width: 650px;
-}
+    .music-toggle,
+    .lang-btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:38px;
+      min-height:36px;
+      padding:8px 10px;
+      border:1px solid var(--line);
+      background:transparent;
+      color:var(--gold2);
+      cursor:pointer;
+      transition:background .25s,border-color .25s;
+    }
 
-#oshycawe .seal {
-  width: 105px;
-  height: 105px;
-  border: 1px solid #d5b36a66;
-  border-radius: 50%;
-  margin: 26px auto 17px;
+    .music-toggle {
+      gap:7px;
+      font:500 11px var(--sans);
+    }
 
-  display: grid;
-  place-items: center;
+    .music-toggle .music-icon {
+      font:17px/1 var(--serif);
+      color:var(--gold);
+    }
 
-  background: radial-gradient(circle, #21445b, #0a1b2b 75%);
-  box-shadow:
-    0 0 0 7px #d5b36a0c,
-    0 0 40px #6dabc022;
-}
+    .music-toggle:hover,
+    .music-toggle[aria-pressed="true"],
+    .lang-btn:hover {
+      background:rgba(201,169,106,.1);
+      border-color:var(--gold);
+    }
 
-#oshycawe .seal svg {
-  width: 82px;
-  height: 82px;
-}
+    .lang-btn {
+      font:600 10px var(--sans);
+      letter-spacing:.12em;
+    }
 
-#oshycawe .byline {
-  font: 600 10px Manrope, sans-serif;
-  letter-spacing: .15em;
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-top: 15px;
-}
+    /* Fil d'Ariane */
 
-/* Séparateur */
+    .breadcrumb-wrap {
+      width:min(1160px,calc(100% - 40px));
+      margin:28px auto 0;
+    }
 
-#oshycawe .rule {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #d5b36a88,
-    transparent
-  );
-  margin: 32px 0;
-}
+    .breadcrumb {
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:10px;
+      color:#929cad;
+      font:500 9px var(--sans);
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
 
-/* Texte */
+    .breadcrumb a {
+      color:var(--gold);
+      transition:color .2s;
+    }
 
-#oshycawe article {
-  position: relative;
-  z-index: 2;
-}
+    .breadcrumb a:hover { color:var(--gold2); }
+    .breadcrumb-separator { color:#647187; }
+    .breadcrumb-current { color:#d7d4ca; }
 
-#oshycawe article p {
-  margin: 0 0 21px;
-  font-size: clamp(17px, 2vw, 19px);
-  color: #e3e2dc;
-  text-align: justify;
-}
+    /* Introduction */
 
-#oshycawe article p:first-child:first-letter {
-  float: left;
-  font: 600 55px/.85 Cinzel, serif;
-  color: var(--gold);
-  padding: 8px 10px 0 0;
-}
+    .page-intro {
+      text-align:center;
+      padding:65px 22px 34px;
+    }
 
-/* Termes interactifs */
+    .eyebrow {
+      display:inline-flex;
+      align-items:center;
+      gap:14px;
+      color:var(--gold);
+      font:500 9px var(--sans);
+      letter-spacing:.34em;
+      text-transform:uppercase;
+    }
 
-#oshycawe .term {
-  color: #f0d18a;
-  text-decoration: none;
-  border-bottom: 1px dotted #f0d18a;
-  cursor: help;
-  outline: none;
-  transition: color .2s ease;
-}
+    .eyebrow:before,
+    .eyebrow:after {
+      content:"";
+      width:34px;
+      height:1px;
+      background:var(--gold);
+      opacity:.7;
+    }
 
-#oshycawe .term:hover,
-#oshycawe .term:focus-visible {
-  color: #fff0bd;
-  border-bottom-style: solid;
-}
+    .page-intro h1 {
+      margin:22px 0 13px;
+      font:500 clamp(34px,6vw,62px)/1.12 var(--display);
+      letter-spacing:.055em;
+      color:#f2e6c9;
+    }
 
-/* Infobulle */
+    .page-intro p {
+      max-width:690px;
+      margin:0 auto;
+      color:var(--muted);
+      font:20px/1.5 var(--serif);
+    }
 
-#oshycawe .tooltip {
-  position: absolute;
-  z-index: 50;
+    .intro-ornament {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+      margin:25px auto 0;
+      color:var(--gold);
+      font-size:13px;
+    }
 
-  width: 320px;
-  max-width: calc(100% - 24px);
-  max-height: calc(100% - 24px);
-  overflow-y: auto;
+    .intro-ornament:before,
+    .intro-ornament:after {
+      content:"";
+      width:55px;
+      height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold));
+    }
 
-  padding: 13px 16px;
+    .intro-ornament:after { transform:rotate(180deg); }
 
-  background: linear-gradient(145deg, #19384d, #081725);
-  color: #e9e4d7;
+    /* Article */
 
-  border: 1px solid #d5b36a99;
-  border-radius: 9px;
+    .article-section {
+      width:min(1000px,calc(100% - 40px));
+      margin:0 auto 90px;
+    }
 
-  font: 16px/1.45 'Crimson Pro', Georgia, serif;
-  font-weight: 400;
-  text-align: left;
+    .article-shell {
+      position:relative;
+      overflow:hidden;
+      padding:clamp(24px,5vw,58px);
+      border:1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 58%),
+        linear-gradient(145deg,rgba(16,29,52,.97),rgba(7,15,30,.98));
+      box-shadow:0 25px 80px rgba(0,0,0,.2);
+    }
 
-  box-shadow:
-    0 8px 30px #000a,
-    0 0 15px #d5b36a12;
+    .article-shell:before,
+    .article-shell:after {
+      content:"✧";
+      position:absolute;
+      color:rgba(201,169,106,.32);
+      font-size:21px;
+      pointer-events:none;
+    }
 
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+    .article-shell:before { top:17px; left:19px; }
+    .article-shell:after { bottom:17px; right:19px; }
 
-  transition: opacity .18s ease, visibility .18s ease;
-}
+    .article-header {
+      position:relative;
+      z-index:1;
+      text-align:center;
+      padding:8px 0 30px;
+    }
 
-#oshycawe .tooltip.visible {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
+    .seal {
+      width:105px;
+      height:105px;
+      margin:0 auto 24px;
+      display:grid;
+      place-items:center;
+      border:1px solid rgba(201,169,106,.4);
+      border-radius:50%;
+      background:radial-gradient(circle,#1b3b54,#0a1b2b 75%);
+      box-shadow:0 0 0 7px rgba(201,169,106,.035),0 0 40px rgba(109,171,192,.09);
+    }
 
-#oshycawe .tooltip a {
-  display: inline-block;
-  margin-top: 9px;
+    .seal svg {
+      width:82px;
+      height:82px;
+    }
 
-  color: #f0d18a;
-  text-decoration: none;
-  border-bottom: 1px dotted #f0d18a;
+    .article-header h2 {
+      margin:0 0 12px;
+      color:var(--gold2);
+      font:500 clamp(22px,3vw,30px)/1.3 var(--display);
+    }
 
-  transition: color .2s ease;
-}
+    .article-subtitle {
+      max-width:650px;
+      margin:0 auto;
+      color:#c5cbd0;
+      font:italic 19px/1.5 var(--serif);
+    }
 
-#oshycawe .tooltip a:hover,
-#oshycawe .tooltip a:focus-visible {
-  color: #fff0bd;
-  border-bottom-style: solid;
-}
+    .article-byline {
+      margin-top:17px;
+      color:var(--gold);
+      font:600 9px var(--sans);
+      letter-spacing:.15em;
+      text-transform:uppercase;
+    }
 
-/* Conclusion originale */
+    .article-rule {
+      height:1px;
+      margin:28px 0 34px;
+      background:linear-gradient(90deg,transparent,#d5b36a88,transparent);
+    }
 
-#oshycawe .closing {
-  text-align: center;
-  font-style: italic;
-  color: #c9c6ba;
-  font-size: 19px;
-  max-width: 680px;
-  margin: 30px auto 0;
-}
+    .article-body {
+      position:relative;
+      z-index:1;
+      color:#e3e2dc;
+      font:19px/1.78 var(--serif);
+    }
 
-#oshycawe .closing::before {
-  content: "✧";
-  display: block;
-  color: var(--gold);
-  font-size: 22px;
-  margin-bottom: 12px;
-}
+    .article-body p {
+      margin:0 0 23px;
+      text-align:justify;
+    }
 
-#oshycawe .credit {
-  text-align: center;
-  color: #8296a4;
-  font: 10px Manrope, sans-serif;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  margin-top: 20px;
-}
+    .article-body p:first-child:first-letter {
+      float:left;
+      padding:8px 10px 0 0;
+      color:var(--gold);
+      font:600 55px/.85 var(--display);
+    }
 
-/* Mobile */
+    /* Liens de lore : préparés pour LoreWindows.js */
 
-@media (max-width: 600px) {
-  #oshycawe {
-    padding: 22px 17px;
-  }
+    .lore-link {
+      display:inline;
+      color:#f0d18a;
+      text-decoration:none;
+      border-bottom:1px dotted rgba(240,209,138,.85);
+      cursor:pointer;
+      transition:color .2s,border-color .2s;
+    }
 
-  #oshycawe article p {
-    text-align: left;
-  }
+    .lore-link:hover,
+    .lore-link:focus-visible {
+      color:#fff0bd;
+      border-bottom-style:solid;
+      outline:none;
+    }
 
-  #oshycawe .tooltip {
-    width: 290px;
-    font-size: 15px;
-  }
-}
+    /* Conclusion */
 
-@media (prefers-reduced-motion: reduce) {
-  #oshycawe * {
-    transition: none !important;
-  }
-}
-</style>
+    .article-closing {
+      max-width:680px;
+      margin:38px auto 0;
+      color:#c9c6ba;
+      text-align:center;
+      font:italic 20px/1.6 var(--serif);
+    }
+
+    .article-closing:before {
+      content:"✧";
+      display:block;
+      margin-bottom:12px;
+      color:var(--gold);
+      font-size:22px;
+    }
+
+    .article-credit {
+      margin-top:22px;
+      color:#8296a4;
+      text-align:center;
+      font:9px var(--sans);
+      letter-spacing:.16em;
+      text-transform:uppercase;
+    }
+
+    /* Fenêtre WIP temporaire */
+
+    .wip-backdrop {
+      position:fixed;
+      inset:0;
+      z-index:80;
+      display:grid;
+      place-items:center;
+      padding:20px;
+      background:rgba(2,6,14,.82);
+      backdrop-filter:blur(10px);
+      opacity:0;
+      visibility:hidden;
+      transition:opacity .25s,visibility .25s;
+    }
+
+    .wip-backdrop.show {
+      opacity:1;
+      visibility:visible;
+    }
+
+    .wip-modal {
+      position:relative;
+      width:min(440px,100%);
+      padding:42px 34px 34px;
+      border:1px solid rgba(201,169,106,.5);
+      background:linear-gradient(145deg,#142541,#0a1428 72%);
+      box-shadow:0 25px 100px #0009;
+      text-align:center;
+      transform:translateY(12px);
+      transition:transform .25s;
+    }
+
+    .wip-backdrop.show .wip-modal { transform:translateY(0); }
+
+    .wip-close {
+      position:absolute;
+      top:10px;
+      right:13px;
+      padding:5px 9px;
+      border:0;
+      background:transparent;
+      color:#aeb7c5;
+      font:22px var(--sans);
+      cursor:pointer;
+    }
+
+    .wip-close:hover { color:var(--gold2); }
+
+    .wip-ornament {
+      width:46px;
+      height:1px;
+      margin:0 auto 22px;
+      background:var(--gold);
+    }
+
+    .wip-modal h2 {
+      margin:0 0 13px;
+      color:var(--gold2);
+      font:500 23px var(--display);
+    }
+
+    .wip-modal p {
+      margin:0 auto 24px;
+      color:#c1c7d0;
+      font:18px/1.65 var(--serif);
+    }
+
+    .wip-button {
+      width:100%;
+      min-height:45px;
+      padding:12px 20px;
+      border:1px solid var(--gold);
+      background:rgba(201,169,106,.1);
+      color:var(--gold2);
+      cursor:pointer;
+      font:600 9px var(--sans);
+      letter-spacing:.15em;
+      text-transform:uppercase;
+      transition:background .2s;
+    }
+
+    .wip-button:hover { background:rgba(201,169,106,.2); }
+
+    /* Pied de page */
+
+    footer {
+      padding:36px 24px 43px;
+      color:#858fa0;
+      text-align:center;
+      font:9px/1.9 var(--sans);
+      letter-spacing:.08em;
+    }
+
+    footer strong {
+      color:var(--gold);
+      font:500 13px var(--display);
+      letter-spacing:.18em;
+    }
+
+    .footer-rule {
+      width:55px;
+      height:1px;
+      margin:0 auto 21px;
+      background:var(--gold);
+      opacity:.5;
+    }
+
+    footer .legal-notice {
+      max-width:900px;
+      margin:14px auto 0;
+      color:#aab2c0;
+      font:10px/1.7 var(--sans);
+      letter-spacing:.025em;
+    }
+
+    :focus-visible {
+      outline:2px solid var(--gold2);
+      outline-offset:4px;
+    }
+
+    @media(max-width:640px) {
+      .topbar { height:68px; padding:0 17px; }
+      .brand { min-width:0; }
+      .brand-name { font-size:13px; letter-spacing:.12em; }
+      .brand-sub { font-size:7px; }
+      .top-actions { gap:6px; }
+      .lang-btn { padding:8px 10px; font-size:9px; }
+      .music-toggle { min-width:34px; min-height:32px; padding:6px 8px; }
+      .breadcrumb-wrap { width:calc(100% - 34px); margin-top:22px; }
+      .breadcrumb { font-size:8px; gap:8px; }
+      .page-intro { padding:48px 18px 28px; }
+      .article-section { width:calc(100% - 24px); margin-bottom:60px; }
+      .article-shell { padding:25px 19px; }
+      .article-body { font-size:18px; }
+      .article-body p { text-align:left; }
+      .wip-modal { padding:38px 24px 28px; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*:before,*:after {
+        scroll-behavior:auto!important;
+        transition:none!important;
+      }
+    }
+  </style>
 </head>
 
-<body style="margin:0;background:#071321;padding:12px;">
+<body data-progress-page="beniela">
 
-<section id="oshycawe">
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Sirius’Maat — accueil">
+    <span>
+      <span class="brand-name">SIRIUS’MAAT</span>
+      <span class="brand-sub" id="brandSub">PORTAIL OFFICIEL</span>
+    </span>
+  </a>
 
-<header>
+  <div class="top-actions">
+    <button
+      class="music-toggle"
+      id="musicToggle"
+      type="button"
+      aria-label="Activer la musique"
+      aria-pressed="false"
+      title="Activer la musique">
+      <span class="music-icon" aria-hidden="true">♫</span>
+    </button>
 
-  <div class="seal" aria-hidden="true">
-    <svg viewBox="0 0 100 100" fill="none">
-      <path
-        d="M10 54C25 34 44 31 61 40c11 6 18 4 29-6-4 14-12 22-25 25-13 3-23-2-33 5-9 5-17 1-22-10Z"
-        stroke="#d5b36a"
-        stroke-width="1.8"
-      />
-      <path
-        d="M32 64 19 81m27-22-7 21m19-22 20 14M39 38l18-16"
-        stroke="#d5b36a"
-        stroke-width="1.3"
-      />
-      <circle cx="72" cy="45" r="2" fill="#f0dfb6"/>
-      <path
-        d="M50 10v9m-4-5h8M15 20v7m-3-3h6"
-        stroke="#d5b36a"
-      />
-    </svg>
+    <button
+      class="lang-btn"
+      id="langToggle"
+      type="button"
+      aria-label="Passer en anglais">EN</button>
   </div>
-
-  <h1>Les migrations des Bénie’La</h1>
-
-  <p class="subtitle">
-    Extrait des recherches d'Oshycawe, disciple de Doc’Rogar, Frère du Ciel
-  </p>
-
-  <p class="byline">
-    Sur les Bénie’La et les raisons possibles de leurs migrations
-  </p>
-
 </header>
 
-<div class="rule"></div>
-
-<article>
-
-<p>J’ai longtemps cru que les Bénie’La étaient des créatures errantes. De gigantesques cétacés capables de traverser le vide entre les plateaux célestes, les systèmes et les mondes, sans autre nécessité que celle de poursuivre leur route. Je me trompais sans doute. Ou, du moins, je ne comprenais qu’une partie de leur nature.</p>
-
-<p>Les <a class="term" href="#" data-tooltip="Immenses créatures célestes semblables à des baleines, les Bénie’La traversent le vide entre les mondes. Leur corps peut accueillir des écosystèmes entiers et transporter voyageurs, peuples et espèces d’un système à l’autre. Elles relient notamment Sirius’Maat, Nu’Reyu et Irodeus.">Bénie’La</a> ne sont pas de simples animaux célestes. Leur corps immense abrite parfois des formes de vie entières : des végétations accrochées à leur peau, des organismes qui vivent dans leurs replis, des colonies qui se sont établies sur leur dos. Certaines transportent même des voyageurs et des peuples d’un monde à l’autre. Elles relient ainsi Sirius’Maat à Nu’Reyu et Irodeus, et leurs migrations déplacent bien davantage que des individus : elles transportent des fragments d’écosystèmes, des espèces et des histoires qui, sans elles, n’auraient peut-être jamais franchi ces distances.</p>
-
-<p>Mais pourquoi migrent-elles ? Et surtout, comment choisissent-elles leur destination ?</p>
-
-<p>J’ai observé leurs déplacements depuis le dos d’une <a class="term" href="#" data-tooltip="Gigantesques oiseaux blancs à la puissance impressionnante, les Aluines de Pêluqê règnent sur les hauteurs. Leur envergure et leur force leur permettent de porter des cavaliers à travers les cieux. Les gnomes du ciel les apprivoisent et voyagent à leurs côtés.">Aluine de Pêluqê</a>. Les Bénie’La semblent parfois modifier leur trajectoire sans raison apparente. Elles peuvent délaisser un itinéraire suivi pendant des générations, se rassembler à des distances considérables les unes des autres, puis reprendre leur progression dans une direction commune. Leurs chants, lorsqu’ils se répondent, traversent le vide sur des distances que je peine encore à concevoir. Ce ne sont pas des appels isolés : on croirait assister à une conversation dont nous ne percevons qu’une infime partie.</p>
-
-<p>C’est ce qui m’a conduit à une hypothèse que je n’ose pas encore présenter au <a class="term" href="#" data-tooltip="Figure de référence parmi les gnomes des hauteurs, Doc’Rogar est connu sous le nom de Frère du Ciel." data-url="https://aliharahilo.wixsite.com/sirius-maat/blank">Doc’Rogar</a> comme une certitude : les Bénie’La seraient attirées par l’esprit de <a class="term" href="#" data-tooltip="Ancien Créateur associé à la vie et à la nature, Grail est à l’origine de l’éveil de la matière sur Sirius’Maat. Les Granians le vénèrent comme celui qui leur a donné conscience et existence. Son esprit pourrait exercer une attraction mystérieuse sur les Bénie’La.">Grail</a>.</p>
-
-<p>Je ne parle pas de son corps, ni d’un lieu où il résiderait. Je parle de cette présence que les Granians associent à l’éveil de la matière, à cette force qui semble avoir laissé une empreinte dans toute chose vivante. Peut-être les Bénie’La en perçoivent-elles quelque chose que les autres peuples ne savent pas entendre. Peut-être leurs migrations suivent-elles les traces de cet esprit, comme les Aluines suivent les courants ascendants que nous autres, Frères du Ciel, avons appris à reconnaître.</p>
-
-<p>Une autre possibilité me trouble davantage : et si elles ne cherchaient pas Grail, mais répondaient à son appel ? Leurs chants pourraient être une forme de communion, leurs rassemblements une manière de se rapprocher de cette présence. Cela expliquerait pourquoi elles transportent tant de vies avec elles. Elles ne voyageraient pas seules ; elles emporteraient le vivant dans son ensemble, comme si chaque migration devait préserver et transmettre quelque chose.</p>
-
-<p>J’ai donné un nom à la divinité que je soupçonne derrière leurs rites : <a class="term" href="#" data-tooltip="Déesse majeure dont l’existence est notamment supposée par certains observateurs des Bénie’La. Son culte et sa nature restent mystérieux. Certains théoriciens envisagent un lien ancien entre O’Nacé et Maat, comme si leurs essences participaient d'une même réalité divine. Cette relation demeure toutefois une hypothèse, et non un fait établi.">O’Nacé</a>. Je ne sais pas si les Bénie’La la nomment ainsi, ni même si elles lui donnent un nom. Ce terme est le mien, forgé pour désigner ce que leurs chants semblent reconnaître. Je ne prétends pas avoir découvert un dieu. Je cherche seulement à comprendre ce qui peut pousser des créatures aussi anciennes à traverser les systèmes, et à y conduire tant de vies.</p>
-
-</article>
-
-<div class="rule"></div>
-
-<p class="closing">
-  « Nous prenons leur voyage pour une errance, faute de savoir vers qui elles se dirigent. »
-</p>
-
-<div class="credit">
-  Archives attribuées à Oshycawe
+<div class="breadcrumb-wrap">
+  <nav class="breadcrumb" aria-label="Fil d’Ariane">
+    <a href="index.html" id="breadcrumbHome">Accueil</a>
+    <span class="breadcrumb-separator">/</span>
+    <span class="breadcrumb-current" id="breadcrumbCurrent">Les Bénie’La</span>
+  </nav>
 </div>
 
-<!-- Infobulle unique, déplacée dynamiquement dans le cadre -->
+<main>
+  <section class="page-intro">
+    <div class="eyebrow" data-fr="ÉTUDES ET RECHERCHES" data-en="STUDIES AND RESEARCH">ÉTUDES ET RECHERCHES</div>
+    <h1 data-fr="Les migrations des Bénie’La" data-en="The Migrations of the Bénie’La">Les migrations des Bénie’La</h1>
+    <p data-fr="Les observations d’un disciple du Doc’Rogar, Frère du Ciel." data-en="Observations from a disciple of Doc’Rogar, Brother of the Sky.">Les observations d’un disciple du Doc’Rogar, Frère du Ciel.</p>
+    <div class="intro-ornament">✧</div>
+  </section>
 
-<div class="tooltip" id="oshycawe-tooltip" role="tooltip">
-  <div class="tooltip-content"></div>
-  <a class="tooltip-link"
-     href="#"
-     target="_blank"
-     rel="noopener noreferrer"
-     style="display:none;">
-    Consulter la page de Doc’Rogar
-  </a>
+  <section class="article-section">
+    <div class="article-shell">
+
+      <header class="article-header">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none">
+            <path d="M10 54C25 34 44 31 61 40c11 6 18 4 29-6-4 14-12 22-25 25-13 3-23-2-33 5-9 5-17 1-22-10Z"
+              stroke="#d5b36a" stroke-width="1.8"/>
+            <path d="M32 64 19 81m27-22-7 21m19-22 20 14M39 38l18-16"
+              stroke="#d5b36a" stroke-width="1.3"/>
+            <circle cx="72" cy="45" r="2" fill="#f0dfb6"/>
+            <path d="M50 10v9m-4-5h8M15 20v7m-3-3h6"
+              stroke="#d5b36a"/>
+          </svg>
+        </div>
+
+        <h2 data-fr="Les migrations des Bénie’La" data-en="The Migrations of the Bénie’La">Les migrations des Bénie’La</h2>
+
+        <p class="article-subtitle"
+           data-fr="Extrait des recherches d'Oshycawe, disciple de Doc’Rogar, Frère du Ciel"
+           data-en="An excerpt from the research of Oshycawe, disciple of Doc’Rogar, Brother of the Sky">
+          Extrait des recherches d'Oshycawe, disciple de Doc’Rogar, Frère du Ciel
+        </p>
+
+        <p class="article-byline"
+           data-fr="Sur les Bénie’La et les raisons possibles de leurs migrations"
+           data-en="On the Bénie’La and the possible reasons behind their migrations">
+          Sur les Bénie’La et les raisons possibles de leurs migrations
+        </p>
+      </header>
+
+      <div class="article-rule"></div>
+
+      <article class="article-body">
+
+        <p data-fr="J’ai longtemps cru que les Bénie’La étaient des créatures errantes. De gigantesques cétacés capables de traverser le vide entre les plateaux célestes, les systèmes et les mondes, sans autre nécessité que celle de poursuivre leur route. Je me trompais sans doute. Ou, du moins, je ne comprenais qu’une partie de leur nature."
+           data-en="For a long time, I believed the Bénie’La to be wandering creatures. Gigantic cetaceans capable of crossing the void between celestial plateaus, systems and worlds, with no purpose beyond continuing their journey. I was most likely mistaken. Or, at the very least, I understood only a part of their nature.">
+          J’ai longtemps cru que les Bénie’La étaient des créatures errantes. De gigantesques cétacés capables de traverser le vide entre les plateaux célestes, les systèmes et les mondes, sans autre nécessité que celle de poursuivre leur route. Je me trompais sans doute. Ou, du moins, je ne comprenais qu’une partie de leur nature.
+        </p>
+
+        <p data-fr="Les Bénie’La ne sont pas de simples animaux célestes. Leur corps immense abrite parfois des formes de vie entières : des végétations accrochées à leur peau, des organismes qui vivent dans leurs replis, des colonies qui se sont établies sur leur dos. Certaines transportent même des voyageurs et des peuples d’un monde à l’autre. Elles relient ainsi Sirius’Maat à Nu’Reyu et Irodeus, et leurs migrations déplacent bien davantage que des individus : elles transportent des fragments d’écosystèmes, des espèces et des histoires qui, sans elles, n’auraient peut-être jamais franchi ces distances."
+           data-en="The Bénie’La are not ordinary celestial animals. Their immense bodies sometimes shelter entire forms of life: vegetation clinging to their skin, organisms living in their folds, and colonies established upon their backs. Some even carry travellers and entire peoples from one world to another. In this way, they connect Sirius’Maat to Nu’Reyu and Irodeus. Their migrations move far more than individuals: they carry fragments of ecosystems, species and histories that might otherwise never have crossed such distances.">
+          Les <a class="lore-link" href="#" data-lore="beniela">Bénie’La</a> ne sont pas de simples animaux célestes. Leur corps immense abrite parfois des formes de vie entières : des végétations accrochées à leur peau, des organismes qui vivent dans leurs replis, des colonies qui se sont établies sur leur dos. Certaines transportent même des voyageurs et des peuples d’un monde à l’autre. Elles relient ainsi <a class="lore-link" href="#" data-lore="siriusmaat">Sirius’Maat</a> à <a class="lore-link" href="#" data-lore="nureyu">Nu’Reyu</a> et <a class="lore-link" href="#" data-lore="irodeus">Irodeus</a>, et leurs migrations déplacent bien davantage que des individus : elles transportent des fragments d’écosystèmes, des espèces et des histoires qui, sans elles, n’auraient peut-être jamais franchi ces distances.
+        </p>
+
+        <p data-fr="Mais pourquoi migrent-elles ? Et surtout, comment choisissent-elles leur destination ?"
+           data-en="But why do they migrate? And, more importantly, how do they choose their destination?">
+          Mais pourquoi migrent-elles ? Et surtout, comment choisissent-elles leur destination ?
+        </p>
+
+        <p data-fr="J’ai observé leurs déplacements depuis le dos d’une Aluine de Pêluqê. Les Bénie’La semblent parfois modifier leur trajectoire sans raison apparente. Elles peuvent délaisser un itinéraire suivi pendant des générations, se rassembler à des distances considérables les unes des autres, puis reprendre leur progression dans une direction commune. Leurs chants, lorsqu’ils se répondent, traversent le vide sur des distances que je peine encore à concevoir. Ce ne sont pas des appels isolés : on croirait assister à une conversation dont nous ne percevons qu’une infime partie."
+           data-en="I observed their movements from the back of an Aluine of Pêluqê. The Bénie’La sometimes seem to change their course for no apparent reason. They may abandon a route followed for generations, gather after having been separated by immense distances, and then resume their journey in a common direction. Their songs, when they answer one another, cross the void over distances I can scarcely comprehend. These are not isolated calls: it is as though we were witnessing a conversation of which we perceive only a tiny fraction.">
+          J’ai observé leurs déplacements depuis le dos d’une <a class="lore-link" href="#" data-lore="aluine-de-peluqe">Aluine de Pêluqê</a>. Les Bénie’La semblent parfois modifier leur trajectoire sans raison apparente. Elles peuvent délaisser un itinéraire suivi pendant des générations, se rassembler à des distances considérables les unes des autres, puis reprendre leur progression dans une direction commune. Leurs chants, lorsqu’ils se répondent, traversent le vide sur des distances que je peine encore à concevoir. Ce ne sont pas des appels isolés : on croirait assister à une conversation dont nous ne percevons qu’une infime partie.
+        </p>
+
+        <p data-fr="C’est ce qui m’a conduit à une hypothèse que je n’ose pas encore présenter au Doc’Rogar comme une certitude : les Bénie’La seraient attirées par l’esprit de Grail."
+           data-en="This led me to a hypothesis that I still dare not present to Doc’Rogar as a certainty: the Bénie’La may be drawn towards the spirit of Grail.">
+          C’est ce qui m’a conduit à une hypothèse que je n’ose pas encore présenter au <a class="lore-link" href="#" data-lore="doc-rogar">Doc’Rogar</a> comme une certitude : les Bénie’La seraient attirées par l’esprit de <a class="lore-link" href="#" data-lore="grail">Grail</a>.
+        </p>
+
+        <p data-fr="Je ne parle pas de son corps, ni d’un lieu où il résiderait. Je parle de cette présence que les Granians associent à l’éveil de la matière, à cette force qui semble avoir laissé une empreinte dans toute chose vivante. Peut-être les Bénie’La en perçoivent-elles quelque chose que les autres peuples ne savent pas entendre. Peut-être leurs migrations suivent-elles les traces de cet esprit, comme les Aluines suivent les courants ascendants que nous autres, Frères du Ciel, avons appris à reconnaître."
+           data-en="I do not speak of his body, nor of a place where he might reside. I speak of the presence that the Granians associate with the awakening of matter, of that force which seems to have left its mark upon all living things. Perhaps the Bénie’La perceive something that other peoples cannot hear. Perhaps their migrations follow the traces of this spirit, just as the Aluines follow the rising currents that we, the Brothers of the Sky, have learned to recognise.">
+          Je ne parle pas de son corps, ni d’un lieu où il résiderait. Je parle de cette présence que les <a class="lore-link" href="#" data-lore="granians">Granians</a> associent à l’éveil de la matière, à cette force qui semble avoir laissé une empreinte dans toute chose vivante. Peut-être les Bénie’La en perçoivent-elles quelque chose que les autres peuples ne savent pas entendre. Peut-être leurs migrations suivent-elles les traces de cet esprit, comme les Aluines suivent les courants ascendants que nous autres, <a class="lore-link" href="#" data-lore="freres-du-ciel">Frères du Ciel</a>, avons appris à reconnaître.
+        </p>
+
+        <p data-fr="Une autre possibilité me trouble davantage : et si elles ne cherchaient pas Grail, mais répondaient à son appel ? Leurs chants pourraient être une forme de communion, leurs rassemblements une manière de se rapprocher de cette présence. Cela expliquerait pourquoi elles transportent tant de vies avec elles. Elles ne voyageraient pas seules ; elles emporteraient le vivant dans son ensemble, comme si chaque migration devait préserver et transmettre quelque chose."
+           data-en="Another possibility troubles me even more: what if they are not seeking Grail, but answering his call? Their songs might be a form of communion, their gatherings a way of drawing closer to this presence. That would explain why they carry so much life with them. They would not travel alone; they would carry life as a whole, as though every migration were meant to preserve and pass something on.">
+          Une autre possibilité me trouble davantage : et si elles ne cherchaient pas <a class="lore-link" href="#" data-lore="grail">Grail</a>, mais répondaient à son appel ? Leurs chants pourraient être une forme de communion, leurs rassemblements une manière de se rapprocher de cette présence. Cela expliquerait pourquoi elles transportent tant de vies avec elles. Elles ne voyageraient pas seules ; elles emporteraient le vivant dans son ensemble, comme si chaque migration devait préserver et transmettre quelque chose.
+        </p>
+
+        <p data-fr="J’ai donné un nom à la divinité que je soupçonne derrière leurs rites : O’Nacé. Je ne sais pas si les Bénie’La la nomment ainsi, ni même si elles lui donnent un nom. Ce terme est le mien, forgé pour désigner ce que leurs chants semblent reconnaître. Je ne prétends pas avoir découvert un dieu. Je cherche seulement à comprendre ce qui peut pousser des créatures aussi anciennes à traverser les systèmes, et à y conduire tant de vies."
+           data-en="I have given a name to the deity I suspect lies behind their rites: O’Nacé. I do not know whether the Bénie’La call it that, or even whether they give it a name at all. This term is my own, coined to describe what their songs seem to acknowledge. I do not claim to have discovered a god. I am merely trying to understand what might drive such ancient creatures to cross between systems, carrying so much life with them.">
+          J’ai donné un nom à la divinité que je soupçonne derrière leurs rites : <a class="lore-link" href="#" data-lore="onace">O’Nacé</a>. Je ne sais pas si les Bénie’La la nomment ainsi, ni même si elles lui donnent un nom. Ce terme est le mien, forgé pour désigner ce que leurs chants semblent reconnaître. Je ne prétends pas avoir découvert un dieu. Je cherche seulement à comprendre ce qui peut pousser des créatures aussi anciennes à traverser les systèmes, et à y conduire tant de vies.
+        </p>
+
+      </article>
+
+      <div class="article-rule"></div>
+
+      <p class="article-closing"
+         data-fr="« Nous prenons leur voyage pour une errance, faute de savoir vers qui elles se dirigent. »"
+         data-en="“We mistake their journey for wandering because we do not know towards whom they are travelling.”">
+        « Nous prenons leur voyage pour une errance, faute de savoir vers qui elles se dirigent. »
+      </p>
+
+      <div class="article-credit"
+           data-fr="Archives attribuées à Oshycawe"
+           data-en="Archives attributed to Oshycawe">
+        Archives attribuées à Oshycawe
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-rule"></div>
+  <strong>SIRIUS’MAAT</strong>
+  <p id="footerLine">Portail officiel de l’univers Sirius’Maat.</p>
+  <p class="legal-notice" id="legalNotice">
+    © Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.
+  </p>
+</footer>
+
+<!-- Thème musical propre à cette page -->
+<audio id="officialMusic" preload="none" loop>
+  <source src="https://raw.githubusercontent.com/SiriusMaat/SiriusMaat.github.io/main/Th%C3%A8me%20SM15-Benie%27La%20by%20Aliha%20Rahilo.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Fenêtre WIP temporaire : sera remplacée par LoreWindows.js -->
+<div class="wip-backdrop" id="wipModal" role="dialog" aria-modal="true" aria-labelledby="wipTitle">
+  <div class="wip-modal">
+    <button class="wip-close" id="wipClose" type="button" aria-label="Fermer">×</button>
+    <div class="wip-ornament"></div>
+    <h2 id="wipTitle">Archives en préparation</h2>
+    <p id="wipText">Cette entrée du lore est encore en cours de rédaction. Ses archives seront accessibles prochainement.</p>
+    <button class="wip-button" id="wipOk" type="button">Compris</button>
+  </div>
 </div>
-
-</section>
 
 <script>
 (() => {
-  const frame = document.getElementById('oshycawe');
-  if (!frame) return;
+  "use strict";
 
-  const tooltip = frame.querySelector('#oshycawe-tooltip');
-  const content = tooltip.querySelector('.tooltip-content');
-  const link = tooltip.querySelector('.tooltip-link');
-  const terms = frame.querySelectorAll('.term');
+  const $ = id => document.getElementById(id);
 
-  let hideTimer = null;
-  let activeTerm = null;
+  /* Langue : préférence commune avec les autres pages */
 
-  function hideTooltip() {
-    clearTimeout(hideTimer);
-    tooltip.classList.remove('visible');
-    activeTerm = null;
+  let currentLanguage = localStorage.getItem("siriusmaat-language");
+
+  if (!["fr", "en"].includes(currentLanguage)) {
+    currentLanguage = "fr";
   }
 
-  function scheduleHide() {
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => {
-      if (!tooltip.matches(':hover') &&
-          !tooltip.contains(document.activeElement)) {
-        hideTooltip();
-      }
-    }, 180);
-  }
+  const langToggle = $("langToggle");
 
-  function positionTooltip(term) {
-    const frameRect = frame.getBoundingClientRect();
-    const termRect = term.getBoundingClientRect();
-
-    const borderLeft = frame.clientLeft;
-    const borderTop = frame.clientTop;
-
-    const frameWidth = frame.clientWidth;
-    const frameHeight = frame.clientHeight;
-
-    const padding = 12;
-    const availableWidth = frameWidth - padding * 2;
-
-    const width = Math.min(320, availableWidth);
-
-    tooltip.style.width = width + 'px';
-    tooltip.style.maxHeight =
-      Math.max(80, frameHeight - padding * 2) + 'px';
-
-    // Mesure réelle après insertion du texte
-    const height = tooltip.offsetHeight;
-
-    // Centrage horizontal sur le terme
-    let left =
-      termRect.left - frameRect.left - borderLeft +
-      termRect.width / 2 - width / 2;
-
-    // Maintien dans les limites du cadre
-    left = Math.max(
-      padding,
-      Math.min(left, frameWidth - width - padding)
-    );
-
-    const termTop = termRect.top - frameRect.top - borderTop;
-    const termBottom = termRect.bottom - frameRect.top - borderTop;
-
-    const spaceAbove = termTop - padding;
-    const spaceBelow = frameHeight - termBottom - padding;
-
-    let top;
-
-    // Choix du côté offrant le plus d'espace
-    if (spaceAbove >= height + 12 || spaceAbove >= spaceBelow) {
-      top = termTop - height - 12;
-    } else {
-      top = termBottom + 12;
+  const translations = {
+    fr: {
+      home:"Accueil",
+      breadcrumb:"Les Bénie’La",
+      brand:"PORTAIL OFFICIEL",
+      footer:"Portail officiel de l’univers Sirius’Maat.",
+      legal:"© Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.",
+      wipTitle:"Archives en préparation",
+      wipText:"Cette entrée du lore est encore en cours de rédaction. Ses archives seront accessibles prochainement.",
+      wipClose:"Compris",
+      musicEnable:"Activer la musique",
+      musicDisable:"Désactiver la musique",
+      close:"Fermer"
+    },
+    en: {
+      home:"Home",
+      breadcrumb:"The Bénie’La",
+      brand:"OFFICIAL PORTAL",
+      footer:"Official portal of the Sirius’Maat universe.",
+      legal:"© Sirius’Maat — All rights reserved. The universe, names, texts and illustrations are the intellectual property of T.T and N.Z.",
+      wipTitle:"Archives in preparation",
+      wipText:"This lore entry is still being written. Its archives will be available soon.",
+      wipClose:"Understood",
+      musicEnable:"Enable music",
+      musicDisable:"Disable music",
+      close:"Close"
     }
+  };
 
-    // Dernière sécurité contre tout débordement vertical
-    top = Math.max(
-      padding,
-      Math.min(top, frameHeight - height - padding)
-    );
+  function setLanguage(language) {
+    currentLanguage = language;
+    localStorage.setItem("siriusmaat-language", language);
+    document.documentElement.lang = language;
 
-    tooltip.style.left = left + 'px';
-    tooltip.style.top = top + 'px';
-  }
-
-  function showTooltip(term) {
-    clearTimeout(hideTimer);
-    activeTerm = term;
-
-    content.textContent = term.dataset.tooltip || '';
-
-    if (term.dataset.url) {
-      link.href = term.dataset.url;
-      link.style.display = 'inline-block';
-    } else {
-      link.style.display = 'none';
-      link.removeAttribute('href');
-    }
-
-    tooltip.classList.add('visible');
-
-    // Attendre le rendu pour mesurer les dimensions réelles
-    requestAnimationFrame(() => {
-      if (activeTerm === term) {
-        positionTooltip(term);
-      }
+    document.querySelectorAll("[data-fr][data-en]").forEach(element => {
+      element.textContent = element.dataset[language];
     });
+
+    $("breadcrumbHome").textContent = translations[language].home;
+    $("breadcrumbCurrent").textContent = translations[language].breadcrumb;
+    $("brandSub").textContent = translations[language].brand;
+    $("footerLine").textContent = translations[language].footer;
+    $("legalNotice").textContent = translations[language].legal;
+
+    $("wipTitle").textContent = translations[language].wipTitle;
+    $("wipText").textContent = translations[language].wipText;
+    $("wipOk").textContent = translations[language].wipClose;
+    $("wipClose").setAttribute("aria-label", translations[language].close);
+
+    langToggle.textContent = language === "fr" ? "EN" : "FR";
+    langToggle.setAttribute(
+      "aria-label",
+      language === "fr" ? "Switch to English" : "Passer en français"
+    );
+
+    updateMusicToggle();
   }
 
-  terms.forEach(term => {
-    term.addEventListener('pointerenter', () => showTooltip(term));
+  langToggle.addEventListener("click", () => {
+    setLanguage(currentLanguage === "fr" ? "en" : "fr");
+  });
 
-    term.addEventListener('pointerleave', scheduleHide);
+  /* Fenêtre WIP temporaire */
 
-    term.addEventListener('focus', () => showTooltip(term));
+  const wipModal = $("wipModal");
+  let lastFocusedElement = null;
 
-    term.addEventListener('blur', scheduleHide);
+  function showWip() {
+    lastFocusedElement = document.activeElement;
+    wipModal.classList.add("show");
+    $("wipClose").focus();
+  }
 
-    term.addEventListener('click', event => {
+  function hideWip() {
+    wipModal.classList.remove("show");
+    if (lastFocusedElement) lastFocusedElement.focus();
+  }
+
+  $("wipClose").addEventListener("click", hideWip);
+  $("wipOk").addEventListener("click", hideWip);
+
+  wipModal.addEventListener("click", event => {
+    if (event.target === wipModal) hideWip();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && wipModal.classList.contains("show")) {
+      hideWip();
+    }
+  });
+
+  /*
+   * Tous les liens sont déjà identifiés par data-lore.
+   * LoreWindows.js pourra remplacer ce comportement provisoire.
+   */
+
+  document.querySelectorAll("[data-lore]").forEach(link => {
+    link.addEventListener("click", event => {
       event.preventDefault();
-      showTooltip(term);
+      showWip();
     });
+
+    link.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        showWip();
+      }
+    });
+
+    link.setAttribute("role", "button");
+    link.setAttribute("tabindex", "0");
   });
 
-  tooltip.addEventListener('pointerenter', () => {
-    clearTimeout(hideTimer);
-  });
+  /* Lecteur musical : même principe visuel que l'index, sans popup */
 
-  tooltip.addEventListener('pointerleave', scheduleHide);
+  const music = $("officialMusic");
+  const musicToggle = $("musicToggle");
+  const MUSIC_CHOICE_KEY = "siriusmaat-music-choice";
 
-  tooltip.addEventListener('focusin', () => {
-    clearTimeout(hideTimer);
-  });
+  function updateMusicToggle() {
+    const isPlaying = !music.paused && !music.ended;
+    const label = isPlaying
+      ? translations[currentLanguage].musicDisable
+      : translations[currentLanguage].musicEnable;
 
-  tooltip.addEventListener('focusout', scheduleHide);
+    musicToggle.setAttribute("aria-label", label);
+    musicToggle.setAttribute("title", label);
+    musicToggle.setAttribute("aria-pressed", String(isPlaying));
+  }
 
-  window.addEventListener('resize', () => {
-    if (activeTerm) {
-      positionTooltip(activeTerm);
+  async function startMusic() {
+    try {
+      await music.play();
+      updateMusicToggle();
+    } catch (error) {
+      console.warn("La lecture du thème musical a été bloquée par le navigateur.", error);
+      updateMusicToggle();
+    }
+  }
+
+  function stopMusic() {
+    music.pause();
+    updateMusicToggle();
+  }
+
+  musicToggle.addEventListener("click", () => {
+    if (music.paused) {
+      startMusic();
+    } else {
+      stopMusic();
     }
   });
 
-  window.addEventListener('scroll', () => {
-    if (activeTerm) {
-      positionTooltip(activeTerm);
-    }
-  }, true);
+  music.addEventListener("play", updateMusicToggle);
+  music.addEventListener("pause", updateMusicToggle);
+  music.addEventListener("ended", updateMusicToggle);
+
+  /*
+   * Si l'index a enregistré une acceptation, la page tente de reprendre
+   * le thème. Les navigateurs peuvent néanmoins exiger un clic explicite.
+   * Aucun choix musical n'est demandé ici.
+   */
+
+  if (localStorage.getItem(MUSIC_CHOICE_KEY) === "accepted") {
+    window.addEventListener("load", () => {
+      startMusic();
+    }, { once:true });
+  }
+
+  /* Initialisation */
+
+  setLanguage(currentLanguage);
+  updateMusicToggle();
+
+  window.addEventListener("pagehide", () => {
+    music.pause();
+  });
+
 })();
 </script>
+
+<script type="module" src="./SiriusMaat.js"></script>
 
 </body>
 </html>
