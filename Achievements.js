@@ -140,6 +140,50 @@
       ['Œil dissimulé','Tout n’est pas écrit à la surface.','Tu as découvert le mot secret et exploré la chronologie.'],
       ['Hidden Eye','Not everything is written on the surface.','You found the secret word and explored the chronology.'],
       'grail'
+    ],
+    ['bookworm','▧',
+      ['Le livre insiste','Tu as ouvert et refermé le petit registre sept fois.','Le savoir attendra bien quelques secondes.'],
+      ['Persistent Reader','You opened and closed the little register seven times.','Knowledge can wait a few seconds.']
+    ],
+    ['sirius-whisper','✧',
+      ['Le nom véritable','Tu as trouvé un second mot caché dans le portail.','Sirius répond à ceux qui savent écouter.'],
+      ['The True Name','You found a second hidden word in the portal.','Sirius answers those who know how to listen.']
+    ],
+    ['first-crystal','◇',
+      ['Premier éclat','Tu as assemblé ton premier cristal.','La Cristalothèque vient de reconnaître ta première création.'],
+      ['First Shard','You assembled your first crystal.','The Crystal Archive has recognised your first creation.']
+    ],
+    ['crystal-garden','✥',
+      ['Jardin cristallin','Tu as créé cinq cristaux différents.','Chaque branche révèle une nouvelle résonance.'],
+      ['Crystal Garden','You created five different crystals.','Each branch reveals a new resonance.']
+    ],
+    ['crystal-master','✺',
+      ['Maître cristallier','Tu as découvert tous les cristaux de la Cristalothèque.','L’arbre entier répond désormais à ton toucher.'],
+      ['Crystal Master','You discovered every crystal in the archive.','The whole tree now answers your touch.']
+    ],
+    ['tree-savant','⌘',
+      ['L’arbre te connaît','Tu as placé dix fragments au bon endroit.','Tu commences à comprendre ses ramifications.'],
+      ['The Tree Knows You','You placed ten fragments in the right positions.','You are beginning to understand its branches.']
+    ],
+    ['wrong-alchemist','⚗',
+      ['Alchimiste obstiné','Tu as tenté cinq assemblages incorrects.','La Cristalothèque a beaucoup de patience.'],
+      ['Stubborn Alchemist','You attempted five incorrect placements.','The Crystal Archive has a lot of patience.']
+    ],
+    ['night-reader','☾',
+      ['Lecteur des heures creuses','Tu as visité le portail au cœur de la nuit.','Même les archives semblent différentes à cette heure.'],
+      ['After-Hours Reader','You visited the portal in the middle of the night.','Even the archives seem different at this hour.']
+    ],
+    ['silent-scholar','◌',
+      ['Le silence aussi parle','Tu as désactivé les sons du registre.','Certaines découvertes n’ont pas besoin de musique.'],
+      ['Silent Scholar','You turned off the register sounds.','Some discoveries need no music.']
+    ],
+    ['far-horizon','⌖',
+      ['Au-delà de la carte','Tu as exploré quinze pages différentes.','Tu as dépassé les frontières du premier itinéraire.'],
+      ['Beyond the Map','You explored fifteen different pages.','You have gone beyond the first route.']
+    ],
+    ['long-watch','⧖',
+      ['La longue veille','Tu as passé quinze minutes sur le portail.','Le temps a fini par remarquer ta présence.'],
+      ['The Long Watch','You spent fifteen minutes on the portal.','Time has finally noticed your presence.']
     ]
   ];
 
@@ -218,12 +262,12 @@
     },
     ash: {
       name:'Ash',
-      fr:'Ash a connu le feu de près. Il n’a pas oublié, et il n’a aucune raison de le faire.',
+      fr:'Ash connaît les courants cachés. Il sait qu’une eau calme peut déplacer des montagnes.',
       en:'Ash has known fire up close. It has not forgotten, and sees no reason to.'
     },
     rarna: {
       name:'Rarna',
-      fr:'Rarna refroidit en apparence. En apparence seulement.',
+      fr:'Rarna glisse entre les doigts et revient toujours, comme une marée.',
       en:'Rarna looks cool. Only looks.'
     },
     krack: {
@@ -292,7 +336,7 @@
     gong:['J’ai entendu mon nom.','I heard my name.'],
     bhen:['Et nous voilà repartis…','And here we go again…'],
     laka:['Je maintiens que tout le monde devrait rester calme.','I still think everyone should calm down.'],
-    ash:['Ça sent le vieux feu.','Smells like an old fire.'],
+    ash:['J’entends l’eau avant les autres.','I hear the water before the others.'],
     rarna:['Et moi, je sens qu’on va recommencer.','And I have a feeling we will do this again.'],
     krack:['J’ai une idée.','I have an idea.'],
     braham:['Non.','No.'],
@@ -318,7 +362,7 @@
   // ============================================================
   // CRÉATIONS DE CRISTALCHIMIE
   //
-  // kind = metal ou crystal
+  // toutes les créations sont des cristaux
   // Les recettes sont exactes : pas de mélange approximatif.
   // ============================================================
 
@@ -326,68 +370,68 @@
     {
       id:'rogarium',
       parts:['ium','rog','gar'],
-      name:'Rogarium',
-      kind:'metal',
+      name:'Cristal de Rogarium',
+      kind:'crystal',
       fr:'Le Rogarium est nerveux jusque dans sa structure. Une fois lancé, il n’a pas l’air de vouloir s’arrêter.',
       en:'Rogarium is restless all the way through. Once it gets going, it does not seem interested in stopping.',
       cosmeticName:'Traînée de Rogarium',
-      cosmeticDesc:'Des impulsions lumineuses parcourent les bordures du site, comme des circuits qui s’éveillent. Un effet visible aussi sur écran tactile.',
+      cosmeticDesc:'Des circuits bleus et or s’allument sous les pages, courent le long des bordures et déclenchent des impulsions en chaîne jusque sur les écrans tactiles.',
       effect:'rogarium'
     },
     {
       id:'bretium',
       parts:['ium','brut','ettor'],
-      name:'Bretium',
-      kind:'metal',
+      name:'Cristal de Bretium',
+      kind:'crystal',
       fr:'Le Bretium retient les informations qu’on croyait perdues. Pratique, surtout quand quelqu’un affirme n’avoir jamais dit ça.',
       en:'Bretium holds on to information people thought was lost. Useful, especially when someone claims they never said that.',
       cosmeticName:'Constellation de Bretium',
-      cosmeticDesc:'De petites constellations se relient lentement dans le fond. Des points froids dérivent sur toutes les pages.',
+      cosmeticDesc:'Un ciel profond se déploie sur le site : étoiles scintillantes, constellations mouvantes et lignes lumineuses qui relient les découvertes.',
       effect:'bretium'
     },
     {
       id:'linium',
       parts:['ium','li','noio'],
-      name:'Linium',
-      kind:'metal',
+      name:'Cristal de Linium',
+      kind:'crystal',
       fr:'Le Linium ne cherche pas à dominer les autres matières. Il cherche surtout à éviter qu’elles se disputent.',
       en:'Linium does not try to dominate other materials. It mostly tries to stop them arguing.',
       cosmeticName:'Halo de Linium',
-      cosmeticDesc:'Des nappes violettes respirent lentement autour de l’écran ; les transitions prennent une teinte calme et équilibrée.',
+      cosmeticDesc:'Des halos violets se déploient en profondeur, des anneaux se croisent et une aurore douce enveloppe les pages.',
       effect:'linium'
     },
     {
       id:'rabarium',
       parts:['ium','rab','aram'],
-      name:'Rabarium',
-      kind:'metal',
+      name:'Cristal de Rabarium',
+      kind:'crystal',
       fr:'Le Rabarium garde une chaleur tenace. Rab ne parle pas fort, mais il ne lâche rien.',
       en:'Rabarium keeps a stubborn heat. Rab does not speak loudly, but it does not give up.',
       cosmeticName:'Braises de Rabarium',
-      cosmeticDesc:'Des fusées dorées montent depuis les bords et éclatent en bouquets de braises, sur toutes les pages, ordinateur comme mobile.',
+      cosmeticDesc:'Des fusées jaillissent des marges et explosent en véritables bouquets pyrotechniques : traînées, gerbes, étincelles et retombées dorées sur toutes les pages.',
       effect:'rabarium'
     },
     {
       id:'gongium',
       parts:['ium','gong'],
-      name:'Gongium',
-      kind:'metal',
+      name:'Cristal de Gongium',
+      kind:'crystal',
       fr:'Le Gongium est lourd, bruyant, et pas toujours très recommandable. On raconte qu’il attire ce qui aurait dû rester enfoui.',
       en:'Gongium is heavy, loud, and not always a good influence. It is said to attract things that should have stayed buried.',
       cosmeticName:'Résonance de Gongium',
-      cosmeticDesc:'L’écran s’assombrit légèrement. Des fissures violettes s’ouvrent puis se referment, avec une ombre qui semble observer depuis les marges.',
+      cosmeticDesc:'Une pénombre vivante gagne les marges ; une présence violette semble s’y déplacer, des fissures s’ouvrent dans l’obscurité et un regard apparaît par instants.',
       effect:'gongium',
       special:'nemon'
     },
     {
       id:'bhenlium',
       parts:['ium','bhen','laka'],
-      name:'Bhenlium',
-      kind:'metal',
+      name:'Cristal de Bhenlium',
+      kind:'crystal',
       fr:'Le Bhenlium ne promet pas de tout sauver. Il promet de tenir. C’est déjà beaucoup.',
       en:'Bhenlium does not promise to save everything. It promises to hold. That is already quite a lot.',
       cosmeticName:'Égide de Bhenlium',
-      cosmeticDesc:'Des lignes protectrices se dessinent autour du contenu, puis se verrouillent en motifs géométriques.',
+      cosmeticDesc:'Des sceaux hexagonaux et des lignes de protection se construisent aux quatre coins de l’écran, puis se verrouillent comme une égide autour du contenu.',
       effect:'bhenlium'
     },
     {
@@ -395,10 +439,10 @@
       parts:['ium','ash','rarna'],
       name:'Cristal divin d’Ashararna',
       kind:'crystal',
-      fr:'Ashararna n’a jamais vraiment quitté le feu. Même refroidi, son cristal garde quelque chose qui crépite.',
-      en:'Ashararna never truly left the fire. Even when cool, its crystal keeps something crackling inside.',
-      cosmeticName:'Cendres d’Ashararna',
-      cosmeticDesc:'Des cendres cuivrées montent lentement, tandis qu’une chaleur diffuse traverse le bas de chaque page.',
+      fr:'Ashararna porte la mémoire des eaux profondes : calme en surface, immense dans ses mouvements.',
+      en:'Ashararna carries the memory of deep waters: calm on the surface, immense in its movements.',
+      cosmeticName:'Marée d’Ashararna',
+      cosmeticDesc:'Des vagues translucides traversent l’écran, des gouttes lumineuses remontent à contre-courant et des anneaux d’eau se déploient autour des pages.',
       effect:'ashararna'
     },
     {
@@ -409,7 +453,7 @@
       fr:'On dit que Krackabraham a déjà fait exploser trois ateliers pour vérifier une idée. Il nie les deux premiers.',
       en:'They say Krackabraham once blew up three workshops to test an idea. It denies the first two.',
       cosmeticName:'Éclats de Krackabraham',
-      cosmeticDesc:'Des éclairs géométriques dorés traversent brièvement les marges, comme une invention qui vient de fonctionner.',
+      cosmeticDesc:'Des arcs électriques fendent les marges, des éclairs ramifiés traversent l’écran et de brefs flashs dorés marquent chaque décharge.',
       effect:'krackabraham'
     },
     {
@@ -417,10 +461,10 @@
       parts:['ium','sha','ttrik'],
       name:'Cristal divin de Sha-Tri',
       kind:'crystal',
-      fr:'Sha-Tri n’est pas d’accord avec lui-même. C’est probablement pour ça qu’il tient si bien.',
-      en:'Sha-Tri cannot even agree with itself. That may be why it holds together so well.',
-      cosmeticName:'Onde de Sha-Tri',
-      cosmeticDesc:'Des ondes concentriques traversent le décor par vagues, visibles même sans curseur.',
+      fr:'Sha-Tri est la terre profonde : ses strates gardent la mémoire des âges et ses racines soutiennent ce qui semble immobile.',
+      en:'Sha-Tri is the deep earth: its layers remember the ages and its roots support what seems unmoving.',
+      cosmeticName:'Éveil tellurique de Sha-Tri',
+      cosmeticDesc:'Des failles dorées s’allument sous la surface, des fragments de roche orbitent autour de sceaux telluriques et de puissantes pulsations parcourent les marges.',
       effect:'shatri'
     },
     {
@@ -431,7 +475,7 @@
       fr:'Le cristal d’Ali-Rahalilo change de teinte quand on le regarde trop longtemps. Ou alors c’est lui qui s’amuse.',
       en:'Ali-Rahalilo’s crystal changes colour when you stare at it for too long. Or perhaps it is playing with you.',
       cosmeticName:'Souffle d’Ali-Rahalilo',
-      cosmeticDesc:'Des courants bleus, violets et dorés glissent lentement d’un bord à l’autre, comme un souffle qui change la lumière.',
+      cosmeticDesc:'Des rubans d’aurore bleus, violets et dorés ondulent sur toute la page, se croisent et entraînent la lumière dans un courant aérien.',
       effect:'ali-rahalilo'
     },
     {
@@ -442,7 +486,7 @@
       fr:'Le Grail porte une mémoire plus ancienne que les archives qui prétendent la raconter.',
       en:'Grail carries a memory older than the archives that claim to tell its story.',
       cosmeticName:'Sceau de Grail',
-      cosmeticDesc:'Un sceau ancien apparaît par intermittence dans le fond, accompagné de poussières dorées presque immobiles.',
+      cosmeticDesc:'Un immense sceau ancien se dessine lentement derrière les pages : cercles concentriques, glyphes rayonnants et poussière d’or en suspension.',
       effect:'grail'
     }
   ];
@@ -480,16 +524,9 @@
       obtained:'Obtenu en : ',
       workshop:'CRISTALCHIMIE',
       workshopTitle:'La Cristalothèque',
-      workshopText:'Ici, les fragments ne sont pas de simples pièces de collection. Assemblez la bonne combinaison et voyez ce qu’elle révèle.',
-      selected:'sélectionnés',
-      assemble:'Lancer la transmutation',
-      needFragments:'Sélectionnez les fragments d’une recette.',
+      workshopText:'Chaque fragment possède une place dans l’arbre. Trouve les bonnes correspondances et réveille les cristaux.',
       assembledDone:'Cette création est déjà connue.',
-      fragmentSelected:'SÉLECTIONNÉ',
-      fragmentAvailable:'DISPONIBLE',
       fragmentCount:'Fragments disponibles',
-      incompatible:'Réaction incompatible. Aucun fragment n’a été consommé.',
-      missing:'Il vous manque un ou plusieurs fragments de cette recette.',
       discovered:'TRANSMUTATION RÉUSSIE',
       cosmetic:'EFFET DÉBLOQUÉ',
       equip:'Activer',
@@ -504,17 +541,8 @@
       baseHint:'Ium est nécessaire à toutes les transmutations. Les autres fragments doivent correspondre à une recette exacte.',
       resultNemon:'Un cristal de Némon est apparu. Sa surface semble retenir une présence consciente.',
       noCosmetic:'Aucun effet obtenu pour le moment.',
-      forgeStatus:'ÉTAT DE LA CRISTALLOTHÈQUE',
-      forgeReady:'Recette disponible',
-      forgeMissing:'Fragments manquants',
       forgeDone:'Création obtenue',
-      forgeParts:'Fragments requis',
-      forgeSelect:'Préparer cette recette',
-      forgeClear:'Effacer la sélection',
-      forgeAvailable:'CRÉATIONS CONNUES',
-      forgeUnknown:'Création non découverte',
-      metal:'MÉTAL DIVIN',
-      crystal:'CRISTAL DIVIN',
+      crystal:'CRISTAL',
       wip:'DOSSIER EN PRÉPARATION',
       wipText:'Les archives consacrées à cette création ne sont pas encore ouvertes. Revenez lorsque le dossier sera achevé.',
       wipClose:'Retour à la Cristalothèque',
@@ -523,10 +551,24 @@
       recipeCount:'créations',
       recipeDone:'obtenue',
       recipeNotDone:'à découvrir',
-      selectHint:'Choisissez les fragments dans le registre, ou préparez une recette ici.',
-      crystalAll:'Tout',crystalMetals:'Métaux',crystalDivine:'Cristaux',crystalReady:'Disponibles',
-      crystalProgress:'PROGRESSION DES TRANSMUTATIONS',crystalSearch:'Filtrer les créations',
-      crystalEmpty:'Aucune création dans cette catégorie.'
+      crystalProgress:'ARBRES ÉVEILLÉS',crystalEmpty:'Aucune branche ne répond encore.',
+      treeIntro:'L’arbre de cristal — Fais glisser les fragments découverts vers les emplacements des branches. Le bon fragment révèle sa place. Quand une branche est complète, le cristal naît.',
+      treeShelf:'FRAGMENTS DISPONIBLES',
+      treeBranch:'BRANCHE SCELLÉE',
+      treeUnknown:'Résonance inconnue',
+      treeDrop:'Déposer ici',
+      treePlaced:'Fragment accordé',
+      treeWrong:'Cette place ne résonne pas avec ce fragment.',
+      treeComplete:'La branche entière s’illumine… un cristal vient de naître.',
+      treeEmpty:'Aucun fragment découvert pour le moment.',
+      treeCrafted:'CRISTAL OBTENU',
+      treeProgress:'fragments accordés',
+      treeDrag:'Maintiens un fragment et dépose-le sur une place de l’arbre.',
+      treeReset:'Recommencer cette branche',
+      treeArchive:'CRISTAUX DÉCOUVERTS',
+      treeAvailable:'Branche éveillée',
+      treeLocked:'Branche endormie',
+      treeMobile:'Sur téléphone : maintiens le fragment, puis fais-le glisser sur un emplacement.'
     },
 
     en:{
@@ -557,16 +599,9 @@
       obtained:'Obtained by: ',
       workshop:'CRYSTALCHEMY',
       workshopTitle:'The Crystal Archive',
-      workshopText:'These fragments are more than collectibles. Bring the right pieces together and see what they reveal.',
-      selected:'selected',
-      assemble:'Begin transmutation',
-      needFragments:'Select the fragments of a recipe.',
+      workshopText:'Every fragment has a place in the tree. Find the right correspondences and awaken the crystals.',
       assembledDone:'This creation is already known.',
-      fragmentSelected:'SELECTED',
-      fragmentAvailable:'AVAILABLE',
       fragmentCount:'Available fragments',
-      incompatible:'Incompatible reaction. No fragments were consumed.',
-      missing:'One or more fragments for this recipe are missing.',
       discovered:'TRANSMUTATION SUCCESSFUL',
       cosmetic:'EFFECT UNLOCKED',
       equip:'Activate',
@@ -581,17 +616,8 @@
       baseHint:'Ium is required for every transmutation. Other fragments must match an exact recipe.',
       resultNemon:'A Némon crystal has appeared. Its surface seems to hold a conscious presence.',
       noCosmetic:'No effects discovered yet.',
-      forgeStatus:'CRYSTAL ARCHIVE STATUS',
-      forgeReady:'Recipe available',
-      forgeMissing:'Missing fragments',
       forgeDone:'Creation obtained',
-      forgeParts:'Required fragments',
-      forgeSelect:'Prepare this recipe',
-      forgeClear:'Clear selection',
-      forgeAvailable:'KNOWN CREATIONS',
-      forgeUnknown:'Undiscovered creation',
-      metal:'DIVINE METAL',
-      crystal:'DIVINE CRYSTAL',
+      crystal:'CRYSTAL',
       wip:'RECORD IN PREPARATION',
       wipText:'The archives dedicated to this creation are not yet open. Return when the record is complete.',
       wipClose:'Back to the Crystal Archive',
@@ -600,10 +626,24 @@
       recipeCount:'creations',
       recipeDone:'obtained',
       recipeNotDone:'undiscovered',
-      selectHint:'Choose fragments from the register, or prepare a recipe here.',
-      crystalAll:'All',crystalMetals:'Metals',crystalDivine:'Crystals',crystalReady:'Ready',
-      crystalProgress:'TRANSMUTATION PROGRESS',crystalSearch:'Filter creations',
-      crystalEmpty:'No creations in this category.'
+      crystalProgress:'AWAKENED TREES',crystalEmpty:'No branch is responding yet.',
+      treeIntro:'The crystal tree — Drag discovered fragments into the branch sockets. The right fragment reveals its place. When a branch is complete, the crystal is born.',
+      treeShelf:'AVAILABLE FRAGMENTS',
+      treeBranch:'SEALED BRANCH',
+      treeUnknown:'Unknown resonance',
+      treeDrop:'Drop here',
+      treePlaced:'Fragment attuned',
+      treeWrong:'This socket does not resonate with that fragment.',
+      treeComplete:'The whole branch lights up… a crystal has been born.',
+      treeEmpty:'No fragments discovered yet.',
+      treeCrafted:'CRYSTAL OBTAINED',
+      treeProgress:'fragments attuned',
+      treeDrag:'Hold a fragment and drag it onto a socket in the tree.',
+      treeReset:'Reset this branch',
+      treeArchive:'DISCOVERED CRYSTALS',
+      treeAvailable:'Awakened branch',
+      treeLocked:'Sleeping branch',
+      treeMobile:'On mobile: hold a fragment, then drag it onto a socket.'
     }
   };
 
@@ -612,7 +652,7 @@
   // ============================================================
 
   const defaults = {
-    version:6,
+    version:7,
     pages:[],
     unlocked:[],
     secret:false,
@@ -625,7 +665,10 @@
     firstVisit:'',
     lastVisit:'',
     visitDays:[],
-    selectedFragments:[],
+    treePlacements:{},
+    treeMoves:0,
+    wrongDrops:0,
+    bookToggles:0,
     crafted:[],
     equipped:'',
     sound:true,
@@ -643,27 +686,32 @@
         ?[...new Set(value.unlocked.filter(id=>IDS.includes(id)))]
         :[];
 
-      const validFragments=Object.keys(FRAGMENTS);
-
-      const selectedFragments=Array.isArray(value.selectedFragments)
-        ?[...new Set(value.selectedFragments.filter(id=>validFragments.includes(id)))]
-        :[];
-
       const crafted=Array.isArray(value.crafted)
         ?[...new Set(value.crafted.filter(id=>RECIPES.some(r=>r.id===id)))]
         :[];
 
+      const treePlacements={};
+      for(const recipe of RECIPES){
+        const raw=value.treePlacements?.[recipe.id];
+        if(Array.isArray(raw)){
+          treePlacements[recipe.id]=recipe.parts.map((part,index)=>raw[index]===part?part:null);
+        }
+      }
+
       return {
         ...defaults,
         ...value,
-        version:6,
+        version:7,
         unlocked,
         secret:unlocked.includes('secret'),
         pages:Array.isArray(value.pages)?[...new Set(value.pages)]:[],
         scroll50:Array.isArray(value.scroll50)?[...new Set(value.scroll50)]:[],
         scroll90:Array.isArray(value.scroll90)?[...new Set(value.scroll90)]:[],
         visitDays:Array.isArray(value.visitDays)?[...new Set(value.visitDays)]:[],
-        selectedFragments,
+            treePlacements,
+        treeMoves:Number(value.treeMoves)||0,
+        wrongDrops:Number(value.wrongDrops)||0,
+        bookToggles:Number(value.bookToggles)||0,
         crafted,
         equipped:RECIPES.some(r=>r.id===value.equipped&&crafted.includes(r.id))
           ?value.equipped:'',
@@ -683,9 +731,9 @@
 
   let currentFilter='all';
   let currentSort='original';
-  let crystalFilter='all';
   let toastTimer=0;
   let secretBuffer='';
+  let siriusBuffer='';
   let developerBuffer='';
   let audio=null;
   let audioReady=false;
@@ -760,7 +808,7 @@
   }
 
   function recipeType(recipe){
-    return recipe.kind==='crystal'?t().crystal:t().metal;
+    return t().crystal;
   }
 
   // ============================================================
@@ -2710,6 +2758,275 @@
       transition:none;
     }
   }
+
+  /* Le registre reste volontairement petit : c'est un livre, pas un tableau de bord. */
+  .sma-panel{
+    width:min(390px,calc(100vw - 24px));
+    max-height:min(72vh,680px);
+    padding:16px;
+    border-radius:3px 14px 3px 14px;
+    box-shadow:0 18px 55px #000a, inset 0 0 0 1px #c9a96a12;
+  }
+  .sma-panel .sma-title{font-size:19px}
+  .sma-panel .sma-progress{margin:12px 0 6px}
+  .sma-panel .sma-controls{margin:12px 0 9px}
+  .sma-panel .sma-item{padding:8px;gap:8px;grid-template-columns:27px 1fr auto}
+  .sma-panel .sma-icon{width:25px;height:25px}
+  .sma-panel .sma-name{font-size:10px}
+  .sma-panel .sma-desc{font-size:12px}
+  .sma-panel .sma-obtained{font-size:11px}
+  .sma-panel .sma-open-workshop{
+    display:flex;align-items:center;gap:10px;width:100%;
+    margin-top:14px;padding:10px 11px;text-align:left;
+    border:1px solid #c9a96a66;border-radius:2px 10px 2px 10px;
+    background:linear-gradient(110deg,#c9a96a17,#ffffff04);
+    color:#ead7a5;cursor:pointer;transition:.2s;
+  }
+  .sma-panel .sma-open-workshop:hover{
+    border-color:#ead7a5;transform:translateY(-2px);
+    box-shadow:0 8px 24px #c9a96a18;
+  }
+  .sma-open-workshop-mark{font:24px Cinzel;color:#ead7a5}
+  .sma-open-workshop strong{display:block;font:11px Cinzel;letter-spacing:.08em}
+  .sma-open-workshop small{display:block;margin-top:3px;color:#9eabba;font:12px 'Crimson Pro',Georgia,serif}
+  .sma-open-workshop-arrow{margin-left:auto;color:#c9a96a;font-size:18px}
+  .sma-panel .sma-hint{margin:9px 0 0;font-size:10px}
+
+  /* Table d'assemblage : l'arbre est le coeur de la Cristalothèque. */
+  .sma-crystal-dialog{
+    width:min(1180px,calc(100vw - 28px));
+    height:min(900px,calc(100dvh - 34px));
+    max-height:calc(100dvh - 34px);
+    border:1px solid #c9a96a88;
+    border-radius:4px 18px 4px 18px;
+    background:
+      radial-gradient(ellipse at 50% 0%,#d7b96f16,transparent 48%),
+      radial-gradient(ellipse at 80% 70%,#234c6540,transparent 55%),
+      linear-gradient(145deg,#101e34,#050b16 78%);
+    box-shadow:0 28px 100px #000d,0 0 55px #c9a96a12;
+  }
+  .sma-crystal-top{padding:20px 24px 14px;border-bottom:1px solid #c9a96a25}
+  .sma-crystal-top h2{font-size:23px;letter-spacing:.08em}
+  .sma-crystal-top p{max-width:700px}
+  .sma-crystal-body{padding:16px 22px 24px}
+  .sma-crystal-toolbar{margin-bottom:8px}
+  .sma-crystal-progress{font:9px Montserrat;letter-spacing:.15em;color:#d9c28f}
+  .sma-tree-intro{
+    max-width:900px;margin:4px auto 17px;text-align:center;
+    color:#b6c1ce;font:15px/1.45 'Crimson Pro',Georgia,serif;
+  }
+  .sma-tree-layout{
+    display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:18px;
+    align-items:start;
+  }
+  .sma-tree-board-wrap{
+    position:relative;isolation:isolate;min-height:450px;padding:17px 14px;
+    border:1px solid #c9a96a2c;
+    background:
+      radial-gradient(ellipse at 50% 50%,#c9a96a0c,transparent 65%),
+      linear-gradient(180deg,#0c1a2caa,#07101cdd);
+    overflow:hidden;
+  }
+  .sma-tree-board-wrap:before,.sma-tree-board-wrap:after{
+    content:"";position:absolute;pointer-events:none;z-index:-1;
+    left:50%;top:0;bottom:0;width:1px;
+    background:linear-gradient(transparent,#c9a96a55 12%,#c9a96a22 85%,transparent);
+  }
+  .sma-tree-board-wrap:after{
+    left:calc(50% - 5px);width:11px;opacity:.12;
+    background:linear-gradient(90deg,transparent,#c9a96a,transparent);
+    filter:blur(5px);
+  }
+  .sma-tree-board{
+    position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;z-index:1;
+  }
+  .sma-tree-branch{
+    position:relative;min-width:0;padding:12px;
+    border:1px solid #c9a96a35;
+    background:linear-gradient(145deg,#14243aee,#081322f2);
+    box-shadow:0 7px 18px #0004;
+    transition:border-color .25s,background .25s,box-shadow .25s;
+  }
+  .sma-tree-branch:before{
+    content:"";position:absolute;top:22px;width:18px;height:1px;
+    background:#c9a96a55;
+  }
+  .sma-tree-branch:nth-child(odd):before{right:-19px}
+  .sma-tree-branch:nth-child(even):before{left:-19px}
+  .sma-tree-branch.is-sleeping{opacity:.45;filter:saturate(.45)}
+  .sma-tree-branch.is-awake{border-color:#c9a96a77;box-shadow:0 0 20px #c9a96a0b}
+  .sma-tree-branch.is-crafted{
+    border-color:#e5d19b;background:linear-gradient(145deg,#3c3425aa,#101b2b);
+    box-shadow:0 0 24px #d7b96f1c,inset 0 0 24px #d7b96f0b;
+  }
+  .sma-tree-branch-head{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+  .sma-tree-branch-rune{
+    flex:0 0 29px;width:29px;height:29px;display:grid;place-items:center;
+    border:1px solid #c9a96a55;color:#d9c28f;font:19px Cinzel;
+    background:#c9a96a0c;
+  }
+  .sma-tree-branch-copy{min-width:0;flex:1}
+  .sma-tree-branch-copy small{display:block;color:#9d8c67;font:7px Montserrat;letter-spacing:.14em}
+  .sma-tree-branch-copy strong{
+    display:block;margin-top:4px;color:#ead7a5;
+    font:11px Cinzel,Georgia,serif;overflow-wrap:anywhere;
+  }
+  .sma-tree-branch-progress{color:#bba879;font:9px Montserrat}
+  .sma-tree-sockets{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .sma-tree-socket{
+    position:relative;min-width:62px;min-height:59px;flex:1 1 62px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    padding:6px 4px;border:1px dashed #8e9aa84a;
+    background:#02081366;color:#8392a5;text-align:center;
+    transition:.18s;
+  }
+  .sma-tree-socket:after{
+    content:"";position:absolute;right:-7px;top:50%;width:7px;height:1px;
+    background:#c9a96a38;
+  }
+  .sma-tree-socket:last-child:after{display:none}
+  .sma-tree-socket.is-open{border-color:#c9a96a77;background:#c9a96a09;color:#c9b98f}
+  .sma-tree-socket.is-target{
+    border-style:solid;border-color:#fff0b8;background:#d9c28f22;
+    box-shadow:0 0 20px #ead7a544;transform:scale(1.04);
+  }
+  .sma-tree-socket.is-filled{
+    border-style:solid;border-color:#e2d09a;background:
+      radial-gradient(circle at 50% 35%,#ead7a52b,transparent 70%),#c9a96a0d;
+    color:#f1dfae;box-shadow:inset 0 0 14px #e7d19c12,0 0 12px #c9a96a12;
+  }
+  .sma-tree-socket-number{font:10px Cinzel;color:#bba879}
+  .sma-tree-socket small{font:6px Montserrat;letter-spacing:.08em}
+  .sma-tree-socket strong{font:9px Cinzel;color:#f0dfb5;overflow-wrap:anywhere}
+  .sma-tree-socket-crystal{font-size:16px;color:#fff0bd;text-shadow:0 0 12px #ead7a5}
+  .sma-tree-branch-note{
+    margin:9px 0 0;color:#8f9dad;font:11px 'Crimson Pro',Georgia,serif;
+  }
+  .sma-tree-shelf-wrap{
+    position:sticky;top:0;padding:14px;border:1px solid #c9a96a3b;
+    background:linear-gradient(160deg,#17263a,#091321);
+  }
+  .sma-tree-shelf-wrap .sma-section{margin:0 0 8px}
+  .sma-tree-drag-hint{margin:0 0 11px;color:#93a1b2;font:12px/1.35 'Crimson Pro',Georgia,serif}
+  .sma-fragments-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .sma-tree-fragment{
+    min-width:0;min-height:65px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:2px;padding:7px 5px;border:1px solid #c9a96a55;
+    background:linear-gradient(145deg,#c9a96a19,#ffffff04);
+    color:#ead7a5;cursor:grab;touch-action:none;user-select:none;
+    transition:transform .15s,border-color .15s,box-shadow .15s;
+  }
+  .sma-tree-fragment:active{cursor:grabbing}
+  .sma-tree-fragment:hover{border-color:#f0dca7;box-shadow:0 0 16px #c9a96a20;transform:translateY(-2px)}
+  .sma-tree-fragment.is-dragging{opacity:.24}
+  .sma-tree-fragment-glyph{font:18px Cinzel;text-shadow:0 0 12px #ead7a5}
+  .sma-tree-fragment strong{font:11px Cinzel;overflow-wrap:anywhere}
+  .sma-tree-fragment small{font:6px Montserrat;letter-spacing:.14em;color:#9c8b66}
+  .sma-tree-empty{grid-column:1/-1;color:#8795a6;text-align:center;font:13px 'Crimson Pro',Georgia,serif}
+  .sma-fragment-talk{
+    margin-top:12px;padding:10px;border-left:2px solid #c9a96a77;
+    background:#c9a96a0a;color:#b9c2ce;font:13px/1.4 'Crimson Pro',Georgia,serif;
+  }
+  .sma-drag-ghost{
+    position:fixed;z-index:100000;left:0;top:0;pointer-events:none;
+    transform:translate(-50%,-50%) scale(1.08);opacity:.96;
+    border-color:#fff0b8!important;box-shadow:0 0 28px #ead7a566!important;
+  }
+  .sma-tree-result{
+    display:none;align-items:center;gap:14px;margin:17px 0 10px;padding:14px;
+    border:1px solid #e2cf98;background:
+      radial-gradient(circle at 18% 50%,#e5ce8b24,transparent 40%),#c9a96a0b;
+    box-shadow:0 0 28px #c9a96a13;
+  }
+  .sma-tree-result.is-visible{display:flex;animation:smaReveal .65s ease both}
+  .sma-tree-result-seal{
+    flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;
+    border:1px solid #e5d19b;border-radius:50%;color:#fff0bd;
+    font:29px Cinzel;text-shadow:0 0 18px #ead7a5;
+    box-shadow:0 0 20px #d7b96f33,inset 0 0 16px #d7b96f22;
+    animation:smaCrystalPulse 2.8s ease-in-out infinite;
+  }
+  .sma-tree-result small{display:block;color:#c9a96a;font:8px Montserrat;letter-spacing:.16em}
+  .sma-tree-result strong{display:block;margin:5px 0;color:#f0dfb5;font:17px Cinzel}
+  .sma-tree-result p{margin:4px 0;color:#b7c2ce;font:14px/1.4 'Crimson Pro',Georgia,serif}
+  .sma-tree-result span{color:#c9b98f;font:9px Montserrat}
+  .sma-crystal-cosmetics{margin-top:18px;padding-top:14px;border-top:1px solid #c9a96a29}
+  .sma-crystal-cosmetics>.sma-section{margin:0 0 10px}
+  @keyframes smaCrystalPulse{
+    0%,100%{transform:scale(.96);box-shadow:0 0 14px #d7b96f22,inset 0 0 12px #d7b96f15}
+    50%{transform:scale(1.06);box-shadow:0 0 30px #f0dfb566,inset 0 0 20px #d7b96f35}
+  }
+
+  /* Signatures des cosmétiques : chaque cristal transforme aussi l'interface. */
+  body.sma-cosmetic-ashararna .sma-crystal-dialog,
+  body.sma-cosmetic-ashararna .sma-panel{
+    border-color:#65d6ee99;
+    background-image:radial-gradient(ellipse at 50% 0%,#55cde833,transparent 55%),linear-gradient(150deg,#0d2c43f7,#06121ffb);
+  }
+  body.sma-cosmetic-ashararna .sma-tree-branch.is-crafted,
+  body.sma-cosmetic-ashararna .sma-tree-socket.is-filled{
+    border-color:#8deeff;box-shadow:0 0 22px #55cde833,inset 0 0 18px #55cde822;
+  }
+  body.sma-cosmetic-shatri .sma-crystal-dialog,
+  body.sma-cosmetic-shatri .sma-panel{
+    border-color:#c6a77b99;
+    background-image:radial-gradient(ellipse at 50% 100%,#8c674533,transparent 55%),linear-gradient(150deg,#2a2119f7,#0c1018fb);
+  }
+  body.sma-cosmetic-shatri .sma-tree-branch.is-crafted{
+    border-color:#e2c49a;box-shadow:inset 0 0 25px #c6a77b1c,0 0 20px #c6a77b22;
+  }
+  body.sma-cosmetic-rabarium .sma-tree-result-seal{animation:smaCrystalPulse .9s ease-in-out infinite}
+  body.sma-cosmetic-gongium .sma-crystal-dialog{
+    box-shadow:0 0 0 2px #321c48,0 25px 100px #000f,0 0 55px #8f54b833;
+  }
+  body.sma-cosmetic-gongium .sma-tree-branch.is-awake{
+    border-color:#8f62ae;box-shadow:inset 0 0 25px #633b7b22;
+  }
+  body.sma-cosmetic-krackabraham .sma-tree-result-seal{
+    animation:smaCrystalPulse .7s ease-in-out infinite;
+    box-shadow:0 0 35px #ffca4b88;
+  }
+  body.sma-cosmetic-bretium .sma-tree-branch{background-image:linear-gradient(145deg,#162c49ee,#091525f2)}
+  body.sma-cosmetic-linium .sma-tree-branch.is-awake{box-shadow:0 0 24px #b99aff20,inset 0 0 20px #b99aff12}
+  body.sma-cosmetic-rogarium .sma-tree-socket.is-open{border-style:solid;box-shadow:inset 0 0 10px #8bc9ff22}
+  body.sma-cosmetic-bhenlium .sma-tree-board-wrap{border-color:#9dcab288;box-shadow:inset 0 0 25px #9dcab222}
+  body.sma-cosmetic-ali-rahalilo .sma-crystal-dialog{background-image:radial-gradient(ellipse at 15% 20%,#5c8cc833,transparent 40%),radial-gradient(ellipse at 85% 80%,#9a79c833,transparent 45%),linear-gradient(145deg,#101e34,#050b16 78%)}
+  body.sma-cosmetic-grail .sma-tree-result{border-color:#f1dfae;box-shadow:0 0 35px #ead7a533}
+
+  @media(max-width:760px){
+    .sma-panel{width:min(370px,calc(100vw - 20px));max-height:min(76vh,680px);padding:13px}
+    .sma-tree-layout{grid-template-columns:1fr}
+    .sma-tree-shelf-wrap{position:relative;order:-1}
+    .sma-fragments-shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .sma-tree-board{grid-template-columns:1fr}
+    .sma-tree-board-wrap{min-height:0;padding:12px 9px}
+    .sma-tree-branch:nth-child(odd):before,.sma-tree-branch:nth-child(even):before{
+      left:50%;right:auto;top:-13px;width:1px;height:13px;
+    }
+    .sma-tree-branch:first-child:before{display:none}
+    .sma-crystal-dialog{width:calc(100vw - 12px);height:calc(100dvh - 12px);max-height:calc(100dvh - 12px)}
+    .sma-crystal-top{padding:14px 14px 10px}
+    .sma-crystal-top h2{font-size:19px}
+    .sma-crystal-body{padding:12px 12px 18px}
+    .sma-tree-intro{font-size:13px;margin-bottom:12px}
+    .sma-tree-fragment{min-height:57px}
+    .sma-tree-socket{min-width:54px;min-height:54px}
+    .sma-tree-result{padding:10px}
+    .sma-tree-result-seal{width:40px;height:40px;flex-basis:40px;font-size:24px}
+  }
+  @media(max-width:390px){
+    .sma-fragments-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .sma-tree-branch{padding:9px}
+    .sma-tree-socket{min-width:48px;flex-basis:48px}
+    .sma-panel .sma-item{grid-template-columns:24px 1fr}
+    .sma-panel .sma-state{grid-column:2;text-align:left}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .sma-tree-result-seal{animation:none!important}
+    .sma-tree-branch,.sma-tree-socket,.sma-tree-fragment{transition:none}
+  }
+
 `;
 
   // ============================================================
@@ -2730,32 +3047,24 @@
 
     dock.innerHTML=`
       <section class="sma-panel" id="smaAchievementsPanel" aria-hidden="true">
-
         <div class="sma-head">
           <div>
             <div class="sma-kicker" data-sma="kicker"></div>
             <h2 class="sma-title" data-sma="title"></h2>
             <p class="sma-subtitle" data-sma="subtitle"></p>
           </div>
-          <button class="sma-close" id="smaAchievementsClose"
-            type="button" aria-label="Close">×</button>
+          <button class="sma-close" id="smaAchievementsClose" type="button" aria-label="Close">×</button>
         </div>
-
-        <div class="sma-progress">
-          <span id="smaAchievementsBar"></span>
-        </div>
-
+        <div class="sma-progress"><span id="smaAchievementsBar"></span></div>
         <div class="sma-progress-label">
           <span data-sma="progress"></span>
           <span id="smaAchievementsCount"></span>
         </div>
-
         <div class="sma-controls" id="smaAchievementFilters">
           <button class="sma-control is-active" data-filter="all" type="button"></button>
           <button class="sma-control" data-filter="earned" type="button"></button>
           <button class="sma-control" data-filter="hidden" type="button"></button>
         </div>
-
         <div class="sma-sort-row">
           <span class="sma-sort-label" data-sma="order"></span>
           <select class="sma-sort" id="smaAchievementSort">
@@ -2764,77 +3073,26 @@
             <option value="recent"></option>
           </select>
         </div>
-
         <div class="sma-list" id="smaAchievementsList"></div>
-
-        <h3 class="sma-section" data-sma="fragments"></h3>
-        <div class="sma-fragments" id="smaFragmentsList"></div>\n        <div class="sma-fragment-talk" id="smaFragmentTalk" aria-live="polite"></div>
-
-        <div class="sma-base">
-          <strong data-sma="baseTitle"></strong>
-          <span data-sma="baseHint"></span>
-        </div>
-
         <button class="sma-open-workshop" id="smaOpenWorkshop" type="button">
           <span class="sma-open-workshop-mark">◇</span>
           <span><strong data-sma="workshopTitle"></strong><small data-sma="workshopText"></small></span>
           <span class="sma-open-workshop-arrow">↗</span>
         </button>
-
-        <section class="sma-workshop" id="smaWorkshopContent">
-
-          <div class="sma-workshop-head">
-            <div class="sma-workshop-kicker" data-sma="workshop"></div>
-            <div class="sma-forge-mark">◇</div>
-          </div>
-
-          <h3 class="sma-workshop-title" data-sma="workshopTitle"></h3>
-          <p class="sma-workshop-text" data-sma="workshopText"></p>
-
-          <div class="sma-forge-status">
-            <span data-sma="forgeStatus"></span>
-            <strong id="smaForgeStatusValue"></strong>
-          </div>
-
-          <div class="sma-forge-actions">
-            <button class="sma-assemble" id="smaAssemble" type="button"></button>
-            <button class="sma-clear" id="smaClearSelection" type="button"></button>
-          </div>
-
-          <div class="sma-result" id="smaAssemblyResult"></div>
-
-          <h3 class="sma-section" data-sma="forgeAvailable"></h3>
-          <div class="sma-forge-list" id="smaForgeList"></div>
-
-        </section>
-
-        <h3 class="sma-section" data-sma="cosmetics"></h3>
-        <div class="sma-cosmetics" id="smaCosmetics"></div>
-
-        <button class="sma-sound" id="smaSound" type="button"></button>
-
         <p class="sma-hint" data-sma="hint"></p>
-
       </section>
-
-      <button class="sma-toggle" id="smaAchievementsToggle"
-        type="button" aria-expanded="false">
-
+      <button class="sma-toggle" id="smaAchievementsToggle" type="button" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-
           <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/>
           <path d="M4 5.5v12M8 7h8M8 10h8M8 13h5"/>
-
         </svg>
-
         <span class="sma-count" id="smaAchievementsBadge">0</span>
       </button>
     `;
-
     document.body.appendChild(dock);
 
-    // La Cristalothèque vit dans sa propre fenêtre, le registre reste léger.
+    // La Cristalothèque est une vraie table d'assemblage, séparée du petit registre.
     const workshop=document.createElement('div');
     workshop.className='sma-crystal-backdrop';
     workshop.id='smaCrystalPopup';
@@ -2848,26 +3106,34 @@
             <h2 id="smaCrystalHeading" data-sma="workshopTitle"></h2>
             <p data-sma="workshopText"></p>
           </div>
-          <button class="sma-crystal-close" id="smaCrystalClose" type="button"
-            aria-label="Close">×</button>
+          <button class="sma-crystal-close" id="smaCrystalClose" type="button" aria-label="Close">×</button>
         </header>
         <div class="sma-crystal-body" id="smaCrystalBody">
-          <div class="sma-crystal-toolbar" id="smaCrystalToolbar">
-            <div class="sma-crystal-filters">
-              <button type="button" data-crystal-filter="all"></button>
-              <button type="button" data-crystal-filter="metal"></button>
-              <button type="button" data-crystal-filter="crystal"></button>
-              <button type="button" data-crystal-filter="ready"></button>
-            </div>
+          <div class="sma-crystal-toolbar">
             <div class="sma-crystal-progress" id="smaCrystalProgress"></div>
           </div>
+          <p class="sma-tree-intro" data-sma="treeIntro"></p>
+          <div class="sma-tree-layout">
+            <div class="sma-tree-board-wrap">
+              <div class="sma-tree-trunk" aria-hidden="true"></div>
+              <div class="sma-tree-board" id="smaCrystalTree"></div>
+            </div>
+            <aside class="sma-tree-shelf-wrap">
+              <h3 class="sma-section" data-sma="treeShelf"></h3>
+              <p class="sma-tree-drag-hint" data-sma="treeDrag"></p>
+              <div class="sma-fragments-shelf" id="smaFragmentsShelf"></div>
+              <div class="sma-fragment-talk" id="smaFragmentTalk" aria-live="polite"></div>
+            </aside>
+          </div>
+          <div class="sma-tree-result" id="smaAssemblyResult" aria-live="polite"></div>
+          <section class="sma-crystal-cosmetics">
+            <h3 class="sma-section" data-sma="cosmetics"></h3>
+            <div class="sma-cosmetics" id="smaCosmetics"></div>
+            <button class="sma-sound" id="smaSound" type="button"></button>
+          </section>
         </div>
       </section>`;
     document.body.appendChild(workshop);
-    document.getElementById('smaCrystalBody')
-      .appendChild(document.getElementById('smaWorkshopContent'));
-    document.getElementById('smaWorkshopContent').classList.add('is-detached');
-
 
     const toastElement=document.createElement('div');
     toastElement.className='sma-toast';
@@ -2925,20 +3191,10 @@
           event.preventDefault();first.focus();
         }
       });
-    document.getElementById('smaCrystalToolbar')
-      .addEventListener('click',event=>{
-        const button=event.target.closest('[data-crystal-filter]');
-        if(!button)return;
-        crystalFilter=button.dataset.crystalFilter;
-        playSound('click');
-        render();
-      });
-
     document.getElementById('smaAchievementFilters')
       .addEventListener('click',event=>{
         const button=event.target.closest('[data-filter]');
         if(!button)return;
-
         currentFilter=button.dataset.filter;
         playSound('click');
         render();
@@ -2948,41 +3204,16 @@
       .addEventListener('change',event=>{
         currentSort=event.target.value;
         state.sortChanges++;
-
-        if(state.sortChanges>=2){
-          unlock('curator');
-        }
-
+        if(state.sortChanges>=2)unlock('curator');
         save();
         playSound('click');
         render();
       });
 
-    document.getElementById('smaFragmentsList')
+    document.getElementById('smaCrystalTree')
       .addEventListener('click',event=>{
-        const button=event.target.closest('[data-fragment]');
-        if(button)toggleFragment(button.dataset.fragment);
-      });
-
-    document.getElementById('smaAssemble')
-      .addEventListener('click',transmute);
-
-    document.getElementById('smaClearSelection')
-      .addEventListener('click',clearSelection);
-
-    document.getElementById('smaForgeList')
-      .addEventListener('click',event=>{
-        const lore=event.target.closest('[data-lore]');
-        const prepare=event.target.closest('[data-prepare]');
-
-        if(lore){
-          openWip(lore.dataset.lore);
-          return;
-        }
-
-        if(prepare){
-          prepareRecipe(prepare.dataset.prepare);
-        }
+        const reset=event.target.closest('[data-tree-reset]');
+        if(reset)resetTreeBranch(reset.dataset.treeReset);
       });
 
     document.getElementById('smaCosmetics')
@@ -2996,8 +3227,8 @@
         state.sound=!state.sound;
         save();
         render();
-
-        if(state.sound)playSound('success');
+        if(!state.sound)unlock('silent-scholar');
+        else playSound('success');
       });
 
     document.getElementById('smaWipClose')
@@ -3012,6 +3243,8 @@
       if(event.key==='Escape'){closeWip();closeCrystalArchive();setOpen(false);}
     });
 
+    bindTreeDrag();
+    cleanTreePlacements();
     render();
   }
 
@@ -3027,6 +3260,11 @@
 
     panel.classList.toggle('is-open',open);
     panel.setAttribute('aria-hidden',String(!open));
+    if(open){
+      state.bookToggles=(Number(state.bookToggles)||0)+1;
+      save();
+      if(state.bookToggles>=7)unlock('bookworm');
+    }
     button.setAttribute('aria-expanded',String(open));
     document.body.classList.toggle('sma-register-open',open);
     document.body.style.overflow=open?'hidden':'';
@@ -3050,6 +3288,7 @@
     popup.classList.add('is-open');
     popup.setAttribute('aria-hidden','false');
     document.body.classList.add('sma-crystal-open');
+    document.body.style.overflow='hidden';
     const closeButton=document.getElementById('smaCrystalClose');
     closeButton.setAttribute('aria-label',t().close);
     document.getElementById('smaCrystalClose')?.focus({preventScroll:true});
@@ -3062,6 +3301,7 @@
     popup.classList.remove('is-open');
     popup.setAttribute('aria-hidden','true');
     document.body.classList.remove('sma-crystal-open');
+    document.body.style.overflow=document.getElementById('smaAchievementsPanel')?.classList.contains('is-open')?'hidden':'';
   }
 
   // POPUP WIP DES CRÉATIONS
@@ -3095,140 +3335,184 @@
   }
 
   // ============================================================
-  // FRAGMENTS
+  // ARBRE DE CRISTAL — les fragments se placent par glisser-déposer.
+  // Chaque branche a ses propres emplacements, dans un ordre précis.
   // ============================================================
 
-  function toggleFragment(id){
-    if(!unlockedFragments().includes(id))return;
-
-    const selected=state.selectedFragments||[];
-    const index=selected.indexOf(id);
-
-    if(index>=0){
-      selected.splice(index,1);
-    }else{
-      if(selected.length>=6){
-        toast(t().needFragments);
-        playSound('error');
-        return;
+  function cleanTreePlacements(){
+    const clean={};
+    for(const recipe of RECIPES){
+      const raw=state.treePlacements?.[recipe.id];
+      if(state.crafted.includes(recipe.id)){
+        clean[recipe.id]=[...recipe.parts];
+        continue;
       }
-
-      selected.push(id);
+      if(!Array.isArray(raw))continue;
+      clean[recipe.id]=recipe.parts.map((expected,index)=>{
+        const value=raw[index];
+        return value===expected?value:null;
+      });
     }
-
-    state.selectedFragments=selected;
-    save();
-    playSound('select');
-    render();
+    state.treePlacements=clean;
   }
 
-  function clearSelection(){
-    state.selectedFragments=[];
+  function branchPlacements(recipe){
+    const current=state.treePlacements?.[recipe.id];
+    return Array.isArray(current)
+      ?recipe.parts.map((_,index)=>current[index]||null)
+      :recipe.parts.map(()=>null);
+  }
+
+  function placeTreeFragment(recipeId,slotIndex,fragmentId){
+    const recipe=getRecipe(recipeId);
+    if(!recipe||!unlockedFragments().includes(fragmentId))return false;
+    if(state.crafted.includes(recipeId))return false;
+
+    const expected=recipe.parts[Number(slotIndex)];
+    if(!expected)return false;
+
+    if(expected!==fragmentId){
+      state.wrongDrops=(Number(state.wrongDrops)||0)+1;
+      save();
+      playSound('error');
+      toast(t().treeWrong);
+      if(state.wrongDrops>=5)unlock('wrong-alchemist');
+      return false;
+    }
+
+    const placements=branchPlacements(recipe);
+    if(placements[slotIndex]===fragmentId)return true;
+    placements[slotIndex]=fragmentId;
+    state.treePlacements[recipeId]=placements;
+    state.treeMoves=(Number(state.treeMoves)||0)+1;
+    save();
+    playSound('select');
+
+    if(state.treeMoves>=10)unlock('tree-savant');
+
+    const complete=recipe.parts.every((part,index)=>placements[index]===part);
+    if(complete){
+      createCrystal(recipe);
+    }else{
+      render();
+    }
+    return true;
+  }
+
+  function resetTreeBranch(recipeId){
+    const recipe=getRecipe(recipeId);
+    if(!recipe||state.crafted.includes(recipeId))return;
+    state.treePlacements[recipeId]=recipe.parts.map(()=>null);
     save();
     playSound('click');
     render();
   }
 
-  // Prépare une recette depuis sa carte.
-  function prepareRecipe(id){
-    const recipe=getRecipe(id);
-    if(!recipe)return;
+  function createCrystal(recipe){
+    if(!recipe||state.crafted.includes(recipe.id))return;
 
-    const missing=recipeMissing(recipe);
+    state.crafted.push(recipe.id);
+    state.treePlacements[recipe.id]=[...recipe.parts];
 
-    if(missing.length){
-      toast(t().missing);
-      playSound('error');
-      return;
-    }
+    if(recipe.special==='nemon')state.nemonCrystal=true;
 
-    if(state.crafted.includes(id)){
-      toast(t().assembledDone);
-      playSound('error');
-      return;
-    }
-
-    state.selectedFragments=[...recipe.parts];
     save();
-    playSound('select');
-    render();
+    unlock('convergence');
+    if(state.crafted.length>=1)unlock('first-crystal');
+    if(state.crafted.length>=5)unlock('crystal-garden');
+    if(state.crafted.length>=RECIPES.length)unlock('crystal-master');
 
-    document.getElementById('smaAssemble')
-      .scrollIntoView({behavior:'smooth',block:'nearest'});
+    playSound('forge');
+    render();
+    toast(`${recipe.name} — ${t().treeComplete}`);
+  }
+
+  // Ancienne API conservée pour les pages qui l'appelleraient encore.
+  function transmute(){
+    toast(t().treeDrag);
+    playSound('click');
+  }
+
+  function clearSelection(){
+    render();
+  }
+
+  function prepareRecipe(){
+    toast(t().treeDrag);
   }
 
   // ============================================================
-  // CRISTALCHIMIE
+  // GLISSER-DÉPOSER — pointeur unique souris / stylet / tactile.
   // ============================================================
 
-  function transmute(){
-    const selected=[...new Set(state.selectedFragments||[])].sort();
+  let activeTreeDrag=null;
 
-    if(!selected.length){
-      toast(t().needFragments);
-      playSound('error');
+  function startTreeDrag(event){
+    const chip=event.target.closest('[data-tree-fragment]');
+    if(!chip||chip.disabled)return;
+    if(event.button!==undefined&&event.button!==0)return;
+
+    const fragmentId=chip.dataset.treeFragment;
+    if(!unlockedFragments().includes(fragmentId))return;
+
+    event.preventDefault();
+    const ghost=chip.cloneNode(true);
+    ghost.classList.add('sma-drag-ghost');
+    ghost.style.width=Math.max(78,chip.getBoundingClientRect().width)+'px';
+    document.body.appendChild(ghost);
+
+    activeTreeDrag={
+      id:fragmentId,
+      source:chip,
+      ghost,
+      pointerId:event.pointerId
+    };
+    chip.classList.add('is-dragging');
+    moveTreeDrag(event);
+    try{chip.setPointerCapture(event.pointerId);}catch(_){}
+  }
+
+  function moveTreeDrag(event){
+    if(!activeTreeDrag)return;
+    const ghost=activeTreeDrag.ghost;
+    ghost.style.left=event.clientX+'px';
+    ghost.style.top=event.clientY+'px';
+    const target=document.elementFromPoint(event.clientX,event.clientY);
+    document.querySelectorAll('.sma-tree-socket.is-target').forEach(node=>node.classList.remove('is-target'));
+    const socket=target?.closest('[data-tree-recipe][data-tree-slot]');
+    if(socket&&!socket.classList.contains('is-filled'))socket.classList.add('is-target');
+  }
+
+  function endTreeDrag(event){
+    if(!activeTreeDrag)return;
+    if(event.pointerId!==undefined&&event.pointerId!==activeTreeDrag.pointerId)return;
+    const drag=activeTreeDrag;
+    if(event.type==='pointercancel'){
+      drag.source.classList.remove('is-dragging');
+      drag.ghost.remove();
+      activeTreeDrag=null;
+      document.querySelectorAll('.sma-tree-socket.is-target').forEach(node=>node.classList.remove('is-target'));
       return;
     }
-
-    const recipe=RECIPES.find(r=>
-      [...r.parts].sort().join('|')===selected.join('|')
-    );
-
-    if(!recipe){
-      toast(t().incompatible);
-      playSound('error');
-      return;
+    const target=document.elementFromPoint(event.clientX,event.clientY);
+    const socket=target?.closest('[data-tree-recipe][data-tree-slot]');
+    if(socket){
+      placeTreeFragment(socket.dataset.treeRecipe,Number(socket.dataset.treeSlot),drag.id);
     }
+    drag.source.classList.remove('is-dragging');
+    drag.ghost.remove();
+    document.querySelectorAll('.sma-tree-socket.is-target').forEach(node=>node.classList.remove('is-target'));
+    activeTreeDrag=null;
+  }
 
-    if(!recipeKnown(recipe)){
-      toast(t().missing);
-      playSound('error');
-      return;
-    }
-
-    if(state.crafted.includes(recipe.id)){
-      toast(t().assembledDone);
-      playSound('error');
-      return;
-    }
-
-    state.crafted.push(recipe.id);
-    state.selectedFragments=[];
-
-    if(recipe.special==='nemon'){
-      state.nemonCrystal=true;
-    }
-
-    save();
-
-    // Une transmutation réussie ouvre Convergence.
-    unlock('convergence');
-
-    save();
-    playSound('forge');
-    render();
-
-    const result=document.getElementById('smaAssemblyResult');
-
-    result.classList.add('is-visible');
-    result.innerHTML=`
-      <h4>${escapeHTML(t().discovered)} — ${escapeHTML(recipe.name)}</h4>
-      <p>${escapeHTML(recipe[language])}</p>
-      <p>
-        <strong>${escapeHTML(t().cosmetic)} :</strong>
-        ${escapeHTML(recipe.cosmeticName)}
-      </p>
-      ${
-        recipe.special==='nemon'
-          ?`
-            <p><strong>${escapeHTML(t().nemon)}</strong></p>
-            <p>${escapeHTML(t().resultNemon)}</p>
-          `
-          :''
-      }
-    `;
-
-    toast(`${recipe.name} — ${t().cosmetic}`);
+  function bindTreeDrag(){
+    const shelf=document.getElementById('smaFragmentsShelf');
+    if(!shelf||shelf.dataset.dragBound)return;
+    shelf.dataset.dragBound='1';
+    shelf.addEventListener('pointerdown',startTreeDrag);
+    document.addEventListener('pointermove',moveTreeDrag,{passive:false});
+    document.addEventListener('pointerup',endTreeDrag);
+    document.addEventListener('pointercancel',endTreeDrag);
   }
 
   // ============================================================
@@ -3292,9 +3576,9 @@
     rabarium:['#ffd18a','#ff9b45','#ffe7b5','#d65b3b'],
     gongium:['#a77acb','#5c347d','#24142f','#d6b8ee'],
     bhenlium:['#d8f2e2','#9dcab2','#ead7a5'],
-    ashararna:['#ffc18a','#e87542','#8f4530'],
+    ashararna:['#c8f8ff','#55c7e8','#e9ffff','#72a7e8'],
     krackabraham:['#ffe7a0','#ffb52e','#fff8d7'],
-    shatri:['#b5f3f5','#75c8d4','#e8ffff'],
+    shatri:['#c6a77b','#806247','#e5d1a8','#f2e4c5'],
     'ali-rahalilo':['#b9dcff','#cdbaff','#ead7a5'],
     grail:['#fff0c5','#d7b96f','#fffaf0']
   };
@@ -3362,8 +3646,8 @@
         particle.kind='shield';particle.size=randomBetween(8,19);
         particle.vy=randomBetween(-.15,.15);break;
       case 'shatri':
-        particle.kind='wave';particle.size=randomBetween(5,14);
-        particle.life=randomBetween(85,145);break;
+        particle.kind='tectonic';particle.size=randomBetween(8,22);
+        particle.life=randomBetween(90,155);particle.vy=randomBetween(-.2,.2);break;
       case 'grail':
         particle.kind='seal';particle.size=randomBetween(8,18);
         particle.life=randomBetween(110,180);break;
@@ -3378,8 +3662,9 @@
         particle.kind='pulse';particle.size=randomBetween(4,11);
         particle.life=randomBetween(35,65);break;
       case 'ashararna':
-        particle.kind='ember';particle.y=atmosphereHeight+10;
-        particle.vy=randomBetween(-1.2,-.35);particle.life=randomBetween(90,160);break;
+        particle.kind='droplet';particle.y=randomBetween(-20,atmosphereHeight+20);
+        particle.vy=randomBetween(.35,1.35);particle.vx=randomBetween(-.35,.35);
+        particle.life=randomBetween(95,180);particle.size=randomBetween(2,6);break;
       default:
         particle.kind='flow';particle.size=randomBetween(4,12);
     }
@@ -3389,12 +3674,12 @@
   function spawnAtmosphere(effect,now){
     const intervals={
       rabarium:210,bretium:520,linium:680,gongium:520,bhenlium:650,
-      ashararna:260,krackabraham:430,shatri:720,'ali-rahalilo':420,grail:850,rogarium:360
+      ashararna:115,krackabraham:190,shatri:180,'ali-rahalilo':210,grail:360,rogarium:270
     };
     const interval=intervals[effect]||500;
     if(now-atmosphereLastSpawn<interval)return;
     atmosphereLastSpawn=now;
-    const amount=effect==='rabarium'?1:1;
+    const amount=({rabarium:2,ashararna:3,shatri:2,krackabraham:2,'ali-rahalilo':2,grail:1})[effect]||1;
     for(let i=0;i<amount;i++)atmosphereParticles.push(makeParticle(effect));
     if(atmosphereParticles.length>95)atmosphereParticles.splice(0,atmosphereParticles.length-95);
   }
@@ -3438,6 +3723,147 @@
       atmosphereParticles=[];
       atmosphereFrame=requestAnimationFrame(drawAtmosphere);
       return;
+    }
+    // Les deux cristaux élémentaires ont une signature de décor à part entière.
+    if(effect==='ashararna'){
+      const phase=now*.00034;
+      ctx.save();
+      for(let band=0;band<3;band++){
+        ctx.beginPath();
+        const y=atmosphereHeight*(.72+band*.09);
+        for(let x=0;x<=atmosphereWidth+12;x+=12){
+          const wave=Math.sin(x*.009+phase+band*.8)*10+
+            Math.sin(x*.021-phase*1.4)*4;
+          if(x===0)ctx.moveTo(x,y+wave);
+          else ctx.lineTo(x,y+wave);
+        }
+        ctx.lineTo(atmosphereWidth,atmosphereHeight);
+        ctx.lineTo(0,atmosphereHeight);
+        ctx.closePath();
+        ctx.globalAlpha=.035+band*.012;
+        ctx.fillStyle=['#52cde8','#8eeaff','#d8ffff'][band];
+        ctx.fill();
+      }
+      ctx.restore();
+    }else if(effect==='shatri'){
+      const pulse=(Math.sin(now*.00045)+1)/2;
+      ctx.save();
+      ctx.globalAlpha=.045+pulse*.035;
+      const gradient=ctx.createRadialGradient(atmosphereWidth*.5,atmosphereHeight*.78,10,
+        atmosphereWidth*.5,atmosphereHeight*.78,Math.max(atmosphereWidth,atmosphereHeight)*.8);
+      gradient.addColorStop(0,'#d5b98c');
+      gradient.addColorStop(1,'transparent');
+      ctx.fillStyle=gradient;ctx.fillRect(0,0,atmosphereWidth,atmosphereHeight);
+      ctx.globalAlpha=.18;
+      ctx.strokeStyle='#c6a77b';ctx.lineWidth=1;
+      const shift=(now*.018)%90;
+      for(let i=0;i<7;i++){
+        const y=atmosphereHeight*.2+i*34+shift;
+        ctx.beginPath();ctx.moveTo(0,y);
+        ctx.lineTo(atmosphereWidth*.22,y-10);
+        ctx.lineTo(atmosphereWidth*.35,y+7);
+        ctx.lineTo(atmosphereWidth*.58,y-12);
+        ctx.lineTo(atmosphereWidth*.76,y+6);
+        ctx.lineTo(atmosphereWidth,y-4);ctx.stroke();
+      }
+      ctx.restore();
+    }else if(effect==='gongium'){
+      const pulse=(Math.sin(now*.00023)+1)/2;
+      ctx.save();
+      const shade=ctx.createRadialGradient(atmosphereWidth*.5,atmosphereHeight*.52,atmosphereWidth*.08,
+        atmosphereWidth*.5,atmosphereHeight*.52,Math.max(atmosphereWidth,atmosphereHeight)*.78);
+      shade.addColorStop(0,'#12091b00');shade.addColorStop(.58,'#12091b22');shade.addColorStop(1,'#08040d'+Math.round(75+pulse*45).toString(16).padStart(2,'0'));
+      ctx.fillStyle=shade;ctx.fillRect(0,0,atmosphereWidth,atmosphereHeight);
+      ctx.translate(atmosphereWidth*.5,atmosphereHeight*.5);
+      ctx.globalAlpha=.12+pulse*.08;ctx.strokeStyle='#a77acb';ctx.lineWidth=1.4;
+      ctx.beginPath();ctx.ellipse(0,0,58+pulse*8,19+pulse*3,0,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-43,0);ctx.quadraticCurveTo(0,-25,43,0);ctx.quadraticCurveTo(0,25,-43,0);ctx.stroke();
+      ctx.restore();
+    }else if(effect==='krackabraham'){
+      ctx.save();
+      const flash=Math.max(0,Math.sin(now*.0037))**18;
+      if(flash>.05){
+        ctx.globalAlpha=flash*.22;ctx.fillStyle='#ffe6a0';ctx.fillRect(0,0,atmosphereWidth,atmosphereHeight);
+      }
+      ctx.globalAlpha=.13;ctx.strokeStyle='#ffca4b';ctx.lineWidth=1.2;
+      const offset=(now*.28)%180;
+      for(let i=0;i<4;i++){
+        const x=(i/3)*atmosphereWidth+offset-atmosphereWidth*.25;
+        ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x-22,atmosphereHeight*.25);
+        ctx.lineTo(x+17,atmosphereHeight*.44);ctx.lineTo(x-34,atmosphereHeight*.72);
+        ctx.lineTo(x-12,atmosphereHeight);ctx.stroke();
+      }
+      ctx.restore();
+    }else if(effect==='ali-rahalilo'){
+      ctx.save();
+      const phase=now*.00022;
+      for(let band=0;band<5;band++){
+        ctx.beginPath();
+        for(let x=0;x<=atmosphereWidth+8;x+=8){
+          const y=atmosphereHeight*(.18+band*.15)+Math.sin(x*.003+phase+band)*26+
+            Math.sin(x*.009-phase*1.7)*8;
+          if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        }
+        ctx.globalAlpha=.12;ctx.strokeStyle=['#8fcfff','#b9a4ff','#ead7a5','#8fcfff','#d9c6ff'][band];
+        ctx.lineWidth=band===2?2:1;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=13;ctx.stroke();
+      }
+      ctx.shadowBlur=0;ctx.restore();
+    }else if(effect==='grail'){
+      ctx.save();
+      ctx.translate(atmosphereWidth*.5,atmosphereHeight*.5);
+      ctx.rotate(now*.000035);
+      const pulse=.85+Math.sin(now*.0004)*.08;
+      ctx.globalAlpha=.12;ctx.strokeStyle='#ead7a5';ctx.lineWidth=1;
+      for(let ring=0;ring<4;ring++){
+        ctx.beginPath();ctx.arc(0,0,(55+ring*27)*pulse,0,Math.PI*2);ctx.stroke();
+      }
+      for(let i=0;i<12;i++){
+        ctx.rotate(Math.PI/6);
+        ctx.beginPath();ctx.moveTo(0,-55);ctx.lineTo(0,-155);
+        ctx.moveTo(-7,-142);ctx.lineTo(0,-155);ctx.lineTo(7,-142);ctx.stroke();
+      }
+      ctx.restore();
+    }else if(effect==='linium'){
+      ctx.save();
+      const pulse=(Math.sin(now*.00032)+1)/2;
+      const halo=ctx.createRadialGradient(atmosphereWidth*.5,atmosphereHeight*.5,20,
+        atmosphereWidth*.5,atmosphereHeight*.5,Math.max(atmosphereWidth,atmosphereHeight)*.68);
+      halo.addColorStop(0,'#a99ae8'+Math.round(8+pulse*8).toString(16).padStart(2,'0'));
+      halo.addColorStop(1,'#a99ae800');
+      ctx.fillStyle=halo;ctx.fillRect(0,0,atmosphereWidth,atmosphereHeight);
+      ctx.restore();
+    }else if(effect==='bhenlium'){
+      ctx.save();ctx.globalAlpha=.15;ctx.strokeStyle='#b8e0c9';ctx.lineWidth=1;
+      const pad=28, size=26;
+      for(const [x,y,sx,sy] of [[pad,pad,1,1],[atmosphereWidth-pad,pad,-1,1],[pad,atmosphereHeight-pad,1,-1],[atmosphereWidth-pad,atmosphereHeight-pad,-1,-1]]){
+        ctx.beginPath();ctx.moveTo(x,y+sy*size);ctx.lineTo(x,y);ctx.lineTo(x+sx*size,y);
+        ctx.moveTo(x+sx*8,y+sy*size);ctx.lineTo(x+sx*8,y+sy*8);ctx.lineTo(x+sx*size,y+sy*8);ctx.stroke();
+      }
+      ctx.restore();
+    }else if(effect==='bretium'){
+      ctx.save();ctx.globalAlpha=.2;ctx.strokeStyle='#a9cfff';ctx.lineWidth=.7;
+      const stars=atmosphereParticles.filter(p=>p.kind==='star'&&p.age%2===0);
+      for(let i=0;i<stars.length;i++){
+        let nearest=null,dist=125;
+        for(let j=0;j<stars.length;j++){
+          if(i===j)continue;
+          const d=Math.hypot(stars[i].x-stars[j].x,stars[i].y-stars[j].y);
+          if(d<dist){dist=d;nearest=stars[j];}
+        }
+        if(nearest){ctx.beginPath();ctx.moveTo(stars[i].x,stars[i].y);ctx.lineTo(nearest.x,nearest.y);ctx.stroke();}
+      }
+      ctx.restore();
+    }else if(effect==='rogarium'){
+      ctx.save();ctx.globalAlpha=.13;ctx.strokeStyle='#8bc9ff';ctx.lineWidth=1;
+      const shift=(now*.12)%70;
+      for(let i=0;i<6;i++){
+        const y=i%2?atmosphereHeight-22-i*13:22+i*13;
+        ctx.beginPath();ctx.moveTo(0,y+shift);ctx.lineTo(atmosphereWidth*.16,y+shift);
+        ctx.lineTo(atmosphereWidth*.22,y+shift+((i%2)?16:-16));
+        ctx.lineTo(atmosphereWidth*.78,y+shift+((i%2)?16:-16));
+        ctx.lineTo(atmosphereWidth*.84,y+shift);ctx.lineTo(atmosphereWidth,y+shift);ctx.stroke();
+      }
+      ctx.restore();
     }
     spawnAtmosphere(effect,now);
     const keep=[];
@@ -3493,6 +3919,33 @@
         ctx.globalAlpha=alpha;ctx.fillStyle=p.color;ctx.shadowColor=p.color;
         ctx.shadowBlur=8;ctx.beginPath();ctx.ellipse(p.x,p.y,p.size*.55,p.size,0,0,Math.PI*2);
         ctx.fill();ctx.shadowBlur=0;
+      }else if(p.kind==='droplet'){
+        ctx.save();
+        ctx.globalAlpha=alpha*.9;
+        ctx.translate(p.x,p.y);
+        ctx.shadowColor=p.color;ctx.shadowBlur=16;
+        ctx.fillStyle=p.color;
+        ctx.beginPath();
+        ctx.moveTo(0,-p.size*1.7);
+        ctx.bezierCurveTo(p.size*1.2,-p.size*.25,p.size*1.05,p.size*.65,0,p.size);
+        ctx.bezierCurveTo(-p.size*1.05,p.size*.65,-p.size*1.2,-p.size*.25,0,-p.size*1.7);
+        ctx.fill();
+        ctx.shadowBlur=0;
+        ctx.strokeStyle='#ffffffaa';ctx.lineWidth=.8;
+        ctx.beginPath();ctx.arc(-p.size*.22,-p.size*.15,p.size*.28,0,Math.PI*1.5);ctx.stroke();
+        ctx.restore();
+        if(p.age%24===0){
+          ctx.globalAlpha=alpha*.32;ctx.strokeStyle=p.color;ctx.lineWidth=1;
+          ctx.beginPath();ctx.ellipse(p.x,p.y+p.size, p.size*1.8,p.size*.55,0,0,Math.PI*2);ctx.stroke();
+        }
+      }else if(p.kind==='tectonic'){
+        ctx.save();ctx.globalAlpha=alpha*.82;ctx.translate(p.x,p.y);ctx.rotate(p.phase+p.age*.002);
+        ctx.fillStyle=p.color;ctx.strokeStyle='#f7e7c4aa';ctx.lineWidth=.8;
+        ctx.shadowColor=p.color;ctx.shadowBlur=12;
+        ctx.beginPath();ctx.moveTo(0,-p.size);ctx.lineTo(p.size*.62,-p.size*.22);
+        ctx.lineTo(p.size*.38,p.size*.78);ctx.lineTo(-p.size*.48,p.size*.55);
+        ctx.lineTo(-p.size*.72,-p.size*.28);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.shadowBlur=0;ctx.restore();
       }else{
         ctx.globalAlpha=alpha*.5;ctx.strokeStyle=p.color;ctx.lineWidth=1.2;
         ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo(
@@ -3516,378 +3969,209 @@
 
     const c=t();
 
-    document.querySelectorAll('#smaCrystalPopup [data-sma]').forEach(element=>{
+    document.querySelectorAll('#smaCrystalPopup [data-sma],#smaAchievementsPanel [data-sma]').forEach(element=>{
       const key=element.dataset.sma;
       if(c[key]!==undefined)element.textContent=c[key];
     });
 
-    panel.querySelectorAll('[data-sma]').forEach(element=>{
-      const key=element.dataset.sma;
-
-      if(c[key]!==undefined){
-        element.textContent=c[key];
-      }
-    });
-
-    // Filtres
-    const labels={
-      all:c.all,
-      earned:c.earned,
-      hidden:c.hidden
-    };
-
+    // Filtres du petit registre.
+    const labels={all:c.all,earned:c.earned,hidden:c.hidden};
     panel.querySelectorAll('[data-filter]').forEach(button=>{
       button.textContent=labels[button.dataset.filter];
-      button.classList.toggle(
-        'is-active',
-        button.dataset.filter===currentFilter
-      );
+      button.classList.toggle('is-active',button.dataset.filter===currentFilter);
     });
 
-    // Classement
     const sort=document.getElementById('smaAchievementSort');
-
     sort.options[0].textContent=c.original;
     sort.options[1].textContent=c.alphabetical;
     sort.options[2].textContent=c.recent;
     sort.value=currentSort;
 
     let items=[...ACHIEVEMENTS];
-
-    if(currentFilter==='earned'){
-      items=items.filter(a=>isUnlocked(a[0]));
-    }
-
-    if(currentFilter==='hidden'){
-      items=items.filter(a=>!isUnlocked(a[0]));
-    }
-
+    if(currentFilter==='earned')items=items.filter(a=>isUnlocked(a[0]));
+    if(currentFilter==='hidden')items=items.filter(a=>!isUnlocked(a[0]));
     if(currentSort==='alphabetical'){
-      items.sort((a,b)=>
-        a[language==='fr'?2:3][0].localeCompare(
-          b[language==='fr'?2:3][0],
-          language
-        )
-      );
+      items.sort((a,b)=>a[language==='fr'?2:3][0].localeCompare(b[language==='fr'?2:3][0],language));
     }
-
     if(currentSort==='recent'){
       items.sort((a,b)=>{
         const ai=state.unlocked.indexOf(a[0]);
         const bi=state.unlocked.indexOf(b[0]);
-
         if(ai<0&&bi<0)return IDS.indexOf(a[0])-IDS.indexOf(b[0]);
         if(ai<0)return 1;
         if(bi<0)return -1;
-
         return bi-ai;
       });
     }
 
-    // Distinctions
     document.getElementById('smaAchievementsList').innerHTML=
-      items.length
-        ?items.map(a=>{
-          const done=isUnlocked(a[0]);
-          const details=language==='fr'?a[2]:a[3];
-
-          return `
-            <article class="sma-item ${done?'is-unlocked':''}">
-              <span class="sma-icon">
-                ${done?a[1]:'·'}
-              </span>
-
-              <div>
-                <div class="sma-name">
-                  ${done?escapeHTML(details[0]):c.unknown}
-                </div>
-
-                ${
-                  done
-                    ?`
-                      <div class="sma-desc">
-                        ${escapeHTML(details[1])}
-                      </div>
-
-                      <div class="sma-obtained">
-                        <strong>${escapeHTML(c.obtained)}</strong>
-                        ${escapeHTML(details[2])}
-                      </div>
-                    `
-                    :''
-                }
-              </div>
-
-              <span class="sma-state">
-                ${done?c.unlocked:c.locked}
-              </span>
-            </article>
-          `;
-        }).join('')
-        :`<div class="sma-empty">${escapeHTML(c.empty)}</div>`;
-
-    // Fragments
-    const fragments=unlockedFragments();
-
-    document.getElementById('smaFragmentsList').innerHTML=
-      Object.entries(FRAGMENTS).map(([id,fragment])=>{
-        const done=fragments.includes(id);
-        const selected=state.selectedFragments.includes(id);
-
+      items.length?items.map(a=>{
+        const done=isUnlocked(a[0]);
+        const details=language==='fr'?a[2]:a[3];
         return `
-          <button
-            type="button"
-            class="sma-fragment ${selected?'is-selected':''}"
-            data-fragment="${id}"
-            ${done?'':'disabled'}
-            title="${done?escapeHTML(fragment[language==='fr'?'fr':'en']):escapeHTML(c.fragmentLocked)}"
-          >
-            ${done?escapeHTML(fragment.name):'· · ·'}
+          <article class="sma-item ${done?'is-unlocked':''}">
+            <span class="sma-icon">${done?a[1]:'·'}</span>
+            <div>
+              <div class="sma-name">${done?escapeHTML(details[0]):c.unknown}</div>
+              ${done?`
+                <div class="sma-desc">${escapeHTML(details[1])}</div>
+                <div class="sma-obtained"><strong>${escapeHTML(c.obtained)}</strong>${escapeHTML(details[2])}</div>
+              `:''}
+            </div>
+            <span class="sma-state">${done?c.unlocked:c.locked}</span>
+          </article>
+        `;
+      }).join(''):`<div class="sma-empty">${escapeHTML(c.empty)}</div>`;
 
-            <small>
-              ${
-                done
-                  ?selected?c.fragmentSelected:c.fragmentAvailable
-                  :c.fragmentLocked
-              }
-            </small>
+    // Les fragments ne sont plus dans le registre : ils vivent sur la table de la Cristalothèque.
+    const available=unlockedFragments();
+    const shelf=document.getElementById('smaFragmentsShelf');
+    if(shelf){
+      shelf.innerHTML=available.length?available.map(id=>{
+        const fragment=FRAGMENTS[id];
+        return `
+          <button class="sma-tree-fragment" type="button"
+            data-tree-fragment="${id}" aria-label="${escapeHTML(fragment.name)}"
+            title="${escapeHTML(fragment[language])}">
+            <span class="sma-tree-fragment-glyph">✧</span>
+            <strong>${escapeHTML(fragment.name)}</strong>
+            <small>${language==='fr'?'FRAGMENT':'FRAGMENT'}</small>
           </button>
         `;
-      }).join('');
+      }).join(''):`<p class="sma-tree-empty">${escapeHTML(c.treeEmpty)}</p>`;
+    }
 
-    // Les fragments sélectionnés ont parfois une conversation en cours.
+    const tree=document.getElementById('smaCrystalTree');
+    if(tree){
+      tree.innerHTML=RECIPES.map((recipe,index)=>{
+        const placements=branchPlacements(recipe);
+        const done=state.crafted.includes(recipe.id);
+        const known=recipeKnown(recipe);
+        const hasAny=recipe.parts.some(part=>available.includes(part));
+        const visible=done||known||hasAny;
+        const progress=placements.filter(Boolean).length;
+        const label=done?recipe.name:known?recipe.name:c.treeUnknown;
+        const sockets=recipe.parts.map((expected,slot)=>{
+          const placed=placements[slot];
+          const isOpen=available.includes(expected);
+          const filled=Boolean(placed);
+          return `
+            <div class="sma-tree-socket ${filled?'is-filled':''} ${isOpen?'is-open':'is-sealed'}"
+              data-tree-recipe="${recipe.id}" data-tree-slot="${slot}"
+              aria-label="${escapeHTML(c.treeDrop)} ${slot+1}">
+              ${filled
+                ?`<span class="sma-tree-socket-crystal">✧</span><strong>${escapeHTML(FRAGMENTS[placed].name)}</strong>`
+                :`<span class="sma-tree-socket-number">${String(slot+1).padStart(2,'0')}</span><small>${isOpen?escapeHTML(c.treeDrop):'◇'}</small>`
+              }
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="sma-tree-branch ${done?'is-crafted':''} ${known?'is-awake':''} ${visible?'is-visible':'is-sleeping'}"
+            data-tree-branch="${recipe.id}" style="--branch-index:${index}">
+            <div class="sma-tree-branch-head">
+              <span class="sma-tree-branch-rune">${done?'✺':known?'✧':'◇'}</span>
+              <div class="sma-tree-branch-copy">
+                <small>${done?escapeHTML(c.treeCrafted):known?escapeHTML(c.treeAvailable):escapeHTML(c.treeBranch)}</small>
+                <strong>${escapeHTML(label)}</strong>
+              </div>
+              <span class="sma-tree-branch-progress">${done?'✓':`${progress}/${recipe.parts.length}`}</span>
+            </div>
+            <div class="sma-tree-sockets">${sockets}</div>
+            ${done?`
+              <p class="sma-tree-branch-note">${escapeHTML(recipe.cosmeticName)}</p>
+            `:`
+              <p class="sma-tree-branch-note">${escapeHTML(c.treeProgress)} : ${progress}/${recipe.parts.length}</p>
+            `}
+          </article>
+        `;
+      }).join('');
+    }
+
+    const craftedCount=state.crafted.length;
+    const progress=document.getElementById('smaCrystalProgress');
+    if(progress){
+      progress.textContent=`${c.treeArchive} · ${craftedCount} / ${RECIPES.length}`;
+    }
+
     const talk=document.getElementById('smaFragmentTalk');
     if(talk){
-      const chosen=(state.selectedFragments||[]).filter(id=>FRAGMENT_VOICES[id]);
-      if(!chosen.length){
-        talk.textContent=language==='fr'
-          ?'Sélectionnez un fragment. Il aura peut-être quelque chose à dire.'
-          :'Select a fragment. It may have something to say.';
-      }else if(chosen.length>=2){
-        const pair=[...chosen.slice(0,2)].sort().join('|');
-        const exchange=FRAGMENT_PAIR_LINES[pair];
-        talk.textContent=exchange
-          ?exchange[language==='fr'?0:1]
-          :chosen.slice(0,3).map(id=>FRAGMENT_VOICES[id][language==='fr'?0:1]).join('  ');
+      const voices=available.slice(-2).map(id=>FRAGMENT_VOICES[id]?.[language==='fr'?0:1]).filter(Boolean);
+      talk.textContent=voices.length?voices.join('  '):c.treeDrag;
+    }
+
+    const result=document.getElementById('smaAssemblyResult');
+    if(result){
+      const latest=getRecipe(state.crafted[state.crafted.length-1]);
+      if(latest){
+        result.classList.add('is-visible');
+        result.innerHTML=`
+          <div class="sma-tree-result-seal">✺</div>
+          <div>
+            <small>${escapeHTML(c.discovered)}</small>
+            <strong>${escapeHTML(latest.name)}</strong>
+            <p>${escapeHTML(latest[language])}</p>
+            <span>${escapeHTML(c.cosmetic)} · ${escapeHTML(latest.cosmeticName)}</span>
+            ${latest.special==='nemon'?`<p>${escapeHTML(c.resultNemon)}</p>`:''}
+          </div>
+        `;
       }else{
-        talk.textContent=FRAGMENT_VOICES[chosen[0]][language==='fr'?0:1];
+        result.classList.remove('is-visible');
+        result.innerHTML='';
       }
     }
 
-    // Cristalothèque status
-    const selected=state.selectedFragments||[];
-    const selectedRecipe=RECIPES.find(recipe=>
-      [...recipe.parts].sort().join('|')===
-      [...selected].sort().join('|')
-    );
-
-    const status=document.getElementById('smaForgeStatusValue');
-
-    if(selectedRecipe){
-      status.textContent=state.crafted.includes(selectedRecipe.id)
-        ?c.forgeDone
-        :c.forgeReady;
-    }else if(selected.length){
-      status.textContent=c.forgeMissing;
-    }else{
-      status.textContent=`${selected.length} ${c.selected}`;
-    }
-
-    document.getElementById('smaAssemble').textContent=
-      `${c.assemble} (${selected.length})`;
-
-    document.getElementById('smaClearSelection').textContent=c.forgeClear;
-    document.getElementById('smaAssemble').disabled=!selected.length;
-
-    // Résultat de la dernière création
-    const result=document.getElementById('smaAssemblyResult');
-    const latest=getRecipe(state.crafted[state.crafted.length-1]);
-
-    if(latest){
-      result.classList.add('is-visible');
-
-      result.innerHTML=`
-        <h4>${escapeHTML(c.discovered)} — ${escapeHTML(latest.name)}</h4>
-        <p>${escapeHTML(latest[language])}</p>
-        <p><strong>${escapeHTML(recipeType(latest))}</strong></p>
-        <p>
-          <strong>${escapeHTML(c.cosmetic)} :</strong>
-          ${escapeHTML(latest.cosmeticName)}
-        </p>
-        ${
-          latest.special==='nemon'
-            ?`
-              <p><strong>${escapeHTML(c.nemon)}</strong></p>
-              <p>${escapeHTML(c.resultNemon)}</p>
-            `
-            :''
-        }
-      `;
-    }else{
-      result.classList.remove('is-visible');
-      result.innerHTML='';
-    }
-
-    // Cartes de créations : le nom ouvre le dossier WIP.
-    const visibleRecipes=RECIPES.filter(recipe=>{
-      if(crystalFilter==='metal')return recipe.kind==='metal';
-      if(crystalFilter==='crystal')return recipe.kind==='crystal';
-      if(crystalFilter==='ready')return recipeMissing(recipe).length===0&&!state.crafted.includes(recipe.id);
-      return true;
-    });
-    document.querySelectorAll('[data-crystal-filter]').forEach(button=>{
-      button.textContent=({
-        all:c.crystalAll,metal:c.crystalMetals,crystal:c.crystalDivine,ready:c.crystalReady
-      })[button.dataset.crystalFilter];
-      button.classList.toggle('is-active',button.dataset.crystalFilter===crystalFilter);
-    });
-    const craftedCount=state.crafted.length;
-    document.getElementById('smaCrystalProgress').textContent=
-      `${c.crystalProgress} · ${craftedCount} / ${RECIPES.length}`;
-    document.getElementById('smaForgeList').innerHTML=
-      visibleRecipes.length?visibleRecipes.map(recipe=>{
-        const done=state.crafted.includes(recipe.id);
-        const missing=recipeMissing(recipe);
-        const ready=missing.length===0&&!done;
-
+    // Effets cosmétiques débloqués avec les cristaux.
+    const cosmetics=document.getElementById('smaCosmetics');
+    if(cosmetics){
+      cosmetics.innerHTML=craftedCount?state.crafted.map(id=>{
+        const recipe=getRecipe(id);
+        if(!recipe)return '';
+        const active=state.equipped===id;
         return `
-          <article class="sma-recipe ${done?'is-crafted':ready?'is-ready':''}">
-
-            <div class="sma-recipe-top">
-              <span class="sma-recipe-kind">
-                ${escapeHTML(recipeType(recipe))}
-              </span>
-
-              <span class="sma-recipe-state">
-                ${done?c.forgeDone:ready?c.forgeReady:c.forgeMissing}
-              </span>
+          <div class="sma-cosmetic ${active?'is-active':''}">
+            <div>
+              <strong>${escapeHTML(recipe.cosmeticName)}${active?' — '+escapeHTML(c.equipped):''}</strong>
+              <p>${escapeHTML(recipe.cosmeticDesc)}</p>
             </div>
-
-            <button
-              type="button"
-              class="sma-recipe-name"
-              data-lore="${recipe.id}"
-              title="${escapeHTML(c.wip)}"
-            >
-              ${escapeHTML(recipe.name)} ↗
+            <button class="sma-equip" type="button" data-equip="${id}">
+              ${active?escapeHTML(c.unequip):escapeHTML(c.equip)}
             </button>
-
-            <p class="sma-recipe-desc">
-              ${escapeHTML(recipe[language])}
-            </p>
-
-            <div class="sma-recipe-parts">
-              ${recipe.parts.map(part=>{
-                const available=unlockedFragments().includes(part);
-
-                return `
-                  <span class="sma-recipe-part ${available?'':'is-missing'}">
-                    ${available?escapeHTML(FRAGMENTS[part].name):'???'}
-                  </span>
-                `;
-              }).join('')}
-            </div>
-
-            <button
-              type="button"
-              class="sma-recipe-action"
-              data-prepare="${recipe.id}"
-              ${done||!ready?'disabled':''}
-            >
-              ${done?c.forgeDone:c.forgeSelect}
-            </button>
-
-          </article>
+          </div>
         `;
-      }).join(''):`<p class="sma-crystal-empty">${escapeHTML(c.crystalEmpty)}</p>`;
+      }).join(''):`<p class="sma-hint">${escapeHTML(c.noCosmetic)}</p>`;
+    }
 
-    // Effets : uniquement ceux qui ont réellement été obtenus.
-    document.getElementById('smaCosmetics').innerHTML=
-      state.crafted.length
-        ?state.crafted.map(id=>{
-          const recipe=getRecipe(id);
-          if(!recipe)return '';
-
-          const active=state.equipped===id;
-
-          return `
-            <div class="sma-cosmetic ${active?'is-active':''}">
-
-              <div>
-                <strong>
-                  ${escapeHTML(recipe.cosmeticName)}
-                  ${active?' — '+escapeHTML(c.equipped):''}
-                </strong>
-
-                <p>${escapeHTML(recipe.cosmeticDesc)}</p>
-              </div>
-
-              <button
-                class="sma-equip"
-                type="button"
-                data-equip="${id}"
-              >
-                ${active?escapeHTML(c.unequip):escapeHTML(c.equip)}
-              </button>
-
-            </div>
-          `;
-        }).join('')
-        :`<p class="sma-hint">${escapeHTML(c.noCosmetic)}</p>`;
-
-    // Sons
-    document.getElementById('smaSound').textContent=
-      `${c.sound} : ${state.sound?c.soundOn:c.soundOff}`;
+    const sound=document.getElementById('smaSound');
+    if(sound)sound.textContent=`${c.sound} : ${state.sound?c.soundOn:c.soundOff}`;
 
     // Archive MAAT : elle n'existe pas tant que le secret n'est pas gagné.
     let archive=document.getElementById('smaArchive');
-
     if(isUnlocked('secret')&&state.secret===true){
       if(!archive){
         archive=document.createElement('div');
         archive.id='smaArchive';
         archive.className='sma-archive';
-
-        archive.innerHTML=`
-          <strong data-sma-archive="title"></strong>
-          <p data-sma-archive="text"></p>
-        `;
-
-        panel.insertBefore(
-          archive,
-          panel.querySelector('.sma-hint')
-        );
+        archive.innerHTML=`<strong data-sma-archive="title"></strong><p data-sma-archive="text"></p>`;
+        const target=document.getElementById('smaAchievementsPanel');
+        target.insertBefore(archive,target.querySelector('.sma-hint'));
       }
-
-      archive.querySelector('[data-sma-archive="title"]').textContent=
-        c.archiveTitle;
-
-      archive.querySelector('[data-sma-archive="text"]').textContent=
-        c.archiveText;
+      archive.querySelector('[data-sma-archive="title"]').textContent=c.archiveTitle;
+      archive.querySelector('[data-sma-archive="text"]').textContent=c.archiveText;
     }else if(archive){
       archive.remove();
     }
 
-    // Progression
     const count=state.unlocked.length;
+    document.getElementById('smaAchievementsCount').textContent=`${count} / ${ACHIEVEMENTS.length}`;
+    document.getElementById('smaAchievementsBar').style.width=`${count/ACHIEVEMENTS.length*100}%`;
+    document.getElementById('smaAchievementsBadge').textContent=String(count);
 
-    document.getElementById('smaAchievementsCount').textContent=
-      `${count} / ${ACHIEVEMENTS.length}`;
-
-    document.getElementById('smaAchievementsBar').style.width=
-      `${count/ACHIEVEMENTS.length*100}%`;
-
-    document.getElementById('smaAchievementsBadge').textContent=
-      String(count);
-
-    // Boutons et petits libellés
     const toggle=document.getElementById('smaAchievementsToggle');
-
     toggle.title=c.open;
     toggle.setAttribute('aria-label',c.open);
-
-    document.getElementById('smaAchievementsClose')
-      .setAttribute('aria-label',c.close);
+    document.getElementById('smaAchievementsClose').setAttribute('aria-label',c.close);
 
     applyCosmetic();
   }
@@ -3932,6 +4216,7 @@
     if(state.pages.length>=5)unlock('cartographer');
     if(state.pages.length>=8)unlock('archivist');
     if(state.pages.length>=10)unlock('explorer');
+    if(state.pages.length>=15)unlock('far-horizon');
 
     save();
     render();
@@ -4040,6 +4325,7 @@
     setTimeout(()=>unlock('patient'),120000);
     setTimeout(()=>unlock('deep-reader'),240000);
     setTimeout(()=>unlock('reader'),480000);
+    setTimeout(()=>unlock('long-watch'),900000);
   }
 
   // ============================================================
@@ -4059,6 +4345,9 @@
 
     state.lastVisit=date;
     state.visits++;
+
+    const localHour=new Date().getHours();
+    if(localHour>=0&&localHour<5)unlock('night-reader');
 
     state.visitDays=[
       ...new Set([...(state.visitDays||[]),date])
@@ -4109,14 +4398,18 @@
 
       if(secretBuffer==='MAAT'&&!isUnlocked('secret')){
         secretBuffer='';
-
         unlock('secret');
-
         setOpen(true);
         toast(t().secretToast);
       }
 
-      // Séquence de test : DEVELOPPER débloque les 24 distinctions.
+      siriusBuffer=(siriusBuffer+event.key.toUpperCase()).slice(-6);
+      if(siriusBuffer==='SIRIUS'){
+        siriusBuffer='';
+        unlock('sirius-whisper');
+      }
+
+      // Séquence de test : DEVELOPPER débloque toutes les distinctions.
       developerBuffer=(developerBuffer+event.key.toUpperCase()).slice(-10);
       if(developerBuffer==='DEVELOPPER'){
         developerBuffer='';
@@ -4126,8 +4419,8 @@
         render();
         setOpen(true);
         toast(language==='fr'
-          ?'Mode développeur : les 24 distinctions sont débloquées.'
-          :'Developer mode: all 24 achievements are unlocked.');
+          ?'Mode développeur : toutes les distinctions sont débloquées.'
+          :'Developer mode: all achievements are unlocked.');
       }
     });
   }
@@ -4179,6 +4472,9 @@
     mount();
 
     trackVisits();
+    if(state.crafted.length>=1)unlock('first-crystal');
+    if(state.crafted.length>=5)unlock('crystal-garden');
+    if(state.crafted.length>=RECIPES.length)unlock('crystal-master');
     recordPage(currentPageId());
     trackLinks();
     trackScroll();
