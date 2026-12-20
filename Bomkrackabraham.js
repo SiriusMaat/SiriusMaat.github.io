@@ -17,14 +17,15 @@
  * - Aucun déplacement des boutons, liens ou textes.
  * - Aucun effet appliqué à main, body ou aux sections.
  * - Aucun élément plein écran.
- * - Le cristal reste dans un coin de l'écran.
+ * - Le cristal se déplace uniquement dans la partie supérieure
+ *   de l'écran et ne descend jamais dans la zone inférieure.
  *
  * Facéties :
  * - Petites animations personnelles du cristal.
  * - Étincelles et mini-effets localisés.
  * - Répliques humoristiques occasionnelles.
- * - Les interactions automatiques sont rares et discrètes.
- * - Le visiteur peut déclencher une facétie en cliquant sur le cristal.
+ * - Explosion signature après une rafale de clics :
+ *   « BOM KRACKABRAHAM ! »
  */
 (() => {
   "use strict";
@@ -39,16 +40,27 @@
   const CONFIG = {
     crystalSize: 42,
 
-    // Délai entre deux petites facéties automatiques.
     idleTrickMin: 45000,
     idleTrickMax: 85000,
 
-    // Durée des petites animations.
     messageDuration: 3200,
     sparkDuration: 1000,
 
-    // Probabilité qu'une facétie automatique se produise.
     idleTrickChance: 0.65,
+
+    // Déplacement autonome.
+    movementMin: 6500,
+    movementMax: 11500,
+
+    // Krakabraham ne peut jamais descendre sous cette limite.
+    // La limite est également calculée en fonction de la hauteur
+    // de l'écran pour le maintenir dans sa partie supérieure.
+    reservedBottom: 155,
+    maxVerticalRatio: 0.55,
+
+    // Explosion signature : 4 clics dans cette fenêtre.
+    rapidClickThreshold: 720,
+    rapidClickRequired: 4,
 
     reducedMotion:
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false
@@ -82,8 +94,12 @@
   style.textContent = `
     #bomk-crystal {
       position: fixed;
-      right: 22px;
-      bottom: 24px;
+      left: 22px;
+      top: 22px;
+
+      right: auto !important;
+      bottom: auto !important;
+
       z-index: 50;
 
       width: ${CONFIG.crystalSize}px;
@@ -106,6 +122,8 @@
         drop-shadow(0 0 12px #b80c27);
 
       transition:
+        left 1.15s cubic-bezier(.2,.75,.25,1),
+        top 1.15s cubic-bezier(.2,.75,.25,1),
         opacity .25s ease,
         filter .25s ease;
 
@@ -153,16 +171,20 @@
       pointer-events: none;
     }
 
-    /* Petite bulle de dialogue, sans interaction avec la page. */
+    /* Bulle de dialogue : position calculée autour du cristal. */
 
     #bomk-bubble {
       position: fixed;
-      right: 76px;
-      bottom: 36px;
+      left: 0;
+      top: 0;
+
+      right: auto;
+      bottom: auto;
+
       z-index: 51;
 
       width: max-content;
-      max-width: min(280px, calc(100vw - 105px));
+      max-width: min(280px, calc(100vw - 32px));
 
       padding: 11px 15px;
 
@@ -182,7 +204,7 @@
       pointer-events: none;
 
       opacity: 0;
-      translate: 8px 4px;
+      translate: 0 4px;
 
       transition:
         opacity .22s ease,
@@ -198,8 +220,8 @@
       content: "";
 
       position: absolute;
-      right: -6px;
-      bottom: 13px;
+      left: 24px;
+      bottom: -6px;
 
       width: 10px;
       height: 10px;
@@ -207,12 +229,12 @@
       background: rgba(21, 16, 30, .96);
 
       border-right: 1px solid #a94b3c;
-      border-top: 1px solid #a94b3c;
+      border-bottom: 1px solid #a94b3c;
 
       transform: rotate(45deg);
     }
 
-    /* Petites étincelles autour du cristal uniquement. */
+    /* Étincelles localisées. */
 
     .bomk-spark {
       position: fixed;
@@ -247,11 +269,20 @@
 
       letter-spacing: .04em;
 
+      white-space: nowrap;
+
       text-shadow:
         0 2px 4px #41101a,
         0 0 12px #ff6a24;
 
       animation: bomk-pop 1.1s ease-out forwards;
+    }
+
+    /* Explosion signature. */
+
+    .bomk-signature-spark {
+      width: 8px;
+      height: 8px;
     }
 
     @keyframes bomk-float {
@@ -333,16 +364,12 @@
 
     @media(max-width: 600px) {
       #bomk-crystal {
-        right: 14px;
-        bottom: 18px;
         width: 36px;
         height: 45px;
       }
 
       #bomk-bubble {
-        right: 60px;
-        bottom: 25px;
-        max-width: min(245px, calc(100vw - 85px));
+        max-width: min(245px, calc(100vw - 32px));
         font-size: 12px;
       }
 
@@ -354,7 +381,10 @@
     @media(prefers-reduced-motion: reduce) {
       #bomk-crystal {
         animation: none;
-        transition: opacity .2s ease;
+        transition:
+          left .25s ease,
+          top .25s ease,
+          opacity .2s ease;
       }
 
       #bomk-crystal.bomk-excited,
@@ -466,6 +496,151 @@
   document.body.appendChild(crystal);
 
   // ------------------------------------------------------------
+  // POSITIONNEMENT ET DÉPLACEMENT
+  // ------------------------------------------------------------
+
+  let movementTimer = 0;
+
+  function getCrystalSize() {
+    return {
+      width: crystal.offsetWidth,
+      height: crystal.offsetHeight
+    };
+  }
+
+  function getSafeMovementBounds() {
+    const size = getCrystalSize();
+
+    const margin = 16;
+
+    const maxX = Math.max(
+      margin,
+      window.innerWidth - size.width - margin
+    );
+
+    // Double protection :
+    // 1. limite proportionnelle à la hauteur de l'écran ;
+    // 2. réserve fixe au-dessus de la zone inférieure.
+    const proportionalLimit =
+      window.innerHeight * CONFIG.maxVerticalRatio;
+
+    const reservedLimit =
+      window.innerHeight - size.height - CONFIG.reservedBottom;
+
+    const maxY = Math.max(
+      margin,
+      Math.min(proportionalLimit, reservedLimit)
+    );
+
+    return {
+      minX: margin,
+      maxX,
+      minY: margin,
+      maxY
+    };
+  }
+
+  function placeCrystal(x, y) {
+    const bounds = getSafeMovementBounds();
+
+    const safeX = clamp(x, bounds.minX, bounds.maxX);
+    const safeY = clamp(y, bounds.minY, bounds.maxY);
+
+    crystal.style.left = `${safeX}px`;
+    crystal.style.top = `${safeY}px`;
+
+    crystal.style.right = "auto";
+    crystal.style.bottom = "auto";
+
+    if (bubbleVisible) {
+      requestAnimationFrame(positionBubble);
+    }
+  }
+
+  function moveCrystal() {
+    if (document.hidden) return;
+
+    const bounds = getSafeMovementBounds();
+
+    const currentX = parseFloat(crystal.style.left) || bounds.minX;
+    const currentY = parseFloat(crystal.style.top) || bounds.minY;
+
+    let nextX;
+    let nextY;
+
+    // On privilégie les déplacements vers les côtés et le haut.
+    // Krakabraham ne choisit jamais la zone inférieure de l'écran.
+    const destinations = [
+      {
+        x: bounds.minX,
+        y: bounds.minY
+      },
+      {
+        x: bounds.maxX,
+        y: bounds.minY
+      },
+      {
+        x: bounds.minX,
+        y: bounds.maxY * 0.35
+      },
+      {
+        x: bounds.maxX,
+        y: bounds.maxY * 0.35
+      },
+      {
+        x: rand(bounds.minX, bounds.maxX),
+        y: rand(bounds.minY, bounds.maxY * 0.65)
+      },
+      {
+        x: rand(bounds.minX, bounds.maxX),
+        y: rand(bounds.minY, bounds.maxY)
+      }
+    ];
+
+    let destination = pick(destinations);
+
+    // Évite de rester presque au même endroit.
+    let attempts = 0;
+
+    while (
+      attempts < 5 &&
+      Math.abs(destination.x - currentX) < 90 &&
+      Math.abs(destination.y - currentY) < 55
+    ) {
+      destination = pick(destinations);
+      attempts++;
+    }
+
+    nextX = destination.x;
+    nextY = destination.y;
+
+    placeCrystal(nextX, nextY);
+  }
+
+  function scheduleMovement(delay = rand(
+    CONFIG.movementMin,
+    CONFIG.movementMax
+  )) {
+    clearTimeout(movementTimer);
+
+    if (document.hidden) return;
+
+    movementTimer = window.setTimeout(() => {
+      if (!document.hidden) {
+        moveCrystal();
+        scheduleMovement();
+      }
+    }, delay);
+  }
+
+  // Position initiale : coin supérieur droit.
+  function initializeCrystalPosition() {
+    const bounds = getSafeMovementBounds();
+
+    placeCrystal(bounds.maxX, bounds.minY + 24);
+  }
+
+  // ------------------------------------------------------------
   // BULLE DE DIALOGUE
   // ------------------------------------------------------------
 
@@ -501,6 +676,43 @@
 
     clearTimeout(id);
     activeTimers.delete(id);
+  }
+
+  function positionBubble() {
+    if (!bubbleVisible) return;
+
+    const crystalRect = crystal.getBoundingClientRect();
+    const bubbleRect = bubble.getBoundingClientRect();
+
+    const margin = 12;
+
+    let left =
+      crystalRect.left + crystalRect.width / 2 - bubbleRect.width / 2;
+
+    let top =
+      crystalRect.top - bubbleRect.height - 15;
+
+    // Si le cristal est trop proche du haut, la bulle passe dessous.
+    if (top < margin) {
+      top = crystalRect.bottom + 14;
+    }
+
+    // La bulle reste elle aussi au-dessus de la zone inférieure.
+    const maxTop = Math.max(
+      margin,
+      window.innerHeight - bubbleRect.height - CONFIG.reservedBottom
+    );
+
+    left = clamp(
+      left,
+      margin,
+      window.innerWidth - bubbleRect.width - margin
+    );
+
+    top = clamp(top, margin, maxTop);
+
+    bubble.style.left = `${left}px`;
+    bubble.style.top = `${top}px`;
   }
 
   // ------------------------------------------------------------
@@ -565,6 +777,8 @@
 
     bubbleVisible = true;
 
+    requestAnimationFrame(positionBubble);
+
     bubbleTimer = later(() => {
       bubble.classList.remove("bomk-visible");
       bubbleVisible = false;
@@ -591,7 +805,7 @@
     };
   }
 
-  function sparkBurst(count = 6) {
+  function sparkBurst(count = 6, signature = false) {
     const position = crystalPosition();
 
     const colors = [
@@ -603,10 +817,14 @@
 
     const amount = CONFIG.reducedMotion
       ? Math.min(3, count)
-      : Math.min(9, count);
+      : Math.min(signature ? 16 : 9, count);
 
     for (let i = 0; i < amount; i++) {
       const spark = $("i", "bomk-spark");
+
+      if (signature) {
+        spark.classList.add("bomk-signature-spark");
+      }
 
       spark.style.left = `${position.x}px`;
       spark.style.top = `${position.y}px`;
@@ -616,14 +834,16 @@
         pick(colors)
       );
 
+      const spread = signature ? 85 : 48;
+
       spark.style.setProperty(
         "--dx",
-        `${rand(-48, 48)}px`
+        `${rand(-spread, spread)}px`
       );
 
       spark.style.setProperty(
         "--dy",
-        `${rand(-48, 48)}px`
+        `${rand(-spread, spread)}px`
       );
 
       document.body.appendChild(spark);
@@ -650,7 +870,6 @@
   function animateCrystal(className, duration = 900) {
     crystal.classList.remove(className);
 
-    // Relance uniquement l'animation du cristal.
     void crystal.offsetWidth;
 
     crystal.classList.add(className);
@@ -667,10 +886,46 @@
   }
 
   // ------------------------------------------------------------
-  // FACÉTIES
+  // EXPLOSION SIGNATURE
   //
-  // Toutes les facéties sont limitées au cristal et à ses effets.
-  // Aucun élément de la page n'est modifié.
+  // Déclenchée par une rafale de clics.
+  // Le texte « BOM KRACKABRAHAM ! » est volontairement conservé.
+  // ------------------------------------------------------------
+
+  function signatureExplosion() {
+    sparkBurst(16, true);
+
+    animateCrystal("bomk-excited", 900);
+
+    crystal.animate(
+      [
+        { transform: "scale(1) rotate(0deg)" },
+        { transform: "scale(1.45) rotate(-16deg)" },
+        { transform: "scale(.82) rotate(18deg)" },
+        { transform: "scale(1.25) rotate(-8deg)" },
+        { transform: "scale(1) rotate(0deg)" }
+      ],
+      {
+        duration: 850,
+        easing: "cubic-bezier(.2,.8,.2,1)"
+      }
+    );
+
+    pop("BOM KRACKABRAHAM !");
+
+    say(
+      "BOM KRACKABRAHAM ! ... Héhé. Vous vouliez voir une explosion ?",
+      3800
+    );
+
+    // Après son explosion, il prend ses distances.
+    later(() => {
+      moveCrystal();
+    }, 500);
+  }
+
+  // ------------------------------------------------------------
+  // FACÉTIES
   // ------------------------------------------------------------
 
   const tricks = [
@@ -818,7 +1073,6 @@
   function mischief() {
     let index = Math.floor(Math.random() * tricks.length);
 
-    // Évite de répéter immédiatement le même tour.
     if (index === lastTrick) {
       index = (index + 1) % tricks.length;
     }
@@ -844,11 +1098,34 @@
   // ------------------------------------------------------------
 
   let clickCount = 0;
+  let rapidClickCount = 0;
+  let lastClickTime = 0;
 
   function onCrystalClick(event) {
     event.preventDefault();
 
+    const now = Date.now();
+
+    // Détection des clics rapides.
+    if (
+      now - lastClickTime <= CONFIG.rapidClickThreshold
+    ) {
+      rapidClickCount++;
+    } else {
+      rapidClickCount = 1;
+    }
+
+    lastClickTime = now;
     clickCount++;
+
+    // Explosion signature après une rafale de clics.
+    if (rapidClickCount >= CONFIG.rapidClickRequired) {
+      rapidClickCount = 0;
+      lastClickTime = 0;
+
+      signatureExplosion();
+      return;
+    }
 
     // Premier contact : Krakabraham se présente.
     if (clickCount === 1) {
@@ -873,10 +1150,6 @@
 
   // ------------------------------------------------------------
   // FACÉTIES AUTOMATIQUES
-  //
-  // Krakabraham peut s'amuser tout seul de temps en temps.
-  // Il ne touche jamais au contenu et ne déclenche jamais de
-  // message sans fin ou de grande animation sur la page.
   // ------------------------------------------------------------
 
   function scheduleIdleTrick(delay = rand(
@@ -896,7 +1169,6 @@
         chance < CONFIG.idleTrickChance &&
         !bubbleVisible
       ) {
-        // Une petite animation visuelle, sans message imposé.
         const idleAnimations = [
           () => animateCrystal("bomk-wink"),
           () => {
@@ -928,15 +1200,33 @@
   }
 
   // ------------------------------------------------------------
+  // REDIMENSIONNEMENT
+  // ------------------------------------------------------------
+
+  window.addEventListener("resize", () => {
+    const currentX = parseFloat(crystal.style.left) || 16;
+    const currentY = parseFloat(crystal.style.top) || 16;
+
+    // Recalcule les limites sans jamais envoyer le cristal en bas.
+    placeCrystal(currentX, currentY);
+
+    if (bubbleVisible) {
+      requestAnimationFrame(positionBubble);
+    }
+  });
+
+  // ------------------------------------------------------------
   // VISIBILITÉ DE LA PAGE
   // ------------------------------------------------------------
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       clearTimeout(idleTimer);
+      clearTimeout(movementTimer);
       clearLater(bubbleTimer);
     } else {
       scheduleIdleTrick(rand(18000, 35000));
+      scheduleMovement(rand(2500, 5000));
     }
   });
 
@@ -944,58 +1234,53 @@
   // INITIALISATION
   // ------------------------------------------------------------
 
+  initializeCrystalPosition();
+
   scheduleIdleTrick(rand(18000, 35000));
+  scheduleMovement(rand(3500, 6500));
 
   // ------------------------------------------------------------
   // API PUBLIQUE
-  //
-  // Conservée pour permettre à d'autres modules du site
-  // de déclencher volontairement une facétie.
   // ------------------------------------------------------------
 
   window.Bomkrackabraham = Object.freeze({
 
-    // Déclenche une petite facétie.
     mischief,
 
-    // Déclenche une mini-explosion locale.
-    // Aucun effet plein écran.
     explode() {
-      miniExplosion();
-      say("BOM ! Une petite explosion de poche.", 3000);
+      signatureExplosion();
     },
 
-    // Effet local autour du cristal.
     miniExplosion,
 
-    // Fait réapparaître le cristal s'il a été masqué.
     reappear() {
       crystal.classList.remove("bomk-gone");
       crystal.disabled = false;
 
+      moveCrystal();
       scheduleIdleTrick();
+      scheduleMovement();
     },
 
-    // Nombre de tours disponibles.
     getTrickCount() {
       return tricks.length;
     },
 
-    // Noms des tours disponibles.
     getTrickNames() {
       return tricks.map(trick => trick.name);
     },
 
-    // Liste des blagues.
     getJokes() {
       return [...jokes];
     },
 
-    // Permet de lui parler directement.
     say,
 
-    // Cache sa bulle de dialogue.
-    hideBubble
+    hideBubble,
+
+    move() {
+      moveCrystal();
+    }
   });
 
 })();
