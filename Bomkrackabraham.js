@@ -1,12 +1,10 @@
-/* 
+/*
  * BOMKRACKABRAHAM — Sirius’Maat
- * Petit agent chaotique de Krakabraham.
- * Fichier autonome : chargez-le avec
- * <script src="Bomkrackabraham.js" defer></script>
+ * Agent chaotique autonome de Krakabraham.
+ * Chargeur central : import "./Bomkrackabraham.js";
  *
- * IMPORTANT : retirez d'abord l'ancien système Krakabraham d'Index.html
- * (ancien cristal #krakCrystal, #krakBlast et son ancien script).
- * Ce fichier crée ses propres éléments et ne dépend d'aucun HTML existant.
+ * Le cristal crée ses propres éléments. Ses facéties sont temporaires :
+ * les éléments déplacés ou modifiés sont toujours restaurés.
  */
 (() => {
   "use strict";
@@ -15,486 +13,471 @@
   window.__BOM_KRACKABRAHAM__ = true;
 
   const CONFIG = {
-    clickChance: 0.10,             // 10 % à l'approche d'un clic sur un contrôle
+    clickChance: 0.10,
     prankCooldown: 14000,
-    roamMin: 3600,
-    roamMax: 7600,
-    reducedMotionScale: 0.45,
-    sound: true,
-    crystalSize: 48
+    roamMin: 4200,
+    roamMax: 8500,
+    crystalSize: 48,
+    explosionDuration: 4800,
+    miniExplosionCooldown: 5200,
+    sound: true
   };
 
-  const rand = (min, max) => Math.random() * (max - min) + min;
-  const pick = array => array[Math.floor(Math.random() * array.length)];
-  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-  const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-  const motion = prefersReduced ? CONFIG.reducedMotionScale : 1;
+  const rand = (a, b) => Math.random() * (b - a) + a;
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  const motionScale = reduced ? 0.55 : 1;
+  const $ = (tag, cls) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    return el;
+  };
 
-  const style = document.createElement("style");
-  style.id = "bom-krackabraham-style";
+  const style = $("style");
+  style.id = "bomk-agent-style";
   style.textContent = `
-    #bomk-crystal{
-      --bomk-red:#ef382d;
-      position:fixed;left:0;top:0;z-index:72;
-      width:${CONFIG.crystalSize}px;height:${Math.round(CONFIG.crystalSize*1.25)}px;
-      padding:0;border:0;background:transparent;cursor:pointer;
-      opacity:.91;pointer-events:auto;touch-action:manipulation;
-      filter:drop-shadow(0 0 7px #ff342d99) drop-shadow(0 0 17px #b80c2780);
-      transform:translate3d(20px,42vh,0) rotate(-8deg);
-      transition:left .72s cubic-bezier(.16,.82,.18,1),top .72s cubic-bezier(.16,.82,.18,1),
-        filter .2s,opacity .2s;
-      animation:bomk-float 3.4s ease-in-out infinite;
-      -webkit-tap-highlight-color:transparent;
-    }
-    #bomk-crystal:hover,#bomk-crystal:focus-visible{
-      opacity:1;filter:drop-shadow(0 0 12px #ff5a3d) drop-shadow(0 0 26px #ff241c);
-      outline:none;
-    }
+    #bomk-crystal{position:fixed;left:0;top:0;z-index:72;width:${CONFIG.crystalSize}px;height:${Math.round(CONFIG.crystalSize*1.25)}px;padding:0;border:0;background:transparent;cursor:pointer;opacity:.94;touch-action:manipulation;filter:drop-shadow(0 0 8px #ff342d) drop-shadow(0 0 20px #b80c27);transition:left .68s cubic-bezier(.16,.82,.18,1),top .68s cubic-bezier(.16,.82,.18,1),filter .2s,opacity .2s;animation:bomk-float 3.5s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+    #bomk-crystal:hover,#bomk-crystal:focus-visible{opacity:1;filter:drop-shadow(0 0 13px #ff9b54) drop-shadow(0 0 28px #ff241c);outline:2px solid #ffd58a;outline-offset:4px}
     #bomk-crystal svg{width:100%;height:100%;display:block;overflow:visible}
-    #bomk-crystal.bomk-sneak{filter:drop-shadow(0 0 18px #ffb13b) brightness(1.3)}
-    #bomk-crystal.bomk-stun{animation:bomk-stun .5s ease-in-out}
-    #bomk-crystal.bomk-taunt:after{
-      content:"";position:absolute;inset:-8px;border:1px solid #ffb64a99;
-      border-radius:50%;animation:bomk-taunt .8s ease-out forwards;
-    }
-    #bomk-crystal.bomk-vanish{opacity:0;pointer-events:none;visibility:hidden}
-    #bomk-crystal.bomk-launch{animation:bomk-launch .95s cubic-bezier(.2,.8,.2,1) forwards}
-    #bomk-stage{
-      position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden;
-      opacity:0;visibility:hidden;isolation:isolate;
-    }
-    #bomk-stage.bomk-active{opacity:1;visibility:visible}
+    #bomk-crystal.bomk-sneak{filter:drop-shadow(0 0 18px #ffb13b) brightness(1.35)}
+    #bomk-crystal.bomk-hidden{opacity:0;pointer-events:none}
+    #bomk-crystal.bomk-launched{animation:bomk-launch .8s ease-in forwards}
+    #bomk-stage{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden;visibility:hidden;opacity:0;isolation:isolate}
+    #bomk-stage.bomk-active{visibility:visible;opacity:1}
     #bomk-stage *{box-sizing:border-box}
-    .bomk-flash{position:absolute;inset:0;opacity:0;mix-blend-mode:screen}
-    .bomk-active .bomk-flash{animation:bomk-screenflash 1.05s ease-out forwards}
-    .bomk-core{
-      position:absolute;left:50%;top:47%;width:12px;height:12px;border-radius:50%;
-      transform:translate(-50%,-50%);opacity:0;background:#fff4c8;
-      box-shadow:0 0 18px 9px #fff0b0,0 0 65px 32px #ff6a1c,0 0 140px 70px #e52317;
-    }
-    .bomk-active .bomk-core{animation:bomk-core .85s cubic-bezier(.1,.75,.15,1) forwards}
-    .bomk-word{
-      position:absolute;left:50%;top:47%;z-index:20;white-space:nowrap;
-      transform:translate(-50%,-50%) scale(.2) rotate(-8deg);
-      color:#fff1c9;font:900 clamp(38px,10vw,112px)/.95 Impact,"Arial Black",sans-serif;
-      letter-spacing:.08em;text-align:center;
-      -webkit-text-stroke:1px #ffb04b;
-      text-shadow:0 0 5px #fff,0 0 18px #ffb52e,0 0 38px #ff4017,0 8px 2px #5c0b13;
-      opacity:0;
-    }
-    .bomk-active .bomk-word{animation:bomk-word 1.6s cubic-bezier(.12,.8,.18,1) forwards}
-    .bomk-ring{
-      position:absolute;left:50%;top:47%;width:20px;height:20px;border-radius:50%;
-      border:3px solid var(--ring,#ffb13b);transform:translate(-50%,-50%) scale(.1);
-      opacity:0;box-shadow:0 0 20px var(--ring,#ffb13b),inset 0 0 12px var(--ring,#ffb13b);
-    }
-    .bomk-active .bomk-ring{animation:bomk-ring 1.35s cubic-bezier(.08,.65,.15,1) forwards}
-    .bomk-particle{
-      position:absolute;left:50%;top:47%;width:var(--s,9px);height:var(--s,9px);
-      opacity:0;background:var(--c,#ff7a24);border-radius:var(--shape,50%);
-      box-shadow:0 0 12px var(--c,#ff7a24),0 0 25px #ff401b99;
-      transform:translate(-50%,-50%) scale(.2) rotate(0);
-    }
-    .bomk-active .bomk-particle{animation:bomk-particle var(--t,1.2s) cubic-bezier(.12,.7,.2,1) forwards}
-    .bomk-ray{
-      position:absolute;left:50%;top:47%;height:2px;width:var(--len,200px);
-      transform-origin:0 50%;transform:rotate(var(--a,0deg)) scaleX(0);
-      background:linear-gradient(90deg,#fffbd7,#ffb02c,#f52c1d00);
-      filter:drop-shadow(0 0 5px #ff8b2c);opacity:0;
-    }
-    .bomk-active .bomk-ray{animation:bomk-ray .85s ease-out forwards}
-    .bomk-ghost{
-      position:absolute;left:50%;top:47%;width:var(--w,120px);height:var(--h,120px);
-      border:2px solid var(--c,#ff9b36);border-radius:50%;
-      transform:translate(-50%,-50%) scale(.1);opacity:0;
-      box-shadow:0 0 22px var(--c,#ff9b36),inset 0 0 18px #ff8a2b55;
-    }
-    .bomk-active .bomk-ghost{animation:bomk-ghost 1.6s ease-out forwards}
-    .bomk-caption{
-      position:absolute;left:50%;top:calc(47% + 78px);transform:translateX(-50%);
-      color:#ffe9bd;font:600 10px/1.4 system-ui,sans-serif;letter-spacing:.24em;
-      text-transform:uppercase;text-shadow:0 2px 8px #000;opacity:0;
-    }
-    .bomk-active .bomk-caption{animation:bomk-caption 2.2s ease-out forwards}
-    @keyframes bomk-float{0%,100%{margin-top:0}50%{margin-top:-9px}}
-    @keyframes bomk-stun{0%,100%{transform:scale(1)}30%{transform:scale(1.18) rotate(12deg)}65%{transform:scale(.94) rotate(-9deg)}}
-    @keyframes bomk-taunt{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.7);opacity:0}}
-    @keyframes bomk-launch{0%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:translateY(-45vh) scale(.1) rotate(900deg)}}
-    @keyframes bomk-screenflash{0%{opacity:0}8%{opacity:.95}23%{opacity:.28}100%{opacity:0}}
-    @keyframes bomk-core{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}18%{opacity:1;transform:translate(-50%,-50%) scale(3.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(.05)}}
-    @keyframes bomk-word{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-9deg)}16%{opacity:1;transform:translate(-50%,-50%) scale(1.13) rotate(3deg)}32%{transform:translate(-50%,-50%) scale(.94) rotate(-2deg)}58%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-58%) scale(1.16)}}
-    @keyframes bomk-ring{0%{opacity:1;transform:translate(-50%,-50%) scale(.1);border-width:9px}100%{opacity:0;transform:translate(-50%,-50%) scale(24);border-width:1px}}
-    @keyframes bomk-particle{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(var(--end,.08)) rotate(var(--rot,540deg))}}
-    @keyframes bomk-ray{0%{opacity:0;transform:rotate(var(--a)) scaleX(0)}18%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) scaleX(1)}}
-    @keyframes bomk-ghost{0%{opacity:.9;transform:translate(-50%,-50%) scale(.1) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(3.8) rotate(100deg)}}
-    @keyframes bomk-caption{0%,12%{opacity:0;transform:translate(-50%,8px)}25%,70%{opacity:.9;transform:translate(-50%,0)}100%{opacity:0}}
-    @media(max-width:600px){#bomk-crystal{width:40px;height:50px}.bomk-caption{font-size:8px;letter-spacing:.16em}}
-    @media(prefers-reduced-motion:reduce){
-      #bomk-crystal{animation:none}
-      .bomk-active .bomk-particle{animation-duration:.55s}
-    }
+    .bomk-vignette{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 48%,transparent 15%,#09061199 100%)}
+    .bomk-active .bomk-vignette{animation:bomk-vignette 4.8s ease-out forwards}
+    .bomk-flash{position:absolute;inset:0;opacity:0;background:#fff0c2;mix-blend-mode:screen}
+    .bomk-active .bomk-flash{animation:bomk-flash 1.25s ease-out forwards}
+    .bomk-core{position:absolute;left:50%;top:47%;width:18px;height:18px;border-radius:50%;background:#fff7d7;opacity:0;transform:translate(-50%,-50%);box-shadow:0 0 28px 16px #fff0a8,0 0 90px 50px #ff7a1d,0 0 180px 90px #e52317}
+    .bomk-active .bomk-core{animation:bomk-core 2.2s ease-out forwards}
+    .bomk-word{position:absolute;left:50%;top:46%;z-index:30;white-space:nowrap;transform:translate(-50%,-50%) scale(.25) rotate(-8deg);opacity:0;color:#fff4d2;font:1000 clamp(54px,13vw,150px)/.9 Impact,"Arial Black",sans-serif;letter-spacing:.1em;-webkit-text-stroke:2px #8e241d;text-shadow:0 3px 0 #70141a,0 0 7px #fff,0 0 22px #fff0a6,0 0 48px #ff9a27,0 0 85px #f02e1e}
+    .bomk-active .bomk-word{animation:bomk-word 3.8s cubic-bezier(.12,.8,.18,1) forwards}
+    .bomk-subtitle{position:absolute;left:50%;top:calc(46% + clamp(55px,10vw,105px));width:min(90vw,700px);transform:translate(-50%,12px);opacity:0;text-align:center;color:#fff0ca;font:700 clamp(10px,1.5vw,14px)/1.5 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 2px 8px #000}
+    .bomk-active .bomk-subtitle{animation:bomk-subtitle 4.2s ease-out forwards}
+    .bomk-ring{position:absolute;left:50%;top:47%;width:20px;height:20px;border:4px solid var(--ring,#ffb13b);border-radius:50%;transform:translate(-50%,-50%) scale(.1);opacity:0;box-shadow:0 0 22px var(--ring),inset 0 0 14px var(--ring)}
+    .bomk-active .bomk-ring{animation:bomk-ring 3.1s cubic-bezier(.08,.65,.15,1) forwards}
+    .bomk-particle{position:absolute;left:50%;top:47%;width:var(--s,9px);height:var(--s,9px);opacity:0;background:var(--c,#ff7a24);border-radius:var(--shape,50%);box-shadow:0 0 12px var(--c),0 0 25px #ff401b99}
+    .bomk-active .bomk-particle{animation:bomk-particle var(--t,2.6s) cubic-bezier(.12,.7,.2,1) forwards}
+    .bomk-ray{position:absolute;left:50%;top:47%;height:3px;width:var(--len,200px);transform-origin:0 50%;transform:rotate(var(--a,0deg)) scaleX(0);background:linear-gradient(90deg,#fffbd7,#ffb02c,#f52c1d00);filter:drop-shadow(0 0 6px #ff8b2c);opacity:0}
+    .bomk-active .bomk-ray{animation:bomk-ray 2.4s ease-out forwards}
+    .bomk-mini{position:fixed;z-index:9997;pointer-events:none;width:12px;height:12px;border-radius:50%;background:#fff1b7;box-shadow:0 0 12px 7px #ffb02f,0 0 35px 20px #f04420;animation:bomk-mini .8s ease-out forwards}
+    .bomk-toast{position:fixed;z-index:9996;right:22px;bottom:22px;max-width:min(340px,calc(100vw - 36px));padding:12px 16px;border:1px solid #c9a96a;background:#101d34;color:#f3dfb5;box-shadow:0 8px 30px #0009;font:600 12px/1.5 system-ui,sans-serif;letter-spacing:.04em;animation:bomk-toast 3.2s ease both;pointer-events:none}
+    .bomk-floating-note{position:fixed;z-index:9995;padding:8px 13px;border:1px solid #e8b75e;background:#251326;color:#ffe6b2;font:700 12px system-ui,sans-serif;box-shadow:0 5px 24px #0008;pointer-events:none;animation:bomk-note 2.4s ease forwards}
+    .bomk-shake{animation:bomk-shake .45s ease}
+    .bomk-invert{filter:hue-rotate(28deg) saturate(1.4)!important}
+    .bomk-jiggle{animation:bomk-jiggle .55s ease}
+    @keyframes bomk-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+    @keyframes bomk-launch{to{opacity:0;transform:translateY(-45vh) scale(.1) rotate(720deg)}}
+    @keyframes bomk-flash{0%{opacity:0}7%{opacity:.95}20%{opacity:.22}100%{opacity:0}}
+    @keyframes bomk-vignette{0%,100%{opacity:0}12%,72%{opacity:.72}}
+    @keyframes bomk-core{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}12%{opacity:1;transform:translate(-50%,-50%) scale(3.4)}35%{opacity:.9;transform:translate(-50%,-50%) scale(1.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(.03)}}
+    @keyframes bomk-word{0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(-9deg)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(3deg)}22%{transform:translate(-50%,-50%) scale(.96) rotate(-2deg)}32%,75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-58%) scale(1.13)}}
+    @keyframes bomk-subtitle{0%,15%{opacity:0;transform:translate(-50%,12px)}28%,78%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+    @keyframes bomk-ring{0%{opacity:.95;transform:translate(-50%,-50%) scale(.1);border-width:10px}100%{opacity:0;transform:translate(-50%,-50%) scale(30);border-width:1px}}
+    @keyframes bomk-particle{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}10%{opacity:1}72%{opacity:.9}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(var(--end,.08)) rotate(var(--rot,540deg))}}
+    @keyframes bomk-ray{0%{opacity:0;transform:rotate(var(--a)) scaleX(0)}15%{opacity:1}65%{opacity:.8}100%{opacity:0;transform:rotate(var(--a)) scaleX(1)}}
+    @keyframes bomk-mini{0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}30%{opacity:1;transform:translate(-50%,-50%) scale(2.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(.1)}}
+    @keyframes bomk-toast{0%{opacity:0;transform:translateY(12px)}12%,78%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(8px)}}
+    @keyframes bomk-note{0%{opacity:0;transform:scale(.5) rotate(-8deg)}15%,70%{opacity:1;transform:scale(1) rotate(2deg)}100%{opacity:0;transform:translateY(-30px) rotate(8deg)}}
+    @keyframes bomk-shake{0%,100%{transform:translate(0)}20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(2px,1px)}}
+    @keyframes bomk-jiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+    @media(max-width:600px){#bomk-crystal{width:40px;height:50px}.bomk-toast{right:12px;bottom:12px}}
+    @media(prefers-reduced-motion:reduce){#bomk-crystal{animation:none}.bomk-active .bomk-particle{animation-duration:1.2s}.bomk-active .bomk-word{animation-duration:2s}}
   `;
   document.head.appendChild(style);
 
-  const crystal = document.createElement("button");
+  const crystal = $("button");
   crystal.id = "bomk-crystal";
   crystal.type = "button";
   crystal.setAttribute("aria-label", "Petit cristal rouge mystérieux — Krakabraham");
   crystal.title = "Il a l'air innocent. C'est mauvais signe.";
-  crystal.innerHTML = `
-    <svg viewBox="0 0 64 80" aria-hidden="true">
-      <defs>
-        <linearGradient id="bomk-gem" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#ffe0bd"/><stop offset=".2" stop-color="#ff6550"/>
-          <stop offset=".58" stop-color="#bd1022"/><stop offset="1" stop-color="#390615"/>
-        </linearGradient>
-        <linearGradient id="bomk-facet" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#fff0d1" stop-opacity=".95"/><stop offset="1" stop-color="#ff4938" stop-opacity=".04"/>
-        </linearGradient>
-      </defs>
-      <path d="M32 3 53 17 60 44 43 74 19 70 4 43 11 17Z" fill="url(#bomk-gem)" stroke="#ff9a79" stroke-width="1.7"/>
-      <path d="M32 3 32 40 11 17Z" fill="url(#bomk-facet)"/>
-      <path d="M32 3 53 17 32 40Z" fill="#ff8a68" opacity=".66"/>
-      <path d="M11 17 32 40 4 43Z" fill="#740b1b" opacity=".7"/>
-      <path d="M53 17 60 44 32 40Z" fill="#ef2932" opacity=".8"/>
-      <path d="M4 43 32 40 19 70Z" fill="#5c0a18" opacity=".82"/>
-      <path d="M32 40 60 44 43 74Z" fill="#991124" opacity=".88"/>
-      <path d="M32 40 43 74 19 70Z" fill="#e02a31" opacity=".72"/>
-      <path d="M17 20 27 10" stroke="#fff1d9" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
-    </svg>`;
+  crystal.innerHTML = `<svg viewBox="0 0 64 80" aria-hidden="true"><defs><linearGradient id="bomk-gem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0bd"/><stop offset=".2" stop-color="#ff6550"/><stop offset=".58" stop-color="#bd1022"/><stop offset="1" stop-color="#390615"/></linearGradient></defs><path d="M32 3 53 17 60 44 43 74 19 70 4 43 11 17Z" fill="url(#bomk-gem)" stroke="#ff9a79" stroke-width="1.7"/><path d="M32 3 32 40 11 17Z" fill="#fff0d1" opacity=".8"/><path d="M32 3 53 17 32 40Z" fill="#ff8a68" opacity=".66"/><path d="M11 17 32 40 4 43Z" fill="#740b1b" opacity=".7"/><path d="M53 17 60 44 32 40Z" fill="#ef2932" opacity=".8"/><path d="M4 43 32 40 19 70Z" fill="#5c0a18" opacity=".82"/><path d="M32 40 60 44 43 74Z" fill="#991124" opacity=".88"/><path d="M32 40 43 74 19 70Z" fill="#e02a31" opacity=".72"/><path d="M17 20 27 10" stroke="#fff1d9" stroke-width="2.4" stroke-linecap="round"/></svg>`;
   document.body.appendChild(crystal);
 
-  const stage = document.createElement("div");
+  const stage = $("div");
   stage.id = "bomk-stage";
   stage.setAttribute("aria-hidden", "true");
-  stage.innerHTML = `<div class="bomk-flash"></div><div class="bomk-core"></div><div class="bomk-word">BOM</div><div class="bomk-caption"></div>`;
+  stage.innerHTML = `<div class="bomk-vignette"></div><div class="bomk-flash"></div><div class="bomk-core"></div><div class="bomk-word">BOM</div><div class="bomk-subtitle"></div>`;
   document.body.appendChild(stage);
 
   const captions = [
-    "Une petite démonstration de retenue.",
+    "Une démonstration parfaitement raisonnable.",
     "Krakabraham décline toute responsabilité.",
-    "C'était probablement un bouton important.",
     "La matière avait besoin d'un encouragement.",
-    "Ne touchez pas aux étincelles. Enfin… trop tard.",
-    "Un résultat parfaitement maîtrisé. À peu près."
+    "Ceci était un élément décoratif. Était.",
+    "Ne touchez pas aux étincelles. Trop tard.",
+    "Résultat maîtrisé à 3,7 % près.",
+    "Quelqu'un avait demandé un peu d'animation."
   ];
+  const explosionNames = ["Supernova", "Phénix", "Spirale", "Pluie de météores", "Éclipse", "Prisme", "Anneaux sismiques", "Chaos confetti", "Rayonnement solaire", "Implosion"];
 
-  const explosionNames = [
-    "Supernova", "Phénix", "Spirale", "Pluie de météores", "Éclipse",
-    "Prisme", "Anneaux sismiques", "Chaos confetti", "Rayonnement solaire", "Implosion"
-  ];
+  let x = 22, y = Math.round(innerHeight * .42), moveTimer = 0;
+  let used = false, blastLock = false, lastBlast = 0, lastPrank = 0;
+  let lastMove = 0, lastTrick = 0, lastMini = 0, pausedUntil = 0;
+  let pointerX = -999, pointerY = -999, trickIndex = -1;
+  const cleanups = new Set();
 
-  let x = 22, y = Math.round(innerHeight * .42), timer = 0, used = false;
-  let lastMove = 0, lastPrank = 0, lastTrick = 0, pausedUntil = 0, dodgeCount = 0;
-  let pointerX = -999, pointerY = -999, blastLock = false, lastBlast = 0;
-
-  const crystalRect = () => ({cx:x + 22, cy:y + 27});
-  function place(nx, ny, rotate = rand(-18,18)) {
-    const maxX = Math.max(8, innerWidth - CONFIG.crystalSize - 10);
-    const maxY = Math.max(78, innerHeight - 75);
-    x = clamp(nx, 8, maxX); y = clamp(ny, 78, maxY);
-    crystal.style.left = `${x}px`; crystal.style.top = `${y}px`;
+  function later(fn, ms) {
+    const id = setTimeout(() => { cleanups.delete(id); fn(); }, ms);
+    cleanups.add(id);
+    return id;
+  }
+  function crystalCenter() { return { cx: x + 22, cy: y + 27 }; }
+  function place(nx, ny, rotate = rand(-18, 18)) {
+    x = clamp(nx, 8, Math.max(8, innerWidth - CONFIG.crystalSize - 10));
+    y = clamp(ny, 78, Math.max(78, innerHeight - 75));
+    crystal.style.left = `${x}px`;
+    crystal.style.top = `${y}px`;
     crystal.style.transform = `rotate(${rotate}deg)`;
   }
   function distance(px, py) {
-    const c = crystalRect();
-    return Math.hypot(px-c.cx, py-c.cy);
+    const c = crystalCenter();
+    return Math.hypot(px - c.cx, py - c.cy);
   }
   function scheduleMove(delay = rand(CONFIG.roamMin, CONFIG.roamMax)) {
-    clearTimeout(timer);
-    if (!used) timer = setTimeout(roam, delay);
+    clearTimeout(moveTimer);
+    if (!used && !document.hidden) moveTimer = setTimeout(roam, delay);
   }
   function roam() {
-    if (used || Date.now() < pausedUntil) return scheduleMove(700);
-    const side = Math.random();
-    let nx = side < .5 ? rand(12,75) : innerWidth - rand(55,105);
-    let ny = rand(95, Math.max(120, innerHeight - 95));
-    if (distance(pointerX,pointerY) < 200) {
-      nx = pointerX < innerWidth/2 ? innerWidth-rand(60,105) : rand(12,75);
-      ny = rand(100, Math.max(120,innerHeight-100));
-    }
-    place(nx,ny);
+    if (used || Date.now() < pausedUntil) return scheduleMove(900);
+    let nx = Math.random() < .5 ? rand(12, 90) : innerWidth - rand(65, 115);
+    let ny = rand(100, Math.max(120, innerHeight - 100));
+    if (distance(pointerX, pointerY) < 200) nx = pointerX < innerWidth / 2 ? innerWidth - rand(65, 115) : rand(12, 90);
+    place(nx, ny);
     scheduleMove();
   }
-  function stun(ms = 850) {
-    pausedUntil = Date.now()+ms;
-    crystal.classList.remove("bomk-stun");
-    void crystal.offsetWidth;
-    crystal.classList.add("bomk-stun");
-    setTimeout(()=>crystal.classList.remove("bomk-stun"),600);
+  function toast(message) {
+    const el = $("div", "bomk-toast");
+    el.textContent = message;
+    document.body.appendChild(el);
+    later(() => el.remove(), 3400);
   }
-  function dodge(px,py,urgent = false) {
-    if (used || Date.now()<pausedUntil) return;
-    const angle = Math.atan2(y+27-py,x+22-px)+rand(-.55,.55);
-    const leap = urgent ? rand(120,235) : rand(75,165);
-    let nx=x+Math.cos(angle)*leap, ny=y+Math.sin(angle)*leap;
-    if (nx<18 || nx>innerWidth-65) nx = nx<innerWidth/2 ? innerWidth-rand(55,100) : rand(12,65);
-    if (ny<88 || ny>innerHeight-80) ny=rand(95,Math.max(110,innerHeight-100));
+  function note(message, px = rand(20, innerWidth - 180), py = rand(90, innerHeight - 100)) {
+    const el = $("div", "bomk-floating-note");
+    el.textContent = message;
+    el.style.left = `${clamp(px, 8, innerWidth - 220)}px`;
+    el.style.top = `${clamp(py, 78, innerHeight - 70)}px`;
+    document.body.appendChild(el);
+    later(() => el.remove(), 2500);
+  }
+  function miniExplosion(px = x + 22, py = y + 27, scale = 1) {
+    if (Date.now() - lastMini < CONFIG.miniExplosionCooldown) return;
+    lastMini = Date.now();
+    const el = $("div", "bomk-mini");
+    el.style.left = `${px}px`;
+    el.style.top = `${py}px`;
+    el.style.transform = `translate(-50%,-50%) scale(${scale})`;
+    document.body.appendChild(el);
+    later(() => el.remove(), 900);
+    if (Math.random() < .45) note(pick(["PFT !", "TCHAK !", "Petit incident.", "C'était volontaire."]), px + rand(-55, 55), py + rand(-45, 45));
+  }
+  function stun(ms = 850) {
+    pausedUntil = Date.now() + ms;
+    crystal.animate([{ transform: "scale(1)" }, { transform: "scale(1.18) rotate(12deg)" }, { transform: "scale(.94) rotate(-9deg)" }, { transform: "scale(1)" }], { duration: 480 });
+  }
+  function dodge(px, py, urgent = false) {
+    if (used || Date.now() < pausedUntil) return;
+    const angle = Math.atan2(y + 27 - py, x + 22 - px) + rand(-.65, .65);
+    const leap = urgent ? rand(140, 250) : rand(85, 165);
+    place(x + Math.cos(angle) * leap, y + Math.sin(angle) * leap, rand(-35, 35));
     crystal.classList.add("bomk-sneak");
-    place(nx,ny,rand(-35,35));
-    setTimeout(()=>crystal.classList.remove("bomk-sneak"),500);
-    if (++dodgeCount>=4 && Math.random()<.35) { dodgeCount=0; stun(950); }
-    scheduleMove(rand(3200,6200));
+    later(() => crystal.classList.remove("bomk-sneak"), 650);
+    scheduleMove(rand(3500, 6500));
   }
 
-  // Les petites manigances : chacune est tirée au hasard, sans rendre le cristal impossible à attraper.
-  const tricks = [
-    () => { // 1 — faux départ
-      crystal.classList.add("bomk-taunt"); place(x+rand(-18,18),y+rand(-12,12),rand(-50,50));
-      setTimeout(()=>crystal.classList.remove("bomk-taunt"),900);
-    },
-    () => { // 2 — bond de côté
-      dodge(pointerX,pointerY,true);
-    },
-    () => { // 3 — arrêt théâtral
-      stun(1500); crystal.title="…Quoi ? Tu t'attendais à quoi ?";
-    },
-    () => { // 4 — petit tour sur lui-même
-      crystal.style.transition="transform .65s cubic-bezier(.2,.8,.2,1)";
-      crystal.style.transform="rotate(720deg) scale(1.12)";
-      setTimeout(()=>{crystal.style.transition="";place(x,y,rand(-20,20));},680);
-    },
-    () => { // 5 — disparition éclair
-      crystal.style.opacity="0";
-      setTimeout(()=>{place(rand(12,innerWidth-60),rand(90,innerHeight-90));crystal.style.opacity=".92";},420);
-    },
-    () => { // 6 — approche puis recul
-      const tx=pointerX, ty=pointerY;
-      place(clamp(tx+rand(-70,70),10,innerWidth-60),clamp(ty+rand(45,90),85,innerHeight-70));
-      setTimeout(()=>dodge(tx,ty,true),260);
-    },
-    () => { // 7 — vibration insolente
-      crystal.animate([{translate:"0 0"},{translate:"-5px 2px"},{translate:"5px -2px"},{translate:"0 0"}],{duration:380,iterations:3});
-    },
-    () => { // 8 — changement de rive
-      place(pointerX<innerWidth/2?innerWidth-rand(65,110):rand(12,65),rand(100,innerHeight-90));
-    },
-    () => { // 9 — pose de star
-      stun(1200); crystal.style.filter="drop-shadow(0 0 18px #ffda75) brightness(1.5)";
-      setTimeout(()=>crystal.style.filter="",900);
-    },
-    () => { // 10 — petit saut vertical
-      crystal.animate([{transform:"translateY(0) scale(1)"},{transform:"translateY(-42px) scale(1.12)"},{transform:"translateY(0) scale(1)"}],{duration:520,easing:"cubic-bezier(.2,.8,.2,1)"});
-    },
-    () => { // 11 — feinte de direction
-      const oldX=x,oldY=y; place(clamp(x+rand(-110,110),8,innerWidth-60),clamp(y+rand(-75,75),85,innerHeight-75));
-      setTimeout(()=>{if(!used)place(oldX,oldY,rand(-30,30));},380);
-    },
-    () => { // 12 — rebond contre un bord imaginaire
-      place(x<innerWidth/2?innerWidth-rand(65,100):rand(12,65),clamp(y+rand(-140,140),90,innerHeight-80),rand(-65,65));
-    },
-    () => { // 13 — clin d'œil lumineux
-      crystal.style.filter="drop-shadow(0 0 28px #ffcf68) brightness(1.8)";
-      setTimeout(()=>crystal.style.filter="",360);
-    },
-    () => { // 14 — mini-ellipse
-      crystal.animate([{transform:"rotate(0) scale(1)"},{transform:"rotate(180deg) scale(.65)"},{transform:"rotate(360deg) scale(1)"}],{duration:620,easing:"ease-in-out"});
-    },
-    () => { // 15 — hésitation
-      place(x+rand(-7,7),y+rand(-7,7)); setTimeout(()=>dodge(pointerX,pointerY,true),500);
-    },
-    () => { // 16 — faux assoupissement
-      stun(1800); crystal.style.opacity=".55";
-      setTimeout(()=>crystal.style.opacity=".92",1300);
-    },
-    () => { // 17 — ricochet diagonal
-      const sx=x,sy=y; place(clamp(x+(Math.random()<.5?1:-1)*150,8,innerWidth-60),clamp(y+rand(-120,120),85,innerHeight-75));
-      setTimeout(()=>{if(!used)place(clamp(sx+rand(-45,45),8,innerWidth-60),clamp(sy+rand(-45,45),85,innerHeight-75));},420);
-    },
-    () => { // 18 — sursaut
-      crystal.animate([{transform:"scale(1)"},{transform:"scale(1.3) rotate(15deg)"},{transform:"scale(.9) rotate(-12deg)"},{transform:"scale(1)"}],{duration:440});
-    },
-    () => { // 19 — déplacement minuscule mais vexant
-      place(x+(pointerX<x?24:-24),y+rand(-10,10),rand(-20,20));
-    },
-    () => { // 20 — pause de défi
-      stun(2100); crystal.title="Allez. Cette fois, tu peux y arriver.";
+  // Helpers pour des facéties DOM réversibles.
+  function temporaryStyle(el, styles, duration = 1700) {
+    if (!el) return;
+    const old = {};
+    for (const key of Object.keys(styles)) old[key] = el.style[key];
+    Object.assign(el.style, styles);
+    later(() => { for (const key of Object.keys(old)) el.style[key] = old[key]; }, duration);
+  }
+  function visibleControls() {
+    return [...document.querySelectorAll("button,a[href],[role='button'],input[type='button'],input[type='submit']")]
+      .filter(el => !el.closest("#bomk-stage,#bomk-crystal") && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
+  }
+  function trickMoveButton() {
+    const candidates = visibleControls().filter(el => !el.dataset.bomkMoving && !el.matches("#maat-prev,#maat-next,#maat-close"));
+    if (!candidates.length) return trickToast();
+    const el = pick(candidates);
+    const oldTransform = el.style.transform;
+    const oldTransition = el.style.transition;
+    el.dataset.bomkMoving = "1";
+    el.style.transition = "transform .28s ease";
+    el.style.transform = `${oldTransform} translate(${rand(-22,22)}px,${rand(-14,14)}px) rotate(${rand(-4,4)}deg)`;
+    later(() => { el.style.transform = oldTransform; el.style.transition = oldTransition; delete el.dataset.bomkMoving; }, 1250);
+    note("Je l'ai juste… réarrangé.", Math.min(innerWidth - 240, el.getBoundingClientRect().left), Math.max(80, el.getBoundingClientRect().top - 34));
+  }
+  function trickToast() { toast(pick(["Krakabraham vous observe.", "Tout est parfaitement normal.", "Avez-vous essayé de ne pas cliquer ?", "Une petite anomalie de matière. Rien de grave.", "Ce site est désormais 4 % plus explosif."])); }
+  function trickText() {
+    const candidates = [...document.querySelectorAll("p,h1,h2,h3, .month-number, .calendar-topline-label")]
+      .filter(el => el.children.length === 0 && el.textContent.trim() && !el.closest("#bomk-stage"));
+    if (!candidates.length) return trickToast();
+    const el = pick(candidates), original = el.textContent;
+    el.textContent = pick(["BOM.", "Krakabraham est passé par ici.", "Ceci n'était pas dans le plan.", "La gravité est momentanément vexée.", original]);
+    later(() => { el.textContent = original; }, 1500);
+  }
+  function trickHide() {
+    const candidates = visibleControls().filter(el => !el.dataset.bomkHidden);
+    if (!candidates.length) return trickToast();
+    const el = pick(candidates), old = el.style.opacity, oldPointer = el.style.pointerEvents;
+    el.dataset.bomkHidden = "1"; el.style.opacity = ".12";
+    later(() => { el.style.opacity = old; el.style.pointerEvents = oldPointer; delete el.dataset.bomkHidden; }, 850);
+  }
+  function trickClone() {
+    const candidates = visibleControls().filter(el => el.tagName === "BUTTON" && !el.closest("#bomk-stage"));
+    if (!candidates.length) return trickToast();
+    const original = pick(candidates), r = original.getBoundingClientRect();
+    const clone = original.cloneNode(true);
+    clone.removeAttribute("id"); clone.disabled = true; clone.setAttribute("aria-hidden", "true");
+    Object.assign(clone.style, { position: "fixed", zIndex: 9995, left: `${r.left + 12}px`, top: `${r.top - 12}px`, opacity: ".55", pointerEvents: "none", transform: "rotate(5deg)", filter: "hue-rotate(100deg)" });
+    document.body.appendChild(clone); later(() => clone.remove(), 950);
+  }
+  function trickPageTint() {
+    const old = document.documentElement.style.filter;
+    document.documentElement.style.filter = "hue-rotate(18deg) saturate(1.25)";
+    later(() => document.documentElement.style.filter = old, 1100);
+  }
+  function trickShake() {
+    const el = document.querySelector("main") || document.body;
+    el.classList.add("bomk-shake"); later(() => el.classList.remove("bomk-shake"), 550);
+  }
+  function trickScroll() {
+    const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    if (max < 80) return trickToast();
+    const old = scrollY;
+    window.scrollTo({ top: clamp(old + (Math.random() < .5 ? -1 : 1) * rand(70, 150), 0, max), behavior: reduced ? "auto" : "smooth" });
+    later(() => window.scrollTo({ top: old, behavior: reduced ? "auto" : "smooth" }), 850);
+  }
+  function trickCursorNote() {
+    note(pick(["Par ici !", "Non, là !", "Tu m'as vu ?", "Presque !"]), pointerX + 18, pointerY + 18);
+  }
+  function trickSparkleTrail() {
+    for (let i = 0; i < 7; i++) later(() => miniExplosion(x + rand(-55, 55), y + rand(-45, 45), .55), i * 180);
+  }
+  function trickFakeLoading() {
+    const el = $("div", "bomk-toast");
+    el.textContent = "Krakabraham réorganise la matière…";
+    document.body.appendChild(el);
+    later(() => { el.textContent = "Matière réorganisée. Enfin, presque."; }, 900);
+    later(() => el.remove(), 2600);
+  }
+  function trickMirror() {
+    const el = document.querySelector("main") || document.body;
+    const old = el.style.transform;
+    el.style.transformOrigin = "50% 50%";
+    el.style.transform = "scaleX(-1)";
+    later(() => { el.style.transform = old; }, 520);
+  }
+  function trickSpotlight() {
+    const el = pick(visibleControls());
+    if (!el) return trickToast();
+    const r = el.getBoundingClientRect();
+    const halo = $("div", "bomk-floating-note");
+    halo.textContent = "✧";
+    Object.assign(halo.style, { left: `${r.left + r.width/2 - 15}px`, top: `${r.top - 32}px`, fontSize: "24px", background: "transparent", border: "0", boxShadow: "none" });
+    document.body.appendChild(halo); later(() => halo.remove(), 1400);
+  }
+  function trickMiniBlast() { miniExplosion(pointerX > 0 ? pointerX : x + 22, pointerY > 0 ? pointerY : y + 27, rand(.8, 1.5)); }
+  function trickFakeError() { toast(pick(["Erreur 0xKRAK : trop de matière.", "Alerte : cristal non coopératif.", "Oups. Une étincelle s'est échappée.", "Diagnostic : tout va bien. C'est suspect."])); }
+  function trickSwapLabels() {
+    const els = visibleControls().filter(el => el.children.length === 0 && el.textContent.trim().length > 1 && el.textContent.trim().length < 24);
+    if (els.length < 2) return trickToast();
+    const [a,b] = [pick(els), null];
+    let other = pick(els); if (other === a) other = els[(els.indexOf(a)+1)%els.length];
+    const av = a.textContent, bv = other.textContent;
+    a.textContent = bv; other.textContent = av;
+    later(() => { a.textContent = av; other.textContent = bv; }, 1250);
+  }
+  function trickCrystalTeleport() { place(rand(12, innerWidth - 60), rand(90, innerHeight - 90), rand(-70,70)); miniExplosion(x+22,y+27,.7); }
+  function trickFakeSleep() {
+    const old = crystal.style.opacity;
+    crystal.style.opacity = ".22";
+    crystal.title = "…zzZ…";
+    later(() => { crystal.style.opacity = old || ".94"; crystal.title = "Il a l'air innocent. C'est mauvais signe."; }, 1700);
+  }
+  function trickConfetti() {
+    const colors = ["#fff0bd","#ffb32f","#ff5a20","#d92320","#a66cff"];
+    for (let i=0;i<16;i++) {
+      const el = $("i");
+      Object.assign(el.style, { position:"fixed", zIndex:9994, left:`${rand(0,innerWidth)}px`, top:`${rand(-20,innerHeight*.35)}px`, width:"6px", height:"10px", background:pick(colors), pointerEvents:"none", transform:`rotate(${rand(0,180)}deg)`, transition:`transform 1.4s ease,top 1.4s ease,opacity 1.4s ease` });
+      document.body.appendChild(el);
+      requestAnimationFrame(() => { el.style.top = `${rand(innerHeight*.5,innerHeight)}px`; el.style.transform = `rotate(${rand(180,900)}deg)`; el.style.opacity = "0"; });
+      later(() => el.remove(), 1550);
     }
+  }
+  function trickReverse() {
+    const el = pick(visibleControls());
+    if (!el) return trickToast();
+    const old = el.style.transform;
+    el.style.transform = `${old} rotate(180deg)`;
+    later(() => el.style.transform = old, 800);
+  }
+
+  // Vingt facéties réellement distinctes, pas vingt variantes d'esquive.
+  const tricks = [
+    trickMoveButton, trickToast, trickText, trickHide, trickClone,
+    trickPageTint, trickShake, trickScroll, trickCursorNote, trickSparkleTrail,
+    trickFakeLoading, trickMirror, trickSpotlight, trickMiniBlast, trickFakeError,
+    trickSwapLabels, trickCrystalTeleport, trickFakeSleep, trickConfetti, trickReverse
   ];
-  function mischief() { pick(tricks)(); }
+  function mischief() {
+    let next = Math.floor(Math.random() * tricks.length);
+    if (tricks.length > 1 && next === trickIndex) next = (next + 1 + Math.floor(Math.random() * (tricks.length - 1))) % tricks.length;
+    trickIndex = next;
+    try { tricks[next](); } catch (_) { trickToast(); }
+  }
 
   document.addEventListener("pointermove", event => {
-    pointerX=event.clientX; pointerY=event.clientY;
-    if (used || event.pointerType==="touch") return;
-    const now=performance.now();
-    if(now-lastMove<70)return;
-    lastMove=now;
-    const d=distance(pointerX,pointerY);
-    if(d<54 && Date.now()>=pausedUntil) { stun(1050); return; }
-    if(d<185 && Date.now()-lastTrick>6200 && Math.random()<.16) {
-      lastTrick=Date.now(); mischief(); return;
+    pointerX = event.clientX; pointerY = event.clientY;
+    if (used || event.pointerType === "touch") return;
+    const now = performance.now();
+    if (now - lastMove < 85) return;
+    lastMove = now;
+    const d = distance(pointerX, pointerY);
+    if (d < 52 && Date.now() >= pausedUntil) { stun(900); return; }
+    if (d < 190 && Date.now() - lastTrick > 6500 && Math.random() < .13) {
+      lastTrick = Date.now(); mischief(); return;
     }
-    if(d<132) dodge(pointerX,pointerY);
-  },{passive:true});
+    if (d < 125) dodge(pointerX, pointerY);
+  }, { passive: true });
 
-  // 10 % de chance de faire réapparaître le cristal au moment où le visiteur va cliquer.
-  // L'événement est observé en capture, mais jamais annulé : le bouton fonctionne normalement.
-  const clickableSelector = [
-    "button","a[href]","input[type='button']","input[type='submit']",
-    "[role='button']","summary","[data-coming]"
-  ].join(",");
+  const clickableSelector = "button,a[href],input[type='button'],input[type='submit'],[role='button'],summary,[data-coming]";
   document.addEventListener("pointerdown", event => {
-    if (event.button!==0 || !event.target.closest(clickableSelector)) return;
-    const now=Date.now();
-    if(now-lastPrank<CONFIG.prankCooldown || blastLock || Math.random()>CONFIG.clickChance) return;
-    lastPrank=now;
-    if(used) {
-      used=false;
-      crystal.classList.remove("bomk-vanish","bomk-launch");
-      crystal.disabled=false;
-      crystal.setAttribute("aria-hidden","false");
-      crystal.style.visibility="visible";
-      crystal.style.opacity=".96";
-      place(rand(12,innerWidth-60),rand(90,innerHeight-90),rand(-25,25));
-      crystal.classList.add("bomk-taunt");
-      setTimeout(()=>crystal.classList.remove("bomk-taunt"),900);
-      scheduleMove(rand(4500,7000));
+    if (event.button !== 0 || !event.target.closest(clickableSelector)) return;
+    const now = Date.now();
+    if (now - lastPrank < CONFIG.prankCooldown || blastLock || Math.random() > CONFIG.clickChance) return;
+    lastPrank = now;
+    if (used) {
+      used = false;
+      crystal.classList.remove("bomk-hidden", "bomk-launched");
+      crystal.disabled = false;
+      crystal.style.visibility = "visible";
+      place(rand(12, innerWidth - 60), rand(90, innerHeight - 90));
+      scheduleMove(rand(4500, 7000));
     } else {
-      const r=event.target.getBoundingClientRect();
-      const nearX=clamp(r.left+rand(-58,Math.max(30,r.width+30)),8,innerWidth-58);
-      const nearY=clamp(r.top+rand(-78,-28),82,innerHeight-75);
-      place(nearX,nearY,rand(-28,28));
-      crystal.classList.add("bomk-taunt");
-      setTimeout(()=>crystal.classList.remove("bomk-taunt"),900);
-      if(Math.random()<.58) setTimeout(()=>{if(!used)dodge(pointerX,pointerY,true);},220);
-      if(Math.random()<.34) setTimeout(()=>{if(!used)mischief();},520);
+      const r = event.target.getBoundingClientRect();
+      place(clamp(r.left + rand(-55, Math.max(25, r.width + 25)), 8, innerWidth - 58), clamp(r.top - rand(30,75), 82, innerHeight - 75));
+      crystal.animate([{filter:"brightness(1)"},{filter:"brightness(2.2)"},{filter:"brightness(1)"}],{duration:500});
+      if (Math.random() < .5) later(() => { if (!used) mischief(); }, 300);
     }
-  },true);
+  }, true);
 
-  function addParticles(count, mode="burst", colors=["#fff0bd","#ffb32f","#ff5a20","#d92320"]) {
-    const safeCount = prefersReduced ? Math.min(count,24) : count;
-    for(let i=0;i<safeCount;i++){
-      const p=document.createElement("i"); p.className="bomk-particle";
-      let angle, dist, dx, dy, size, shape="50%";
-      if(mode==="rain") { angle=rand(-Math.PI*.95,-Math.PI*.05); dist=rand(130,Math.max(innerWidth,innerHeight)*.78); }
-      else if(mode==="spiral") { angle=i*.42+rand(-.18,.18); dist=30+i*rand(5,9); }
-      else if(mode==="fountain") { angle=rand(-Math.PI*.9,-Math.PI*.1); dist=rand(100,Math.min(560,innerHeight*.8)); }
-      else if(mode==="orbit") { angle=i/safeCount*Math.PI*2; dist=rand(100,Math.min(520,innerWidth*.55)); }
-      else { angle=rand(0,Math.PI*2); dist=rand(90,Math.min(620,Math.max(innerWidth,innerHeight)*.72)); }
-      dx=Math.cos(angle)*dist; dy=Math.sin(angle)*dist;
-      if(mode==="rain")dy=Math.abs(dy)+rand(80,260);
-      if(mode==="fountain")dy=-Math.abs(dy)+rand(30,160);
-      size=rand(4,mode==="confetti"?17:13);
-      if(mode==="confetti")shape=pick(["2px","3px","35%","0"]);
-      p.style.setProperty("--dx",`${dx}px`);p.style.setProperty("--dy",`${dy}px`);
-      p.style.setProperty("--s",`${size}px`);p.style.setProperty("--c",pick(colors));
-      p.style.setProperty("--t",`${rand(.75,1.8)/motion}s`);
-      p.style.setProperty("--rot",`${rand(-900,900)}deg`);
-      p.style.setProperty("--end",`${rand(.02,.22)}`);
-      p.style.setProperty("--shape",shape);
+  function addParticles(count, mode = "burst", colors = ["#fff0bd","#ffb32f","#ff5a20","#d92320"]) {
+    const n = reduced ? Math.min(count, 28) : count;
+    for (let i=0;i<n;i++) {
+      const p = $("i","bomk-particle");
+      let angle, dist;
+      if (mode === "rain") { angle = rand(-Math.PI*.95,-Math.PI*.05); dist = rand(150,Math.max(innerWidth,innerHeight)*.8); }
+      else if (mode === "spiral") { angle = i*.42 + rand(-.18,.18); dist = 35 + i*rand(5,9); }
+      else if (mode === "fountain") { angle = rand(-Math.PI*.9,-Math.PI*.1); dist = rand(110,Math.min(620,innerHeight*.85)); }
+      else if (mode === "orbit") { angle = i/n*Math.PI*2; dist = rand(110,Math.min(540,innerWidth*.58)); }
+      else { angle = rand(0,Math.PI*2); dist = rand(100,Math.min(700,Math.max(innerWidth,innerHeight)*.75)); }
+      let dx = Math.cos(angle)*dist, dy = Math.sin(angle)*dist;
+      if (mode === "rain") dy = Math.abs(dy) + rand(100,280);
+      if (mode === "fountain") dy = -Math.abs(dy) + rand(25,150);
+      p.style.setProperty("--dx",`${dx}px`); p.style.setProperty("--dy",`${dy}px`);
+      p.style.setProperty("--s",`${rand(5,mode==="confetti"?18:14)}px`);
+      p.style.setProperty("--c",pick(colors));
+      p.style.setProperty("--t",`${rand(2.3,3.7)/motionScale}s`);
+      p.style.setProperty("--rot",`${rand(-1000,1000)}deg`);
+      p.style.setProperty("--end",`${rand(.02,.2)}`);
+      p.style.setProperty("--shape",mode==="confetti"?pick(["2px","3px","35%","0"]):"50%");
+      p.style.animationDelay = `${rand(0,.22)}s`;
       stage.appendChild(p);
     }
   }
   function addRings(count=3, colors=["#ffe9a8","#ff8a2a","#ef3323"]) {
-    for(let i=0;i<count;i++){
-      const ring=document.createElement("i");ring.className="bomk-ring";
-      ring.style.setProperty("--ring",colors[i%colors.length]);
-      ring.style.animationDelay=`${i*.12}s`;
-      stage.appendChild(ring);
-    }
-  }
-  function addGhosts(count=3,colors=["#ffdb83","#ff7a2b","#ff3c2b"]) {
-    for(let i=0;i<count;i++){
-      const g=document.createElement("i");g.className="bomk-ghost";
-      g.style.setProperty("--c",colors[i%colors.length]);
-      g.style.setProperty("--w",`${rand(90,260)}px`);
-      g.style.setProperty("--h",`${rand(90,260)}px`);
-      g.style.animationDelay=`${i*.16}s`;stage.appendChild(g);
-    }
+    for(let i=0;i<count;i++){const r=$("i","bomk-ring");r.style.setProperty("--ring",colors[i%colors.length]);r.style.animationDelay=`${i*.2}s`;stage.appendChild(r);}
   }
   function addRays(count=24) {
-    for(let i=0;i<count;i++){
-      const ray=document.createElement("i");ray.className="bomk-ray";
-      ray.style.setProperty("--a",`${i/count*360+rand(-4,4)}deg`);
-      ray.style.setProperty("--len",`${rand(100,Math.max(innerWidth,innerHeight)*.72)}px`);
-      ray.style.animationDelay=`${rand(0,.22)}s`;stage.appendChild(ray);
-    }
+    for(let i=0;i<count;i++){const r=$("i","bomk-ray");r.style.setProperty("--a",`${i/count*360+rand(-4,4)}deg`);r.style.setProperty("--len",`${rand(130,Math.max(innerWidth,innerHeight)*.78)}px`);r.style.animationDelay=`${rand(.05,.45)}s`;stage.appendChild(r);}
   }
 
-  // Dix signatures d'explosion. Chaque déclenchement ne joue qu'une seule mise en scène.
   const explosions = [
-    {name:"Supernova",run(){addRings(4);addRays(32);addParticles(76);}},
-    {name:"Phénix",run(){addGhosts(4,["#fff0a6","#ff9a2e","#ed3826"]);addParticles(64,"fountain",["#fff4c4","#ffd04c","#ff6b24","#e92b20"]);}},
-    {name:"Spirale",run(){addGhosts(3);addParticles(72,"spiral",["#fff4c4","#ffcb46","#ff742b","#e52c35"]);}},
-    {name:"Pluie de météores",run(){addRays(16);addParticles(84,"rain",["#fff4d1","#ffd06a","#ff812c","#e52b25"]);}},
-    {name:"Éclipse",run(){addGhosts(5,["#fff0bb","#ffb03c","#e42d25"]);addRings(2,["#fff1c5","#f04426"]);addParticles(50,"orbit");}},
-    {name:"Prisme",run(){addRings(5,["#fff1c5","#ffcb53","#ff743f","#f13a5b","#9d5bff"]);addParticles(82,"burst",["#fff1c5","#ffcb53","#ff743f","#f13a5b","#a66cff","#66d9ff"]);}},
-    {name:"Anneaux sismiques",run(){addRings(7,["#fff4d0","#ffc04a","#ff792b"]);addParticles(58,"orbit",["#fff2c7","#ffb32f","#f34a24"]);}},
-    {name:"Chaos confetti",run(){addParticles(112,"confetti",["#fff2c4","#ffca4a","#ff7040","#ed3450","#b36cff","#64d9e8"]);addRings(2);}},
-    {name:"Rayonnement solaire",run(){addRays(48);addRings(3,["#fffbdc","#ffd35b","#ff762d"]);addParticles(72,"burst",["#fffbdc","#ffe06a","#ff9a2b","#f34220"]);}},
-    {name:"Implosion",run(){addGhosts(4,["#fff1c5","#ffad3b","#ff4b2e"]);addRings(2);addParticles(70,"orbit",["#fff5d7","#ffce5b","#ff7933"]);}}
+    {name:"Supernova",run(){addRings(5);addRays(36);addParticles(82);}},
+    {name:"Phénix",run(){addRings(3,["#fff0a6","#ff9a2e","#ed3826"]);addParticles(76,"fountain",["#fff4c4","#ffd04c","#ff6b24","#e92b20"]);}},
+    {name:"Spirale",run(){addRings(3);addParticles(88,"spiral",["#fff4c4","#ffcb46","#ff742b","#e52c35"]);}},
+    {name:"Pluie de météores",run(){addRays(22);addParticles(94,"rain",["#fff4d1","#ffd06a","#ff812c","#e52b25"]);}},
+    {name:"Éclipse",run(){addRings(6,["#fff0bb","#ffb03c","#e42d25"]);addParticles(68,"orbit");}},
+    {name:"Prisme",run(){addRings(6,["#fff1c5","#ffcb53","#ff743f","#f13a5b","#9d5bff"]);addParticles(92,"burst",["#fff1c5","#ffcb53","#ff743f","#f13a5b","#a66cff","#66d9ff"]);}},
+    {name:"Anneaux sismiques",run(){addRings(9,["#fff4d0","#ffc04a","#ff792b"]);addParticles(68,"orbit");}},
+    {name:"Chaos confetti",run(){addParticles(125,"confetti",["#fff2c4","#ffca4a","#ff7040","#ed3450","#b36cff","#64d9e8"]);addRings(3);}},
+    {name:"Rayonnement solaire",run(){addRays(52);addRings(4,["#fffbdc","#ffd35b","#ff762d"]);addParticles(86,"burst",["#fffbdc","#ffe06a","#ff9a2b","#f34220"]);}},
+    {name:"Implosion",run(){addRings(5,["#fff1c5","#ffad3b","#ff4b2e"]);addParticles(84,"orbit",["#fff5d7","#ffce5b","#ff7933"]);}}
   ];
 
   function playSound() {
-    if(!CONFIG.sound)return;
-    try{
-      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-      const ctx=new AC(),now=ctx.currentTime;
-      const master=ctx.createGain();master.gain.value=.42;master.connect(ctx.destination);
-      const boom=ctx.createOscillator(),boomGain=ctx.createGain();
-      boom.type="sawtooth";boom.frequency.setValueAtTime(115,now);
-      boom.frequency.exponentialRampToValueAtTime(27,now+.58);
-      boomGain.gain.setValueAtTime(.0001,now);boomGain.gain.exponentialRampToValueAtTime(.5,now+.025);
-      boomGain.gain.exponentialRampToValueAtTime(.0001,now+.7);
-      boom.connect(boomGain);boomGain.connect(master);boom.start(now);boom.stop(now+.72);
-      const len=Math.floor(ctx.sampleRate*.42),buffer=ctx.createBuffer(1,len,ctx.sampleRate),data=buffer.getChannelData(0);
-      for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*(1-i/len);
-      const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),ng=ctx.createGain();
-      noise.buffer=buffer;filter.type="lowpass";filter.frequency.setValueAtTime(680,now);
-      ng.gain.setValueAtTime(.0001,now);ng.gain.exponentialRampToValueAtTime(.34,now+.012);
-      ng.gain.exponentialRampToValueAtTime(.0001,now+.4);
-      noise.connect(filter);filter.connect(ng);ng.connect(master);noise.start(now);noise.stop(now+.42);
-      setTimeout(()=>ctx.close(),1200);
-    }catch(_){/* Le spectacle reste muet si l'audio est indisponible. */}
+    if (!CONFIG.sound) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC(), now = ctx.currentTime, master = ctx.createGain();
+      master.gain.value = .32; master.connect(ctx.destination);
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sawtooth"; osc.frequency.setValueAtTime(105,now); osc.frequency.exponentialRampToValueAtTime(24,now+.75);
+      gain.gain.setValueAtTime(.0001,now); gain.gain.exponentialRampToValueAtTime(.42,now+.035); gain.gain.exponentialRampToValueAtTime(.0001,now+1.05);
+      osc.connect(gain); gain.connect(master); osc.start(now); osc.stop(now+1.08);
+      const len = Math.floor(ctx.sampleRate*.55), buffer = ctx.createBuffer(1,len,ctx.sampleRate), data = buffer.getChannelData(0);
+      for(let i=0;i<len;i++) data[i]=(Math.random()*2-1)*(1-i/len);
+      const noise=ctx.createBufferSource(), filter=ctx.createBiquadFilter(), ng=ctx.createGain();
+      noise.buffer=buffer;filter.type="lowpass";filter.frequency.setValueAtTime(720,now);
+      ng.gain.setValueAtTime(.0001,now);ng.gain.exponentialRampToValueAtTime(.27,now+.02);ng.gain.exponentialRampToValueAtTime(.0001,now+.52);
+      noise.connect(filter);filter.connect(ng);ng.connect(master);noise.start(now);noise.stop(now+.55);
+      later(()=>ctx.close(),1500);
+    } catch (_) {}
   }
 
+  function clearStage() {
+    stage.classList.remove("bomk-active");
+    stage.querySelectorAll(".bomk-particle,.bomk-ring,.bomk-ray").forEach(el=>el.remove());
+    stage.style.background = "";
+  }
   function explode() {
-    if(blastLock || Date.now()-lastBlast<900)return;
-    blastLock=true;lastBlast=Date.now();used=true;clearTimeout(timer);
-    crystal.classList.remove("bomk-sneak","bomk-stun","bomk-taunt");
-    crystal.classList.add("bomk-launch");
-    crystal.disabled=true;
-    setTimeout(()=>{
-      crystal.classList.add("bomk-vanish");
-      stage.querySelectorAll(".bomk-particle,.bomk-ring,.bomk-ray,.bomk-ghost").forEach(n=>n.remove());
-      stage.classList.remove("bomk-active");void stage.offsetWidth;
-      const chosen=pick(explosions);
-      stage.querySelector(".bomk-word").textContent="BOM";
-      stage.querySelector(".bomk-caption").textContent=pick(captions)+`  ·  ${chosen.name}`;
-      stage.style.background=pick([
-        "radial-gradient(circle at 50% 47%,#ffb43a55,transparent 58%)",
-        "radial-gradient(circle at 50% 47%,#ff4b2e66,transparent 62%)",
-        "radial-gradient(circle at 50% 47%,#fff0b955,transparent 54%)",
-        "radial-gradient(circle at 50% 47%,#a75cff44,transparent 60%)"
+    if (blastLock || Date.now()-lastBlast<1100) return;
+    blastLock = true; lastBlast = Date.now(); used = true; clearTimeout(moveTimer);
+    crystal.classList.remove("bomk-sneak");
+    crystal.classList.add("bomk-launched");
+    crystal.disabled = true;
+    later(() => {
+      crystal.classList.add("bomk-hidden");
+      clearStage(); void stage.offsetWidth;
+      const chosen = pick(explosions);
+      stage.querySelector(".bomk-word").textContent = "BOM";
+      stage.querySelector(".bomk-subtitle").textContent = `${pick(captions)}  ·  ${chosen.name}`;
+      stage.style.background = pick([
+        "radial-gradient(circle at 50% 47%,#ffb43a66,transparent 62%)",
+        "radial-gradient(circle at 50% 47%,#ff4b2e77,transparent 66%)",
+        "radial-gradient(circle at 50% 47%,#fff0b966,transparent 58%)",
+        "radial-gradient(circle at 50% 47%,#a75cff55,transparent 64%)"
       ]);
-      void stage.offsetWidth;stage.classList.add("bomk-active");
-      chosen.run();playSound();
-      setTimeout(()=>{
-        stage.classList.remove("bomk-active");stage.style.background="";
-        stage.querySelectorAll(".bomk-particle,.bomk-ring,.bomk-ray,.bomk-ghost").forEach(n=>n.remove());
-        blastLock=false;
-      },2400);
-    },780);
+      void stage.offsetWidth; stage.classList.add("bomk-active");
+      chosen.run(); playSound();
+      later(() => { clearStage(); blastLock = false; }, CONFIG.explosionDuration);
+    }, 760);
   }
 
-  crystal.addEventListener("click",explode);
-  crystal.addEventListener("keydown",event=>{
-    if(event.key==="Enter"||event.key===" "){event.preventDefault();explode();}
-  });
+  crystal.addEventListener("click", explode);
   window.addEventListener("resize",()=>{if(!used)place(Math.min(x,innerWidth-58),Math.min(y,innerHeight-75));});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeout(timer);else if(!used)scheduleMove(1200);});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeout(moveTimer);else if(!used)scheduleMove(1200);});
 
   place(x,y);
   scheduleMove(1900);
 
-  // L'objet public permet, si besoin, de tester une explosion depuis la console.
   window.Bomkrackabraham = Object.freeze({
     explode,
-    reappear(){
-      used=false;crystal.disabled=false;crystal.classList.remove("bomk-vanish","bomk-launch");
-      crystal.style.visibility="visible";crystal.style.opacity=".92";
-      place(rand(12,innerWidth-60),rand(90,innerHeight-90));scheduleMove();
+    reappear() {
+      used = false; crystal.disabled = false;
+      crystal.classList.remove("bomk-hidden","bomk-launched");
+      crystal.style.visibility = "visible"; crystal.style.opacity = ".94";
+      place(rand(12,innerWidth-60),rand(90,innerHeight-90)); scheduleMove();
     },
-    getExplosionNames(){return explosions.map(item=>item.name);}
+    mischief,
+    miniExplosion,
+    getExplosionNames(){return explosions.map(item=>item.name);},
+    getTrickCount(){return tricks.length;}
   });
 })();
