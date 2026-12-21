@@ -130,9 +130,9 @@
     add(
         "shatrium",
         "Shatrium", "Cosmologie",
-        "",
+        "Le Shatrium est ici connu par un fragment situé à proximité du Pilier du Savoir de Poth Breter. Celui-ci a été relié au Pilier par Poth Breter, qui lui permet d'en absorber certaines propriétés.",
         "Shatrium", "Cosmology",
-        ""
+        "Here, Shatrium is known through a fragment located near Poth Breter’s Pillar of Knowledge. Poth Breter connected the Pillar to this fragment, allowing it to absorb some of its properties."
     );
 
     /* ============================================================
@@ -219,16 +219,58 @@
         "Doc’Rogar est une figure importante parmi les gnomes des hauteurs. Connu sous le nom de Frère du Ciel, il est également le cinquième Frère Gag’Némon. Les Gag’Némons sont des êtres profondément liés à leur Montagne d'Origine, qui porte le même nom. Il en existe six primordiaux.",
         "Doc’Rogar", "Gag’Némon",
         "Doc’Rogar is an important figure among the gnomes of the heights. Known as the Brother of the Sky, he is also the fifth Gag’Némon Brother. Gag’Némons are beings deeply connected to their Origin Mountain, which bears the same name. Six primordial Gag’Némons exist.",
-        "http://siriusmaat.github.io/DocRogar"
+        "https://siriusmaat.github.io/Pages/DocRogar.html"
+    );
+
+    add(
+        "gag-nemons",
+        "Gag’Némons", "Montagnes anciennes / Divinités",
+        "Les Gag’Némons sont d’immenses montagnes anciennes de Sirius’Maat. Chacune porte également le nom d’une divinité, appelée Frère ou Sœur de la montagne. Le nom désigne donc à la fois la montagne réelle et la divinité qui lui est associée.",
+        "Gag’Némons", "Ancient Mountains / Deities",
+        "The Gag’Némons are immense ancient mountains of Sirius’Maat. Each also bears the name of a deity, known as the mountain’s Brother or Sister. The name therefore refers both to the real mountain and to its associated deity."
+    );
+
+    add(
+        "nemons",
+        "Némons", "Minéraux conscients",
+        "Les Némons sont des minéraux conscients présents dans les Gag’Némons. Ils possèdent leur propre personnalité et communiquent par télépathie, au moyen de mots, d’images ou d’émotions. Chaque fragment développe sa propre personnalité lorsqu’il est séparé de sa montagne d’origine.",
+        "Némons", "Conscious Minerals",
+        "Némons are conscious minerals found within the Gag’Némons. They possess their own personalities and communicate telepathically through words, images or emotions. Each fragment develops its own personality when separated from its mountain of origin."
+    );
+
+    add(
+        "cristalchimistes",
+        "Cristalchimistes", "Praticiens de la Cristalchimie",
+        "Les Cristalchimistes apprennent à communiquer avec les Némons et à faire appel à leurs pouvoirs. Leur pratique repose sur l’écoute, la compréhension et la confiance : un Némon est un être conscient, et non un simple outil.",
+        "Crystal Alchemists", "Practitioners of Crystal Alchemy",
+        "Crystal Alchemists learn to communicate with Némons and draw upon their powers. Their practice relies on listening, understanding and trust: a Némon is a conscious being, not a mere tool."
+    );
+
+    add(
+        "gongue",
+        "Gongue", "Gag’Némon",
+        "Gongue est le Frère Vengeur. Autrefois le Frère le plus proche de Saint Grail, il a été transformé par une corruption d'origine inconnue en Briseur de l'Équilibre et seigneur de la Non-Mort. Les lacs sulfureux de sa montagne abritent le Gongium, le plus dangereux des Némons connus.",
+        "Gongue", "Gag’Némon",
+        "Gongue is the Vengeful Brother. Once the Brother closest to Saint Grail, he was transformed by an unknown corruption into the Breaker of Equilibrium and lord of Undeath. The sulfurous lakes of his mountain contain Gongium, the most dangerous known Némon.",
+        "https://siriusmaat.github.io/Pages/Gongue.html"
+    );
+
+    add(
+        "lino",
+        "Lino", "Gag’Némon",
+        "Lino est un Gag’Némon dont les cavernes les plus profondes abritent le Linium. Dans cette montagne, le temps ne s’écoule pas au même rythme qu’à l’extérieur : une heure passée sous terre peut correspondre à une décennie au-dehors. Les profondeurs de Lino sont donc particulièrement dangereuses à explorer.",
+        "Lino", "Gag’Némon",
+        "Lino is a Gag’Némon whose deepest caverns contain Linium. Within this mountain, time does not pass at the same rate as outside: an hour spent underground may correspond to a decade beyond it. Lino’s depths are therefore particularly dangerous to explore.",
+        "http://siriusmaat.github.io/Pages/Lino.html"
     );
 
     add(
         "bhenlac",
         "Bhenlac", "Gag’Némon",
-        "Le Gag’Némon Bhenlac est souvent désigné comme un Archidruide et le Frère Gardien. Il est le troisième Frère Gag’Némon et veille sur le Manarier. Sa montagne abrite des civils, des espèces végétales et animales, ainsi que des soldats blessés, retraités ou incapables de poursuivre le combat.",
+        "Bhenlac est le Frère Gardien et le troisième des Frères Gag’Némons. Il veille sur le Manarier. Sa montagne abrite des civils, des espèces végétales et animales, ainsi que des soldats blessés, retraités ou incapables de poursuivre le combat. Ses cavernes renferment le Bhenlium, un minéral semblable au fer qui émet une lumière intense et changeante. Autoritaire et obstiné, le Bhenlium cherche à imposer sa volonté à son porteur, qui doit apprendre à lui tenir tête pour le maîtriser. Les veines de Bhenlium sont surveillées par le Manarier, dont les forces protègent la région contre les Géants de Cirepupe afin d’empêcher une corruption semblable à celle qui a frappé Gongue.",
         "Bhenlac", "Gag’Némon",
-        "Bhenlac is often called an Archdruid and the Guardian Brother. He is the third Gag’Némon Brother and watches over Manarier. His mountain shelters civilians, plant and animal species, as well as wounded, retired and otherwise unfit soldiers.",
-        "http://siriusmaat.github.io/Bhenlac"
+        "Bhenlac is the Guardian Brother and the third of the Gag’Némon Brothers. He watches over Manarier. His mountain shelters civilians, plant and animal species, as well as wounded, retired and otherwise unfit soldiers. Its caverns contain Bhenlium, an iron-like mineral that emits an intense, shifting light. Authoritarian and stubborn, Bhenlium seeks to impose its will upon its bearer, who must learn to stand their ground to master it. The veins of Bhenlium are monitored by Manarier, whose forces protect the region against the Giants of Cirepupe to prevent corruption similar to that which struck Gongue.",
+        "https://siriusmaat.github.io/Pages/Bhenlac.html"
     );
 
     add(
@@ -236,39 +278,120 @@
         "Rabaram", "Gag’Némon",
         "",
         "Rabaram", "Gag’Némon",
-        ""
+        "",
+        "https://siriusmaat.github.io/Pages/Rabaram.html"
     );
 
     add(
         "rabarium",
         "Rabarium", "Gag’Némon",
-        "",
+        "Le Rabarium se trouve sur les pentes de Gag’Nemon Rabaram. Ce Némon à la silhouette de flamme change lentement de couleur et se déplace librement : il roule dans son environnement et transforme les matières selon ses envies. Attiré par les individus imaginatifs, il communique en inondant leurs pensées d’images et de possibilités. Curieux, joueur et imprévisible, il est très courant chez les Cristalchimistes et particulièrement apprécié des architectes pour construire, entretenir et transformer les grandes cités. À Tar’Ormène, ses fragments s’aventurent parfois dans les rues et modifient les bâtiments. Le service de lutte contre les nuisibles d’Ormène (OPCD) tente de les ramener à la montagne, mais ils s’échappent souvent, d’où son surnom de « Minéral des Imbéciles ».",
         "Rabarium", "Gag’Némon",
-        ""
+        "Rabarium is found on the slopes of Gag’Nemon Rabaram. This flame-shaped Némon slowly changes colour and moves freely: it rolls through its surroundings and transforms materials according to its whims. Drawn to imaginative individuals, it communicates by flooding their thoughts with images and possibilities. Curious, playful and unpredictable, it is widely used by Crystal Alchemists and particularly valued by architects for building, maintaining and transforming the great cities. In Tar’Ormène, its fragments sometimes wander into the streets and alter buildings. The Ormène Pest Control Department (OPCD) tries to return them to the mountain, but they often escape, earning it the nickname ‘Mineral of Fools.’"
+    );
+
+    add(
+        "tar-ormene",
+        "Tar’Ormène", "Ville",
+        "Tar’Ormène est la ville la plus proche de Gag’Nemon Rabaram. Le Rabarium y est une présence familière : certains fragments roulent dans les rues et peuvent transformer les bâtiments durant la nuit.",
+        "Tar’Ormène", "City",
+        "Tar’Ormène is the city closest to Gag’Nemon Rabaram. Rabarium is a familiar presence there: some fragments roll through the streets and can transform buildings during the night."
+    );
+
+    add(
+        "opcd",
+        "OPCD", "Service de lutte contre les nuisibles",
+        "L’OPCD est le service de lutte contre les nuisibles d’Ormène. Il tente notamment de récupérer les fragments de Rabarium qui s’aventurent dans les rues de Tar’Ormène pour les ramener sur les pentes de Rabaram.",
+        "OPCD", "Pest Control Department",
+        "The OPCD is Ormène’s pest control department. Among its duties, it tries to retrieve Rabarium fragments that wander into the streets of Tar’Ormène and return them to the slopes of Rabaram."
+    );
+
+    add(
+        "mineral-des-imbeciles",
+        "Minéral des Imbéciles", "Surnom",
+        "Le « Minéral des Imbéciles » est le surnom donné au Rabarium en raison de la facilité avec laquelle certains de ses fragments échappent aux personnes qui tentent de les capturer.",
+        "Mineral of Fools", "Nickname",
+        "‘Mineral of Fools’ is a nickname given to Rabarium because some of its fragments are remarkably good at escaping those who try to capture them."
     );
 
     add(
         "bretium",
         "Bretium", "Gag’Némon",
-        "",
+        "Le Bretium se développe près du Pilier du Savoir de Gag’Nemon Poth Breter. Ce minéral blanc scintillant est parcouru de filaments dorés lumineux. Némon introspectif et généralement coopératif, il remet volontiers en question les pensées de son Cristalchimiste et lui transmet ses propres réflexions. Il est le Némon le plus étroitement lié à Maat et permet de manipuler les forces d’équilibre et de distance. Le Pilier du Savoir, entièrement constitué de Bretium pur, est presque indestructible.",
         "Bretium", "Gag’Némon",
-        ""
+        "Bretium grows near the Pillar of Knowledge of Gag’Nemon Poth Breter. This sparkling white mineral is crossed by luminous golden filaments. An introspective and generally cooperative Némon, it readily questions its Crystal Alchemist’s thoughts and transmits its own reflections to them. It is the Némon most closely connected to Maat and allows the forces of balance and distance to be manipulated. The Pillar of Knowledge, made entirely of pure Bretium, is almost indestructible."
     );
 
     add(
         "gongium",
         "Gongium", "Gag’Némon",
-        "",
+        "Le Gongium est le plus dangereux des Némons connus. Immergé dans les lacs sulfureux de Gag’Nemon Gongue, il est noir comme l'obsidienne, visqueux et parcouru d'un faible éclat vert émeraude. Il agit sur les frontières entre la vie et la mort, peut provoquer des mutations monstrueuses, créer des abominations ou ramener certains morts-vivants à la vie. Il semble dépourvu de conscience véritable, se déplace de manière autonome et provoque des mutations aléatoires chez les êtres vivants qui s'en approchent. Son extraction est extrêmement dangereuse. Les Géants semblent également chercher à s'en procurer, pour des raisons inconnues.",
         "Gongium", "Gag’Némon",
-        ""
+        "Gongium is the most dangerous known Némon. Submerged in the sulfurous lakes of Gag’Nemon Gongue, it is black as obsidian, viscous and threaded with a faint emerald-green glow. It acts upon the boundaries between life and death, can cause monstrous mutations, create abominations or bring certain undead back to life. It appears to lack true consciousness, moves autonomously and causes random mutations in living beings that approach it. Its extraction is extremely dangerous. The Giants also appear to be seeking it, for unknown reasons."
+    );
+
+    add(
+        "lacs-sulfureux",
+        "Lacs sulfureux", "Lieu / Environnement",
+        "Les lacs sulfureux de Gag’Nemon Gongue sont les eaux dans lesquelles se trouve le Gongium.",
+        "Sulfurous Lakes", "Place / Environment",
+        "The sulfurous lakes of Gag’Nemon Gongue are the waters in which Gongium is found."
+    );
+
+    add(
+        "non-mort",
+        "Non-Mort", "Phénomène / État",
+        "La Non-Mort est le domaine sur lequel Gongue exerce son pouvoir. Le Gongium agit sur les frontières entre la vie et la mort, et certains Élus de Yelu’Nam affirment avoir trouvé un moyen de la soigner.",
+        "Undeath", "Phenomenon / State",
+        "Undeath is the domain over which Gongue holds power. Gongium acts upon the boundaries between life and death, and some of the Chosen of Yelu’Nam claim to have found a way to heal it."
+    );
+
+    add(
+        "saint-grail",
+        "Saint Grail", "Personnage / Divinité",
+        "Saint Grail était autrefois le Frère dont Gongue était le plus proche.",
+        "Saint Grail", "Character / Deity",
+        "Saint Grail was once the Brother to whom Gongue was closest."
+    );
+
+    add(
+        "briseur-de-equilibre",
+        "Briseur de l'Équilibre", "Titre",
+        "Briseur de l'Équilibre est le titre sous lequel Gongue est désormais connu depuis sa corruption d'origine inconnue.",
+        "Breaker of Equilibrium", "Title",
+        "Breaker of Equilibrium is the title by which Gongue is now known following his corruption of unknown origin."
+    );
+
+    add(
+        "elus-de-yelu-nam",
+        "Élus de Yelu’Nam", "Groupe de Cristalchimistes",
+        "Les Élus de Yelu’Nam sont un groupe de Cristalchimistes qui utilise ouvertement le Gongium. Ils affirment pouvoir purifier le minéral en traversant sa corruption plutôt qu'en cherchant seulement à la contenir. Beaucoup ont échoué ; certains ont été exécutés pour avoir manipulé des forces corrompues. D'autres auraient réussi à soigner la Non-Mort et à briser le cycle de la corruption.",
+        "Chosen of Yelu’Nam", "Group of Crystal Alchemists",
+        "The Chosen of Yelu’Nam are a group of Crystal Alchemists who openly use Gongium. They claim they can purify the mineral by passing through its corruption rather than merely containing it. Many have failed; some were executed for manipulating corrupted forces. Others are said to have healed Undeath and broken the cycle of corruption."
+    );
+
+    add(
+        "yelu-nam",
+        "Yelu’Nam", "Individu mystérieux",
+        "Personne ne sait réellement qui est Yelu’Nam. Il est raconté qu'il pourrait s'agir d'une Archidruidesse. Aucun individu extérieur à ses Élus ne l'aurait jamais rencontrée.",
+        "Yelu’Nam", "Mysterious Individual",
+        "No one truly knows who Yelu’Nam is. Rumour has it that Yelu’Nam may be an Archdruidess. No one outside the Chosen is said to have ever met them."
+    );
+
+    add(
+        "archidruidesse",
+        "Archidruidesse", "Titre",
+        "Archidruidesse est le titre que certaines rumeurs attribuent à Yelu’Nam. Cette identité n'est pas confirmée.",
+        "Archdruidess", "Title",
+        "Archdruidess is the title that some rumours attribute to Yelu’Nam. This identity is unconfirmed."
     );
 
     add(
         "linium",
         "Linium", "Gag’Némon",
-        "",
+        "Le Linium est un minéral aux reflets violacés, semblable à une goutte de mercure. Il se trouve dans les cavernes les plus profondes de Gag’Nemon Lino et agit sur le temps ainsi que sur les futurs possibles. Il communique rarement directement avec son porteur : il lui transmet plutôt des visions intuitives. Sa maîtrise exige une confiance absolue entre le minéral et son Cristalchimiste. Les seuls ordres connus à en faire usage sont le Stellarium et les Morgguh Lin’Rul.",
         "Linium", "Gag’Némon",
-        ""
+        "Linium is a mineral with violet reflections, resembling a drop of mercury. It is found in the deepest caverns of Gag’Nemon Lino and acts upon time and possible futures. It rarely communicates directly with its bearer, instead conveying intuitive visions. Mastering it requires absolute trust between the mineral and its Crystal Alchemist. The only known orders to use it are the Stellarium and the Morgguh Lin’Rul."
     );
 
     add(
@@ -282,9 +405,9 @@
     add(
         "bhenlium",
         "Bhenlium", "Gag’Némon",
-        "",
+        "Le Bhenlium est un minéral semblable au fer, parcouru d’une lumière intense et changeante. Il se trouve dans les cavernes de Gag’Nemon Bhenlac. Autoritaire et obstiné, il cherche à imposer sa volonté à son porteur, qui doit apprendre à lui tenir tête avant de le maîtriser. Les veines de Bhenlium sont surveillées par le Manarier afin de protéger Bhenlac contre une corruption semblable à celle qui a frappé Gongue.",
         "Bhenlium", "Gag’Némon",
-        ""
+        "Bhenlium is an iron-like mineral filled with an intense, shifting light. It is found in the caverns of Gag’Nemon Bhenlac. Authoritarian and stubborn, it seeks to impose its will upon its bearer, who must learn to stand their ground before mastering it. The veins of Bhenlium are monitored by Manarier to protect Bhenlac from corruption similar to that which struck Gongue."
     );
 
     /* ============================================================
@@ -448,6 +571,30 @@
         ""
     );
 
+    add(
+        "pilier-du-savoir",
+        "Pilier du Savoir", "Structure / Bibliothèque",
+        "Le Pilier du Savoir est une immense colonne qui traverse la montagne de Gag’Nemon Poth Breter. Presque indestructible, il est entièrement constitué de Bretium pur et abrite la plus ancienne bibliothèque du continent, antérieure même aux grandes bibliothèques des Rochs et de Sooraa. Poth Breter l'a relié à un fragment de Shatrium situé à proximité, lui permettant d'en absorber certaines propriétés.",
+        "Pillar of Knowledge", "Structure / Library",
+        "The Pillar of Knowledge is an immense column that runs through the mountain of Gag’Nemon Poth Breter. Almost indestructible, it is made entirely of pure Bretium and houses the oldest library on the continent, predating even the great libraries of the Rochs and Sooraa. Poth Breter connected it to a nearby fragment of Shatrium, allowing it to absorb some of its properties."
+    );
+
+    add(
+        "rochs",
+        "Rochs", "Civilisation",
+        "",
+        "Rochs", "Civilization",
+        ""
+    );
+
+    add(
+        "sooraa",
+        "Sooraa", "Civilisation",
+        "",
+        "Sooraa", "Civilization",
+        ""
+    );
+
     /* ============================================================
        PERSONNAGES ET INDIVIDUS
        ============================================================ */
@@ -462,10 +609,11 @@
 
     add(
         "poth-breter",
-        "Poth Breter", "Personnage",
-        "",
-        "Poth Breter", "Character",
-        ""
+        "Poth Breter", "Gag’Némon",
+        "Poth Breter est le Frère Sage. Sa montagne abrite le Pilier du Savoir, une immense colonne presque indestructible entièrement constituée de Bretium pur. Elle traverse la montagne et renferme la plus ancienne bibliothèque du continent, antérieure aux grandes bibliothèques des Rochs et de Sooraa. Poth Breter a relié le Pilier à un fragment de Shatrium situé à proximité, lui permettant d'en absorber certaines propriétés.",
+        "Poth Breter", "Gag’Némon",
+        "Poth Breter is the Wise Brother. His mountain houses the Pillar of Knowledge, an immense, almost indestructible column made entirely of pure Bretium. It runs through the mountain and contains the oldest library on the continent, predating the great libraries of the Rochs and Sooraa. Poth Breter connected the Pillar to a nearby fragment of Shatrium, allowing it to absorb some of its properties.",
+        "https://siriusmaat.github.io/Pages/PothBreter.html"
     );
 
     add(
@@ -778,6 +926,14 @@
     );
 
     add(
+        "morgguh-lin-rul",
+        "Morgguh Lin’Rul", "Ordre de Cristalchimistes",
+        "Les Morgguh Lin’Rul font partie des seuls ordres connus à faire usage du Linium.",
+        "Morgguh Lin’Rul", "Order of Crystal Alchemists",
+        "The Morgguh Lin’Rul are among the only known orders to make use of Linium."
+    );
+
+    add(
         "stellarium",
         "Stellarium", "Institution / Lieu",
         "",
@@ -1022,10 +1178,19 @@
         "o'nace": "onace",
 
         /* Gag’Némons */
+        "gag'nemon": "gag-nemons",
+        "gag’nemon": "gag-nemons",
+        "gag'némons": "gag-nemons",
+        "gag’némons": "gag-nemons",
+        "crystal-alchemist": "cristalchimistes",
+        "crystal-alchemists": "cristalchimistes",
         "doc'rogar": "doc-rogar",
         "doc rogar": "doc-rogar",
         "doc-rogar": "doc-rogar",
         "archidruide-bhenlac": "bhenlac",
+
+        "morgguh lin'rul": "morgguh-lin-rul",
+        "morgguh lin’rul": "morgguh-lin-rul",
 
         /* Peuples */
         "granian": "granians",
