@@ -581,6 +581,15 @@
       pointer-events:none;
     }
 
+    .feature-card{
+      will-change:transform;
+    }
+
+    .feature-grid > .feature-card:nth-child(3n+1){animation:cardDrift 7s ease-in-out infinite}
+    .feature-grid > .feature-card:nth-child(3n+2){animation:cardDrift 8.5s ease-in-out -2s infinite}
+    .feature-grid > .feature-card:nth-child(3n){animation:cardDrift 9s ease-in-out -4s infinite}
+    @keyframes cardDrift{0%,100%{translate:0 0}50%{translate:0 -3px}}
+
     .feature-card:hover{
       transform:translateY(-5px);
       border-color:rgba(201,169,106,.65);
@@ -754,6 +763,212 @@
     }
 
     .feature-empty.visible{display:block}
+
+
+    /* Explorateur vivant : destinations découvertes dans /Pages */
+
+    .expedition-launcher{
+      position:relative;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      align-items:center;
+      gap:22px;
+      margin-top:34px;
+      padding:26px 28px;
+      border:1px solid rgba(201,169,106,.34);
+      background:
+        radial-gradient(circle at 92% 10%,rgba(201,169,106,.12),transparent 34%),
+        linear-gradient(125deg,rgba(20,36,64,.86),rgba(8,15,32,.94));
+      overflow:hidden;
+    }
+    .expedition-launcher:before{
+      content:"✧";
+      position:absolute;
+      right:28%;
+      top:-36px;
+      color:rgba(234,215,165,.08);
+      font:120px var(--display);
+      pointer-events:none;
+    }
+    .expedition-copy{position:relative;z-index:1}
+    .expedition-copy h3{
+      margin:9px 0 7px;
+      color:var(--gold2);
+      font:500 clamp(19px,2.4vw,26px) var(--display);
+    }
+    .expedition-copy p{
+      max-width:650px;
+      margin:0;
+      color:#aeb8c7;
+      font:16px/1.55 var(--serif);
+    }
+    .expedition-actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px}
+    .expedition-actions .button{white-space:nowrap}
+    .expedition-status{
+      grid-column:1/-1;
+      color:#8f9bad;
+      font:9px var(--sans);
+      letter-spacing:.1em;
+      text-transform:uppercase;
+    }
+    .expedition-status.ready{color:#b8c9a2}
+    .expedition-status.error{color:#d6a38f}
+
+    .expedition-backdrop{z-index:75}
+    .expedition-modal{
+      position:relative;
+      width:min(940px,100%);
+      max-height:min(86vh,900px);
+      overflow:auto;
+      padding:38px clamp(20px,4vw,42px) 28px;
+      text-align:center;
+      background:
+        radial-gradient(ellipse at 50% 0%,rgba(201,169,106,.12),transparent 48%),
+        linear-gradient(145deg,#142541,#091326 78%);
+      border:1px solid rgba(201,169,106,.58);
+      box-shadow:0 30px 110px #000b;
+      transform:translateY(18px) scale(.985);
+      transition:transform .35s;
+    }
+    .expedition-backdrop.show .expedition-modal{transform:translateY(0) scale(1)}
+    .expedition-modal h2{
+      margin:13px 0 8px;
+      color:var(--gold2);
+      font:500 clamp(24px,4vw,34px) var(--display);
+    }
+    .expedition-modal-intro{
+      max-width:650px;
+      margin:0 auto 22px;
+      color:#b9c2cf;
+      font:17px/1.55 var(--serif);
+    }
+    .expedition-modal-tools{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 220px;
+      gap:10px;
+      margin:0 0 14px;
+    }
+    .expedition-modal-tools input,.expedition-modal-tools select{
+      min-width:0;
+      width:100%;
+      min-height:44px;
+      padding:0 14px;
+      border:1px solid var(--line);
+      border-radius:0;
+      outline:none;
+      background:#091326;
+      color:var(--ivory);
+      font:11px var(--sans);
+    }
+    .expedition-modal-tools input:focus,.expedition-modal-tools select:focus{border-color:var(--gold)}
+    .expedition-results-meta{
+      margin:0 0 12px;
+      color:#929daf;
+      text-align:left;
+      font:9px var(--sans);
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+    .expedition-results{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px;
+      text-align:left;
+    }
+    .expedition-result{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      min-height:154px;
+      padding:18px 17px 15px;
+      border:1px solid rgba(201,169,106,.2);
+      background:linear-gradient(145deg,rgba(24,43,73,.88),rgba(8,17,33,.94));
+      color:inherit;
+      text-decoration:none;
+      overflow:hidden;
+      transition:transform .28s,border-color .28s,background .28s,box-shadow .28s;
+      animation:expeditionCardIn .45s both;
+    }
+    .expedition-result:before{
+      content:"";
+      position:absolute;
+      width:100px;height:100px;
+      right:-55px;bottom:-58px;
+      border:1px solid rgba(201,169,106,.16);
+      transform:rotate(45deg);
+      box-shadow:0 0 0 13px rgba(201,169,106,.025),0 0 0 27px rgba(201,169,106,.018);
+      transition:transform .4s;
+    }
+    .expedition-result:hover{
+      transform:translateY(-5px);
+      border-color:rgba(201,169,106,.75);
+      background:linear-gradient(145deg,rgba(36,58,91,.96),rgba(9,18,35,.98));
+      box-shadow:0 13px 28px #0004;
+    }
+    .expedition-result:hover:before{transform:rotate(70deg) scale(1.12)}
+    .expedition-result > *{position:relative;z-index:1}
+    .expedition-result-kicker{
+      color:var(--gold);
+      font:8px var(--sans);
+      letter-spacing:.16em;
+      text-transform:uppercase;
+    }
+    .expedition-result-title{
+      margin:14px 0 7px;
+      color:#f0e5ce;
+      font:500 16px var(--display);
+      overflow-wrap:anywhere;
+    }
+    .expedition-result-description{
+      margin:0;
+      color:#aeb8c7;
+      font:14px/1.45 var(--serif);
+    }
+    .expedition-result-link{
+      margin-top:auto;
+      padding-top:14px;
+      color:var(--gold2);
+      font:600 8px var(--sans);
+      letter-spacing:.13em;
+      text-transform:uppercase;
+    }
+    .expedition-empty{
+      grid-column:1/-1;
+      padding:35px 15px;
+      border:1px dashed rgba(201,169,106,.3);
+      color:#aeb8c7;
+      text-align:center;
+      font:16px/1.6 var(--serif);
+    }
+    .expedition-modal-footer{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-top:18px;
+      padding-top:17px;
+      border-top:1px solid rgba(201,169,106,.15);
+      color:#8995a7;
+      font:9px/1.5 var(--sans);
+      letter-spacing:.04em;
+    }
+    .expedition-modal-footer .button{min-height:38px;padding:0 15px;white-space:nowrap}
+    @keyframes expeditionCardIn{
+      from{opacity:0;transform:translateY(12px) scale(.985)}
+      to{opacity:1;transform:translateY(0) scale(1)}
+    }
+    @media(max-width:760px){
+      .expedition-launcher{grid-template-columns:1fr}
+      .expedition-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:520px){
+      .expedition-modal{padding:35px 15px 20px}
+      .expedition-modal-tools{grid-template-columns:1fr}
+      .expedition-results{grid-template-columns:1fr}
+      .expedition-modal-footer{align-items:flex-start;flex-direction:column}
+      .expedition-actions{width:100%}
+      .expedition-actions .button{flex:1}
+    }
 
     .section-dark{
       background:linear-gradient(180deg,rgba(7,13,25,0),rgba(14,26,46,.55),rgba(7,13,25,0));
@@ -1264,7 +1479,7 @@
             <span class="card-link"><span data-i18n="discoverMore">En savoir plus</span> ↗</span>
           </button>
 
-          <button class="feature-card" type="button" data-coming="gagnemons">
+          <button class="feature-card" type="button" data-open-gagnemons>
             <span class="card-kicker">05 / <span data-i18n="secretsLabel">SECRETS DU MONDE</span></span>
             <span class="card-symbol">✦</span>
             <h3 data-i18n="gagnemonsTitle">Les Gag’Némons</h3>
@@ -1354,6 +1569,19 @@
 
         </div>
 
+        <div class="expedition-launcher">
+          <div class="expedition-copy">
+            <span class="card-kicker" data-expedition-label>EXPÉDITION OUVERTE</span>
+            <h3 data-expedition-title>Votre prochaine découverte vous attend.</h3>
+            <p data-expedition-description>Le portail parcourt les pages de l’archive et vous propose des destinations à explorer.</p>
+          </div>
+          <div class="expedition-actions">
+            <button class="button" id="openExpeditions" type="button"><span data-expedition-browse>Choisir une destination</span> ↗</button>
+            <button class="button secondary" id="randomExpedition" type="button"><span data-expedition-random>Surprise-moi</span> ✧</button>
+          </div>
+          <div class="expedition-status" id="directoryStatus" aria-live="polite">Recherche des pages dans /Pages…</div>
+        </div>
+
       </div>
 
     </div>
@@ -1380,6 +1608,31 @@
 <audio id="officialMusic" preload="auto">
   <source src="https://raw.githubusercontent.com/SiriusMaat/SiriusMaat.github.io/main/Th%C3%A8me%20SM7-Maat%20by%20Aliha%20Rahilo.mp3" type="audio/mpeg">
 </audio>
+
+<!-- Explorateur des pages -->
+<div class="modal-backdrop expedition-backdrop" id="expeditionModal" role="dialog" aria-modal="true" aria-labelledby="expeditionModalTitle">
+  <div class="expedition-modal">
+    <button class="modal-close" id="closeExpeditions" type="button" aria-label="Fermer">×</button>
+    <div class="modal-ornament"></div>
+    <div class="eyebrow" data-expedition-modal-kicker>LES PORTES DE SIRIUS’MAAT</div>
+    <h2 id="expeditionModalTitle" data-expedition-modal-title>Où partirez-vous ?</h2>
+    <p class="expedition-modal-intro" id="expeditionModalIntro">Choisissez une page découverte dans les archives du portail.</p>
+    <div class="expedition-modal-tools">
+      <input id="expeditionSearch" type="search" placeholder="Rechercher une destination…" autocomplete="off" aria-label="Rechercher une destination">
+      <select id="expeditionFilter" aria-label="Filtrer les destinations">
+        <option value="all">Toutes les destinations</option>
+        <option value="gagnemon">Gag’Némons</option>
+        <option value="other">Autres pages</option>
+      </select>
+    </div>
+    <div class="expedition-results-meta" id="expeditionResultsMeta" aria-live="polite"></div>
+    <div class="expedition-results" id="expeditionResults"></div>
+    <div class="expedition-modal-footer">
+      <span data-expedition-footer>Les destinations sont lues directement depuis le dossier Pages du site.</span>
+      <button class="button secondary" id="expeditionShuffle" type="button"><span data-expedition-shuffle>Autre idée</span> ⤨</button>
+    </div>
+  </div>
+</div>
 
 <!-- Popup de construction -->
 
@@ -1659,6 +1912,7 @@
   const langToggle = document.getElementById("langToggle");
   const comingModal = document.getElementById("comingModal");
   const constructionModal = document.getElementById("constructionModal");
+  const expeditionModal = document.getElementById("expeditionModal");
   const musicModal = document.getElementById("musicModal");
   const music = document.getElementById("officialMusic");
   const musicToggle = document.getElementById("musicToggle");
@@ -1768,7 +2022,7 @@
 
     el.classList.remove("show");
 
-    if (![constructionModal, musicModal, comingModal]
+    if (![constructionModal, musicModal, comingModal, expeditionModal]
       .some(modal => modal.classList.contains("show"))) {
       document.body.style.overflow = "";
     }
@@ -2411,6 +2665,338 @@
         featureScrollFrame = null;
       });
     }, {passive:true});
+
+    /* Découverte automatique des pages publiées dans /Pages.
+       GitHub Pages ne fournit pas d'index de dossier : on lit donc l'API
+       publique du dépôt, puis on construit les cartes à partir des fichiers HTML. */
+
+    const expeditionResults = document.getElementById("expeditionResults");
+    const expeditionSearch = document.getElementById("expeditionSearch");
+    const expeditionFilter = document.getElementById("expeditionFilter");
+    const directoryStatus = document.getElementById("directoryStatus");
+
+    let discoveredPages = [];
+    let currentExpeditionPages = [];
+    let directoryLoaded = false;
+
+    const gagNemonFiles = new Set([
+      "docrogar.html","lino.html","bhenlac.html",
+      "rabaram.html","pothbreter.html","gongue.html"
+    ]);
+
+    const pageDescriptions = {
+      "chronology.html": {
+        fr:"Parcourez les grandes étapes de l’histoire de Maat.",
+        en:"Travel through the major eras of Maat."
+      },
+      "calendar.html": {
+        fr:"Repères, dates et cycles du monde.",
+        en:"Dates, landmarks and cycles of the world."
+      },
+      "beniela.html": {
+        fr:"Découvrez les créatures et mystères des Bénie’La.",
+        en:"Discover the creatures and mysteries of the Bénie’La."
+      },
+      "docrogar.html": {
+        fr:"Rencontrez Doc’Rogar et découvrez son Gag’Némon.",
+        en:"Meet Doc’Rogar and discover his Gag’Némon."
+      },
+      "lino.html": {
+        fr:"Explorez Lino, le Frère et son mystérieux Linium.",
+        en:"Explore Lino, the Brother and his mysterious Linium."
+      },
+      "bhenlac.html": {
+        fr:"Découvrez Bhenlac, le Frère Gardien.",
+        en:"Discover Bhenlac, the Guardian Brother."
+      },
+      "rabaram.html": {
+        fr:"Partez à la rencontre de Rabaram, le Frère Festif.",
+        en:"Meet Rabaram, the Festive Brother."
+      },
+      "pothbreter.html": {
+        fr:"Découvrez Poth Breter, le Frère Sage.",
+        en:"Discover Poth Breter, the Wise Brother."
+      },
+      "gongue.html": {
+        fr:"Approchez-vous de Gongue, le Frère Vengeur… à vos risques.",
+        en:"Approach Gongue, the Vengeful Brother… at your own risk."
+      }
+    };
+
+    function pageDisplayName(filename) {
+      const base = filename.replace(/\.html?$/i,"").replace(/[_-]+/g," ");
+      const known = {
+        docrogar:"Doc’Rogar", pothbreter:"Poth Breter",
+        beniela:"Bénie’La", gagnemons:"Gag’Némons"
+      };
+      return known[base.toLowerCase()] ||
+        base.replace(/\b\w/g,letter => letter.toUpperCase());
+    }
+
+    function pageIsGagNemon(filename) {
+      return gagNemonFiles.has(filename.toLowerCase()) ||
+        /gagnemon|gag.?n[eé]mon/i.test(filename);
+    }
+
+    function getPageDescription(page) {
+      const known = pageDescriptions[page.name.toLowerCase()];
+      if (known) return known[currentLanguage];
+      return currentLanguage === "fr"
+        ? "Une page des archives de Sirius’Maat, prête à être explorée."
+        : "A page from the Sirius’Maat archives, waiting to be explored.";
+    }
+
+    function renderExpeditionResults() {
+      const query = normalizeSearchText(expeditionSearch.value || "");
+      const filter = expeditionFilter.value;
+      const filtered = currentExpeditionPages.filter(page => {
+        const isGag = pageIsGagNemon(page.name);
+        const matchesFilter = filter === "all" ||
+          (filter === "gagnemon" && isGag) ||
+          (filter === "other" && !isGag);
+        const haystack = normalizeSearchText(
+          pageDisplayName(page.name) + " " + page.name
+        );
+        return matchesFilter && haystack.includes(query);
+      });
+
+      expeditionResults.innerHTML = "";
+      const meta = document.getElementById("expeditionResultsMeta");
+      meta.textContent = currentLanguage === "fr"
+        ? `${filtered.length} destination${filtered.length > 1 ? "s" : ""} trouvée${filtered.length > 1 ? "s" : ""}`
+        : `${filtered.length} destination${filtered.length === 1 ? "" : "s"} found`;
+
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "expedition-empty";
+        empty.textContent = currentLanguage === "fr"
+          ? "Aucune destination ne correspond. Essayez un autre terme ou filtre."
+          : "No destination matches. Try another search or filter.";
+        expeditionResults.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((page,index) => {
+        const link = document.createElement("a");
+        link.className = "expedition-result";
+        link.href = `./Pages/${encodeURIComponent(page.name)}`;
+        link.style.animationDelay = `${Math.min(index,12)*35}ms`;
+
+        const kicker = document.createElement("span");
+        kicker.className = "expedition-result-kicker";
+        kicker.textContent = pageIsGagNemon(page.name)
+          ? "✦ GAG’NÉMON"
+          : "✧ SIRIUS’MAAT";
+
+        const title = document.createElement("strong");
+        title.className = "expedition-result-title";
+        title.textContent = pageDisplayName(page.name);
+
+        const description = document.createElement("p");
+        description.className = "expedition-result-description";
+        description.textContent = getPageDescription(page);
+
+        const action = document.createElement("span");
+        action.className = "expedition-result-link";
+        action.textContent = currentLanguage === "fr"
+          ? "Ouvrir la page ↗" : "Open page ↗";
+
+        link.append(kicker,title,description,action);
+        expeditionResults.appendChild(link);
+      });
+    }
+
+    function openExpeditionChooser(mode = "all") {
+      expeditionSearch.value = "";
+      expeditionFilter.value = mode;
+      currentExpeditionPages = [...discoveredPages];
+      renderExpeditionResults();
+
+      document.getElementById("expeditionModalTitle").textContent =
+        mode === "gagnemon"
+          ? (currentLanguage === "fr" ? "Quel Gag’Némon explorer ?" : "Which Gag’Némon will you explore?")
+          : (currentLanguage === "fr" ? "Où partirez-vous ?" : "Where will you go?");
+      document.getElementById("expeditionModalIntro").textContent =
+        mode === "gagnemon"
+          ? (currentLanguage === "fr"
+              ? "Chaque Frère ouvre une porte différente. Choisissez votre destination."
+              : "Each Brother opens a different door. Choose your destination.")
+          : (currentLanguage === "fr"
+              ? "Les pages publiées dans /Pages sont rassemblées ici. À vous de choisir votre prochaine piste."
+              : "Published pages from /Pages are gathered here. Choose your next trail.");
+      showModal(expeditionModal);
+    }
+
+    async function loadPageDirectory() {
+      if (directoryLoaded) return;
+      directoryLoaded = true;
+
+      try {
+        const response = await fetch(
+          "https://api.github.com/repos/SiriusMaat/SiriusMaat.github.io/contents/Pages?per_page=100",
+          {headers:{"Accept":"application/vnd.github+json"}}
+        );
+        if (!response.ok) throw new Error(`GitHub API ${response.status}`);
+
+        const files = await response.json();
+        discoveredPages = files
+          .filter(item => item.type === "file" && /\.html?$/i.test(item.name))
+          .filter(item => !/^(index|404)\.html?$/i.test(item.name))
+          .sort((a,b) => a.name.localeCompare(b.name,"fr"))
+          .map(item => ({name:item.name,url:item.html_url}));
+
+        const existingHrefs = new Set(
+          Array.from(featureStrip.querySelectorAll("a.feature-card"))
+            .map(card => (card.getAttribute("href") || "").split("/").pop().toLowerCase())
+        );
+
+        discoveredPages.forEach(page => {
+          if (existingHrefs.has(page.name.toLowerCase())) return;
+
+          const card = document.createElement("a");
+          card.className = "feature-card discovered-feature-card";
+          card.href = `./Pages/${encodeURIComponent(page.name)}`;
+          card.dataset.discoveredPage = "true";
+
+          const kicker = document.createElement("span");
+          kicker.className = "card-kicker";
+          kicker.textContent = pageIsGagNemon(page.name)
+            ? "✦ / GAG’NÉMON" : "✧ / ARCHIVES";
+
+          const symbol = document.createElement("span");
+          symbol.className = "card-symbol";
+          symbol.textContent = pageIsGagNemon(page.name) ? "✦" : "⌖";
+
+          const title = document.createElement("h3");
+          title.textContent = pageDisplayName(page.name);
+
+          const description = document.createElement("p");
+          description.textContent = getPageDescription(page);
+
+          const action = document.createElement("span");
+          action.className = "card-link";
+          action.textContent = currentLanguage === "fr" ? "Explorer ↗" : "Explore ↗";
+
+          card.append(kicker,symbol,title,description,action);
+          featureStrip.appendChild(card);
+        });
+
+        allFeatureCards = Array.from(featureStrip.querySelectorAll(".feature-card"));
+        updateFeatureBrowser();
+
+        directoryStatus.textContent = currentLanguage === "fr"
+          ? `${discoveredPages.length} pages trouvées dans /Pages — choisissez votre prochaine exploration.`
+          : `${discoveredPages.length} pages found in /Pages — choose your next exploration.`;
+        directoryStatus.classList.add("ready");
+      } catch (error) {
+        console.warn("Impossible de lire le dossier Pages :",error);
+        directoryStatus.textContent = currentLanguage === "fr"
+          ? "L’archive n’a pas pu être chargée automatiquement. Les cartes du portail restent accessibles."
+          : "The archive could not be loaded automatically. The portal cards remain available.";
+        directoryStatus.classList.add("error");
+        directoryLoaded = false;
+      }
+    }
+
+    document.getElementById("openExpeditions").addEventListener("click",() => {
+      if (!discoveredPages.length) {
+        loadPageDirectory().then(() => openExpeditionChooser("all"));
+      } else openExpeditionChooser("all");
+    });
+
+    document.getElementById("randomExpedition").addEventListener("click",() => {
+      const choose = () => {
+        if (!discoveredPages.length) return;
+        const page = discoveredPages[Math.floor(Math.random()*discoveredPages.length)];
+        window.location.href = `./Pages/${encodeURIComponent(page.name)}`;
+      };
+      if (!discoveredPages.length) loadPageDirectory().then(choose);
+      else choose();
+    });
+
+    document.getElementById("expeditionShuffle").addEventListener("click",() => {
+      const candidates = currentExpeditionPages.filter(page =>
+        expeditionFilter.value === "all" ||
+        (expeditionFilter.value === "gagnemon" && pageIsGagNemon(page.name)) ||
+        (expeditionFilter.value === "other" && !pageIsGagNemon(page.name))
+      );
+      if (!candidates.length) return;
+      const page = candidates[Math.floor(Math.random()*candidates.length)];
+      window.location.href = `./Pages/${encodeURIComponent(page.name)}`;
+    });
+
+    document.getElementById("closeExpeditions").addEventListener("click",() => hideModal(expeditionModal));
+    expeditionModal.addEventListener("click",event => {
+      if (event.target === expeditionModal) hideModal(expeditionModal);
+    });
+    expeditionSearch.addEventListener("input",renderExpeditionResults);
+    expeditionFilter.addEventListener("change",renderExpeditionResults);
+
+    document.querySelector("[data-open-gagnemons]").addEventListener("click",() => {
+      if (!discoveredPages.length) {
+        loadPageDirectory().then(() => openExpeditionChooser("gagnemon"));
+      } else openExpeditionChooser("gagnemon");
+    });
+
+    /* Traduire les éléments du sélecteur déjà ouvert si la langue change. */
+    const originalSetLanguage = setLanguage;
+    setLanguage = function(language) {
+      originalSetLanguage(language);
+
+      const fr = language === "fr";
+      document.querySelector("[data-expedition-label]").textContent =
+        fr ? "EXPÉDITION OUVERTE" : "OPEN EXPEDITION";
+      document.querySelector("[data-expedition-title]").textContent =
+        fr ? "Votre prochaine découverte vous attend." : "Your next discovery awaits.";
+      document.querySelector("[data-expedition-description]").textContent =
+        fr
+          ? "Le portail parcourt les pages de l’archive et vous propose des destinations à explorer."
+          : "The portal scans its archive pages and suggests destinations to explore.";
+      document.querySelector("[data-expedition-browse]").textContent =
+        fr ? "Choisir une destination" : "Choose a destination";
+      document.querySelector("[data-expedition-random]").textContent =
+        fr ? "Surprise-moi" : "Surprise me";
+      document.querySelector("[data-expedition-modal-kicker]").textContent =
+        fr ? "LES PORTES DE SIRIUS’MAAT" : "THE GATES OF SIRIUS’MAAT";
+      document.querySelector("[data-expedition-footer]").textContent =
+        fr
+          ? "Les destinations sont lues directement depuis le dossier Pages du site."
+          : "Destinations are read directly from the site's Pages folder.";
+      document.querySelector("[data-expedition-shuffle]").textContent =
+        fr ? "Autre idée" : "Another idea";
+      expeditionSearch.placeholder =
+        fr ? "Rechercher une destination…" : "Search destinations…";
+      expeditionSearch.setAttribute("aria-label",
+        fr ? "Rechercher une destination" : "Search destinations");
+      expeditionFilter.setAttribute("aria-label",
+        fr ? "Filtrer les destinations" : "Filter destinations");
+      expeditionFilter.options[0].textContent = fr ? "Toutes les destinations" : "All destinations";
+      expeditionFilter.options[1].textContent = "Gag’Némons";
+      expeditionFilter.options[2].textContent = fr ? "Autres pages" : "Other pages";
+
+      if (discoveredPages.length) {
+        directoryStatus.textContent = fr
+          ? `${discoveredPages.length} pages trouvées dans /Pages — choisissez votre prochaine exploration.`
+          : `${discoveredPages.length} pages found in /Pages — choose your next exploration.`;
+      }
+      if (expeditionModal.classList.contains("show")) {
+        document.getElementById("expeditionModalTitle").textContent =
+          expeditionFilter.value === "gagnemon"
+            ? (fr ? "Quel Gag’Némon explorer ?" : "Which Gag’Némon will you explore?")
+            : (fr ? "Où partirez-vous ?" : "Where will you go?");
+        document.getElementById("expeditionModalIntro").textContent =
+          expeditionFilter.value === "gagnemon"
+            ? (fr
+                ? "Chaque Frère ouvre une porte différente. Choisissez votre destination."
+                : "Each Brother opens a different door. Choose your destination.")
+            : (fr
+                ? "Les pages publiées dans /Pages sont rassemblées ici. À vous de choisir votre prochaine piste."
+                : "Published pages from /Pages are gathered here. Choose your next trail.");
+        renderExpeditionResults();
+      }
+    };
+
+    loadPageDirectory();
 
     /* Initialisation du catalogue */
 
