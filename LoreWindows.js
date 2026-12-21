@@ -1069,17 +1069,46 @@
     };
 
     function normalizeKey(key) {
-        if (!key) return null;
+        if (key === null || key === undefined) return null;
 
-        const normalized = String(key)
+        const raw = String(key).trim().toLowerCase();
+        if (!raw) return null;
+
+        const normalizeAlias = value => String(value)
             .trim()
             .toLowerCase()
-            .replace(/[’‘]/g, "'")
-            .replace(/\s+/g, " ");
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[’‘`´]/g, "'")
+            .replace(/[‐‑‒–—]/g, "-")
+            .replace(/[\s_]+/g, "-")
+            .replace(/-+/g, "-");
 
+        const normalized = normalizeAlias(raw);
+
+        if (LORE[raw]) return raw;
         if (LORE[normalized]) return normalized;
 
-        return ALIASES[normalized] || null;
+        if (ALIASES[raw]) return ALIASES[raw];
+        if (ALIASES[normalized]) return ALIASES[normalized];
+
+        // Résolution tolérante des anciennes variantes :
+        // accents, apostrophes typographiques, espaces et tirets.
+        for (const [alias, canonicalKey] of Object.entries(ALIASES)) {
+            if (normalizeAlias(alias) === normalized) {
+                return canonicalKey;
+            }
+        }
+
+        // Dernier recours : certaines anciennes clés ont été
+        // écrites avec des séparateurs différents.
+        for (const canonicalKey of Object.keys(LORE)) {
+            if (normalizeAlias(canonicalKey) === normalized) {
+                return canonicalKey;
+            }
+        }
+
+        return null;
     }
 
     /* ------------------------------------------------------------
@@ -1388,51 +1417,82 @@
        INITIALISATION DES LIENS
        ------------------------------------------------------------ */
 
+    let delegatedEventsInstalled = false;
+
+    function getLoreLink(target) {
+        if (!target || typeof target.closest !== "function") return null;
+        return target.closest("[data-lore]");
+    }
+
+    function isInsideLoreWindow(target) {
+        return !!(
+            target &&
+            typeof target.closest === "function" &&
+            target.closest("#sirius-lore-window")
+        );
+    }
+
     function init(root = document) {
         injectStyles();
         createWindow();
 
-        const links = root.querySelectorAll("[data-lore]");
-
-        links.forEach(link => {
-            if (link.dataset.loreInitialized === "true") return;
-
-            const key = link.dataset.lore;
-            const canonicalKey = normalizeKey(key);
-
-            if (!canonicalKey) return;
-
-            /* On conserve le data-lore original dans le HTML.
-               La résolution vers la fiche canonique est interne. */
-
-            link.dataset.loreInitialized = "true";
-            link.classList.add("sirius-lore-link");
-
-            link.addEventListener("mouseenter", () => {
-                show(key, link);
-            });
-
-            link.addEventListener("mouseleave", scheduleHide);
-
-            link.addEventListener("focus", () => {
-                show(key, link);
-            });
-
-            link.addEventListener("blur", scheduleHide);
-
-            link.addEventListener("click", event => {
-                event.preventDefault();
-
-                if (
-                    tooltip &&
-                    tooltip.classList.contains("sirius-lore-visible") &&
-                    activeLink === link
-                ) {
-                    hide();
-                } else {
-                    show(key, link);
+        // L'initialisation est déléguée au document : les liens ajoutés
+        // plus tard par setLanguage() (innerHTML) restent fonctionnels.
+        if (root && root.querySelectorAll) {
+            root.querySelectorAll("[data-lore]").forEach(link => {
+                const key = link.dataset.lore;
+                if (normalizeKey(key)) {
+                    link.classList.add("sirius-lore-link");
                 }
             });
+        }
+
+        if (delegatedEventsInstalled) return;
+        delegatedEventsInstalled = true;
+
+        document.addEventListener("pointerover", event => {
+            const link = getLoreLink(event.target);
+            if (!link || isInsideLoreWindow(event.target)) return;
+            if (event.relatedTarget && link.contains(event.relatedTarget)) return;
+
+            const key = link.dataset.lore;
+            if (normalizeKey(key)) show(key, link);
+        });
+
+        document.addEventListener("pointerout", event => {
+            const link = getLoreLink(event.target);
+            if (!link || isInsideLoreWindow(event.target)) return;
+            if (event.relatedTarget && link.contains(event.relatedTarget)) return;
+            scheduleHide();
+        });
+
+        document.addEventListener("focusin", event => {
+            const link = getLoreLink(event.target);
+            if (!link || isInsideLoreWindow(event.target)) return;
+
+            const key = link.dataset.lore;
+            if (normalizeKey(key)) show(key, link);
+        });
+
+        document.addEventListener("focusout", event => {
+            const link = getLoreLink(event.target);
+            if (!link || isInsideLoreWindow(event.target)) return;
+            scheduleHide();
+        });
+
+        document.addEventListener("click", event => {
+            const link = getLoreLink(event.target);
+            if (!link || isInsideLoreWindow(event.target)) return;
+
+            const key = link.dataset.lore;
+            if (!normalizeKey(key)) return;
+
+            event.preventDefault();
+
+            // Un clic doit toujours ouvrir la fiche.
+            // Sur écran tactile, pointerover peut déjà l'avoir ouverte
+            // avant click : un toggle la refermerait immédiatement.
+            show(key, link);
         });
     }
 
@@ -1441,13 +1501,17 @@
        ------------------------------------------------------------ */
 
     window.SiriusLoreWindows = {
+        version: "2.1.0",
         init,
         show,
         hide,
 
         refreshLanguage: () => {
-            if (activeLink) {
-                show(activeLink.dataset.lore, activeLink);
+            if (activeLink && activeLink.isConnected) {
+                const key = activeLink.dataset.lore;
+                if (key) show(key, activeLink);
+            } else if (activeLink) {
+                hide();
             }
         },
 
@@ -1464,10 +1528,40 @@
        DÉMARRAGE AUTOMATIQUE
        ------------------------------------------------------------ */
 
+    function announceLoreReady() {
+        window.dispatchEvent(new CustomEvent("sirius:lore-ready", {
+            detail: {
+                version: "2.1.0",
+                entries: Object.keys(LORE).length
+            }
+        }));
+
+        // Si SiriusGraph a démarré avant LoreWindows, il a pu
+        // construire un graphe vide. On lui demande de relire
+        // la source canonique dès qu'elle devient disponible.
+        if (
+            window.SiriusGraph &&
+            typeof window.SiriusGraph.refresh === "function"
+        ) {
+            try {
+                window.SiriusGraph.refresh();
+            } catch (error) {
+                console.error(
+                    "[SiriusLoreWindows] Impossible d'actualiser SiriusGraph :",
+                    error
+                );
+            }
+        }
+    }
+
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => init());
+        document.addEventListener("DOMContentLoaded", () => {
+            init();
+            announceLoreReady();
+        }, { once: true });
     } else {
         init();
+        announceLoreReady();
     }
 
 })();
