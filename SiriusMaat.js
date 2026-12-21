@@ -26,6 +26,10 @@ const SIRIUS_NATIVE_MODULES = [
     src: "./Achievements.js"
   },
   {
+    name: "SiriusMusic",
+    src: "./SiriusMusic.js"
+  },
+  {
     name: "LoreWindows",
     src: "./LoreWindows.js"
   }
