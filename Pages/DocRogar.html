@@ -1,1 +1,680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080f20">
+  <meta name="description" content="Doc’Rogar, le Frère du Ciel, et le Rogarium — Sirius’Maat.">
+  <title>Doc’Rogar — Le Frère du Ciel | Sirius’Maat</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --night:#080f20;
+      --night2:#0d1930;
+      --panel:#101d34;
+      --panel2:#142541;
+      --gold:#c9a96a;
+      --gold2:#ead7a5;
+      --ivory:#eee9dc;
+      --muted:#a9b1bf;
+      --line:rgba(201,169,106,.24);
+      --serif:"Crimson Pro",Georgia,serif;
+      --display:"Cinzel",Georgia,serif;
+      --sans:"Montserrat",Arial,sans-serif;
+    }
+
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth;scroll-padding-top:95px;background:var(--night)}
+    body {
+      margin:0;
+      min-height:100vh;
+      color:var(--ivory);
+      background:
+        radial-gradient(ellipse at 50% 0%,rgba(55,78,117,.20),transparent 48%),
+        linear-gradient(180deg,#080f20 0%,#0b1427 55%,#080f20 100%);
+      font-family:var(--serif);
+      font-size:19px;
+      line-height:1.68;
+      overflow-x:hidden;
+    }
+    body:before {
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      opacity:.12;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+    }
+    a {color:inherit;text-decoration:none}
+    button {font:inherit}
+
+    /* Navigation commune aux pages de lore */
+    .topbar {
+      position:sticky;
+      top:0;
+      z-index:30;
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 clamp(20px,5vw,78px);
+      background:rgba(6,12,24,.90);
+      border-bottom:1px solid rgba(201,169,106,.16);
+      backdrop-filter:blur(18px);
+    }
+    .brand {display:flex;align-items:center;min-width:220px}
+    .brand-name {
+      display:block;
+      color:var(--gold2);
+      font:600 16px var(--display);
+      letter-spacing:.2em;
+    }
+    .brand-sub {
+      display:block;
+      margin-top:5px;
+      color:#929cad;
+      font:8px var(--sans);
+      letter-spacing:.25em;
+    }
+    .top-actions {display:flex;align-items:center;gap:10px}
+    .music-toggle,.lang-btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:38px;
+      min-height:36px;
+      padding:8px 11px;
+      border:1px solid var(--line);
+      background:transparent;
+      color:var(--gold2);
+      cursor:pointer;
+      transition:background .25s,border-color .25s;
+    }
+    .music-toggle {gap:7px;font:500 11px var(--sans)}
+    .music-toggle .music-icon {font:17px/1 var(--serif);color:var(--gold)}
+    .lang-btn {font:600 10px var(--sans);letter-spacing:.12em}
+    .music-toggle:hover,.music-toggle[aria-pressed="true"],.lang-btn:hover {
+      background:rgba(201,169,106,.1);
+      border-color:var(--gold);
+    }
+
+    .breadcrumb-wrap {width:min(1160px,calc(100% - 40px));margin:28px auto 0}
+    .breadcrumb {
+      display:flex;align-items:center;flex-wrap:wrap;gap:10px;
+      color:#929cad;font:500 9px var(--sans);letter-spacing:.12em;text-transform:uppercase;
+    }
+    .breadcrumb a {color:var(--gold);transition:color .2s}
+    .breadcrumb a:hover {color:var(--gold2)}
+    .breadcrumb-separator {color:#647187}
+    .breadcrumb-current {color:#d7d4ca}
+
+    .page-intro {text-align:center;padding:65px 22px 34px}
+    .eyebrow {
+      display:inline-flex;align-items:center;gap:14px;
+      color:var(--gold);font:500 9px var(--sans);
+      letter-spacing:.34em;text-transform:uppercase;
+    }
+    .eyebrow:before,.eyebrow:after {
+      content:"";width:34px;height:1px;background:var(--gold);opacity:.7;
+    }
+    .page-intro h1 {
+      margin:22px 0 13px;color:#f2e6c9;
+      font:500 clamp(34px,6vw,62px)/1.12 var(--display);
+      letter-spacing:.055em;
+    }
+    .page-intro p {
+      max-width:690px;margin:0 auto;color:var(--muted);
+      font:20px/1.5 var(--serif);
+    }
+    .intro-ornament {
+      display:flex;align-items:center;justify-content:center;gap:14px;
+      margin:25px auto 0;color:var(--gold);font-size:13px;
+    }
+    .intro-ornament:before,.intro-ornament:after {
+      content:"";width:55px;height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold));
+    }
+    .intro-ornament:after {transform:rotate(180deg)}
+
+    .article-section {width:min(1000px,calc(100% - 40px));margin:0 auto 90px}
+    .article-shell {
+      position:relative;overflow:hidden;
+      padding:clamp(24px,5vw,58px);
+      border:1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 58%),
+        linear-gradient(145deg,rgba(16,29,52,.97),rgba(7,15,30,.98));
+      box-shadow:0 25px 80px rgba(0,0,0,.2);
+    }
+    .article-shell:before,.article-shell:after {
+      content:"✧";position:absolute;color:rgba(201,169,106,.32);
+      font-size:21px;pointer-events:none;
+    }
+    .article-shell:before {top:17px;left:19px}
+    .article-shell:after {bottom:17px;right:19px}
+    .article-header {position:relative;z-index:1;text-align:center;padding:8px 0 30px}
+    .seal {
+      width:105px;height:105px;margin:0 auto 24px;
+      display:grid;place-items:center;border:1px solid rgba(201,169,106,.4);
+      border-radius:50%;background:radial-gradient(circle,#1b3b54,#0a1b2b 75%);
+      box-shadow:0 0 0 7px rgba(201,169,106,.035),0 0 40px rgba(109,171,192,.09);
+    }
+    .seal svg {width:82px;height:82px}
+    .article-header h2 {
+      margin:0 0 12px;color:var(--gold2);
+      font:500 clamp(22px,3vw,30px)/1.3 var(--display);
+    }
+    .article-subtitle {max-width:650px;margin:0 auto;color:#c5cbd0;font:italic 19px/1.5 var(--serif)}
+    .article-byline {
+      margin-top:17px;color:var(--gold);
+      font:600 9px var(--sans);letter-spacing:.15em;text-transform:uppercase;
+    }
+    .article-rule {height:1px;margin:28px 0 34px;background:linear-gradient(90deg,transparent,#d5b36a88,transparent)}
+    .article-body {position:relative;z-index:1;color:#e3e2dc;font:19px/1.78 var(--serif)}
+    .article-body p {margin:0 0 23px;text-align:justify}
+    .article-body p:first-child:first-letter {
+      float:left;padding:8px 10px 0 0;color:var(--gold);font:600 55px/.85 var(--display);
+    }
+    .article-body h3 {
+      margin:48px 0 10px;color:var(--gold2);
+      font:500 clamp(20px,2.8vw,27px)/1.35 var(--display);
+      letter-spacing:.025em;
+    }
+    .article-body h3:first-child {margin-top:0}
+    .section-ornament {margin:19px 0 27px;color:var(--gold);text-align:center;font-size:15px;letter-spacing:.3em}
+    .lore-link {
+      display:inline;color:#f0d18a;text-decoration:none;
+      border-bottom:1px dotted rgba(240,209,138,.85);
+      cursor:pointer;transition:color .2s,border-color .2s;
+    }
+    .lore-link:hover,.lore-link:focus-visible {color:#fff0bd;border-bottom-style:solid;outline:none}
+
+    /* Sections introductives communes aux pages Gag’Némons */
+    .reference-details {margin:0 0 13px;border:1px solid rgba(201,169,106,.22);background:rgba(9,19,36,.58)}
+    .reference-details summary {
+      position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;
+      padding:17px 20px;color:var(--gold2);cursor:pointer;list-style:none;
+      font:600 10px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;
+    }
+    .reference-details summary::-webkit-details-marker {display:none}
+    .reference-details summary:after {content:"＋";color:var(--gold);font:18px var(--serif);transition:transform .2s}
+    .reference-details[open] summary:after {content:"−"}
+    .reference-details summary:hover {background:rgba(201,169,106,.07)}
+    .reference-content {padding:0 22px 18px;color:#d5d4ce;font:18px/1.7 var(--serif)}
+    .reference-content p {margin:0 0 13px;text-align:left}
+    .reference-content p:last-child {margin-bottom:0}
+    .reference-intro {margin-bottom:34px}
+    .wip-note {
+      display:flex;align-items:center;gap:12px;margin:0 0 31px;padding:13px 16px;
+      border:1px solid rgba(201,169,106,.25);background:rgba(201,169,106,.055);
+      color:#d9cfb9;font:500 9px/1.6 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+    }
+    .wip-note span {color:var(--gold2);font-size:16px}
+    .mineral-panel {
+      margin:31px 0 0;padding:25px clamp(18px,3vw,30px);
+      border:1px solid rgba(119,164,190,.23);
+      background:linear-gradient(135deg,rgba(26,55,78,.32),rgba(10,22,39,.35));
+    }
+    .mineral-panel h3 {margin:0 0 17px;color:#c7dce7;font:500 20px var(--display)}
+    .mineral-panel .article-body {font-size:18px}
+    .mineral-panel .article-body p:last-child {margin-bottom:0}
+
+    .gag-directory {margin:54px 0 0;padding-top:30px;border-top:1px solid var(--line)}
+    .gag-directory h3 {
+      margin:0 0 8px;text-align:center;color:var(--gold2);
+      font:500 20px var(--display);letter-spacing:.04em;
+    }
+    .directory-caption {margin:0 0 22px;text-align:center;color:var(--muted);font:italic 17px var(--serif)}
+    .gag-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .gag-item {
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      min-width:0;padding:13px 15px;border:1px solid rgba(201,169,106,.17);
+      background:rgba(255,255,255,.018);transition:background .2s,border-color .2s;
+    }
+    .gag-item:hover {background:rgba(201,169,106,.07);border-color:rgba(201,169,106,.45)}
+    .gag-item .gag-name {color:#f0d18a;font:500 13px var(--display);letter-spacing:.04em}
+    .gag-item .gag-page {flex:none;color:#9daabd;font:500 8px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+    .article-closing {
+      max-width:680px;margin:38px auto 0;color:#c9c6ba;text-align:center;
+      font:italic 18px/1.6 var(--serif);
+    }
+
+    footer {padding:35px 20px 42px;text-align:center;color:var(--muted)}
+    .footer-rule {width:min(240px,60%);height:1px;margin:0 auto 25px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    footer strong {color:var(--gold2);font:600 12px var(--display);letter-spacing:.2em}
+    footer p {margin:10px auto 0;font:14px/1.6 var(--serif)}
+    .legal-notice {max-width:760px;font:10px/1.7 var(--sans);opacity:.7}
+
+    @media(max-width:700px) {
+      .topbar {height:70px;padding:0 17px}
+      .brand {min-width:0}
+      .brand-name {font-size:14px}
+      .breadcrumb-wrap {margin-top:22px}
+      .page-intro {padding:52px 18px 29px}
+      .article-section {width:calc(100% - 24px)}
+      .article-shell {padding:26px 19px}
+      .article-body p {text-align:left}
+      .gag-list {grid-template-columns:1fr}
+      .reference-content {padding:0 17px 17px}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html {scroll-behavior:auto}
+      *,*:before,*:after {transition:none!important;animation:none!important}
+    }
+  </style>
+</head>
+
+<body data-progress-page="docrogar">
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Sirius’Maat — accueil">
+    <span>
+      <span class="brand-name">SIRIUS’MAAT</span>
+      <span class="brand-sub" id="brandSub">PORTAIL OFFICIEL</span>
+    </span>
+  </a>
+
+  <div class="top-actions">
+    <button class="music-toggle" id="musicToggle" type="button"
+      aria-label="Activer la musique" aria-pressed="false" title="Activer la musique">
+      <span class="music-icon" aria-hidden="true">♫</span>
+    </button>
+    <button class="lang-btn" id="langToggle" type="button" aria-label="Passer en anglais">EN</button>
+  </div>
+</header>
+
+<div class="breadcrumb-wrap">
+  <nav class="breadcrumb" aria-label="Fil d’Ariane">
+    <a href="../index.html" id="breadcrumbHome">Accueil</a>
+    <span class="breadcrumb-separator">/</span>
+    <span class="breadcrumb-current" id="breadcrumbCurrent">Doc’Rogar</span>
+  </nav>
+</div>
+
+<main>
+  <section class="page-intro">
+    <div class="eyebrow" data-fr="LES GAG’NÉMONS" data-en="THE GAG’NÉMONS">LES GAG’NÉMONS</div>
+    <h1>Doc’Rogar</h1>
+    <p data-fr="Le Frère du Ciel" data-en="The Brother of the Sky">Le Frère du Ciel</p>
+    <div class="intro-ornament">✧</div>
+  </section>
+
+  <section class="article-section">
+    <div class="article-shell">
+      <header class="article-header">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 8C38 24 29 35 29 49a21 21 0 0 0 42 0C71 35 62 24 50 8Z"
+              stroke="#d5b36a" stroke-width="1.7"/>
+            <path d="M50 25v47M37 48l13 10 13-10M21 78l13-8m45 8-13-8"
+              stroke="#d5b36a" stroke-width="1.4"/>
+            <circle cx="50" cy="49" r="4" fill="#f0dfb6"/>
+            <path d="M13 22l5 5m-5 0 5-5M79 18l5 5m-5 0 5-5"
+              stroke="#d5b36a" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <h2 data-fr-html="Gag’Nemon <a class='lore-link' href='#' data-lore='doc-rogar'>Doc’Rogar</a>"
+          data-en-html="Gag’Nemon <a class='lore-link' href='#' data-lore='doc-rogar'>Doc’Rogar</a>">
+          Gag’Nemon <a class="lore-link" href="#" data-lore="doc-rogar">Doc’Rogar</a>
+        </h2>
+        <p class="article-subtitle" data-fr="Le Frère du Ciel" data-en="The Brother of the Sky">Le Frère du Ciel</p>
+        <p class="article-byline" data-fr="Montagne d’origine · Gnomes des hauteurs · Rogarium"
+          data-en="Origin Mountain · Gnomes of the Heights · Rogarium">
+          Montagne d’origine · Gnomes des hauteurs · Rogarium
+        </p>
+      </header>
+
+      <div class="article-rule"></div>
+
+      <div class="reference-intro">
+        <details class="reference-details">
+          <summary data-fr="Qu’est-ce qu’un Gag’Némon ?" data-en="What is a Gag’Némon?">Qu’est-ce qu’un Gag’Némon ?</summary>
+          <div class="reference-content">
+            <p data-fr-html="Les <a class='lore-link' href='#' data-lore='gag-nemons'>Gag’Némons</a> sont d’immenses montagnes anciennes de <a class='lore-link' href='#' data-lore='siriusmaat'>Sirius’Maat</a>. Chacune porte également le nom d’une divinité, appelée Frère ou Sœur de la montagne. Ainsi, Gag’Nemon Doc’Rogar désigne à la fois une montagne bien réelle et la divinité qui lui est associée."
+              data-en-html="The <a class='lore-link' href='#' data-lore='gag-nemons'>Gag’Némons</a> are immense ancient mountains of <a class='lore-link' href='#' data-lore='siriusmaat'>Sirius’Maat</a>. Each also bears the name of a deity, known as the mountain’s Brother or Sister. Gag’Nemon Doc’Rogar therefore refers both to a real mountain and to the deity associated with it.">
+              Les Gag’Némons sont d’immenses montagnes anciennes de Sirius’Maat. Chacune porte également le nom d’une divinité, appelée Frère ou Sœur de la montagne. Ainsi, Gag’Nemon Doc’Rogar désigne à la fois une montagne bien réelle et la divinité qui lui est associée.
+            </p>
+          </div>
+        </details>
+
+        <details class="reference-details">
+          <summary data-fr="Qu’est-ce qu’un Cristalchimiste ?" data-en="What is a Crystal Alchemist?">Qu’est-ce qu’un Cristalchimiste ?</summary>
+          <div class="reference-content">
+            <p data-fr-html="Les <a class='lore-link' href='#' data-lore='cristalchimistes'>Cristalchimistes</a> sont des individus capables de communiquer avec les minéraux des Gag’Némons et d’en exploiter les pouvoirs. Cette pratique, appelée <a class='lore-link' href='#' data-lore='cristalchimie'>Cristalchimie</a>, existe depuis la préhistoire de Sirius’Maat. Ils apprennent à écouter leur minéral, à comprendre sa personnalité et à gagner sa confiance : un Némon n’est jamais un simple outil."
+              data-en-html="<a class='lore-link' href='#' data-lore='cristalchimistes'>Crystal Alchemists</a> are individuals capable of communicating with the minerals of the Gag’Némons and drawing upon their powers. This practice, known as <a class='lore-link' href='#' data-lore='cristalchimie'>Crystal Alchemy</a>, has existed since the prehistory of Sirius’Maat. They learn to listen to their mineral, understand its personality and earn its trust: a Némon is never merely a tool.">
+              Les Cristalchimistes sont des individus capables de communiquer avec les minéraux des Gag’Némons et d’en exploiter les pouvoirs. Cette pratique, appelée Cristalchimie, existe depuis la préhistoire de Sirius’Maat. Ils apprennent à écouter leur minéral, à comprendre sa personnalité et à gagner sa confiance : un Némon n’est jamais un simple outil.
+            </p>
+            <p data-fr-html="La pratique demande généralement des décennies, parfois des siècles d’apprentissage. Les <a class='lore-link' href='#' data-lore='crabbs'>Crabbs</a>, et particulièrement les Crabbs Roch, entretiennent une affinité naturelle avec les Gag’Némons et leurs minéraux."
+              data-en-html="The discipline usually requires decades, sometimes centuries, of learning. The <a class='lore-link' href='#' data-lore='crabbs'>Crabbs</a>, particularly the Crabb Roch, have a natural affinity with the Gag’Némons and their minerals.">
+              La pratique demande généralement des décennies, parfois des siècles d’apprentissage. Les Crabbs, et particulièrement les Crabbs Roch, entretiennent une affinité naturelle avec les Gag’Némons et leurs minéraux.
+            </p>
+          </div>
+        </details>
+
+        <details class="reference-details">
+          <summary data-fr="Qu’est-ce qu’un Némon ?" data-en="What is a Némon?">Qu’est-ce qu’un Némon ?</summary>
+          <div class="reference-content">
+            <p data-fr-html="Les <a class='lore-link' href='#' data-lore='nemons'>Némons</a>, parfois appelés « roches magiques », sont des minéraux conscients qui se trouvent dans les Gag’Némons. Ils possèdent leur propre personnalité, qui évolue lorsqu’un fragment est séparé de sa montagne d’origine."
+              data-en-html="Némons, sometimes called “magic rocks”, are conscious minerals found within the Gag’Némons. They possess their own personalities, which evolve when a fragment is separated from its mountain of origin.">
+              Les Némons, parfois appelés « roches magiques », sont des minéraux conscients qui se trouvent dans les Gag’Némons. Ils possèdent leur propre personnalité, qui évolue lorsqu’un fragment est séparé de sa montagne d’origine.
+            </p>
+            <p data-fr-html="Ils communiquent par télépathie, au moyen de mots, d’images ou d’émotions. Lorsqu’un fragment est séparé avec précaution, il ne ressent aucune douleur. En raison de leur conscience, les Némons sont considérés comme des êtres vivants dans les nations civilisées, notamment sous l’influence des <a class='lore-link' href='#' data-lore='granians'>Granians</a>. Leur extraction est strictement réglementée."
+              data-en-html="They communicate telepathically through words, images or emotions. When a fragment is carefully separated, it feels no pain. Because they are conscious, Némons are regarded as living beings in civilised nations, particularly under the influence of the <a class='lore-link' href='#' data-lore='granians'>Granians</a>. Their extraction is strictly regulated.">
+              Ils communiquent par télépathie, au moyen de mots, d’images ou d’émotions. Lorsqu’un fragment est séparé avec précaution, il ne ressent aucune douleur. En raison de leur conscience, les Némons sont considérés comme des êtres vivants dans les nations civilisées, notamment sous l’influence des Granians. Leur extraction est strictement réglementée.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="wip-note">
+        <span aria-hidden="true">✧</span>
+        <span data-fr="Page en cours de rédaction — certaines informations et sections seront complétées."
+          data-en="Work in progress — some information and sections will be expanded.">
+          Page en cours de rédaction — certaines informations et sections seront complétées.
+        </span>
+      </div>
+
+      <article class="article-body">
+        <h3 data-fr-html="<a class='lore-link' href='#' data-lore='doc-rogar'>Doc’Rogar</a>, le Frère du Ciel"
+          data-en-html="<a class='lore-link' href='#' data-lore='doc-rogar'>Doc’Rogar</a>, the Brother of the Sky">
+          <a class="lore-link" href="#" data-lore="doc-rogar">Doc’Rogar</a>, le Frère du Ciel
+        </h3>
+        <div class="section-ornament">✧ ───── ✧</div>
+
+        <p data-fr-html="<a class='lore-link' href='#' data-lore='doc-rogar'>Doc’Rogar</a> est le Frère du Ciel et le cinquième des six Frères Gag’Némons primordiaux. Sa montagne, Gag’Nemon Doc’Rogar, s’élève dans les hautes régions de <a class='lore-link' href='#' data-lore='siriusmaat'>Sirius’Maat</a>. Il est également une figure importante parmi les <a class='lore-link' href='#' data-lore='gnomes-des-hauteurs'>gnomes des hauteurs</a>, peuple associé à ces régions d’altitude."
+          data-en-html="<a class='lore-link' href='#' data-lore='doc-rogar'>Doc’Rogar</a> is the Brother of the Sky and the fifth of the six primordial Gag’Némon Brothers. His mountain, Gag’Nemon Doc’Rogar, rises in the high regions of <a class='lore-link' href='#' data-lore='siriusmaat'>Sirius’Maat</a>. He is also an important figure among the <a class='lore-link' href='#' data-lore='gnomes-des-hauteurs'>Gnomes of the Heights</a>, a people associated with these high-altitude regions.">
+          Doc’Rogar est le Frère du Ciel et le cinquième des six Frères Gag’Némons primordiaux. Sa montagne, Gag’Nemon Doc’Rogar, s’élève dans les hautes régions de Sirius’Maat. Il est également une figure importante parmi les gnomes des hauteurs, peuple associé à ces régions d’altitude.
+        </p>
+
+        <p data-fr-html="Les cavernes d’altitude de sa montagne abritent notamment le <a class='lore-link' href='#' data-lore='rogarium'>Rogarium</a>, un Némon aux propriétés liées à l’absence de poids et à la flottabilité. Ces cavernes et leurs profondes crevasses forment l’environnement dans lequel ce minéral se développe."
+          data-en-html="The high-altitude caverns of his mountain are home to <a class='lore-link' href='#' data-lore='rogarium'>Rogarium</a>, a Némon whose properties are linked to weightlessness and buoyancy. These caverns and their deep chasms form the environment in which this mineral occurs.">
+          Les cavernes d’altitude de sa montagne abritent notamment le Rogarium, un Némon aux propriétés liées à l’absence de poids et à la flottabilité. Ces cavernes et leurs profondes crevasses forment l’environnement dans lequel ce minéral se développe.
+        </p>
+
+        <h3 data-fr-html="Le <a class='lore-link' href='#' data-lore='rogarium'>Rogarium</a>"
+          data-en-html="<a class='lore-link' href='#' data-lore='rogarium'>Rogarium</a>">
+          Le <a class="lore-link" href="#" data-lore="rogarium">Rogarium</a>
+        </h3>
+        <div class="section-ornament">✧ ───── ✧</div>
+
+        <p data-fr-html="Le <a class='lore-link' href='#' data-lore='rogarium'>Rogarium</a> se trouve dans les cavernes d’altitude de Gag’Nemon Doc’Rogar. Il ressemble à du quartz aux teintes bleutées, parsemé de petites taches blanches. Ses veines minérales flottent au-dessus de crevasses pouvant atteindre plusieurs centaines de mètres de profondeur."
+          data-en-html="<a class='lore-link' href='#' data-lore='rogarium'>Rogarium</a> is found in the high-altitude caverns of Gag’Nemon Doc’Rogar. It resembles bluish quartz, speckled with small white spots. Its mineral veins float above chasms that can reach several hundred metres in depth.">
+          Le Rogarium se trouve dans les cavernes d’altitude de Gag’Nemon Doc’Rogar. Il ressemble à du quartz aux teintes bleutées, parsemé de petites taches blanches. Ses veines minérales flottent au-dessus de crevasses pouvant atteindre plusieurs centaines de mètres de profondeur.
+        </p>
+
+        <p data-fr-html="Le Rogarium est perpétuellement dépourvu de poids et ne tombe jamais naturellement, à moins qu’un objet lourd ne lui soit attaché. Tout ce qu’il touche devient considérablement plus léger et peut se mettre à flotter lorsqu’il est détaché d’une surface solide."
+          data-en-html="Rogarium is perpetually weightless and never falls naturally unless a heavy object is attached to it. Anything it touches becomes considerably lighter and may begin to float once detached from a solid surface.">
+          Le Rogarium est perpétuellement dépourvu de poids et ne tombe jamais naturellement, à moins qu’un objet lourd ne lui soit attaché. Tout ce qu’il touche devient considérablement plus léger et peut se mettre à flotter lorsqu’il est détaché d’une surface solide.
+        </p>
+
+        <p data-fr-html="Il ne peut normalement pas agir sur les êtres vivants, mais un <a class='lore-link' href='#' data-lore='cristalchimistes'>Cristalchimiste</a> qui parvient à l’apprivoiser peut progressivement lui apprendre à le faire. Le Rogarium possède également la capacité de gonfler, augmentant soudainement de volume, parfois spontanément, parfois sur commande."
+          data-en-html="It cannot normally affect living beings, but a <a class='lore-link' href='#' data-lore='cristalchimistes'>Crystal Alchemist</a> who manages to tame it can gradually teach it to do so. Rogarium can also inflate, suddenly increasing in volume, sometimes spontaneously and sometimes on command.">
+          Il ne peut normalement pas agir sur les êtres vivants, mais un Cristalchimiste qui parvient à l’apprivoiser peut progressivement lui apprendre à le faire. Le Rogarium possède également la capacité de gonfler, augmentant soudainement de volume, parfois spontanément, parfois sur commande.
+        </p>
+
+        <p data-fr-html="Sa personnalité est douce et curieuse. Il est considéré comme le plus docile des <a class='lore-link' href='#' data-lore='nemons'>Némons</a>, répondant rapidement aux sollicitations de son <a class='lore-link' href='#' data-lore='cristalchimistes'>Cristalchimiste</a>. Il lui arrive néanmoins de s’éloigner pour explorer les environs lorsqu’il n’est pas surveillé."
+          data-en-html="Its personality is gentle and curious. It is considered the most docile of the <a class='lore-link' href='#' data-lore='nemons'>Némons</a>, responding quickly to its <a class='lore-link' href='#' data-lore='cristalchimistes'>Crystal Alchemist</a>’s requests. Nevertheless, it sometimes wanders off to explore its surroundings when left unattended.">
+          Sa personnalité est douce et curieuse. Il est considéré comme le plus docile des Némons, répondant rapidement aux sollicitations de son Cristalchimiste. Il lui arrive néanmoins de s’éloigner pour explorer les environs lorsqu’il n’est pas surveillé.
+        </p>
+
+        <p data-fr-html="À l’ouest du continent, le <a class='lore-link' href='#' data-lore='amarynthe'>Collectif de Construction d’Amarynthe (ACC)</a> constitue le plus grand ordre de Cristalchimistes spécialisé dans le Rogarium. Ses membres utilisent principalement ce minéral pour agrandir et réparer la gigantesque cité de <a class='lore-link' href='#' data-lore='amarynthe'>Tar Amarynthe</a>."
+          data-en-html="In the west of the continent, the <a class='lore-link' href='#' data-lore='amarynthe'>Amarynthe Construction Collective (ACC)</a> is the largest order of Crystal Alchemists specialising in Rogarium. Its members mainly use this mineral to expand and repair the immense city of <a class='lore-link' href='#' data-lore='amarynthe'>Tar Amarynthe</a>.">
+          À l’ouest du continent, le Collectif de Construction d’Amarynthe (ACC) constitue le plus grand ordre de Cristalchimistes spécialisé dans le Rogarium. Ses membres utilisent principalement ce minéral pour agrandir et réparer la gigantesque cité de Tar Amarynthe.
+        </p>
+      </article>
+
+      <section class="gag-directory" aria-labelledby="gagDirectoryTitle">
+        <h3 id="gagDirectoryTitle" data-fr="Les autres Gag’Némons" data-en="The Other Gag’Némons">Les autres Gag’Némons</h3>
+        <p class="directory-caption" data-fr="Explorer les autres Frères et Sœurs de la montagne."
+          data-en="Explore the other Brothers and Sisters of the Mountain.">
+          Explorer les autres Frères et Sœurs de la montagne.
+        </p>
+        <div class="gag-list">
+          <div class="gag-item">
+            <a class="gag-name lore-link" href="#" data-lore="bhenlac">Bhenlac</a>
+            <a class="gag-page" href="Bhenlac.html" data-fr="Voir la page ↗" data-en="Open page ↗">Voir la page ↗</a>
+          </div>
+          <div class="gag-item">
+            <a class="gag-name lore-link" href="#" data-lore="gongue">Gongue</a>
+            <a class="gag-page" href="Gongue.html" data-fr="Voir la page ↗" data-en="Open page ↗">Voir la page ↗</a>
+          </div>
+          <div class="gag-item">
+            <a class="gag-name lore-link" href="#" data-lore="lino">Lino</a>
+            <a class="gag-page" href="Lino.html" data-fr="Voir la page ↗" data-en="Open page ↗">Voir la page ↗</a>
+          </div>
+          <div class="gag-item">
+            <a class="gag-name lore-link" href="#" data-lore="poth-breter">Poth’Breter</a>
+            <a class="gag-page" href="PothBreter.html" data-fr="Voir la page ↗" data-en="Open page ↗">Voir la page ↗</a>
+          </div>
+          <div class="gag-item">
+            <a class="gag-name lore-link" href="#" data-lore="rabaram">Rabaram</a>
+            <a class="gag-page" href="Rabaram.html" data-fr="Voir la page ↗" data-en="Open page ↗">Voir la page ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <p class="article-closing" data-fr="Cette page sera enrichie au fil de l’établissement du lore de Doc’Rogar et de sa montagne."
+        data-en="This page will be expanded as the lore of Doc’Rogar and his mountain is developed.">
+        Cette page sera enrichie au fil de l’établissement du lore de Doc’Rogar et de sa montagne.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-rule"></div>
+  <strong>SIRIUS’MAAT</strong>
+  <p id="footerLine">Portail officiel de l’univers Sirius’Maat.</p>
+  <p class="legal-notice" id="legalNotice">
+    © Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.
+  </p>
+</footer>
+
+<audio id="officialMusic" preload="none"></audio>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const langToggle = $("langToggle");
+  const music = $("officialMusic");
+  const musicToggle = $("musicToggle");
+
+  let currentLanguage = localStorage.getItem("siriusmaat-language");
+  if (!["fr", "en"].includes(currentLanguage)) currentLanguage = "fr";
+
+  const translations = {
+    fr: {
+      home:"Accueil", breadcrumb:"Doc’Rogar", brand:"PORTAIL OFFICIEL",
+      footer:"Portail officiel de l’univers Sirius’Maat.",
+      legal:"© Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.",
+      musicEnable:"Activer la musique", musicDisable:"Désactiver la musique"
+    },
+    en: {
+      home:"Home", breadcrumb:"Doc’Rogar", brand:"OFFICIAL PORTAL",
+      footer:"Official portal of the Sirius’Maat universe.",
+      legal:"© Sirius’Maat — All rights reserved. The universe, names, texts and illustrations are the intellectual property of T.T and N.Z.",
+      musicEnable:"Enable music", musicDisable:"Disable music"
+    }
+  };
+
+  function setLanguage(language) {
+    currentLanguage = language;
+    try { localStorage.setItem("siriusmaat-language", language); } catch (_) {}
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-fr][data-en]").forEach(element => {
+      element.textContent = element.dataset[language];
+    });
+    document.querySelectorAll("[data-fr-html][data-en-html]").forEach(element => {
+      element.innerHTML = element.dataset[language + "Html"];
+    });
+
+    $("breadcrumbHome").textContent = translations[language].home;
+    $("breadcrumbCurrent").textContent = translations[language].breadcrumb;
+    $("brandSub").textContent = translations[language].brand;
+    $("footerLine").textContent = translations[language].footer;
+    $("legalNotice").textContent = translations[language].legal;
+    langToggle.textContent = language === "fr" ? "EN" : "FR";
+    langToggle.setAttribute("aria-label", language === "fr" ? "Switch to English" : "Passer en français");
+
+    if (window.SiriusLoreWindows) window.SiriusLoreWindows.refreshLanguage();
+    updateMusicToggle();
+  }
+
+  langToggle.addEventListener("click", () => {
+    setLanguage(currentLanguage === "fr" ? "en" : "fr");
+  });
+
+  /* Playlist Doc’Rogar : les trois thèmes s’enchaînent avec fondu. */
+  const tracks = [
+    "../Themes/Th%C3%A8me%20SM16-Open%20Sky%20by%20Aliha%20Rahilo.mp3",
+    "../Themes/Th%C3%A8me%20SM16.1-Sky%20by%20Aliha%20Rahilo.mp3",
+    "../Themes/Th%C3%A8me%20SM16.2-Horizons%20by%20Aliha%20Rahilo.mp3"
+  ];
+  const MUSIC_CHOICE_KEY = "siriusmaat-music-choice";
+  const FADE_MS = 2600;
+  const FADE_STEPS = 26;
+  let trackIndex = 0;
+  let fadeTimer = null;
+  let transitioning = false;
+  let musicWanted = false;
+
+  function updateMusicToggle() {
+    const playing = musicWanted && !music.paused && !music.ended;
+    const label = playing ? translations[currentLanguage].musicDisable : translations[currentLanguage].musicEnable;
+    musicToggle.setAttribute("aria-label", label);
+    musicToggle.setAttribute("title", label);
+    musicToggle.setAttribute("aria-pressed", String(playing));
+  }
+
+  function clearFade() {
+    if (fadeTimer !== null) {
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+    }
+  }
+
+  function fadeTo(target, duration, done) {
+    clearFade();
+    const start = Number.isFinite(music.volume) ? music.volume : 1;
+    const steps = Math.max(1, Math.round(FADE_STEPS * duration / FADE_MS));
+    let step = 0;
+    fadeTimer = window.setInterval(() => {
+      step++;
+      music.volume = Math.max(0, Math.min(1, start + (target - start) * (step / steps)));
+      if (step >= steps) {
+        clearFade();
+        music.volume = target;
+        if (done) done();
+      }
+    }, duration / steps);
+  }
+
+  async function loadTrack(index, autoplay) {
+    trackIndex = (index + tracks.length) % tracks.length;
+    music.src = tracks[trackIndex];
+    music.load();
+    if (autoplay) {
+      try {
+        await music.play();
+        music.volume = 0;
+        fadeTo(0.82, FADE_MS);
+      } catch (error) {
+        musicWanted = false;
+        updateMusicToggle();
+        console.info("[DocRogar] Lecture automatique bloquée par le navigateur ; utilisez le bouton musique.");
+      }
+    }
+  }
+
+  async function nextTrack() {
+    if (transitioning || !musicWanted) return;
+    transitioning = true;
+    fadeTo(0, FADE_MS, async () => {
+      const next = (trackIndex + 1) % tracks.length;
+      music.pause();
+      await loadTrack(next, true);
+      transitioning = false;
+    });
+  }
+
+  music.addEventListener("timeupdate", () => {
+    if (!transitioning && musicWanted && Number.isFinite(music.duration) &&
+        music.duration > FADE_MS / 1000 &&
+        music.duration - music.currentTime <= FADE_MS / 1000) {
+      nextTrack();
+    }
+  });
+  music.addEventListener("ended", () => {
+    if (!transitioning && musicWanted) nextTrack();
+  });
+  music.addEventListener("error", () => {
+    updateMusicToggle();
+    console.warn("[DocRogar] Impossible de charger le thème musical :", music.currentSrc);
+  });
+  music.addEventListener("play", updateMusicToggle);
+  music.addEventListener("pause", updateMusicToggle);
+
+  async function startMusic() {
+    musicWanted = true;
+    if (!music.src) {
+      await loadTrack(trackIndex, true);
+    } else {
+      try {
+        await music.play();
+        music.volume = 0;
+        fadeTo(0.82, FADE_MS);
+      } catch (_) {
+        musicWanted = false;
+      }
+    }
+    updateMusicToggle();
+  }
+
+  function stopMusic() {
+    musicWanted = false;
+    transitioning = false;
+    fadeTo(0, 900, () => {
+      music.pause();
+      music.currentTime = 0;
+      clearFade();
+      music.volume = 0.82;
+      updateMusicToggle();
+    });
+    updateMusicToggle();
+  }
+
+  musicToggle.addEventListener("click", () => {
+    if (musicWanted && !music.paused) stopMusic();
+    else startMusic();
+  });
+
+  /* La lecture automatique suit le choix mémorisé sur l’accueil. */
+  let musicAccepted = false;
+  try { musicAccepted = localStorage.getItem(MUSIC_CHOICE_KEY) === "accepted"; } catch (_) {}
+  if (musicAccepted) {
+    window.addEventListener("load", () => startMusic(), { once:true });
+  }
+
+  setLanguage(currentLanguage);
+  updateMusicToggle();
+
+  window.addEventListener("pagehide", () => {
+    musicWanted = false;
+    clearFade();
+    music.pause();
+  });
+})();
+</script>
+
+<!-- Le loader global est à la racine du site ; cette page est dans /Pages/. -->
+<script type="module" src="../SiriusMaat.js"></script>
+</body>
+</html>
 
