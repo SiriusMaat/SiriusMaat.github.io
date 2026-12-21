@@ -2,331 +2,1085 @@
    SIRIUS’MAAT — LORE WINDOWS
    Fenêtres flottantes de lore — Français / English
    Fichier : LoreWindows.js
+
+   Identifiants historiques conservés.
+   Alias normalisés vers les entrées canoniques.
+   Liens existants conservés ; liens absents :
+   https://siriusmaat.github.io/
+   Aucun lien vers le dépôt Obsidian.
    ============================================================ */
 
 (() => {
     "use strict";
 
-    const LORE = {
-        "beniela": {
-            fr: {
-                title: "Bénie’La",
-                category: "Créatures célestes",
-                description:
-                    "Les Bénie’La sont de GIGANTESQUE créatures semblables à des baleines célestes, capables de traverser le vide entre les mondes. Leur corps peut abriter des écosystèmes entiers : végétation, organismes, colonies, voyageurs et peuples. Elles semblent relier Sirius’Maat, Nu’Reyu et Irodeus, transportant avec elles des espèces endémiques, des histoires et parfois des civilisations entières."
-            },
-            en: {
-                title: "Benie’La",
-                category: "Celestial Creatures",
-                description:
-                    "The Benie’La are GARGANTUAN creatures resembling celestial whales, capable of crossing the void between worlds. Their bodies can shelter entire ecosystems: vegetation, organisms, colonies, travelers and peoples. They appear to connect Sirius’Maat, Nu’Reyu and Irodeus, carrying endemic species, histories and sometimes entire civilizations."
-            }
-        },
+    const DEFAULT_URL = "https://siriusmaat.github.io/";
 
-        "aluine-de-peluqe": {
-            fr: {
-                title: "Aluine de Pêluqê",
-                category: "Créatures",
-                description:
-                    "Les Aluines de Pêluqê sont de gigantesques oiseaux blancs, puissants et adaptés aux vents des hautes altitudes. Leur envergure et leur force leur permettent de transporter des cavaliers. Les gnomes du ciel les apprivoisent et les montent pour parcourir les hauteurs."
-            },
-            en: {
-                title: "Aluine of Pêluqê",
-                category: "Species",
-                description:
-                    "The Aluines of Pêluqê are enormous white birds, powerful and adapted to the winds of great heights. Their wingspan and strength allow them to carry riders. The sky gnomes tame and ride them to travel across the upper reaches."
-            }
-        },
+    /* ------------------------------------------------------------
+       DONNÉES DU LORE
+       ------------------------------------------------------------ */
 
-        "doc-rogar": {
+    const LORE = {};
+
+    function add(key, frTitle, frCategory, frDescription,
+                 enTitle, enCategory, enDescription,
+                 url = DEFAULT_URL) {
+
+        LORE[key] = {
             fr: {
-                title: "Doc’Rogar",
-                category: "Gag'Némon (Divinitée)",
-                description:
-                    "Doc’Rogar est une figure importante parmi les gnomes des hauteurs. Connu sous le nom de Frère du Ciel, il est également le 5ème Frère Gag'Némon. Les Gag'Némons sont de sorte de dieux profondément liées à leur Montagne d'Origine, qui porte le même nom. Il en existe 6 primordiaux.",
-                url: "http://siriusmaat.github.io/DocRogar",
+                title: frTitle,
+                category: frCategory,
+                description: frDescription,
+                url,
                 linkLabel: "Consulter la page"
             },
             en: {
-                title: "Doc’Rogar",
-                category: "Gag'Nemon (Deity)",
-                description:
-                    "Doc’Rogar is an important figure among the gnomes of the heights. Known as the Brother of the Sky, he is also referred to as "the 5th Brother of the Gag'Nemons". Gag'Nemons are some sort of gods deeply linked to their Origin Mountain, which bares the Gag'Nemon's name. Only 6 primordial Gag'Nemons exist.",
-                url: "http://siriusmaat.github.io/DocRogar",
+                title: enTitle,
+                category: enCategory,
+                description: enDescription,
+                url,
                 linkLabel: "Visit the page"
             }
-        },
+        };
+    }
 
-        "grail": {
-            fr: {
-                title: "Grail",
-                category: "Divinitée",
-                description:
-                    "Grail est l'Ancien Créateur, associé à la vie et à la nature. Son éveil est à l'origine de la mise en mouvement de la matière sur Sirius’Maat. Les Granians le considèrent comme celui qui leur a donné conscience et existence. Oshycawe suppose que les Bénie’La pourraient être attirées par son esprit, ou par la présence qu'il a laissée dans le monde.",
-                url: "http://siriusmaat.github.io/Grail",
-                linkLabel: "Consulter la page"
-            },
-            en: {
-                title: "Grail",
-                category: "Deity",
-                description:
-                    "Grail is the Ancient Creator, associated with life and nature. His awakening brought matter into motion on Sirius’Maat. The Granians regard him as the one who granted them consciousness and existence. Oshycawe suspects that the Bénie’La may be drawn to his spirit, or to the presence he left within the world.",
-                url: "http://siriusmaat.github.io/Grail",
-                linkLabel: "Visit the page"
-            }
-        },
+    /* ============================================================
+       MONDES ET COSMOLOGIE
+       ============================================================ */
 
-        "onace": {
-            fr: {
-                title: "O’Nacé",
-                category: "Divinité supposée",
-                description:
-                    "O’Nacé est le nom donné par Oshycawe à la divinité qu'il soupçonne d'être liée aux rites des Bénie’La. Il ignore si ces créatures la nomment ainsi, ou même si elles lui donnent un nom. Certains théoriciens envisagent un lien ancien entre O’Nacé et Maat, mais cette idée demeure une hypothèse.",
-                url: "http://siriusmaat.github.io/ONace",
-                linkLabel: "Consulter la page"
-            },
-            en: {
-                title: "O’Nace",
-                category: "Suspected Deity",
-                description:
-                    "O’Nace is the name Oshycawe gives to the deity he suspects may be connected to the rites of the Bénie’La. He does not know whether these creatures call it by that name, or even whether they give it a name at all. Some theorists suggest an ancient connection between O’Nacé and Maat, but this remains a hypothesis.",
-                url: "http://siriusmaat.github.io/ONace",
-                linkLabel: "Visit the page"
-            }
-        },
+    add(
+        "siriusmaat",
+        "Sirius’Maat", "Monde",
+        "Sirius’Maat est un monde ancien, colossal et densément peuplé. Ses territoires, ses civilisations et ses phénomènes naturels s'inscrivent dans une géographie d'une ampleur exceptionnelle.",
+        "Sirius’Maat", "World",
+        "Sirius’Maat is an ancient, colossal and densely populated world. Its territories, civilizations and natural phenomena belong to a geography of extraordinary scale."
+    );
 
-        "siriusmaat": {
-            fr: {
-                title: "Sirius’Maat",
-                category: "Monde",
-                description:
-                    "Sirius’Maat est l'un des mondes que les Bénie’La semblent traverser au cours de leurs migrations."
-            },
-            en: {
-                title: "Sirius’Maat",
-                category: "World",
-                description:
-                    "Sirius’Maat is one of the worlds the Bénie’La appear to cross during their migrations."
-            }
-        },
+    add(
+        "nureyu",
+        "Nu’Reyu", "Monde",
+        "Nu’Reyu est l'un des mondes associés aux migrations des Bénie’La.",
+        "Nu’Reyu", "World",
+        "Nu’Reyu is one of the worlds associated with the migrations of the Bénie’La."
+    );
 
-        "nureyu": {
-            fr: {
-                title: "Nu’Reyu",
-                category: "Monde",
-                description:
-                    "Nu’Reyu est l'un des mondes associés aux migrations des Bénie’La."
-            },
-            en: {
-                title: "Nu’Reyu",
-                category: "World",
-                description:
-                    "Nu’Reyu is one of the worlds associated with the migrations of the Bénie’La."
-            }
-        },
+    add(
+        "irodeus",
+        "Irodeus", "Monde",
+        "Irodeus est l'un des mondes associés aux migrations des Bénie’La.",
+        "Irodeus", "World",
+        "Irodeus is one of the worlds associated with the migrations of the Bénie’La."
+    );
 
-        "irodeus": {
-            fr: {
-                title: "Irodeus",
-                category: "Monde",
-                description:
-                    "Irodeus est l'un des mondes associés aux migrations des Bénie’La."
-            },
-            en: {
-                title: "Irodeus",
-                category: "World",
-                description:
-                    "Irodeus is one of the worlds associated with the migrations of the Bénie’La."
-            }
-        },
+    add(
+        "maat",
+        "Maat", "Cosmologie",
+        "",
+        "Maat", "Cosmology",
+        ""
+    );
 
-        "granians": {
-            fr: {
-                title: "Granians",
-                category: "Peuple",
-                description:
-                    "Les Granians sont des êtres de matière dont l'éveil est associé à Grail. Ils considèrent celui-ci comme une figure fondatrice de leur existence.",
-                url: "http://siriusmaat.github.io/Granians",
-                linkLabel: "Consulter la page"
-            },
-            en: {
-                title: "Granians",
-                category: "People",
-                description:
-                    "The Granians are beings of matter whose awakening is associated with Grail. They regard him as a foundational figure in their existence.",
-                url: "http://siriusmaat.github.io/Granians",
-                linkLabel: "Visit the page"
-            }
-        },
+    add(
+        "zone-de-pivotage",
+        "Zone de Pivotage", "Cosmologie",
+        "",
+        "Pivoting Zone", "Cosmology",
+        ""
+    );
 
-        "manarier": {
-            fr: {
-                title: "Manarier",
-                category: "Citée (Granians)",
-                description:
-                    "Le Manarier est la plus grande citée Granienne de Sirius'Maat et également une des plus puissantes forces militaires du continent. Certains l'envisage même comme étant la Capitale des Granians, même si au sein de leur culture, la notion de capitale est très étrangère. Construite en surface avec de la pierre et de la terre rouge, elle présente une architecture volontairement sobre, massive et stable. Mais sous la titanesque pierre qui lui sert de "toit", le Manarier s'étend profondément sous-terre: c'est le Bunker Manarien.",
-                url: "http://siriusmaat.github.io/Manarier",
-                linkLabel: "Consulter la page"
-            },
-            en: {
-                title: "Manarier",
-                category: "City (Granians)",
-                description:
-                    "The Manarier is the most populated Granian city of Sirius'Maat, as well as one of the most powerfull military forces of the continent. Some even consider it as the Capital of Granians, even if within their culture, the true meaning of "Capital" is unkown. Built on the ground with rocks and red dirt, it shows an architecture that feels volontarily dark, massif and stable. But under the titanic boulder that serves the purpous of "Ceiling", the Manarier continues deeply, very deeply underground: its the Manarian Bunker.",
-                url: "http://siriusmaat.github.io/Manarier",
-                linkLabel: "Visit the page"
-            }
-        },
+    add(
+        "calendrier-gravitationnel",
+        "Calendrier Gravitationnel", "Cosmologie",
+        "",
+        "Gravitational Calendar", "Cosmology",
+        ""
+    );
 
-        "bhenlac": {
-            fr: {
-                title: "Bhenlac",
-                category: "Gag'Némon (Divinitée)",
-                description:
-                    "Le Gag'Nemon Bhenlac se fait souvent désigné comme un Archidruide, protecteur du Manarier, centre Militaire avant tout, mais également culturel et spirituel de la région. Sa Montagne abrite à la fois des civils et des retraités du Manarier, vivant dans les profondeurs comme à la surface. Connu sous le nom de Frère Gardien, il est également le 3ème Frère Gag'Némon. Les Gag'Némons sont de sorte de dieux profondément liées à leur Montagne d'Origine, qui porte le même nom. Il en existe 6 primordiaux.",
-                url: "http://siriusmaat.github.io/Bhenlac",
-                linkLabel: "Consulter la page"
-            },
-            en: {
-                title: "Bhenlac",
-                category: "Gag'Nemon (Deity)",
-                description:
-                    "The Gag'Nemon Bhenlac is often called an Archdruid, protector of the Manarier, one of Sirius'Maat's strongest Military power, but also home to the Culture and Spirituality of the region. His Mountain, Bhenlac, shelters civils, endangered species (flaura), harmed soldiers, old Manarians who are done with the war, and plenty others. Known as the Guardian Brother, he is also referred to as "the 3rd Brother of the Gag'Nemons". Gag'Nemons are some sort of gods deeply linked to their Origin Mountain, which bares the Gag'Nemon's name. Only 6 primordial Gag'Nemons exist.",
-                url: "http://siriusmaat.github.io/Bhenlac",
-                linkLabel: "Visit the page"
-            }
-        },
+    add(
+        "champ-accelerateur",
+        "Champ Accélérateur", "Cosmologie",
+        "",
+        "Accelerator Field", "Cosmology",
+        ""
+    );
 
-        "cirepupe": {
-            fr: {
-                title: "Cire'Pupe",
-                category: "Citée (Géants)",
-                description:
-                    "Cire-Pupe est une cité géante située au centre de Sirius’Maat, bâtie sur un territoire saturé de nappes de Pet-Troll et de Dhiarresel profondes. Le sol y est noir, épais, instable, traversé de fissures suintantes et de geysers bitumineux pouvant atteindre plusieurs kilomètres de hauteur. Les Géants de Cire-Pupe ont une aversion réputée pour le Manarier. (Honnêtement, tous les Géants ont une aversion naturelle pour le Manarier. Pour en savoir plus, consultez la page sur les Géants).",
-                url: "http://siriusmaat.github.io/CirePupe,
-                linkLabel: "Consulter la page"
-            },
-            en: {
-                title: "Cire'Pupe",
-                category: "City (Giants)",
-                description:
-                    "Cire-Pupe is a Giant's city located in the center of Sirius'Maat, built on a territory saturated in multiple veins of Fart-Troll and Shartiesel. The ground there is obsidian dark, thick, unstable, slithered by deep crevasses and powerfull geysers capable of propulsing earthen susbtances kilometers high. Giants of Cire-Pupe REALLY hate the Manarier. (But honestly, most of the Giants naturally HATE the Manarier. To know more about this, visit the page about Giants).",
-                url: "http://siriusmaat.github.io/CirePupe",
-                linkLabel: "Visit the page"
-            }
-        },
+    add(
+        "anneaux",
+        "Anneaux", "Cosmologie",
+        "",
+        "Rings", "Cosmology",
+        ""
+    );
 
-        "palaisdegrail": {
-            fr: {
-                title: "Palais de Grail",
-                category: "Artefact",
-                description:
-                    "Le Palais de Grail est une forteresse volante colossale de 300 mètres de long, 100 mètres de large et 500 mètres de haut. Conçu comme une arme de guerre et un bastion mobile, il fut créé par L'Ancien Gaïan pour le Manarier afin de mener des campagnes militaires au-dessus des terres ennemies, hors de portée des géants terrestres.",
-                url: "http://siriusmaat.github.io/,
-                linkLabel: "Consulter la page"
-            },
-            en: {
-                title: "Grail's Palace",
-                category: "Artefact",
-                description:
-                    "Grail's Palace is a colossal flying fortress, 300 meters long, 100 meters large and 500 meters of height. Built like a siege weapon and a mobile bastion, it was made by the Ancien Gaïan for the Manarier so they could launch their Military campaigns over the ennemie's territory (Giants), out of reach of most Giants.",
-                url: "http://siriusmaat.github.io/",
-                linkLabel: "Visit the page"
-            }
-        },
+    add(
+        "couronne-de-rahalilo",
+        "Couronne de Rahalilo", "Cosmologie",
+        "",
+        "Crown of Rahalilo", "Cosmology",
+        ""
+    );
 
-        "glandeslacrymalesdashararna": {
-            fr: {
-                title: "Glandes Lacrymales d'Ashararna",
-                category: "Artefact",
-                description:
-                    "Ces deux organes divins, encore tièdes et parcourus de flux aqueux internes, sont les glandes lacrymales arrachées à Ashararna lors d’un cataclysme oublié. Chacune contient une masse liquide en perpétuel mouvement, semblable à une mer miniature agitée de tempêtes internes.
-",
-                url: "http://siriusmaat.github.io/,
-                linkLabel: "Consulter la page"
-            },
-            en: {
-                title: "Lacrymal Organs of Ashararna",
-                category: "Artefact",
-                description:
-                    "These two divine organs, still hot and gooey, are the lacrymal organs snatched off Ashararna (Deity), during a forgotten cataclysm. Each possess a liquid in perpetual movement, similar to a miniature ocean and its small cyclones.",
-                url: "http://siriusmaat.github.io/",
-                linkLabel: "Visit the page"
-            }
-        },
+    add(
+        "alium-rahalium",
+        "Alium-Rahalium", "Cosmologie",
+        "",
+        "Alium-Rahalium", "Cosmology",
+        ""
+    );
 
-        "alirahalilo": {
-            fr: {
-                title: "Ali-Rahalilo",
-                category: "Divinitée (primordiale)",
-                description:
-                    "Ali-Rahalilo ne désigne pas un dieu, mais une infinité. Présence diffuse et insaisissable, Ali-Rahalilo est le souffle du changement, la promesse qu’aucune forme n’est définitive. Ils incarnent la transition et la métamorphose, qu’elle soit physique, spirituelle ou identitaire. Ali-Rahalilo est également couramment appelé Aliha Rahilo.",
-                url: "http://siriusmaat.github.io/AliRahalilo,
-                linkLabel: "Consulter la page"
-            },
-            en: {
-                title: "Ali-Rahilo",
-                category: "Deity (primordial)",
-                description:
-                    "Ali-Rahalilo isn't just a god, but multiple gods. In fact, they are an infinity of gods. Its impossible to put a finger on what they really are, but they describe themselves as the "gust of something new", the idea that no material body, form, appearance is definitive. They embody (HA, GET KRACKABRAHAMED!! YOU EMBODY ? BODY ? Got the joke Ali ? HAHA) transition, metamorphosis (physic, spiritual or even the transformation identity itself). Ali-Rahalilo is also commonly nicknamed Aliha Rahilo.",
-                url: "http://siriusmaat.github.io/AliRahalilo",
-                linkLabel: "Visit the page"
-            }
-        },
+    add(
+        "shatrium",
+        "Shatrium", "Cosmologie",
+        "",
+        "Shatrium", "Cosmology",
+        ""
+    );
 
-        "ashararna": {
-            fr: {
-                title: "Ashararna",
-                category: "Divinitée (primordiale)",
-                description:
-                    "Ashararna est la déesse native de Sirius’Maat, incarnation de l’océan destructeur et de la force inévitable de la nature. Paradoxalement, elle possède une personnalité douce et mélancolique : elle semble regretter les destructions qu’elle inflige, contemplant le chaos avec un cœur tendre, et ses interminables lamentations. Sa présence évoque à la fois la beauté et la terreur des océans titanesques de Sirius’Maat. Ashararna est également couramment appelée Asharana.",
-                url: "http://siriusmaat.github.io/Ashararna,
-                linkLabel: "Consulter la page"
-            },
-            en: {
-                title: "Ashararna",
-                category: "Deity (primordial)",
-                description:
-                    "Ashararna is the native god of Sirius'Maat, incarnation of it's destructive ocean and the inevitable force of nature. Paradoxaly, she has a soft and melancolic personality : she seems to regret the destruction she inflicts, contemplating the chaos with a pure heart, and her unending lamentations. The beauty and the fear of the immense oceans of Sirius'Maat. Ashararna is also commonly nicknamed Asharana.",
-                url: "http://siriusmaat.github.io/Ashararna",
-                linkLabel: "Visit the page"
-            }
-        },
+    /* ============================================================
+       CRÉATEURS, DIVINITÉS ET ESPRITS
+       ============================================================ */
 
-        "krackabraham": {
-            fr: {
-                title: "Krackabraham",
-                category: "Divinitée (primordiale)",
-                description:
-                    "Krakabraham est le dieu du feu et des explosions, incarnation de l’étincelle de génie et de la réalisation soudaine. Il symbolise autant la clarté d’une idée brillante que la violence de sa manifestation. Chez lui, comprendre et détruire sont souvent deux étapes du même processus.",
-                url: "http://siriusmaat.github.io/Krackabraham,
-                linkLabel: "Consulter la page"
-            },
-            en: {
-                title: "Krackabraham",
-                category: "Deity (primordial)",
-                description:
-                    "Krackabraham is the god of fire and EXPLOSIONS!, the incarnation of "genius sparks" and the "sudden realization". He symbolizes as much the lucidity of a brilliant idea and the violence of it's manifestation. For him, understand and destroy are usually two steps of the same processus.",
-                url: "http://siriusmaat.github.io/Krackabraham",
-                linkLabel: "Visit the page"
-            }
-        },
+    add(
+        "grail",
+        "Grail", "Divinité",
+        "Grail est l'Ancien Créateur, associé à la vie et à la nature. Son éveil est à l'origine de la mise en mouvement de la matière sur Sirius’Maat. Les Granians le considèrent comme une figure fondatrice de leur existence et de leur conscience.",
+        "Grail", "Deity",
+        "Grail is the Ancient Creator, associated with life and nature. His awakening set matter into motion on Sirius’Maat. The Granians regard him as a foundational figure in their existence and consciousness.",
+        "http://siriusmaat.github.io/Grail"
+    );
 
-        "freres-du-ciel": {
-            fr: {
-                title: "Frères du Ciel",
-                category: "Peuple",
-                description:
-                    "Les Frères du Ciel sont des gnomes vivant dans les hauteurs. Ils sont notamment connus pour leur maîtrise des Aluines de Pêluqê et leur adoration envers le Gag'Némon Doc'Rogar."
-            },
-            en: {
-                title: "Sky Brothers",
-                category: "People",
-                description:
-                    "The Sky Brothers are gnomes who dwell in the heights. They are particularly known for their mastery of the Aluines de Pêluqê and their devotion towards the Gag'Nemon Doc'Rogar."
-            }
-        }
+    add(
+        "ashararna",
+        "Ashararna", "Divinité primordiale",
+        "Ashararna est la déesse native de Sirius’Maat, incarnation de l'océan destructeur et de la force inévitable de la nature. Paradoxalement, elle possède une personnalité douce et mélancolique : elle semble regretter les destructions qu'elle inflige, contemplant le chaos avec une profonde tristesse. Ashararna est également couramment appelée Asharana.",
+        "Ashararna", "Primordial Deity",
+        "Ashararna is the native goddess of Sirius’Maat, embodying the destructive ocean and the inevitable force of nature. Paradoxically, she has a gentle and melancholic personality, seemingly regretting the destruction she brings. She is also commonly known as Asharana.",
+        "http://siriusmaat.github.io/Ashararna"
+    );
+
+    add(
+        "alirahalilo",
+        "Ali-Rahalilo", "Divinité primordiale",
+        "Ali-Rahalilo ne désigne pas un dieu, mais une infinité. Présence diffuse et insaisissable, Ali-Rahalilo est le souffle du changement et la promesse qu'aucune forme n'est définitive. Ils incarnent la transition et la métamorphose, qu'elle soit physique, spirituelle ou identitaire. Ali-Rahalilo est également couramment appelé Aliha Rahilo.",
+        "Ali-Rahalilo", "Primordial Deity",
+        "Ali-Rahalilo does not refer to a single god, but to an infinity. A diffuse and elusive presence, Ali-Rahalilo embodies change and the promise that no form is final. They represent transition and metamorphosis, whether physical, spiritual or personal. Ali-Rahalilo is also commonly called Aliha Rahilo.",
+        "http://siriusmaat.github.io/AliRahalilo"
+    );
+
+    add(
+        "krackabraham",
+        "Krackabraham", "Divinité primordiale",
+        "Krackabraham est le dieu du feu et des explosions, incarnation de l'étincelle de génie et de la réalisation soudaine. Il symbolise autant la clarté d'une idée brillante que la violence de sa manifestation. Chez lui, comprendre et détruire sont parfois deux étapes d'un même processus.",
+        "Krackabraham", "Primordial Deity",
+        "Krackabraham is the god of fire and explosions, embodying flashes of genius and sudden realization. He represents both the clarity of a brilliant idea and the violence of its manifestation. For him, understanding and destruction can be two stages of the same process.",
+        "http://siriusmaat.github.io/Krackabraham"
+    );
+
+    add(
+        "sha-thri",
+        "Sha-Thri", "Divinité",
+        "",
+        "Sha-Thri", "Deity",
+        ""
+    );
+
+    add(
+        "onace",
+        "O’Nacé", "Divinité supposée",
+        "O’Nacé est le nom donné par Oshycawe à la divinité qu'il soupçonne d'être liée aux rites des Bénie’La. Il ignore si ces créatures la nomment ainsi, ou même si elles lui donnent un nom. Certains théoriciens envisagent un lien ancien entre O’Nacé et Maat, mais cette idée demeure une hypothèse.",
+        "O’Nace", "Suspected Deity",
+        "O’Nace is the name Oshycawe gives to the deity he suspects may be connected to the rites of the Bénie’La. He does not know whether these creatures call it by that name, or even whether they give it a name. Some theorists suggest an ancient connection between O’Nacé and Maat, but this remains a hypothesis.",
+        "http://siriusmaat.github.io/ONace"
+    );
+
+    add(
+        "haleine-de-sha-thri",
+        "Haleine de Sha-Thri", "Phénomène divin",
+        "",
+        "Breath of Sha-Thri", "Divine Phenomenon",
+        ""
+    );
+
+    add(
+        "glandeslacrymalesdashararna",
+        "Glandes lacrymales d’Ashararna", "Artefact divin",
+        "Ces deux organes divins sont les glandes lacrymales arrachées à Ashararna lors d'un cataclysme oublié. Chacune contient une masse liquide en perpétuel mouvement, semblable à une mer miniature agitée de tempêtes internes.",
+        "Ashararna’s Lacrimal Glands", "Divine Artifact",
+        "These two divine organs are the lacrimal glands torn from Ashararna during a forgotten cataclysm. Each contains a constantly moving mass of liquid, resembling a miniature sea stirred by internal storms.",
+        "http://siriusmaat.github.io/"
+    );
+
+    /* ============================================================
+       GAG’NÉMONS
+       ============================================================ */
+
+    add(
+        "doc-rogar",
+        "Doc’Rogar", "Gag’Némon",
+        "Doc’Rogar est une figure importante parmi les gnomes des hauteurs. Connu sous le nom de Frère du Ciel, il est également le cinquième Frère Gag’Némon. Les Gag’Némons sont des êtres profondément liés à leur Montagne d'Origine, qui porte le même nom. Il en existe six primordiaux.",
+        "Doc’Rogar", "Gag’Némon",
+        "Doc’Rogar is an important figure among the gnomes of the heights. Known as the Brother of the Sky, he is also the fifth Gag’Némon Brother. Gag’Némons are beings deeply connected to their Origin Mountain, which bears the same name. Six primordial Gag’Némons exist.",
+        "http://siriusmaat.github.io/DocRogar"
+    );
+
+    add(
+        "bhenlac",
+        "Bhenlac", "Gag’Némon",
+        "Le Gag’Némon Bhenlac est souvent désigné comme un Archidruide et le Frère Gardien. Il est le troisième Frère Gag’Némon et veille sur le Manarier. Sa montagne abrite des civils, des espèces végétales et animales, ainsi que des soldats blessés, retraités ou incapables de poursuivre le combat.",
+        "Bhenlac", "Gag’Némon",
+        "Bhenlac is often called an Archdruid and the Guardian Brother. He is the third Gag’Némon Brother and watches over Manarier. His mountain shelters civilians, plant and animal species, as well as wounded, retired and otherwise unfit soldiers.",
+        "http://siriusmaat.github.io/Bhenlac"
+    );
+
+    add(
+        "rabaram",
+        "Rabaram", "Gag’Némon",
+        "",
+        "Rabaram", "Gag’Némon",
+        ""
+    );
+
+    add(
+        "rabarium",
+        "Rabarium", "Gag’Némon",
+        "",
+        "Rabarium", "Gag’Némon",
+        ""
+    );
+
+    add(
+        "bretium",
+        "Bretium", "Gag’Némon",
+        "",
+        "Bretium", "Gag’Némon",
+        ""
+    );
+
+    add(
+        "gongium",
+        "Gongium", "Gag’Némon",
+        "",
+        "Gongium", "Gag’Némon",
+        ""
+    );
+
+    add(
+        "linium",
+        "Linium", "Gag’Némon",
+        "",
+        "Linium", "Gag’Némon",
+        ""
+    );
+
+    add(
+        "rogarium",
+        "Rogarium", "Gag’Némon",
+        "",
+        "Rogarium", "Gag’Némon",
+        ""
+    );
+
+    add(
+        "bhenlium",
+        "Bhenlium", "Gag’Némon",
+        "",
+        "Bhenlium", "Gag’Némon",
+        ""
+    );
+
+    /* ============================================================
+       PEUPLES ET CIVILISATIONS
+       ============================================================ */
+
+    add(
+        "granians",
+        "Granians", "Peuple",
+        "Les Granians sont des êtres de matière dont l'éveil est associé à Grail. Leur existence est intimement liée à la transformation et à l'évolution de la matière. Leur société repose notamment sur la transmission de l'expertise, l'héritage de l'âme et la réincarnation.",
+        "Granians", "People",
+        "The Granians are beings of matter whose awakening is associated with Grail. Their existence is closely tied to the transformation and evolution of matter. Their society places particular importance on the transmission of expertise, the inheritance of the soul and reincarnation.",
+        "http://siriusmaat.github.io/Granians"
+    );
+
+    add(
+        "geants",
+        "Géants", "Peuple",
+        "",
+        "Giants", "People",
+        ""
+    );
+
+    add(
+        "crabbs",
+        "Crabbs", "Peuple",
+        "",
+        "Crabbs", "People",
+        ""
+    );
+
+    add(
+        "crabbs-terrans",
+        "Crabbs Terrans", "Peuple",
+        "",
+        "Terran Crabbs", "People",
+        ""
+    );
+
+    add(
+        "tabaxis",
+        "Tabaxis", "Peuple",
+        "",
+        "Tabaxis", "People",
+        ""
+    );
+
+    add(
+        "thri-kreen",
+        "Thri-Kreen", "Peuple",
+        "",
+        "Thri-Kreen", "People",
+        ""
+    );
+
+    add(
+        "aquaan",
+        "Aquaan", "Peuple",
+        "",
+        "Aquaan", "People",
+        ""
+    );
+
+    add(
+        "aquaan-sooraa",
+        "Aquaan Sooraa", "Peuple",
+        "",
+        "Aquaan Sooraa", "People",
+        ""
+    );
+
+    add(
+        "auraan",
+        "Auraan", "Peuple",
+        "",
+        "Auraan", "People",
+        ""
+    );
+
+    add(
+        "altiens",
+        "Altiens", "Peuple",
+        "",
+        "Altiens", "People",
+        ""
+    );
+
+    add(
+        "gnomes-des-hauteurs",
+        "Gnomes des hauteurs", "Peuple",
+        "Les gnomes des hauteurs vivent dans les régions élevées et sont notamment associés aux Aluines de Pêluqê et au culte de Doc’Rogar.",
+        "Highland Gnomes", "People",
+        "The highland gnomes dwell in elevated regions and are particularly associated with the Aluines of Pêluqê and the worship of Doc’Rogar."
+    );
+
+    add(
+        "freres-du-ciel",
+        "Frères du Ciel", "Peuple",
+        "Les Frères du Ciel sont des gnomes vivant dans les hauteurs. Ils sont notamment connus pour leur maîtrise des Aluines de Pêluqê et leur dévotion envers le Gag’Némon Doc’Rogar.",
+        "Sky Brothers", "People",
+        "The Sky Brothers are gnomes who dwell in the heights. They are particularly known for their mastery of the Aluines of Pêluqê and their devotion to the Gag’Némon Doc’Rogar."
+    );
+
+    add(
+        "shamans-geants",
+        "Shamans Géants", "Groupe culturel",
+        "",
+        "Giant Shamans", "Cultural Group",
+        ""
+    );
+
+    /* ============================================================
+       CRÉATURES
+       ============================================================ */
+
+    add(
+        "beniela",
+        "Bénie’La", "Créatures célestes",
+        "Les Bénie’La sont de gigantesques créatures semblables à des baleines célestes, capables de traverser le vide entre les mondes. Leur corps peut abriter des écosystèmes entiers : végétation, organismes, colonies, voyageurs et peuples. Elles semblent relier Sirius’Maat, Nu’Reyu et Irodeus, transportant avec elles des espèces endémiques, des histoires et parfois des civilisations entières.",
+        "Benie’La", "Celestial Creatures",
+        "The Benie’La are gargantuan creatures resembling celestial whales, capable of crossing the void between worlds. Their bodies can shelter entire ecosystems: vegetation, organisms, colonies, travelers and peoples. They appear to connect Sirius’Maat, Nu’Reyu and Irodeus, carrying endemic species, histories and sometimes entire civilizations."
+    );
+
+    add(
+        "aluine-de-peluqe",
+        "Aluine de Pêluqê", "Créature",
+        "Les Aluines de Pêluqê sont de gigantesques oiseaux blancs, puissants et adaptés aux vents des hautes altitudes. Leur envergure et leur force leur permettent de transporter des cavaliers. Les gnomes des hauteurs les apprivoisent et les montent pour parcourir les hauteurs.",
+        "Aluine of Pêluqê", "Creature",
+        "The Aluines of Pêluqê are enormous white birds, powerful and adapted to the winds of great heights. Their wingspan and strength allow them to carry riders. The highland gnomes tame and ride them to travel across the upper reaches."
+    );
+
+    add(
+        "barabara",
+        "Barabara", "Créature",
+        "",
+        "Barabara", "Creature",
+        ""
+    );
+
+    add(
+        "razatan",
+        "Raz’Atan", "Créature",
+        "",
+        "Raz’Atan", "Creature",
+        ""
+    );
+
+    add(
+        "krackakken",
+        "Krack’Akken", "Créature",
+        "",
+        "Krack’Akken", "Creature",
+        ""
+    );
+
+    add(
+        "nemonal",
+        "Némonal", "Créature",
+        "",
+        "Némonal", "Creature",
+        ""
+    );
+
+    /* ============================================================
+       PERSONNAGES ET INDIVIDUS
+       ============================================================ */
+
+    add(
+        "oshycawe",
+        "Oshycawe", "Personnage",
+        "Oshycawe est un chercheur dont les travaux portent notamment sur les migrations et les rites des Bénie’La.",
+        "Oshycawe", "Character",
+        "Oshycawe is a researcher whose work notably concerns the migrations and rites of the Bénie’La."
+    );
+
+    add(
+        "poth-breter",
+        "Poth Breter", "Personnage",
+        "",
+        "Poth Breter", "Character",
+        ""
+    );
+
+    add(
+        "orvane-tressel",
+        "Orvane Tressel", "Personnage",
+        "",
+        "Orvane Tressel", "Character",
+        ""
+    );
+
+    add(
+        "atah-nam",
+        "Atah’Nam", "Personnage / Lieu",
+        "",
+        "Atah’Nam", "Character / Place",
+        ""
+    );
+
+    add(
+        "dolotragor-gherzak",
+        "Dolotragor Gherzak", "Personnage",
+        "",
+        "Dolotragor Gherzak", "Character",
+        ""
+    );
+
+    add(
+        "miravel-mirmiravael",
+        "Miravel Mirmiravael", "Personnage",
+        "",
+        "Miravel Mirmiravael", "Character",
+        ""
+    );
+
+    add(
+        "van-ilia-tenebris",
+        "Van’Ilia Ténébris", "Personnage",
+        "",
+        "Van’Ilia Ténébris", "Character",
+        ""
+    );
+
+    add(
+        "moushtolmec",
+        "Moushtolmec", "Personnage",
+        "",
+        "Moushtolmec", "Character",
+        ""
+    );
+
+    add(
+        "papurika",
+        "Papurika", "Personnage / Lieu",
+        "",
+        "Papurika", "Character / Place",
+        ""
+    );
+
+    add(
+        "aoon-ron-vomatar",
+        "Aoon’Ron Vomatar", "Personnage",
+        "",
+        "Aoon’Ron Vomatar", "Character",
+        ""
+    );
+
+    add(
+        "titiana-del-solaam",
+        "Titiana Del Solaam", "Personnage",
+        "",
+        "Titiana Del Solaam", "Character",
+        ""
+    );
+
+    add(
+        "incath-nu-rak",
+        "Incath Nu’Rak", "Personnage",
+        "",
+        "Incath Nu’Rak", "Character",
+        ""
+    );
+
+    /* ============================================================
+       VILLES, RÉGIONS ET LIEUX
+       ============================================================ */
+
+    add(
+        "manarier",
+        "Manarier", "Cité granienne",
+        "Le Manarier est la plus grande cité granienne de Sirius’Maat et l'une des principales puissances militaires du continent. Certains le considèrent comme la capitale des Granians, même si la notion de capitale leur est étrangère. Construite en pierre et en terre rouge, la cité présente une architecture massive, sobre et stable. Sous la titanesque roche qui lui sert de toit, elle se prolonge profondément sous terre : c'est le Bunker Manarien.",
+        "Manarier", "Granian City",
+        "Manarier is the largest Granian city on Sirius’Maat and one of the continent's major military powers. Some consider it the Granians' capital, although the very notion of a capital is foreign to their culture. Built from stone and red earth, the city has a massive, restrained and stable architecture. Beneath the titanic rock that serves as its roof, it extends deep underground: this is the Manarian Bunker.",
+        "http://siriusmaat.github.io/Manarier"
+    );
+
+    add(
+        "rachamel",
+        "Rachamel", "Cité / Peuple tabaxi",
+        "",
+        "Rachamel", "City / Tabaxi People",
+        ""
+    );
+
+    add(
+        "amarynthe",
+        "Amarynthe", "Cité / Région",
+        "",
+        "Amarynthe", "City / Region",
+        ""
+    );
+
+    add(
+        "tel-rhiod",
+        "Tel’Rhiod", "Lieu",
+        "",
+        "Tel’Rhiod", "Place",
+        ""
+    );
+
+    add(
+        "ropustopol",
+        "Ropustopol", "Cité géante",
+        "",
+        "Ropustopol", "Giant City",
+        ""
+    );
+
+    add(
+        "santa-epirre",
+        "Santa’Epirre", "Cité",
+        "",
+        "Santa’Epirre", "City",
+        ""
+    );
+
+    add(
+        "tar-lenga-am",
+        "Tar’Lenga’Am", "Cité / Région",
+        "",
+        "Tar’Lenga’Am", "City / Region",
+        ""
+    );
+
+    add(
+        "tar-pararyie",
+        "Tar’Pararyie", "Cité auraan",
+        "",
+        "Tar’Pararyie", "Auraan City",
+        ""
+    );
+
+    add(
+        "montagne-de-rabaram",
+        "Montagne de Rabaram", "Montagne",
+        "",
+        "Mount Rabaram", "Mountain",
+        ""
+    );
+
+    add(
+        "tar-auraan",
+        "Tar Auraan", "Lieu",
+        "",
+        "Tar Auraan", "Place",
+        ""
+    );
+
+    add(
+        "tar-manawaa",
+        "Tar Manawaa", "Lieu",
+        "",
+        "Tar Manawaa", "Place",
+        ""
+    );
+
+    add(
+        "altis",
+        "Altis", "Région / Lieu",
+        "",
+        "Altis", "Region / Place",
+        ""
+    );
+
+    add(
+        "gal-tela",
+        "Gal’Tela", "Lieu",
+        "",
+        "Gal’Tela", "Place",
+        ""
+    );
+
+    add(
+        "koma",
+        "Koma", "Lieu",
+        "",
+        "Koma", "Place",
+        ""
+    );
+
+    add(
+        "hell-whims",
+        "Hell-Whims", "Lieu",
+        "",
+        "Hell-Whims", "Place",
+        ""
+    );
+
+    add(
+        "vino-rinoire",
+        "Vino-Rinoire", "Région",
+        "",
+        "Vino-Rinoire", "Region",
+        ""
+    );
+
+    add(
+        "ormene",
+        "Ormène", "Région historique",
+        "",
+        "Ormène", "Historical Region",
+        ""
+    );
+
+    add(
+        "palpe-ses",
+        "Palpe’Ses", "Cité géante",
+        "",
+        "Palpe’Ses", "Giant City",
+        ""
+    );
+
+    add(
+        "rot-pulos",
+        "Rot’Pulos", "Lieu",
+        "",
+        "Rot’Pulos", "Place",
+        ""
+    );
+
+    add(
+        "rivenal",
+        "Rivenal", "Cité",
+        "",
+        "Rivenal", "City",
+        ""
+    );
+
+    add(
+        "gar-epirre",
+        "Gar’Epirre", "Lieu",
+        "",
+        "Gar’Epirre", "Place",
+        ""
+    );
+
+    add(
+        "dunever",
+        "Dunever", "Lieu",
+        "",
+        "Dunever", "Place",
+        ""
+    );
+
+    add(
+        "pilleas-pararyie",
+        "Pilleas Pararyie", "Port / Lieu",
+        "",
+        "Pilleas Pararyie", "Port / Place",
+        ""
+    );
+
+    add(
+        "pilleas-ormene",
+        "Pilleas Ormène", "Lieu",
+        "",
+        "Pilleas Ormène", "Place",
+        ""
+    );
+
+    add(
+        "mera-vocava",
+        "Mera’Vocava", "Lieu",
+        "",
+        "Mera’Vocava", "Place",
+        ""
+    );
+
+    add(
+        "trois-selammel",
+        "Trois Selammel", "Lieu",
+        "",
+        "Trois Selammel", "Place",
+        ""
+    );
+
+    add(
+        "aldadar",
+        "Aldadar", "Lieu",
+        "",
+        "Aldadar", "Place",
+        ""
+    );
+
+    add(
+        "baernalium",
+        "Baernalium", "Lieu",
+        "",
+        "Baernalium", "Place",
+        ""
+    );
+
+    add(
+        "stellarium",
+        "Stellarium", "Institution / Lieu",
+        "",
+        "Stellarium", "Institution / Place",
+        ""
+    );
+
+    add(
+        "spirale-dankhali",
+        "Spirale d’Ankhali", "Lieu",
+        "",
+        "Spiral of Ankhali", "Place",
+        ""
+    );
+
+    add(
+        "nalfheschnie",
+        "Nalfheschnie", "Lieu",
+        "",
+        "Nalfheschnie", "Place",
+        ""
+    );
+
+    add(
+        "tomahhok",
+        "Tomahhok", "Lieu",
+        "",
+        "Tomahhok", "Place",
+        ""
+    );
+
+    add(
+        "eveteque",
+        "Eveteque", "Lieu",
+        "",
+        "Eveteque", "Place",
+        ""
+    );
+
+    add(
+        "tertekk",
+        "Tertekk", "Lieu",
+        "",
+        "Tertekk", "Place",
+        ""
+    );
+
+    add(
+        "pilarok",
+        "Pilarok", "Lieu",
+        "",
+        "Pilarok", "Place",
+        ""
+    );
+
+    add(
+        "crabborea",
+        "Crabborea", "Lieu / Région",
+        "",
+        "Crabborea", "Place / Region",
+        ""
+    );
+
+    /* ============================================================
+       CITÉS GÉANTES
+       ============================================================ */
+
+    add("canducos", "Canducos", "Cité géante", "", "Canducos", "Giant City", "");
+    add("petit-yaffar", "Petit Yaffar", "Cité géante", "", "Petit Yaffar", "Giant City", "");
+    add("petite-julie", "Petite Julie", "Cité géante", "", "Petite Julie", "Giant City", "");
+    add("cirepupe", "Cire’Pupe", "Cité géante",
+        "Cire’Pupe est une cité géante située au centre de Sirius’Maat, bâtie sur un territoire saturé de nappes de Pet-Troll et de Dhiarresel. Le sol y est noir, épais et instable, traversé de fissures suintantes et de geysers bitumineux pouvant atteindre plusieurs kilomètres de hauteur. Les Géants de Cire’Pupe éprouvent une profonde aversion pour le Manarier.",
+        "Cire’Pupe", "Giant City",
+        "Cire’Pupe is a Giant city located in the center of Sirius’Maat, built on territory saturated with deposits of Pet-Troll and Dhiarresel. The ground is black, thick and unstable, crossed by seeping fissures and bituminous geysers that can reach several kilometers in height. The Giants of Cire’Pupe have a deep aversion to Manarier.",
+        "http://siriusmaat.github.io/CirePupe"
+    );
+    add("lelle", "Lelle", "Cité géante", "", "Lelle", "Giant City", "");
+    add("lise", "Lise", "Cité géante", "", "Lise", "Giant City", "");
+    add("mohu-grabe", "Mohu’Grabé", "Cité géante", "", "Mohu’Grabé", "Giant City", "");
+    add("brioches", "Brioches", "Cité géante", "", "Brioches", "Giant City", "");
+    add("sabestopol", "Sabestopol", "Cité géante", "", "Sabestopol", "Giant City", "");
+
+    /* ============================================================
+       OBJETS, ARTEFACTS ET CONCEPTS
+       ============================================================ */
+
+    add(
+        "palaisdegrail",
+        "Palais de Grail", "Artefact",
+        "Le Palais de Grail est une forteresse volante colossale de 300 mètres de long, 100 mètres de large et 500 mètres de haut. Conçu comme une arme de guerre et un bastion mobile, il fut créé par l'Ancien Gaïan pour le Manarier afin de mener des campagnes militaires au-dessus des territoires ennemis.",
+        "Grail’s Palace", "Artifact",
+        "Grail’s Palace is a colossal flying fortress, 300 meters long, 100 meters wide and 500 meters high. Designed as a weapon of war and a mobile stronghold, it was created by the Ancient Gaïan for Manarier to conduct military campaigns above enemy territory.",
+        "http://siriusmaat.github.io/"
+    );
+
+    add(
+        "bunker-manarien",
+        "Bunker Manarien", "Infrastructure",
+        "Le Bunker Manarien constitue l'immense prolongement souterrain du Manarier, enfoui sous une couverture rocheuse titanesque.",
+        "Manarian Bunker", "Infrastructure",
+        "The Manarian Bunker is the immense underground extension of Manarier, buried beneath a titanic layer of rock."
+    );
+
+    add(
+        "forts-de-grail",
+        "Forts de Grail", "Infrastructure militaire",
+        "",
+        "Forts of Grail", "Military Infrastructure",
+        ""
+    );
+
+    add(
+        "char-tabaxi",
+        "Char Tabaxi", "Objet",
+        "",
+        "Tabaxi Cart", "Object",
+        ""
+    );
+
+    add(
+        "scervalle",
+        "Scervalle", "Objet / Créature",
+        "",
+        "Scervalle", "Object / Creature",
+        ""
+    );
+
+    add(
+        "armure-de-dequatre",
+        "Armure de Déquatre", "Artefact",
+        "",
+        "Armor of Déquatre", "Artifact",
+        ""
+    );
+
+    add(
+        "gong-roch",
+        "Gong Roch", "Artefact",
+        "",
+        "Gong Roch", "Artifact",
+        ""
+    );
+
+    add(
+        "ges-gangha",
+        "Ges’Gangha", "Objet",
+        "",
+        "Ges’Gangha", "Object",
+        ""
+    );
+
+    add(
+        "reseau-messager",
+        "Réseau Messager", "Infrastructure",
+        "",
+        "Messenger Network", "Infrastructure",
+        ""
+    );
+
+    add(
+        "cristalchimie",
+        "Cristalchimie", "Discipline",
+        "",
+        "Crystalchemy", "Discipline",
+        ""
+    );
+
+    add(
+        "manarisme",
+        "Manarisme", "Courant culturel",
+        "",
+        "Manarism", "Cultural Movement",
+        ""
+    );
+
+    add(
+        "conseil-de-chanym",
+        "Conseil de Chanym", "Institution",
+        "",
+        "Council of Chanym", "Institution",
+        ""
+    );
+
+    /* ============================================================
+       AUTRES LIEUX ET ÉLÉMENTS DU VAULT
+       Entrées conservées sans description lorsque le contenu
+       disponible ne permet pas de rédiger une fiche canonique.
+       ============================================================ */
+
+    add("bras-de-calahar", "Le Bras de Calahar", "Lieu", "", "The Arm of Calahar", "Place", "");
+    add("cote-des-tours", "Côte des Tours", "Région", "", "Coast of Towers", "Region", "");
+    add("mont-amarynthe", "Mont Amarynthe", "Montagne", "", "Mount Amarynthe", "Mountain", "");
+    add("dome-du-ti-sha", "Dôme du Ti-Sha", "Lieu", "", "Dome of Ti-Sha", "Place", "");
+    add("arene-de-roc-fu", "Arène de Roc-Fu", "Lieu", "", "Roc-Fu Arena", "Place", "");
+    add("croute-de-livre", "Croûte de Livre", "Lieu", "", "Book Crust", "Place", "");
+    add("chiarre-egaree", "Chiarre Égarée", "Lieu", "", "Lost Chiarre", "Place", "");
+    add("brol-puri", "Brol Puri", "Lieu", "", "Brol Puri", "Place", "");
+    add("calahar-prok", "Calahar Prok", "Lieu", "", "Calahar Prok", "Place", "");
+    add("cirque-de-psychose", "Cirque de Psychose", "Lieu", "", "Circus of Psychosis", "Place", "");
+    add("clou-fondu", "Clou Fondu", "Lieu", "", "Molten Nail", "Place", "");
+    add("maree-des-sequences", "Marée des Séquences", "Phénomène", "", "Tide of Sequences", "Phenomenon", "");
+
+    /* ============================================================
+       ALIAS
+       Tous les anciens noms et variantes pointent vers la même
+       fiche canonique. Les identifiants historiques ne changent pas.
+       ============================================================ */
+
+    const ALIASES = {
+        /* Bénie’La */
+        "benie-la": "beniela",
+        "benie'la": "beniela",
+        "benie’la": "beniela",
+        "benie-la-s": "beniela",
+
+        /* Aluines */
+        "aluine-de-peluqe": "aluine-de-peluqe",
+        "aluines-pêquel": "aluine-de-peluqe",
+        "aluine-pêquel": "aluine-de-peluqe",
+        "aluines-pequel": "aluine-de-peluqe",
+        "aluine-pequel": "aluine-de-peluqe",
+
+        /* Divinités */
+        "asharana": "ashararna",
+        "ashararna": "ashararna",
+        "krakabraham": "krackabraham",
+        "krack-abraham": "krackabraham",
+        "krak-abraham": "krackabraham",
+        "krack-abraham": "krackabraham",
+        "krackabraham": "krackabraham",
+        "ali-rahalilo": "alirahalilo",
+        "ali rahalilo": "alirahalilo",
+        "aliha rahilo": "alirahalilo",
+        "rahalilo": "alirahalilo",
+        "sha-thri": "sha-thri",
+        "sha'thri": "sha-thri",
+        "sha’thri": "sha-thri",
+        "shathri": "sha-thri",
+        "o'nacé": "onace",
+        "o’nacé": "onace",
+        "o-nace": "onace",
+        "o'nace": "onace",
+
+        /* Gag’Némons */
+        "doc'rogar": "doc-rogar",
+        "doc rogar": "doc-rogar",
+        "doc-rogar": "doc-rogar",
+        "archidruide-bhenlac": "bhenlac",
+
+        /* Peuples */
+        "granian": "granians",
+        "graniane": "granians",
+        "graniens": "granians",
+        "tabaxi": "tabaxis",
+        "crabb": "crabbs",
+        "thri kreen": "thri-kreen",
+        "thri’kreen": "thri-kreen",
+        "shra-kreen": "thri-kreen",
+        "géant": "geants",
+        "geant": "geants",
+        "giants": "geants",
+        "frere-du-ciel": "freres-du-ciel",
+        "freres du ciel": "freres-du-ciel",
+
+        /* Lieux */
+        "sirius-maat": "siriusmaat",
+        "sirius maat": "siriusmaat",
+        "sirius'maat": "siriusmaat",
+        "nu'reyu": "nureyu",
+        "nu reyu": "nureyu",
+        "tel'rhiod": "tel-rhiod",
+        "tar'lenga'am": "tar-lenga-am",
+        "tar'pararyie": "tar-pararyie",
+        "santa'epirre": "santa-epirre",
+        "palpe'ses": "palpe-ses",
+        "cire'pupe": "cirepupe",
+        "cire-pupe": "cirepupe",
+        "mohu'grabé": "mohu-grabe",
+        "gal'tela": "gal-tela",
+        "mera'vocava": "mera-vocava",
+        "pilleas-pararyie": "pilleas-pararyie",
+        "pilleas-ormene": "pilleas-ormene",
+
+        /* Artefacts */
+        "palais-de-grail": "palaisdegrail",
+        "grail's-palace": "palaisdegrail",
+        "bunker-manarien": "bunker-manarien",
+        "forts-de-grail": "forts-de-grail"
     };
+
+    function normalizeKey(key) {
+        if (!key) return null;
+
+        const normalized = String(key)
+            .trim()
+            .toLowerCase()
+            .replace(/[’‘]/g, "'")
+            .replace(/\s+/g, " ");
+
+        if (LORE[normalized]) return normalized;
+
+        return ALIASES[normalized] || null;
+    }
 
     /* ------------------------------------------------------------
        LANGUE
@@ -435,6 +1189,7 @@
                 color: #d4d0c7;
                 font-size: 13px;
                 line-height: 1.7;
+                white-space: pre-line;
             }
 
             #sirius-lore-window .lore-footer {
@@ -524,7 +1279,9 @@
        ------------------------------------------------------------ */
 
     function show(key, element) {
-        const entry = LORE[key];
+        const canonicalKey = normalizeKey(key);
+        const entry = canonicalKey ? LORE[canonicalKey] : null;
+
         if (!entry) return;
 
         cancelHide();
@@ -641,8 +1398,12 @@
             if (link.dataset.loreInitialized === "true") return;
 
             const key = link.dataset.lore;
+            const canonicalKey = normalizeKey(key);
 
-            if (!LORE[key]) return;
+            if (!canonicalKey) return;
+
+            /* On conserve le data-lore original dans le HTML.
+               La résolution vers la fiche canonique est interne. */
 
             link.dataset.loreInitialized = "true";
             link.classList.add("sirius-lore-link");
@@ -683,13 +1444,20 @@
         init,
         show,
         hide,
+
         refreshLanguage: () => {
             if (activeLink) {
                 show(activeLink.dataset.lore, activeLink);
             }
         },
+
         getEntries: () => Object.keys(LORE),
-        data: LORE
+
+        getCanonicalKey: normalizeKey,
+
+        data: LORE,
+
+        aliases: ALIASES
     };
 
     /* ------------------------------------------------------------
