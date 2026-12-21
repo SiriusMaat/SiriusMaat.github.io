@@ -1,4 +1,3 @@
-
 /*
  * SIRIUS'MAAT — CHARGEUR CENTRAL DE MODULES
  * Fichier : SiriusMaat.js
@@ -7,25 +6,58 @@
  * Chaque page HTML charge uniquement ce fichier :
  * <script type="module" src="./SiriusMaat.js"></script>
  *
- * Tous les modules globaux du site sont initialisés ici.
- * Les scripts sont chargés dans un ordre contrôlé.
+ * Les modules du portail sont importés individuellement.
+ * Une erreur dans un module optionnel ne bloque plus les autres.
  */
+
+"use strict";
 
 // ─────────────────────────────────────────────────────────────
 // 1. MODULES NATIFS DU PORTAIL
 // ─────────────────────────────────────────────────────────────
 
-// Ces modules sont des modules JavaScript ES.
-// Ils sont exécutés dans cet ordre avant la suite du fichier.
+const SIRIUS_NATIVE_MODULES = [
+  {
+    name: "Bomkrackabraham",
+    src: "./Bomkrackabraham.js"
+  },
+  {
+    name: "Achievements",
+    src: "./Achievements.js"
+  },
+  {
+    name: "LoreWindows",
+    src: "./LoreWindows.js"
+  }
+];
 
-// Krakabraham : cristal farceur, tours aléatoires et explosions.
-import "./Bomkrackabraham.js";
+/*
+ * Les anciens imports statiques bloquaient TOUT le fichier si
+ * un seul chemin était incorrect ou si un module échouait à
+ * l'analyse. Les imports dynamiques isolent chaque erreur.
+ */
+async function loadNativeModules() {
+  const results = [];
 
-// Succès et récompenses du site.
-import "./Achievements.js";
+  for (const module of SIRIUS_NATIVE_MODULES) {
+    try {
+      const url = new URL(module.src, import.meta.url).href;
+      await import(url);
 
-// Fenêtres de lore et affichage des articles.
-import "./LoreWindows.js";
+      results.push({ name: module.name, loaded: true });
+      console.info(`[Sirius'Maat] Module natif chargé : ${module.name}`);
+    } catch (error) {
+      results.push({ name: module.name, loaded: false, error });
+      console.error(
+        `[Sirius'Maat] Échec du module natif : ${module.name}. ` +
+        `Vérifie le chemin "${module.src}".`,
+        error
+      );
+    }
+  }
+
+  return results;
+}
 
 
 // ─────────────────────────────────────────────────────────────
@@ -33,25 +65,18 @@ import "./LoreWindows.js";
 // ─────────────────────────────────────────────────────────────
 
 const SIRIUS_SCRIPTS = [
-
-  // Moteur graphique Cytoscape.
   {
     name: "Cytoscape.js",
     src: "https://unpkg.com/cytoscape@3.30.4/dist/cytoscape.min.js"
   },
-
-  // Construction du graphe de connaissances Sirius'Maat.
   {
     name: "SiriusGraph",
     src: "./Graph/SiriusGraph.js"
   },
-
-  // Interface visuelle et interactive du graphe.
   {
     name: "SiriusGraphView",
     src: "./Graph/SiriusGraphView.js"
   }
-
 ];
 
 
@@ -59,53 +84,77 @@ const SIRIUS_SCRIPTS = [
 // 3. CHARGEMENT SÉQUENTIEL DES SCRIPTS
 // ─────────────────────────────────────────────────────────────
 
-function loadScript(name, source) {
+const siriusScriptPromises = new Map();
 
+function loadScript(name, source) {
   const url = new URL(source, import.meta.url).href;
 
-  // Évite de charger deux fois le même script.
-  const existingScript = [...document.scripts].find(
-    script => script.dataset.siriusModule === url
-  );
-
-  if (existingScript) {
-    if (existingScript.dataset.loaded === "true") {
-      return Promise.resolve();
-    }
-
-    return new Promise((resolve, reject) => {
-      existingScript.addEventListener("load", resolve, { once: true });
-      existingScript.addEventListener("error", reject, { once: true });
-    });
+  // Réutilise une promesse déjà en cours ou terminée.
+  if (siriusScriptPromises.has(url)) {
+    return siriusScriptPromises.get(url);
   }
 
-  return new Promise((resolve, reject) => {
+  const promise = new Promise((resolve, reject) => {
+    const existingScript = [...document.scripts].find(
+      script => script.dataset.siriusModule === url
+    );
 
-    const script = document.createElement("script");
+    if (existingScript?.dataset.siriusState === "loaded" ||
+        existingScript?.dataset.loaded === "true") {
+      resolve();
+      return;
+    }
 
-    script.src = url;
-    script.async = false;
-    script.dataset.siriusModule = url;
+    const script = existingScript || document.createElement("script");
 
-    script.onload = () => {
+    const cleanup = () => {
+      script.removeEventListener("load", onLoad);
+      script.removeEventListener("error", onError);
+    };
+
+    const onLoad = () => {
+      cleanup();
+      script.dataset.siriusState = "loaded";
       script.dataset.loaded = "true";
-      console.info(`[Sirius'Maat] Module chargé : ${name}`);
+      console.info(`[Sirius'Maat] Script chargé : ${name}`);
       resolve();
     };
 
-    script.onerror = () => {
+    const onError = () => {
+      cleanup();
+      script.dataset.siriusState = "failed";
+
       const error = new Error(
-        `[Sirius'Maat] Impossible de charger le module : ${name} (${url})`
+        `[Sirius'Maat] Impossible de charger ${name} : ${url}`
       );
 
       console.error(error);
       reject(error);
     };
 
-    document.head.appendChild(script);
+    script.addEventListener("load", onLoad, { once: true });
+    script.addEventListener("error", onError, { once: true });
 
+    if (!existingScript) {
+      script.src = url;
+      script.async = false;
+      script.dataset.siriusModule = url;
+      script.dataset.siriusState = "loading";
+      document.head.appendChild(script);
+    } else if (script.dataset.siriusState === "failed") {
+      cleanup();
+      reject(new Error(`[Sirius'Maat] Le script ${name} a déjà échoué.`));
+    }
   });
 
+  siriusScriptPromises.set(url, promise);
+
+  // Autorise une nouvelle tentative après un échec.
+  promise.catch(() => {
+    siriusScriptPromises.delete(url);
+  });
+
+  return promise;
 }
 
 
@@ -114,14 +163,12 @@ function loadScript(name, source) {
 // ─────────────────────────────────────────────────────────────
 
 async function loadSiriusGraph() {
-
   console.info("[Sirius'Maat] Initialisation du graphe...");
 
   for (const module of SIRIUS_SCRIPTS) {
     await loadScript(module.name, module.src);
   }
 
-  // Vérification des éléments essentiels.
   if (typeof window.cytoscape !== "function") {
     throw new Error(
       "[Sirius'Maat] Cytoscape.js n'a pas été correctement initialisé."
@@ -141,7 +188,6 @@ async function loadSiriusGraph() {
   }
 
   console.info("[Sirius'Maat] Graphe chargé et prêt.");
-
 }
 
 
@@ -150,36 +196,42 @@ async function loadSiriusGraph() {
 // ─────────────────────────────────────────────────────────────
 
 async function initialiseSiriusMaat() {
-
   console.info("────────────────────────────────────────");
   console.info(" SIRIUS'MAAT — INITIALISATION DU PORTAIL ");
   console.info("────────────────────────────────────────");
 
-  try {
+  // Les modules natifs sont indépendants : un échec n'empêche
+  // pas le chargement des autres modules ni celui du graphe.
+  const nativeResults = await loadNativeModules();
 
+  try {
     await loadSiriusGraph();
 
-    console.info("[Sirius'Maat] Tous les modules sont chargés.");
+    console.info("[Sirius'Maat] Tous les modules disponibles sont chargés.");
 
-    // Événement global indiquant que le portail est prêt.
     window.dispatchEvent(
       new CustomEvent("sirius:ready", {
         detail: {
           graph: window.SiriusGraph,
-          graphView: window.SiriusGraphView
+          graphView: window.SiriusGraphView,
+          nativeModules: nativeResults
         }
       })
     );
-
   } catch (error) {
-
     console.error(
-      "[Sirius'Maat] Une erreur est survenue pendant l'initialisation.",
+      "[Sirius'Maat] Le portail est partiellement initialisé : " +
+      "le graphe n'a pas pu être chargé.",
       error
     );
 
+    // Les modules natifs peuvent tout de même être utilisés.
+    window.dispatchEvent(
+      new CustomEvent("sirius:modules-ready", {
+        detail: { nativeModules: nativeResults }
+      })
+    );
   }
-
 }
 
 
@@ -187,7 +239,6 @@ async function initialiseSiriusMaat() {
 // 6. LANCEMENT
 // ─────────────────────────────────────────────────────────────
 
-// Les scripts de type module sont différés jusqu'à l'analyse HTML.
-// Le DOM est donc normalement disponible à ce stade.
-
+// Un script type="module" est différé automatiquement.
+// Le DOM est donc normalement disponible ici.
 initialiseSiriusMaat();
