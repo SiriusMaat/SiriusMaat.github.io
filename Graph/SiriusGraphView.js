@@ -3,7 +3,7 @@
    SIRIUS'MAAT — SIRIUS GRAPH VIEW
    Interactive Lore Graph powered by Cytoscape.js
 
-   Version: 2.0.0
+   Version: 3.0.0
 
    Dépendances :
    - SiriusGraph.js
@@ -37,14 +37,14 @@
       "https://unpkg.com/cytoscape@3.30.4/dist/cytoscape.min.js",
 
     graphTitle: "Sirius’Maat",
-    graphSubtitle: "Réseau des connaissances",
+    graphSubtitle: "Exploration du lore · réseau de connaissances",
 
     // Lanceur discret.
     buttonText: "◈",
     buttonPosition: "top-right",
 
-    background: "#080f20",
-    panelBackground: "#0d1729",
+    background: "#090d18",
+    panelBackground: "#101726",
 
     searchLimit: 12,
 
@@ -53,14 +53,17 @@
 
     // Paramètres du placement initial.
     layoutOptions: {
-      padding: 75,
-      nodeRepulsion: 8500,
-      idealEdgeLength: 115,
-      edgeElasticity: 80,
-      nestingFactor: 1.2,
-      gravity: 0.25,
-      numIter: 1000,
-      componentSpacing: 130
+      padding: 95,
+      nodeRepulsion: 11500,
+      idealEdgeLength: 145,
+      edgeElasticity: 65,
+      nestingFactor: 1.15,
+      gravity: 0.12,
+      numIter: 1400,
+      componentSpacing: 175,
+      animate: true,
+      animationDuration: 650,
+      randomize: true
     }
   };
 
@@ -226,8 +229,8 @@
         border: 1px solid rgba(173, 157, 207, .24);
         border-radius: 50%;
 
-        background: rgba(12, 22, 41, .78);
-        color: #b9a9dc;
+        background: rgba(15, 24, 41, .92);
+        color: #d0c0f3;
 
         font-family: inherit;
         font-size: 17px;
@@ -235,9 +238,8 @@
 
         cursor: pointer;
 
-        opacity: .48;
-
-        box-shadow: 0 3px 14px rgba(0,0,0,.18);
+        opacity: .78;
+        box-shadow: 0 4px 18px rgba(0,0,0,.25), 0 0 18px rgba(158,137,216,.09);
 
         transition:
           opacity .2s ease,
@@ -296,12 +298,11 @@
 
         gap: 18px;
 
-        min-height: 62px;
-        padding: 10px 20px;
-
-        background: #0c172b;
-
-        border-bottom: 1px solid rgba(180,190,220,.11);
+        min-height: 72px;
+        padding: 12px 22px;
+        background: linear-gradient(180deg, #111a2b 0%, #0d1523 100%);
+        border-bottom: 1px solid rgba(166,183,220,.13);
+        box-shadow: 0 8px 28px rgba(0,0,0,.16);
       }
 
       #sirius-graph-heading {
@@ -313,18 +314,17 @@
       }
 
       #sirius-graph-heading strong {
-        color: #eee9ff;
-
-        font-size: 16px;
-        font-weight: 650;
-        letter-spacing: .035em;
+        color: #f1efff;
+        font-size: 17px;
+        font-weight: 680;
+        letter-spacing: .045em;
+        text-shadow: 0 0 22px rgba(160,139,220,.16);
       }
 
       #sirius-graph-heading span {
-        color: #8291ad;
-
-        font-size: 10px;
-        letter-spacing: .11em;
+        color: #8294b2;
+        font-size: 9px;
+        letter-spacing: .15em;
         text-transform: uppercase;
       }
 
@@ -346,10 +346,9 @@
 
         outline: none;
 
-        border: 1px solid #34425e;
-        border-radius: 6px;
-
-        background: #111e35;
+        border: 1px solid rgba(133,153,190,.25);
+        border-radius: 9px;
+        background: rgba(18,29,48,.92);
         color: #f1efff;
 
         font: inherit;
@@ -370,13 +369,11 @@
       }
 
       .sg-header-button {
-        padding: 8px 11px;
-
-        border: 1px solid #34425e;
-        border-radius: 6px;
-
-        background: #15233c;
-        color: #dce3f5;
+        padding: 8px 12px;
+        border: 1px solid rgba(133,153,190,.24);
+        border-radius: 9px;
+        background: linear-gradient(180deg, #1a2941, #142137);
+        color: #dce5f7;
 
         cursor: pointer;
 
@@ -388,7 +385,37 @@
 
       .sg-header-button:hover {
         background: #263958;
-        border-color: #596b8b;
+        border-color: rgba(174,157,225,.72);
+        box-shadow: 0 0 0 3px rgba(151,128,211,.08);
+      }
+
+      .sg-header-button[aria-pressed="true"] {
+        color: #f1eaff;
+        border-color: rgba(176,151,235,.72);
+        background: linear-gradient(180deg, #453866, #30294c);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 0 18px rgba(142,113,208,.13);
+      }
+
+      .sg-layout-group {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px;
+        border: 1px solid rgba(133,153,190,.16);
+        border-radius: 11px;
+        background: rgba(7,13,24,.45);
+      }
+
+      .sg-layout-group .sg-header-button {
+        padding: 7px 9px;
+        border-color: transparent;
+        background: transparent;
+        font-size: 10px;
+      }
+
+      .sg-layout-group .sg-header-button[aria-pressed="true"] {
+        background: #40365f;
+        border-color: rgba(176,151,235,.35);
       }
 
       #sirius-graph-close {
@@ -427,11 +454,8 @@
         overflow: hidden;
 
         background:
-          radial-gradient(
-            ellipse at center,
-            rgba(34,48,79,.25) 0%,
-            rgba(8,15,32,0) 72%
-          );
+          radial-gradient(ellipse at 52% 44%, rgba(91,76,139,.16) 0%, rgba(31,47,76,.13) 34%, transparent 72%),
+          linear-gradient(145deg, #0b1220 0%, #0a101c 52%, #0d1423 100%);
       }
 
       #sirius-graph-canvas::before {
@@ -442,12 +466,10 @@
 
         pointer-events: none;
 
-        opacity: .12;
-
-        background-image:
-          radial-gradient(#7181a0 1px, transparent 1px);
-
-        background-size: 30px 30px;
+        opacity: .19;
+        background-image: radial-gradient(rgba(139,157,194,.7) .8px, transparent .8px);
+        background-size: 26px 26px;
+        mask-image: radial-gradient(ellipse at center, black 0%, transparent 82%);
       }
 
       #sirius-graph-cytoscape {
@@ -471,9 +493,9 @@
 
         padding: 22px;
 
-        background: ${CONFIG.panelBackground};
-
-        border-left: 1px solid rgba(180,190,220,.11);
+        background: linear-gradient(180deg, #121c2d 0%, #0e1726 100%);
+        border-left: 1px solid rgba(180,190,220,.13);
+        box-shadow: -14px 0 38px rgba(0,0,0,.18);
       }
 
       #sirius-graph-info.sg-visible {
@@ -681,11 +703,9 @@
 
         gap: 12px;
 
-        padding: 9px 18px;
-
-        background: #0c172b;
-
-        border-top: 1px solid rgba(180,190,220,.11);
+        padding: 10px 20px;
+        background: linear-gradient(180deg, #0e1828, #0b1422);
+        border-top: 1px solid rgba(180,190,220,.12);
 
         color: #8190ad;
         font-size: 10px;
@@ -731,6 +751,17 @@
 
         #sirius-graph-controls {
           width: 100%;
+          flex-wrap: wrap;
+        }
+
+        .sg-layout-group {
+          order: 3;
+          width: 100%;
+          justify-content: center;
+        }
+
+        .sg-layout-group .sg-header-button {
+          flex: 1;
         }
 
         #sirius-graph-search {
@@ -823,6 +854,13 @@
             autocomplete="off"
             aria-label="Rechercher dans le graphe"
           >
+
+          <div class="sg-layout-group" role="group" aria-label="Disposition du graphe">
+            <button class="sg-header-button" id="sirius-graph-layout-force" type="button"
+              aria-pressed="true" title="Réseau libre, comme la vue graphique d'Obsidian">Réseau</button>
+            <button class="sg-header-button" id="sirius-graph-layout-tree" type="button"
+              aria-pressed="false" title="Disposition en arbre">Arbre</button>
+          </div>
 
           <button
             class="sg-header-button"
@@ -941,6 +979,12 @@
 
     getElement("sirius-graph-search")
       .addEventListener("input", handleSearch);
+
+    getElement("sirius-graph-layout-force")
+      .addEventListener("click", () => setLayoutMode("force"));
+
+    getElement("sirius-graph-layout-tree")
+      .addEventListener("click", () => setLayoutMode("tree"));
 
 
     // Fermeture avec Escape.
@@ -1083,249 +1127,227 @@
 
     {
       selector: "node",
-
       style: {
         "label": "data(name)",
-
-        "color": "#dce4f5",
-
+        "color": "#dce5f7",
         "font-size": 11,
-        "font-family": "Arial, sans-serif",
-
+        "font-family": "Inter, Segoe UI, sans-serif",
+        "font-weight": 500,
         "text-wrap": "wrap",
-        "text-max-width": 115,
-
+        "text-max-width": 132,
         "text-valign": "bottom",
         "text-halign": "center",
-        "text-margin-y": 8,
-
-        "background-color": "#7185aa",
-
-        "border-width": 1,
-        "border-color": "#a3b0cc",
-
-        "width": 18,
-        "height": 18,
-
-        "overlay-opacity": 0
+        "text-margin-y": 10,
+        "text-background-color": "#101827",
+        "text-background-opacity": .82,
+        "text-background-padding": 3,
+        "text-background-shape": "roundrectangle",
+        "background-color": "#8294b7",
+        "border-width": 1.5,
+        "border-color": "#c1cce2",
+        "width": 19,
+        "height": 19,
+        "overlay-opacity": 0,
+        "transition-property": "background-color, border-color, border-width, opacity",
+        "transition-duration": "180ms"
       }
     },
 
-
     {
       selector: 'node[type = "article"]',
-
       style: {
-        "background-color": "#9baccb",
-        "border-color": "#c4d0e8",
-
+        "background-color": "#8296b9",
+        "border-color": "#c3d0e8",
         "shape": "round-rectangle",
-
-        "width": 23,
-        "height": 23,
-
+        "width": 22,
+        "height": 22,
         "font-size": 10
       }
     },
 
-
     {
       selector: 'node[type = "person"]',
-
       style: {
-        "background-color": "#a88ad9",
-        "border-color": "#d4c0fa",
-
-        "width": 24,
-        "height": 24
-      }
-    },
-
-
-    {
-      selector: 'node[type = "deity"]',
-
-      style: {
-        "background-color": "#d18d82",
-        "border-color": "#f0b5a8",
-
-        "width": 30,
-        "height": 30
-      }
-    },
-
-
-    {
-      selector: 'node[type = "place"]',
-
-      style: {
-        "background-color": "#d1a46e",
-        "border-color": "#f1c995",
-
-        "width": 24,
-        "height": 24
-      }
-    },
-
-
-    {
-      selector: 'node[type = "people"]',
-
-      style: {
-        "background-color": "#76a9bd",
-        "border-color": "#a6d7e7",
-
-        "width": 26,
-        "height": 26
-      }
-    },
-
-
-    {
-      selector: 'node[type = "creature"]',
-
-      style: {
-        "background-color": "#86b994",
-        "border-color": "#b7e1c2",
-
-        "width": 23,
-        "height": 23
-      }
-    },
-
-
-    {
-      selector: 'node[type = "organization"]',
-
-      style: {
-        "background-color": "#c4a7d9",
-        "border-color": "#e0c9f2",
-
-        "shape": "diamond",
-
-        "width": 24,
-        "height": 24
-      }
-    },
-
-
-    {
-      selector: 'node[type = "event"]',
-
-      style: {
-        "background-color": "#d2bd75",
-        "border-color": "#f0dda0",
-
-        "shape": "hexagon",
-
+        "background-color": "#a88cdb",
+        "border-color": "#e0d0ff",
         "width": 25,
         "height": 25
       }
     },
 
+    {
+      selector: 'node[type = "deity"]',
+      style: {
+        "background-color": "#d48c91",
+        "border-color": "#ffd0d0",
+        "width": 31,
+        "height": 31
+      }
+    },
+
+    {
+      selector: 'node[type = "place"]',
+      style: {
+        "background-color": "#d4a76e",
+        "border-color": "#ffe0ad",
+        "width": 25,
+        "height": 25
+      }
+    },
+
+    {
+      selector: 'node[type = "people"]',
+      style: {
+        "background-color": "#71aabd",
+        "border-color": "#c1efff",
+        "width": 27,
+        "height": 27
+      }
+    },
+
+    {
+      selector: 'node[type = "creature"]',
+      style: {
+        "background-color": "#7fb995",
+        "border-color": "#c8f1d1",
+        "width": 24,
+        "height": 24
+      }
+    },
+
+    {
+      selector: 'node[type = "organization"]',
+      style: {
+        "background-color": "#b79ad9",
+        "border-color": "#ead8ff",
+        "shape": "diamond",
+        "width": 25,
+        "height": 25
+      }
+    },
+
+    {
+      selector: 'node[type = "event"]',
+      style: {
+        "background-color": "#cbb66f",
+        "border-color": "#f8e5a4",
+        "shape": "hexagon",
+        "width": 26,
+        "height": 26
+      }
+    },
 
     {
       selector: 'node[type = "concept"]',
-
       style: {
-        "background-color": "#7c9fbd",
-        "border-color": "#b2d0ec",
-
-        "width": 20,
-        "height": 20
+        "background-color": "#789fca",
+        "border-color": "#c5ddff",
+        "width": 21,
+        "height": 21
       }
     },
-
 
     {
       selector: 'node[type = "object"]',
-
       style: {
-        "background-color": "#b59b77",
-        "border-color": "#e3c99d"
+        "background-color": "#b99a72",
+        "border-color": "#f0d1a4",
+        "width": 21,
+        "height": 21
       }
     },
 
+    {
+      selector: "node:active",
+      style: {
+        "overlay-opacity": .12,
+        "overlay-color": "#c9b5ff"
+      }
+    },
 
     {
-      selector: "node:selected",
-
+      selector: "node:grabbed",
       style: {
-        "border-width": 4,
-        "border-color": "#f0e3ff",
-
-        "shadow-blur": 18,
-        "shadow-color": "#b89be8",
+        "border-width": 3,
+        "border-color": "#fff0c9",
+        "shadow-blur": 20,
+        "shadow-color": "#b9a0f0",
         "shadow-opacity": .8
       }
     },
 
+    {
+      selector: "node:selected",
+      style: {
+        "border-width": 3,
+        "border-color": "#fff0d2",
+        "shadow-blur": 22,
+        "shadow-color": "#b89be8",
+        "shadow-opacity": .85
+      }
+    },
 
     {
       selector: "node.sg-dimmed",
-
       style: {
-        "opacity": .12
+        "opacity": .16
       }
     },
-
 
     {
       selector: "edge",
-
       style: {
-        "width": "mapData(count, 0, 10, 1, 4)",
-
-        "line-color": "#536685",
-
+        "width": "mapData(count, 0, 10, 1, 2.8)",
+        "line-color": "#7183a6",
         "curve-style": "bezier",
-
-        "opacity": .48,
-
-        "target-arrow-shape": "none"
+        "line-cap": "round",
+        "opacity": .43,
+        "target-arrow-shape": "none",
+        "overlay-opacity": 0,
+        "transition-property": "line-color, width, opacity",
+        "transition-duration": "180ms"
       }
     },
-
 
     {
       selector: "edge.sg-dimmed",
-
       style: {
-        "opacity": .035
+        "opacity": .045
       }
     },
-
 
     {
       selector: "node.sg-highlight",
-
       style: {
         "border-width": 3,
-        "border-color": "#eee2ff",
-
+        "border-color": "#f5eaff",
         "z-index": 999
       }
     },
 
-
     {
       selector: "edge.sg-highlight",
-
       style: {
-        "line-color": "#b49bdf",
-
-        "width": 3,
-
+        "line-color": "#b9a0ef",
+        "width": 2.8,
         "opacity": .95,
-
         "z-index": 999
+      }
+    },
+
+    {
+      selector: "edge:selected",
+      style: {
+        "line-color": "#e2d2ff",
+        "width": 3,
+        "opacity": 1
       }
     }
 
   ];
 
 
-  /* ============================================================
+    /* ============================================================
      9. POSITION DES NOUVEAUX NŒUDS
      ============================================================ */
 
@@ -1543,11 +1565,13 @@
         minZoom: .08,
         maxZoom: 4,
 
-        wheelSensitivity: .18,
+        wheelSensitivity: .22,
 
         boxSelectionEnabled: false,
 
+        // Les nœuds restent librement déplaçables à la souris.
         autoungrabify: false,
+        autounselectify: false,
 
         hideEdgesOnViewport: true,
 
@@ -2070,7 +2094,60 @@
 
 
   /* ============================================================
-     17. RECENTRAGE
+     17. DISPOSITIONS INTERACTIVES
+     ============================================================ */
+
+  function setLayoutMode(mode) {
+    if (!cy) return;
+
+    const forceButton = getElement("sirius-graph-layout-force");
+    const treeButton = getElement("sirius-graph-layout-tree");
+    const isTree = mode === "tree";
+
+    if (forceButton) forceButton.setAttribute("aria-pressed", String(!isTree));
+    if (treeButton) treeButton.setAttribute("aria-pressed", String(isTree));
+
+    const options = isTree
+      ? {
+          name: "breadthfirst",
+          directed: false,
+          circle: false,
+          grid: false,
+          maximal: true,
+          spacingFactor: 1.35,
+          avoidOverlap: true,
+          roots: cy.nodes().filter(node => node.degree() >= 3).slice(0, 1),
+          animate: true,
+          animationDuration: 650,
+          fit: true,
+          padding: 90
+        }
+      : {
+          name: "cose",
+          nodeRepulsion: 11500,
+          idealEdgeLength: 145,
+          edgeElasticity: 65,
+          nestingFactor: 1.15,
+          gravity: 0.12,
+          numIter: 1200,
+          componentSpacing: 175,
+          animate: true,
+          animationDuration: 700,
+          randomize: false,
+          fit: true,
+          padding: 90
+        };
+
+    cy.layout(options).run();
+    setStatus(
+      (isTree ? "Disposition en arbre" : "Réseau libre") +
+      " · " + cy.nodes().length + " nœuds · " + cy.edges().length + " connexions"
+    );
+  }
+
+
+  /* ============================================================
+     18. RECENTRAGE
      ============================================================ */
 
   function fitGraph() {
@@ -2280,7 +2357,7 @@
 
   window.SiriusGraphView = {
 
-    version: "2.0.0",
+    version: "3.0.0",
 
     open,
     close,
@@ -2288,6 +2365,7 @@
     refresh,
 
     fit: fitGraph,
+    setLayout: setLayoutMode,
 
     destroy,
 
@@ -2317,7 +2395,7 @@
     createInterface();
 
     console.info(
-      "[SiriusGraphView] Interface 2.0.0 prête."
+      "[SiriusGraphView] Interface 3.0.0 prête."
     );
 
   }
