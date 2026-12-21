@@ -27,7 +27,7 @@ const SIRIUS_NATIVE_MODULES = [
   },
   {
     name: "SiriusMusic",
-    src: "./SiriusMusic.js"
+    src: "./SiriusMusic.js?v=4"
   },
   {
     name: "LoreWindows",
