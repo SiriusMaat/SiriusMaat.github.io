@@ -1038,49 +1038,71 @@
       }
     }
 
-    /* Explorateur intégral du dépôt */
+    .hero-art{transform-origin:center;animation:heroDrift 28s ease-in-out infinite alternate}
+    .hero-art>g circle{animation:starFlicker 5.5s ease-in-out infinite}
+    .hero-art>g circle:nth-child(3n){animation-delay:-2.1s}
+    .hero-art>g circle:nth-child(3n+1){animation-delay:-3.7s}
+    .hero-art>circle:first-of-type{animation:moonBreath 10s ease-in-out infinite alternate}
+    @keyframes heroDrift{from{transform:scale(1)}to{transform:scale(1.035) translateY(-.35%)}}
+    @keyframes starFlicker{0%,100%{opacity:.35}50%{opacity:.9}}
+    @keyframes moonBreath{from{opacity:.65}to{opacity:1}}
+
+    /* Explorateur vivant — interface sans affichage des chemins ni dossiers */
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .explorer-shell{width:100%;max-width:1180px;margin:0 auto}
-    .explorer-toolbar{display:grid;grid-template-columns:minmax(220px,1fr) minmax(160px,.42fr) minmax(140px,.34fr) 48px;gap:10px;margin:0 0 18px}
-    .explorer-search-wrap,.explorer-filter-wrap{position:relative;display:flex;align-items:center;min-width:0;border:1px solid var(--line);background:rgba(9,18,35,.82)}
+    .explorer-shell{position:relative;width:100%;max-width:1180px;margin:0 auto;isolation:isolate}
+    .explorer-shell:before{content:"";position:absolute;z-index:-1;inset:4% -5% 20%;pointer-events:none;background:radial-gradient(ellipse at 18% 20%,rgba(201,169,106,.09),transparent 42%),radial-gradient(ellipse at 82% 72%,rgba(71,111,157,.11),transparent 45%);filter:blur(22px);animation:explorerAura 12s ease-in-out infinite alternate}
+    .explorer-toolbar{display:grid;grid-template-columns:minmax(220px,1fr) minmax(170px,.36fr) 50px;gap:10px;margin:0 0 17px}
+    .explorer-search-wrap,.explorer-filter-wrap{position:relative;display:flex;align-items:center;min-width:0;border:1px solid var(--line);background:rgba(9,18,35,.82);transition:border-color .25s,box-shadow .25s,background .25s}
     .explorer-search-wrap>span{padding:0 0 0 16px;color:var(--gold);font:24px var(--serif)}
     .explorer-search-wrap input,.explorer-filter-wrap select{width:100%;min-width:0;height:50px;border:0;outline:0;background:transparent;color:var(--ivory);font:11px var(--sans);letter-spacing:.035em;padding:0 14px}
     .explorer-search-wrap input::placeholder{color:#929cad}
     .explorer-filter-wrap select{cursor:pointer;color:var(--gold2)}
     .explorer-filter-wrap option{background:#101d34;color:var(--ivory)}
-    .explorer-search-wrap:focus-within,.explorer-filter-wrap:focus-within{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,169,106,.08)}
-    .explorer-refresh{height:50px;border:1px solid var(--line);background:rgba(201,169,106,.07);color:var(--gold2);font-size:23px;cursor:pointer;transition:transform .25s,border-color .25s}
-    .explorer-refresh:hover{transform:rotate(90deg);border-color:var(--gold)}
-    .explorer-status{min-height:22px;margin:0 0 17px;color:var(--muted);font:10px var(--sans);letter-spacing:.04em}
-    .explorer-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:17px}
-    .explorer-count{color:var(--gold2);font:500 24px var(--display);margin-right:9px}
-    .explorer-count-label{color:var(--muted);font:10px var(--sans);letter-spacing:.08em;text-transform:uppercase}
-    .explorer-chip{padding:9px 14px;border:1px solid var(--line);background:transparent;color:var(--gold2);font:10px var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s}
-    .explorer-chip[aria-pressed="true"],.explorer-chip:hover{background:rgba(201,169,106,.13);border-color:var(--gold)}
-    .explorer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-    .explorer-card{position:relative;display:flex;flex-direction:column;min-height:164px;padding:19px 20px 17px;border:1px solid rgba(201,169,106,.2);background:linear-gradient(145deg,rgba(20,36,64,.78),rgba(9,18,35,.88));color:inherit;text-decoration:none;overflow:hidden;transition:transform .22s,border-color .22s,background .22s}
-    .explorer-card:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--gold);opacity:.32;transition:opacity .22s}
-    .explorer-card:hover,.explorer-card:focus-visible{transform:translateY(-4px);border-color:rgba(201,169,106,.68);background:linear-gradient(145deg,rgba(31,49,78,.94),rgba(9,18,35,.96));outline:none}
-    .explorer-card:hover:before,.explorer-card:focus-visible:before{opacity:1}
-    .explorer-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--gold);font:9px var(--sans);letter-spacing:.13em;text-transform:uppercase}
-    .explorer-card-icon{font-size:17px;color:var(--gold2)}
-    .explorer-card h3{margin:17px 0 7px;color:#eee4ce;font:500 16px var(--display);overflow-wrap:anywhere}
-    .explorer-card p{margin:0;color:#aeb8c7;font:13px/1.45 var(--serif);overflow-wrap:anywhere}
-    .explorer-card-path{margin-top:auto;padding-top:15px;color:#8794a8;font:9px var(--sans);letter-spacing:.035em;overflow-wrap:anywhere}
-    .explorer-empty,.latest-empty{padding:25px;border:1px dashed var(--line);color:var(--muted);text-align:center;font:13px var(--serif)}
-    .latest-section{margin-top:66px;padding-top:31px;border-top:1px solid var(--line)}
-    .latest-heading-row{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
+    .explorer-search-wrap:focus-within,.explorer-filter-wrap:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,106,.1),0 0 24px rgba(201,169,106,.08);background:rgba(16,29,52,.96)}
+    .explorer-refresh{height:50px;border:1px solid var(--line);background:rgba(201,169,106,.07);color:var(--gold2);font-size:23px;cursor:pointer;transition:transform .35s,border-color .25s,background .25s,box-shadow .25s}
+    .explorer-refresh:hover{transform:rotate(180deg);border-color:var(--gold);background:rgba(201,169,106,.14);box-shadow:0 0 22px rgba(201,169,106,.12)}
+    .explorer-refresh:disabled{opacity:.45;cursor:wait;animation:refreshSpin 1.2s linear infinite}
+    .explorer-status{min-height:22px;margin:0 0 17px;color:var(--muted);font:10px var(--sans);letter-spacing:.07em}
+    .explorer-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+    .explorer-count{display:inline-block;color:var(--gold2);font:500 27px var(--display);margin-right:10px;text-shadow:0 0 22px rgba(201,169,106,.22);animation:countGlow 4s ease-in-out infinite}
+    .explorer-count-label{color:var(--muted);font:10px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+    .explorer-chip{padding:10px 15px;border:1px solid var(--line);background:rgba(201,169,106,.025);color:var(--gold2);font:600 9px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+    .explorer-chip[aria-pressed="true"],.explorer-chip:hover{transform:translateY(-2px);background:rgba(201,169,106,.13);border-color:var(--gold);box-shadow:0 5px 22px rgba(201,169,106,.09)}
+    .explorer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .explorer-card{--card-delay:0ms;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:158px;padding:20px 21px 18px;border:1px solid rgba(201,169,106,.2);background:linear-gradient(145deg,rgba(20,36,64,.82),rgba(9,18,35,.9));color:inherit;text-decoration:none;overflow:hidden;isolation:isolate;opacity:0;transform:translateY(15px) scale(.985);animation:explorerCardIn .65s cubic-bezier(.2,.75,.25,1) var(--card-delay) forwards;transition:transform .3s,border-color .3s,background .3s,box-shadow .3s}
+    .explorer-card:before{content:"";position:absolute;z-index:-1;inset:-1px;background:linear-gradient(115deg,transparent 25%,rgba(234,215,165,.12) 48%,transparent 68%);transform:translateX(-130%);transition:transform .75s ease}
+    .explorer-card:after{content:"";position:absolute;z-index:-1;width:130px;height:130px;right:-75px;bottom:-82px;border:1px solid rgba(201,169,106,.16);transform:rotate(45deg);box-shadow:0 0 0 16px rgba(201,169,106,.025),0 0 0 34px rgba(201,169,106,.018);transition:transform .45s,border-color .3s}
+    .explorer-card:hover,.explorer-card:focus-visible{transform:translateY(-6px) scale(1.012);border-color:rgba(201,169,106,.75);background:linear-gradient(145deg,rgba(31,49,78,.96),rgba(9,18,35,.97));box-shadow:0 16px 38px rgba(0,0,0,.2),0 0 24px rgba(201,169,106,.07);outline:none}
+    .explorer-card:hover:before,.explorer-card:focus-visible:before{transform:translateX(130%)}
+    .explorer-card:hover:after{transform:rotate(65deg) scale(1.12);border-color:rgba(201,169,106,.35)}
+    .explorer-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--gold);font:9px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+    .explorer-card-icon{font-size:19px;color:var(--gold2);text-shadow:0 0 15px rgba(201,169,106,.28);transition:transform .35s}
+    .explorer-card:hover .explorer-card-icon{transform:rotate(45deg) scale(1.15)}
+    .explorer-card h3{margin:20px 0 8px;color:#eee4ce;font:500 17px var(--display);letter-spacing:.025em;overflow-wrap:anywhere}
+    .explorer-card p{margin:0;color:#aeb8c7;font:13px/1.5 var(--serif);overflow-wrap:anywhere}
+    .explorer-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:17px;color:#b99d69;font:600 8px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+    .explorer-card-bottom span:last-child{font-size:16px;transition:transform .25s}
+    .explorer-card:hover .explorer-card-bottom span:last-child{transform:translate(4px,-2px)}
+    .explorer-empty,.latest-empty{padding:27px;border:1px dashed var(--line);color:var(--muted);text-align:center;font:14px var(--serif)}
+    .latest-section{position:relative;margin-top:68px;padding-top:32px;border-top:1px solid var(--line)}
+    .latest-section:before{content:"";position:absolute;top:-1px;left:50%;width:110px;height:1px;transform:translateX(-50%);background:var(--gold);box-shadow:0 0 16px rgba(201,169,106,.5)}
+    .latest-heading-row{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:21px}
     .latest-heading-row h3{margin:8px 0 0;color:var(--ivory);font:500 clamp(25px,3vw,34px) var(--display)}
-    .latest-updated{color:var(--muted);font:9px var(--sans);letter-spacing:.07em;text-transform:uppercase}
+    .latest-updated{color:var(--muted);font:9px var(--sans);letter-spacing:.09em;text-transform:uppercase}
     .latest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-    .latest-card{display:flex;flex-direction:column;min-height:145px;padding:18px;border:1px solid rgba(201,169,106,.19);background:rgba(10,20,38,.72);color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}
-    .latest-card:hover,.latest-card:focus-visible{transform:translateY(-3px);border-color:var(--gold);outline:none}
-    .latest-card time{color:var(--gold);font:9px var(--sans);letter-spacing:.08em;text-transform:uppercase}
-    .latest-card strong{margin:13px 0 7px;color:#eee4ce;font:500 15px var(--display);overflow-wrap:anywhere}
-    .latest-card span{color:#9da9ba;font:11px/1.45 var(--sans);overflow-wrap:anywhere}
-    @media(max-width:850px){.explorer-grid,.latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.explorer-toolbar{grid-template-columns:1fr 1fr}.explorer-search-wrap{grid-column:1/-1}.explorer-refresh{width:100%}}
-    @media(max-width:520px){.explorer-grid,.latest-grid{grid-template-columns:1fr}.explorer-toolbar{grid-template-columns:1fr 1fr;gap:8px}.explorer-search-wrap{grid-column:1/-1}.explorer-card{min-height:145px}.latest-section{margin-top:48px}.latest-heading-row{align-items:start;flex-direction:column;gap:8px}.explorer-status{font-size:9px}}
-    @media(prefers-reduced-motion:reduce){.explorer-card,.latest-card,.explorer-refresh{transition:none!important}}
+    .latest-card{position:relative;display:flex;flex-direction:column;min-height:138px;padding:19px;border:1px solid rgba(201,169,106,.19);background:linear-gradient(145deg,rgba(16,29,52,.76),rgba(8,16,31,.88));overflow:hidden;opacity:0;transform:translateY(12px);animation:explorerCardIn .6s cubic-bezier(.2,.75,.25,1) var(--card-delay,0ms) forwards;transition:transform .28s,border-color .28s,box-shadow .28s}
+    .latest-card:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--gold);opacity:.45}
+    .latest-card time{color:var(--gold);font:9px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+    .latest-card strong{margin:14px 0 8px;color:#eee4ce;font:500 16px var(--display);overflow-wrap:anywhere}
+    .latest-card span{color:#9da9ba;font:10px/1.5 var(--sans);letter-spacing:.035em}
+    .latest-card:hover{transform:translateY(-4px);border-color:rgba(201,169,106,.45);box-shadow:0 10px 28px rgba(0,0,0,.16)}
+    @keyframes explorerCardIn{to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes explorerAura{from{opacity:.55;transform:translate3d(-1%,0,0)}to{opacity:1;transform:translate3d(1%,1.5%,0)}}
+    @keyframes countGlow{0%,100%{text-shadow:0 0 8px rgba(201,169,106,.12)}50%{text-shadow:0 0 23px rgba(201,169,106,.38)}}
+    @keyframes refreshSpin{to{transform:rotate(360deg)}}
+    @media(max-width:850px){.explorer-grid,.latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.explorer-toolbar{grid-template-columns:minmax(0,1fr) minmax(150px,.38fr) 48px}}
+    @media(max-width:600px){.explorer-grid,.latest-grid{grid-template-columns:1fr}.explorer-toolbar{grid-template-columns:minmax(0,1fr) 46px;gap:8px}.explorer-search-wrap{grid-column:1/-1}.explorer-filter-wrap{grid-column:1}.explorer-refresh{grid-column:2;grid-row:2}.explorer-card{min-height:140px}.latest-section{margin-top:50px}.latest-heading-row{align-items:start;flex-direction:column;gap:8px}.explorer-status{font-size:9px}.explorer-card h3{margin-top:15px}}
+    @media(prefers-reduced-motion:reduce){.hero-art,.hero-art>g circle,.hero-art>circle:first-of-type{animation:none!important}.explorer-shell:before,.explorer-count,.explorer-card,.latest-card,.explorer-refresh{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
 
   </style>
 </head>
@@ -1238,28 +1260,23 @@
       <div class="section-heading reveal">
         <div class="eyebrow" data-i18n="exploreEyebrow">PARCOURIR LE MONDE</div>
         <h2 data-i18n="exploreTitle">Explorer Sirius’Maat</h2>
-        <p data-i18n="exploreDescription">Recherchez une page ou parcourez les articles du portail.</p>
+        <p data-i18n="exploreDescription">Retrouvez les pages, les récits et les secrets de Sirius’Maat.</p>
       </div>
 
       <div class="explorer-shell reveal">
         <div class="explorer-toolbar">
           <label class="explorer-search-wrap">
             <span aria-hidden="true">⌕</span>
-            <input id="explorerSearch" type="search" placeholder="Rechercher une page, un dossier…" autocomplete="off" aria-label="Rechercher dans toutes les pages">
+            <input id="explorerSearch" type="search" placeholder="Rechercher une page…" autocomplete="off" aria-label="Rechercher une page">
           </label>
           <label class="explorer-filter-wrap">
-            <span class="sr-only">Dossier</span>
-            <select id="explorerFolder" aria-label="Filtrer par dossier"><option value="">Tous les dossiers</option></select>
-          </label>
-          <label class="explorer-filter-wrap">
-            <span class="sr-only">Trier</span>
+            <span class="sr-only" id="explorerSortLabel">Trier les pages</span>
             <select id="explorerSort" aria-label="Ordre de tri">
               <option value="name">Nom A–Z</option>
-              <option value="folder">Dossier</option>
-              <option value="recent">Activité récente</option>
+              <option value="recent">Plus récentes</option>
             </select>
           </label>
-          <button class="explorer-refresh" id="explorerRefresh" type="button" aria-label="Actualiser le catalogue" title="Actualiser">↻</button>
+          <button class="explorer-refresh" id="explorerRefresh" type="button" aria-label="Actualiser" title="Actualiser">↻</button>
         </div>
 
         <div class="explorer-status" id="explorerStatus" role="status" aria-live="polite">Connexion au catalogue du dépôt…</div>
@@ -1275,13 +1292,13 @@
         <section class="latest-section" aria-labelledby="latestHeading">
           <div class="latest-heading-row">
             <div>
-              <div class="eyebrow" id="latestEyebrow">MISES À JOUR DU DÉPÔT</div>
+              <div class="eyebrow" id="latestEyebrow">DERNIÈRES NOUVEAUTÉS</div>
               <h3 id="latestHeading">Actualité</h3>
             </div>
             <span class="latest-updated" id="latestUpdated"></span>
           </div>
           <div class="latest-grid" id="latestGrid"></div>
-          <div class="latest-empty" id="latestEmpty" hidden>Aucune modification récente de page HTML n’a été trouvée.</div>
+          <div class="latest-empty" id="latestEmpty" hidden>Aucune nouveauté récente.</div>
         </section>
       </div>
 
@@ -1389,7 +1406,7 @@
 
       exploreEyebrow:"PARCOURIR LE MONDE",
       exploreTitle:"Explorer Sirius’Maat",
-      exploreDescription:"Parcourez toutes les pages HTML du dépôt, quel que soit leur dossier.",
+      exploreDescription:"Retrouvez les pages, les récits et les secrets de Sirius’Maat.",
       searchPlaceholder:"Rechercher un article...",
       chooseArticle:"Choisir un article",
       noSearchResults:"Aucun article ne correspond à votre recherche.",
@@ -1477,7 +1494,7 @@
 
       exploreEyebrow:"TRAVEL THE WORLD",
       exploreTitle:"Explore Sirius’Maat",
-      exploreDescription:"Browse every HTML page in the repository, across all folders.",
+      exploreDescription:"Find pages, stories and secrets from Sirius’Maat.",
       searchPlaceholder:"Search for an article...",
       chooseArticle:"Choose an article",
       noSearchResults:"No articles match your search.",
@@ -1654,17 +1671,19 @@
     );
 
     document.getElementById("latestHeading").textContent = language === "fr" ? "Actualité" : "Latest updates";
-    document.getElementById("latestEyebrow").textContent = language === "fr" ? "MISES À JOUR DU DÉPÔT" : "REPOSITORY UPDATES";
-    document.getElementById("explorerSearch").placeholder = language === "fr" ? "Rechercher une page, un dossier…" : "Search pages and folders…";
-    document.getElementById("explorerRefresh").setAttribute("aria-label", language === "fr" ? "Actualiser le catalogue" : "Refresh catalogue");
+    document.getElementById("latestEyebrow").textContent = language === "fr" ? "DERNIÈRES NOUVEAUTÉS" : "LATEST DISCOVERIES";
+    document.getElementById("explorerSearch").placeholder = language === "fr" ? "Rechercher une page…" : "Search for a page…";
+    document.getElementById("explorerSearch").setAttribute("aria-label", language === "fr" ? "Rechercher une page" : "Search for a page");
+    document.getElementById("explorerRefresh").setAttribute("aria-label", language === "fr" ? "Actualiser" : "Refresh");
+    document.getElementById("explorerSort").setAttribute("aria-label", language === "fr" ? "Ordre de tri" : "Sort order");
+    document.getElementById("explorerSortLabel").textContent = language === "fr" ? "Trier les pages" : "Sort pages";
     document.querySelector('#explorerSort option[value="name"]').textContent = language === "fr" ? "Nom A–Z" : "Name A–Z";
-    document.querySelector('#explorerSort option[value="folder"]').textContent = language === "fr" ? "Dossier" : "Folder";
-    document.querySelector('#explorerSort option[value="recent"]').textContent = language === "fr" ? "Activité récente" : "Recent activity";
-    if (typeof populateFolders === "function" && repositoryPages.length) {
-      populateFolders();
+    document.querySelector('#explorerSort option[value="recent"]').textContent = language === "fr" ? "Plus récentes" : "Most recent";
+    if (typeof renderExplorer === "function" && repositoryPages.length) {
       renderExplorer();
       explorerStatus.textContent = explorerText().ready(repositoryPages.length);
     }
+    if (typeof renderLatest === "function" && recentActivity.length) renderLatest();
 
     document.getElementById("comingText").textContent =
       activeComing
@@ -1677,7 +1696,6 @@
     }
 
     updateMusicToggle();
-    updateFeatureBrowser();
   }
 
   function updateMusicToggle() {
@@ -1981,9 +1999,8 @@
     });
   });
 
-  /* Explorateur : indexation récursive de tous les fichiers HTML du dépôt */
+  /* Explorateur : pages du site, sans exposer leur emplacement */
   const explorerSearch = document.getElementById("explorerSearch");
-  const explorerFolder = document.getElementById("explorerFolder");
   const explorerSort = document.getElementById("explorerSort");
   const explorerGrid = document.getElementById("explorerGrid");
   const explorerStatus = document.getElementById("explorerStatus");
@@ -1998,18 +2015,24 @@
   const REPOSITORY = "SiriusMaat/SiriusMaat.github.io";
   const BRANCH = "main";
   let repositoryPages = [];
+  let recentActivity = [];
   let gagOnly = false;
 
   const explorerText = () => currentLanguage === "fr" ? {
-    loading:"Lecture de l’arborescence complète du dépôt…", ready:n=>`${n} fichiers HTML indexés dans le dépôt.`, failed:"Impossible de lire le dépôt. Vérifiez que le dépôt est public et que l’API GitHub est disponible.", none:"Aucune page ne correspond à ces critères.", pages:"pages HTML", all:"Tous les dossiers", name:"Nom A–Z", folder:"Dossier", recent:"Activité récente", gag:"Gag’Némons", latest:"MISES À JOUR DU DÉPÔT", actual:"Actualité", noRecent:"Aucune modification récente de page HTML n’a été trouvée.", updated:"Actualisé", open:"OUVRIR LA PAGE", noDate:"Date indisponible"
+    loading:"Les archives s’ouvrent…", ready:n=>`${n} pages prêtes à être explorées.`, failed:"Impossible de charger les pages pour le moment. Réessayez dans un instant.", none:"Aucune page ne correspond à votre recherche.", pages:"pages à découvrir", gag:"Gag’Némons", noRecent:"Aucune nouveauté récente.", updated:"Mis à jour le", added:"Nouvelle page", modified:"Page actualisée", page:"Découvrir la page", noDate:"Date indisponible"
   } : {
-    loading:"Reading the complete repository tree…", ready:n=>`${n} HTML files indexed across the repository.`, failed:"Unable to read the repository. Check that it is public and that the GitHub API is available.", none:"No pages match these filters.", pages:"HTML pages", all:"All folders", name:"Name A–Z", folder:"Folder", recent:"Recent activity", gag:"Gag’Némons", latest:"REPOSITORY UPDATES", actual:"Latest updates", noRecent:"No recent HTML page changes were found.", updated:"Updated", open:"OPEN PAGE", noDate:"Date unavailable"
+    loading:"Opening the archives…", ready:n=>`${n} pages ready to explore.`, failed:"The pages could not be loaded right now. Please try again shortly.", none:"No page matches your search.", pages:"pages to discover", gag:"Gag’Némons", noRecent:"No recent discoveries.", updated:"Updated on", added:"New page", modified:"Page updated", page:"Discover page", noDate:"Date unavailable"
+  };
+
+  const knownPageNames = {
+    "calendar.html": {fr:"Calendrier",en:"Calendar"},
+    "chronology.html": {fr:"Chronologie",en:"Chronology"}
   };
 
   function isGagNemonPage(path) {
     const p = path.toLocaleLowerCase();
     const known = ["docrogar.html","lino.html","bhenlac.html","rabaram.html","pothbreter.html","gongue.html"];
-    return known.includes(p.split("/").pop()) || /gag.?n[eé]mon/.test(p) || /gag.?n[eé]mon/.test(p.split("/").pop());
+    return known.includes(p.split("/").pop()) || /gag.?n[eé]mon/.test(p);
   }
 
   function escapeExplorer(value) {
@@ -2017,42 +2040,80 @@
   }
 
   function pageTitle(path) {
-    const file = path.split("/").pop().replace(/\.(html?|HTML?)$/i, "");
-    return file.replace(/[-_]+/g," ").replace(/([a-z])([A-Z])/g,"$1 $2");
+    const file = path.split("/").pop();
+    const known = knownPageNames[file.toLocaleLowerCase()];
+    if (known) return known[currentLanguage];
+    const base = file.replace(/\.html?$/i, "");
+    return base.replace(/[-_]+/g," ").replace(/([a-z])([A-Z])/g,"$1 $2");
   }
 
   function renderExplorer() {
     const t = explorerText();
     const query = explorerSearch.value.trim().toLocaleLowerCase();
-    const folder = explorerFolder.value;
     let list = repositoryPages.filter(page => {
+      const displayTitle = pageTitle(page.path);
       const gagMatch = !gagOnly || isGagNemonPage(page.path);
-      const folderMatch = !folder || (page.path.includes("/") ? page.path.slice(0,page.path.lastIndexOf("/")) : "(racine)") === folder;
-      const searchMatch = !query || `${page.path} ${page.title}`.toLocaleLowerCase().includes(query);
-      return gagMatch && folderMatch && searchMatch;
+      const searchMatch = !query || `${displayTitle} ${page.path.split("/").pop()}`.toLocaleLowerCase().includes(query);
+      return gagMatch && searchMatch;
     });
-    const mode = explorerSort.value;
-    list.sort((a,b) => mode === "folder" ? a.path.localeCompare(b.path) : mode === "recent" ? (b.lastCommit||0)-(a.lastCommit||0) || a.title.localeCompare(b.title) : a.title.localeCompare(b.title));
+    list.sort((a,b) => explorerSort.value === "recent"
+      ? (b.lastCommit||0)-(a.lastCommit||0) || pageTitle(a.path).localeCompare(pageTitle(b.path))
+      : pageTitle(a.path).localeCompare(pageTitle(b.path)));
+
     explorerCount.textContent = list.length.toLocaleString(currentLanguage);
     explorerCountLabel.textContent = t.pages;
     explorerGagFilter.setAttribute("aria-pressed",String(gagOnly));
     explorerGagFilter.textContent = t.gag;
     explorerEmpty.hidden = list.length !== 0;
     explorerEmpty.textContent = t.none;
-    explorerGrid.innerHTML = list.map(page => {
-      const path = page.path;
-      const folderName = path.includes("/") ? path.slice(0,path.lastIndexOf("/")) : (currentLanguage === "fr" ? "Racine" : "Root");
-      const isGag = isGagNemonPage(path);
+    explorerGrid.innerHTML = list.map((page,index) => {
+      const isGag = isGagNemonPage(page.path);
+      const href = encodeURI(page.path).replace(/#/g,"%23");
       const date = page.lastCommit ? new Date(page.lastCommit*1000).toLocaleDateString(currentLanguage,{year:"numeric",month:"short",day:"numeric"}) : "";
-      return `<a class="explorer-card" href="${encodeURI(path).replace(/#/g,"%23")}"><span class="explorer-card-top"><span>${escapeExplorer(folderName)}</span><span class="explorer-card-icon">${isGag?"✦":"◇"}</span></span><h3>${escapeExplorer(page.title)}</h3><p>${isGag?t.gag:(currentLanguage === "fr" ? "Page du dépôt Sirius’Maat" : "Sirius’Maat repository page")}</p><span class="explorer-card-path">${escapeExplorer(path)}${date?` · ${escapeExplorer(date)}`:""}</span></a>`;
+      const meta = date ? `${currentLanguage === "fr" ? "Actualisé" : "Updated"} · ${escapeExplorer(date)}` : (isGag ? t.gag : (currentLanguage === "fr" ? "Univers Sirius’Maat" : "Sirius’Maat universe"));
+      return `<a class="explorer-card" href="${href}" style="--card-delay:${Math.min(index,18)*42}ms"><span class="explorer-card-top"><span>${isGag ? t.gag : (currentLanguage === "fr" ? "À découvrir" : "Discover")}</span><span class="explorer-card-icon" aria-hidden="true">${isGag?"✦":"◇"}</span></span><h3>${escapeExplorer(pageTitle(page.path))}</h3><p>${isGag ? (currentLanguage === "fr" ? "Montagnes anciennes et secrets de la Cristalchimie." : "Ancient mountains and the secrets of Cristalchimie.") : (currentLanguage === "fr" ? "Un récit à découvrir dans Sirius’Maat." : "A story to discover in Sirius’Maat.")}</p><span class="explorer-card-bottom"><span>${meta}</span><span aria-hidden="true">↗</span></span></a>`;
     }).join("");
   }
 
-  function populateFolders() {
-    const folders = [...new Set(repositoryPages.map(p => p.path.includes("/") ? p.path.slice(0,p.path.lastIndexOf("/")) : "(racine)"))].sort((a,b)=>a.localeCompare(b));
-    const selected = explorerFolder.value;
-    explorerFolder.innerHTML = `<option value="">${currentLanguage === "fr" ? "Tous les dossiers" : "All folders"}</option>` + folders.map(f=>`<option value="${escapeExplorer(f)}">${escapeExplorer(f === "(racine)" ? (currentLanguage === "fr"?"Racine":"Root") : f)}</option>`).join("");
-    if (folders.includes(selected)) explorerFolder.value = selected;
+  function renderLatest() {
+    const t = explorerText();
+    const recent = recentActivity.slice(0,6);
+    latestGrid.innerHTML = recent.map((item,index) => {
+      const date = new Date(item.stamp*1000);
+      const dateLabel = date.toLocaleDateString(currentLanguage,{year:"numeric",month:"long",day:"numeric"});
+      const title = pageTitle(item.path);
+      const status = item.status === "added" ? t.added : t.modified;
+      return `<article class="latest-card" style="--card-delay:${index*75}ms"><time datetime="${date.toISOString()}">${escapeExplorer(dateLabel)}</time><strong>${escapeExplorer(title)}</strong><span>${status}</span></article>`;
+    }).join("");
+    latestEmpty.hidden = recent.length !== 0;
+    latestEmpty.textContent = t.noRecent;
+    latestUpdated.textContent = recent.length ? `${t.updated} · ${new Date().toLocaleDateString(currentLanguage)}` : "";
+  }
+
+  async function loadRecentActivity() {
+    const response = await fetch(`https://api.github.com/repos/${REPOSITORY}/commits?per_page=12`,{headers:{Accept:"application/vnd.github+json"}});
+    if (!response.ok) throw new Error("Commit list unavailable");
+    const commits = await response.json();
+    const details = await Promise.all(commits.slice(0,8).map(async commit => {
+      try {
+        const result = await fetch(commit.url,{headers:{Accept:"application/vnd.github+json"}});
+        if (!result.ok) return null;
+        return {commit,detail:await result.json()};
+      } catch { return null; }
+    }));
+    const recentByPath = new Map();
+    for (const entry of details.filter(Boolean)) {
+      const {commit,detail} = entry;
+      const stamp = Math.floor(new Date(commit.commit.author.date).getTime()/1000);
+      for (const file of detail.files||[]) {
+        if (!/\.html?$/i.test(file.filename) || /^index\.html$/i.test(file.filename) || /^404\.html$/i.test(file.filename)) continue;
+        if (!recentByPath.has(file.filename)) recentByPath.set(file.filename,{path:file.filename,stamp,status:file.status});
+        const page = repositoryPages.find(p=>p.path===file.filename);
+        if (page && !page.lastCommit) page.lastCommit=stamp;
+      }
+    }
+    recentActivity = [...recentByPath.values()].sort((a,b)=>b.stamp-a.stamp).slice(0,6);
+    renderLatest();
   }
 
   async function loadRepositoryPages() {
@@ -2063,57 +2124,25 @@
       const response = await fetch(`https://api.github.com/repos/${REPOSITORY}/git/trees/${BRANCH}?recursive=1`,{headers:{Accept:"application/vnd.github+json"}});
       if (!response.ok) throw new Error(`GitHub API ${response.status}`);
       const data = await response.json();
-      if (data.truncated) throw new Error("GitHub tree response was truncated");
-      repositoryPages = (data.tree||[]).filter(item => item.type === "blob" && /\.html?$/i.test(item.path) && !/^index\.html$/i.test(item.path) && !/^404\.html$/i.test(item.path)).map(item=>({path:item.path,title:pageTitle(item.path),lastCommit:0}));
-      await loadRecentActivity();
-      populateFolders();
+      if (data.truncated) throw new Error("Repository tree response was truncated");
+      repositoryPages = (data.tree||[])
+        .filter(item => item.type === "blob" && /\.html?$/i.test(item.path) && !/^index\.html$/i.test(item.path) && !/^404\.html$/i.test(item.path))
+        .map(item=>({path:item.path,title:pageTitle(item.path),lastCommit:0}));
+      try { await loadRecentActivity(); }
+      catch(error) { console.warn("Recent activity unavailable:",error); recentActivity=[]; renderLatest(); }
+      repositoryPages.forEach(page => { page.title = pageTitle(page.path); });
       renderExplorer();
-      explorerStatus.textContent = t.ready(repositoryPages.length);
+      explorerStatus.textContent = explorerText().ready(repositoryPages.length);
     } catch(error) {
       console.error("Sirius’Maat explorer:",error);
-      explorerStatus.textContent = t.failed;
+      explorerStatus.textContent = explorerText().failed;
       explorerGrid.innerHTML = "";
       explorerEmpty.hidden = false;
-      explorerEmpty.textContent = t.failed;
+      explorerEmpty.textContent = explorerText().failed;
     } finally { explorerRefresh.disabled = false; }
   }
 
-  async function loadRecentActivity() {
-    const t = explorerText();
-    try {
-      const response = await fetch(`https://api.github.com/repos/${REPOSITORY}/commits?per_page=20`,{headers:{Accept:"application/vnd.github+json"}});
-      if (!response.ok) throw new Error("Commit list unavailable");
-      const commits = await response.json();
-      const recentByPath = new Map();
-      for (const commit of commits.slice(0,12)) {
-        const detailResponse = await fetch(commit.url,{headers:{Accept:"application/vnd.github+json"}});
-        if (!detailResponse.ok) continue;
-        const detail = await detailResponse.json();
-        const stamp = Math.floor(new Date(commit.commit.author.date).getTime()/1000);
-        for (const file of detail.files||[]) {
-          if (!/\.html?$/i.test(file.filename) || /^index\.html$/i.test(file.filename) || /^404\.html$/i.test(file.filename)) continue;
-          if (!recentByPath.has(file.filename)) recentByPath.set(file.filename,{path:file.filename,title:pageTitle(file.filename),stamp,status:file.status,message:commit.commit.message.split("\n")[0]});
-          const page = repositoryPages.find(p=>p.path===file.filename);
-          if (page && !page.lastCommit) page.lastCommit=stamp;
-        }
-      }
-      const recent = [...recentByPath.values()].sort((a,b)=>b.stamp-a.stamp).slice(0,6);
-      latestGrid.innerHTML = recent.map(item=>`<a class="latest-card" href="${encodeURI(item.path).replace(/#/g,"%23")}"><time datetime="${new Date(item.stamp*1000).toISOString()}">${new Date(item.stamp*1000).toLocaleDateString(currentLanguage,{year:"numeric",month:"long",day:"numeric"})}</time><strong>${escapeExplorer(item.title)}</strong><span>${item.status === "added" ? (currentLanguage === "fr" ? "Nouvelle page ajoutée" : "New page added") : (currentLanguage === "fr" ? "Page modifiée" : "Updated page")} · ${escapeExplorer(item.message||t.open)}<br>${escapeExplorer(item.path)}</span></a>`).join("");
-      latestEmpty.hidden = recent.length !== 0;
-      latestEmpty.textContent = t.noRecent;
-      latestUpdated.textContent = `${t.updated} · ${new Date().toLocaleDateString(currentLanguage)}`;
-      if (explorerSort.value === "recent") renderExplorer();
-    } catch(error) {
-      console.warn("Recent HTML activity unavailable:",error);
-      latestGrid.innerHTML="";
-      latestEmpty.hidden=false;
-      latestEmpty.textContent=t.noRecent;
-      latestUpdated.textContent="";
-    }
-  }
-
   explorerSearch.addEventListener("input",renderExplorer);
-  explorerFolder.addEventListener("change",renderExplorer);
   explorerSort.addEventListener("change",renderExplorer);
   explorerGagFilter.addEventListener("click",()=>{gagOnly=!gagOnly;renderExplorer();});
   explorerRefresh.addEventListener("click",loadRepositoryPages);
