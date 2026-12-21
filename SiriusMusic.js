@@ -1,7 +1,7 @@
 
 /* =========================================================
-   SIRIUS'MAAT — SIRIUS MUSIC
-   Lecteur musical global du site
+   SIRIUS'MAAT — SIRIUS MUSIC V4
+   Recherche dans tout le dépôt GitHub
    ========================================================= */
 
 const CONFIG = {
@@ -9,14 +9,28 @@ const CONFIG = {
     repository: "SiriusMaat.github.io",
     branch: "main",
 
-    cacheKey: "siriusMusicTracksCache_v2",
+    cacheKey: "siriusMusicTracksCache_v4",
     stateKey: "siriusMusicPlayerState_v1",
 
-    cacheDuration: 1000 * 60 * 30
+    cacheDuration: 1000 * 60 * 30,
+    requestTimeout: 15000,
+
+    // Formats audio courants
+    audioExtensions: [
+        ".mp3",
+        ".wav",
+        ".ogg",
+        ".oga",
+        ".m4a",
+        ".aac",
+        ".opus",
+        ".webm",
+        ".flac"
+    ]
 };
 
 /* =========================================================
-   ÉTAT DU LECTEUR
+   ÉTAT
    ========================================================= */
 
 const state = {
@@ -65,122 +79,308 @@ function formatTime(seconds) {
 
 function saveState() {
     try {
-        sessionStorage.setItem(
-            CONFIG.stateKey,
-            JSON.stringify({
-                currentPath: state.tracks[state.currentIndex]?.path || null,
-                currentTime: state.audio?.currentTime || 0,
-                volume: state.audio?.volume ?? 0.7,
-                wasPlaying: state.audio ? !state.audio.paused : false
-            })
-        );
+        sessionStorage.setItem(CONFIG.stateKey, JSON.stringify({
+            currentPath: state.tracks[state.currentIndex]?.path || null,
+            currentTime: state.audio?.currentTime || 0,
+            volume: state.audio?.volume ?? 0.7,
+            wasPlaying: state.audio ? !state.audio.paused : false
+        }));
     } catch (error) {
-        console.warn("[SiriusMusic] Impossible de sauvegarder :", error);
+        console.warn("[SiriusMusic] Sauvegarde impossible :", error);
     }
 }
 
 function loadSavedState() {
     try {
-        const saved = sessionStorage.getItem(CONFIG.stateKey);
-        return saved ? JSON.parse(saved) : null;
+        return JSON.parse(
+            sessionStorage.getItem(CONFIG.stateKey) || "null"
+        );
     } catch {
         return null;
     }
 }
 
 /* =========================================================
-   DÉTECTION DES THÈMES SUR GITHUB
+   REQUÊTES GITHUB AVEC DÉLAI MAXIMAL
    ========================================================= */
 
-async function discoverTracks() {
-    const cache = (() => {
-        try {
-            return JSON.parse(sessionStorage.getItem(CONFIG.cacheKey));
-        } catch {
-            return null;
-        }
-    })();
+async function fetchJSON(url) {
+    const controller = new AbortController();
 
-    if (
-        cache &&
-        Array.isArray(cache.tracks) &&
-        Date.now() - cache.timestamp < CONFIG.cacheDuration
-    ) {
-        return cache.tracks;
-    }
-
-    const apiURL =
-        `https://api.github.com/repos/${CONFIG.owner}/` +
-        `${CONFIG.repository}/git/trees/${CONFIG.branch}?recursive=1`;
-
-    const response = await fetch(apiURL, {
-        headers: {
-            Accept: "application/vnd.github+json"
-        }
-    });
-
-    if (!response.ok) {
-        throw new Error(
-            `GitHub a répondu avec le statut ${response.status}.`
-        );
-    }
-
-    const data = await response.json();
-
-    if (data.truncated) {
-        throw new Error(
-            "L'arborescence GitHub est trop volumineuse pour être parcourue entièrement."
-        );
-    }
-
-    const tracks = data.tree
-        .filter(item => {
-            if (item.type !== "blob") return false;
-
-            const filename = item.path.split("/").pop();
-            const normalizedFilename = normalizeName(filename);
-
-            return (
-                normalizedFilename.endsWith(".mp3") &&
-                normalizedFilename.includes("theme")
-            );
-        })
-        .map(item => {
-            const filename = item.path.split("/").pop();
-
-            const name = filename.replace(/\.mp3$/i, "");
-
-            const encodedPath = item.path
-                .split("/")
-                .map(part => encodeURIComponent(part))
-                .join("/");
-
-            return {
-                name,
-                path: item.path,
-                url:
-                    `https://raw.githubusercontent.com/` +
-                    `${CONFIG.owner}/${CONFIG.repository}/` +
-                    `${CONFIG.branch}/${encodedPath}`
-            };
-        })
-        .sort((a, b) => a.name.localeCompare(b.name, undefined, {
-            sensitivity: "base"
-        }));
+    const timeout = setTimeout(
+        () => controller.abort(),
+        CONFIG.requestTimeout
+    );
 
     try {
-        sessionStorage.setItem(
-            CONFIG.cacheKey,
-            JSON.stringify({
-                timestamp: Date.now(),
-                tracks
-            })
+        const response = await fetch(url, {
+            method: "GET",
+            headers: {
+                Accept: "application/vnd.github+json"
+            },
+            signal: controller.signal,
+            cache: "no-store"
+        });
+
+        const text = await response.text();
+
+        let data;
+
+        try {
+            data = JSON.parse(text);
+        } catch {
+            throw new Error(
+                `Réponse GitHub invalide (HTTP ${response.status}).`
+            );
+        }
+
+        if (!response.ok) {
+            const message = data.message || "Erreur inconnue";
+
+            if (response.status === 403 || response.status === 429) {
+                throw new Error(
+                    "GitHub limite temporairement les requêtes. " +
+                    "Réessaie plus tard. Détail : " + message
+                );
+            }
+
+            throw new Error(
+                `GitHub HTTP ${response.status} : ${message}`
+            );
+        }
+
+        return data;
+
+    } catch (error) {
+        if (error.name === "AbortError") {
+            throw new Error(
+                "GitHub ne répond pas. La recherche a dépassé 15 secondes."
+            );
+        }
+
+        throw error;
+
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
+/* =========================================================
+   CACHE
+   ========================================================= */
+
+function getCachedTracks() {
+    try {
+        const cache = JSON.parse(
+            localStorage.getItem(CONFIG.cacheKey) || "null"
         );
+
+        if (!cache || !Array.isArray(cache.tracks)) {
+            return null;
+        }
+
+        return cache;
+    } catch {
+        return null;
+    }
+}
+
+function saveCachedTracks(tracks) {
+    try {
+        localStorage.setItem(CONFIG.cacheKey, JSON.stringify({
+            timestamp: Date.now(),
+            tracks
+        }));
     } catch (error) {
         console.warn("[SiriusMusic] Cache indisponible :", error);
     }
+}
 
-    return tracks;
+/* =========================================================
+   RECHERCHE DE L'ARBORESCENCE DU DÉPÔT
+   ========================================================= */
+
+async function getRepositoryTree() {
+    const base =
+        `https://api.github.com/repos/` +
+        `${CONFIG.owner}/${CONFIG.repository}`;
+
+    // Première tentative : branche configurée.
+    const branchURL =
+        `${base}/git/trees/` +
+        `${encodeURIComponent(CONFIG.branch)}?recursive=1`;
+
+    try {
+        const data = await fetchJSON(branchURL);
+
+        if (!Array.isArray(data.tree)) {
+            throw new Error("GitHub n'a pas renvoyé d'arborescence valide.");
+        }
+
+        if (data.truncated) {
+            throw new Error(
+                "L'arborescence GitHub est tronquée. " +
+                "Le dépôt contient trop d'éléments pour cette recherche."
+            );
+        }
+
+        return data.tree;
+
+    } catch (error) {
+        // Si main n'existe pas, on tente la branche par défaut.
+        if (!String(error.message).includes("HTTP 404")) {
+            throw error;
+        }
+    }
+
+    const repositoryInfo = await fetchJSON(base);
+
+    if (!repositoryInfo.default_branch) {
+        throw new Error(
+            "Impossible de déterminer la branche principale du dépôt."
+        );
+    }
+
+    const defaultBranch = repositoryInfo.default_branch;
+
+    const fallbackURL =
+        `${base}/git/trees/` +
+        `${encodeURIComponent(defaultBranch)}?recursive=1`;
+
+    const data = await fetchJSON(fallbackURL);
+
+    if (!Array.isArray(data.tree)) {
+        throw new Error("Arborescence GitHub invalide.");
+    }
+
+    if (data.truncated) {
+        throw new Error(
+            "L'arborescence du dépôt est trop volumineuse et a été tronquée."
+        );
+    }
+
+    return data.tree;
+}
+
+/* =========================================================
+   DÉTECTION DE TOUS LES FICHIERS AUDIO
+   ========================================================= */
+
+function isAudioFile(path) {
+    const normalizedPath = normalizeName(path);
+
+    // Le mot "theme" peut être dans :
+    // - le nom du fichier
+    // - le nom d'un dossier
+    // - n'importe quelle partie du chemin
+
+    if (!normalizedPath.includes("theme")) {
+        return false;
+    }
+
+    const extension = (
+        "." + String(path).split(".").pop()
+    ).toLowerCase();
+
+    return CONFIG.audioExtensions.includes(extension);
+}
+
+function makeRawURL(path, branch = CONFIG.branch) {
+    const encodedPath = path
+        .split("/")
+        .map(part => encodeURIComponent(part))
+        .join("/");
+
+    return (
+        `https://raw.githubusercontent.com/` +
+        `${CONFIG.owner}/${CONFIG.repository}/` +
+        `${encodeURIComponent(branch)}/${encodedPath}`
+    );
+}
+
+/* =========================================================
+   DÉCOUVERTE DE LA BIBLIOTHÈQUE
+   ========================================================= */
+
+async function discoverTracks() {
+    const cache = getCachedTracks();
+
+    // Cache récent : chargement immédiat.
+    if (
+        cache &&
+        Date.now() - cache.timestamp < CONFIG.cacheDuration
+    ) {
+        console.info(
+            "[SiriusMusic] Bibliothèque chargée depuis le cache."
+        );
+
+        return cache.tracks;
+    }
+
+    try {
+        updateStatus(t(
+            "Connexion à GitHub...",
+            "Connecting to GitHub..."
+        ));
+
+        const tree = await getRepositoryTree();
+
+        updateStatus(t(
+            "Recherche de tous les fichiers Thème...",
+            "Searching all Theme files..."
+        ));
+
+        const tracks = tree
+            .filter(item => {
+                return (
+                    item.type === "blob" &&
+                    typeof item.path === "string" &&
+                    isAudioFile(item.path)
+                );
+            })
+            .map(item => {
+                const filename = item.path.split("/").pop();
+
+                return {
+                    name: filename.replace(/\.[^.]+$/, ""),
+                    path: item.path,
+                    url: makeRawURL(item.path)
+                };
+            })
+            .sort((a, b) =>
+                a.name.localeCompare(b.name, undefined, {
+                    sensitivity: "base"
+                })
+            );
+
+        saveCachedTracks(tracks);
+
+        console.info(
+            `[SiriusMusic] ${tracks.length} fichier(s) audio trouvé(s).`,
+            tracks
+        );
+
+        return tracks;
+
+    } catch (error) {
+        console.error("[SiriusMusic] Recherche GitHub échouée :", error);
+
+        // Si GitHub ne répond pas, on essaie l'ancien cache.
+        if (cache && Array.isArray(cache.tracks)) {
+            console.warn(
+                "[SiriusMusic] Utilisation du cache précédent."
+            );
+
+            updateStatus(t(
+                "GitHub indisponible : ancienne bibliothèque utilisée.",
+                "GitHub unavailable: using previous library."
+            ));
+
+            return cache.tracks;
+        }
+
+        throw error;
+    }
 }
 
 /* =========================================================
@@ -343,9 +543,10 @@ function createInterface() {
         #sm-status {
             min-height: 15px;
             margin-top: 12px;
-            color: #999;
+            color: #aaa;
             font-size: 10px;
-            line-height: 1.4;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
         }
 
         #sm-audio {
@@ -372,9 +573,7 @@ function createInterface() {
     root.innerHTML = `
         <button id="sm-toggle" type="button"
             aria-label="Ouvrir le lecteur musical"
-            title="Sirius'Maat Music">
-            ♪
-        </button>
+            title="Sirius'Maat Music">♪</button>
 
         <div id="sm-panel">
             <div id="sm-header">
@@ -406,13 +605,15 @@ function createInterface() {
             </div>
 
             <div id="sm-volume-row">
-                <span id="sm-volume-icon">♪</span>
+                <span>♪</span>
                 <input id="sm-volume" type="range"
                     min="0" max="1" step="0.01" value="0.7"
                     aria-label="Volume">
             </div>
 
-            <div id="sm-status">Chargement des thèmes...</div>
+            <div id="sm-status">
+                Chargement de la bibliothèque...
+            </div>
         </div>
 
         <audio id="sm-audio" preload="metadata"></audio>
@@ -433,57 +634,46 @@ function createInterface() {
 function translateInterface() {
     state.language = getLanguage();
 
-    const elements = {
-        heading: document.getElementById("sm-heading"),
-        toggle: document.getElementById("sm-toggle"),
-        close: document.getElementById("sm-close"),
-        previous: document.getElementById("sm-prev"),
-        next: document.getElementById("sm-next"),
-        play: document.getElementById("sm-play"),
-        progress: document.getElementById("sm-progress"),
-        volume: document.getElementById("sm-volume")
-    };
+    const heading = document.getElementById("sm-heading");
 
-    if (!elements.heading) return;
+    if (!heading) return;
 
-    elements.heading.textContent =
-        state.language === "en"
-            ? "Sirius'Maat · Theme"
-            : "Sirius'Maat · Thème";
+    heading.textContent = state.language === "en"
+        ? "Sirius'Maat · Theme"
+        : "Sirius'Maat · Thème";
 
-    elements.toggle.setAttribute(
+    document.getElementById("sm-toggle").setAttribute(
         "aria-label",
         t("Ouvrir le lecteur musical", "Open music player")
     );
 
-    elements.close.setAttribute(
+    document.getElementById("sm-close").setAttribute(
         "aria-label",
         t("Fermer", "Close")
     );
 
-    elements.previous.setAttribute(
+    document.getElementById("sm-prev").setAttribute(
         "aria-label",
         t("Piste précédente", "Previous track")
     );
 
-    elements.next.setAttribute(
+    document.getElementById("sm-next").setAttribute(
         "aria-label",
         t("Piste suivante", "Next track")
     );
 
-    elements.progress.setAttribute(
+    document.getElementById("sm-progress").setAttribute(
         "aria-label",
         t("Progression", "Progress")
     );
 
-    elements.volume.setAttribute(
+    document.getElementById("sm-volume").setAttribute(
         "aria-label",
         t("Volume", "Volume")
     );
 
     updatePlayButton();
     updateTrackDisplay();
-    updateStatus();
 }
 
 /* =========================================================
@@ -499,18 +689,23 @@ function updateTrackDisplay() {
     if (state.isLoading) {
         name.textContent = "Sirius'Maat";
         subtitle.textContent = t(
-            "Chargement des thèmes...",
-            "Loading themes..."
+            "Recherche des thèmes...",
+            "Searching for themes..."
         );
         return;
     }
 
-    if (state.tracks.length === 0) {
-        name.textContent = t("Aucun thème trouvé", "No theme found");
-        subtitle.textContent = t(
-            "Aucun fichier MP3 correspondant.",
-            "No matching MP3 files."
+    if (!state.tracks.length) {
+        name.textContent = t(
+            "Aucun thème trouvé",
+            "No theme found"
         );
+
+        subtitle.textContent = t(
+            "Aucun fichier audio correspondant.",
+            "No matching audio files."
+        );
+
         return;
     }
 
@@ -536,18 +731,18 @@ function updateStatus(message = null) {
 
     if (state.isLoading) {
         status.textContent = t(
-            "Recherche des thèmes...",
-            "Searching for themes..."
+            "Chargement de la bibliothèque...",
+            "Loading library..."
         );
     } else if (state.tracks.length === 0) {
         status.textContent = t(
-            "Aucun fichier Thème.mp3 ou Theme.mp3 trouvé.",
-            "No Thème.mp3 or Theme.mp3 files found."
+            "Aucun fichier audio avec « Thème » dans son chemin.",
+            "No audio file with 'Theme' in its path."
         );
     } else {
         status.textContent = t(
-            "Bibliothèque musicale chargée.",
-            "Music library loaded."
+            `${state.tracks.length} fichier(s) audio trouvé(s).`,
+            `${state.tracks.length} audio file(s) found.`
         );
     }
 }
@@ -568,10 +763,10 @@ function updatePlayButton() {
 }
 
 /* =========================================================
-   LECTURE
+   LECTURE AUDIO
    ========================================================= */
 
-async function playTrack(index, startTime = 0, shouldPlay = true) {
+function playTrack(index, startTime = 0, shouldPlay = true) {
     if (!state.tracks.length) return;
 
     if (index < 0) index = state.tracks.length - 1;
@@ -580,57 +775,61 @@ async function playTrack(index, startTime = 0, shouldPlay = true) {
     state.currentIndex = index;
 
     const track = state.tracks[index];
+    const audio = state.audio;
 
-    state.audio.pause();
-    state.audio.src = track.url;
-    state.audio.load();
+    audio.pause();
 
-    updateTrackDisplay();
-    updatePlayButton();
-
-    state.audio.addEventListener("loadedmetadata", function restorePosition() {
-        state.audio.removeEventListener(
-            "loadedmetadata",
-            restorePosition
-        );
-
+    // Les événements sont préparés avant de charger le fichier.
+    audio.onloadedmetadata = async () => {
         if (Number.isFinite(startTime) && startTime > 0) {
-            state.audio.currentTime = Math.min(
+            audio.currentTime = Math.min(
                 startTime,
-                Math.max(0, state.audio.duration - 1)
+                Math.max(0, audio.duration - 1)
             );
         }
 
         updateProgress();
 
         if (shouldPlay) {
-            state.audio.play()
-                .then(() => {
-                    updatePlayButton();
-                    updateStatus();
-                    saveState();
-                })
-                .catch(() => {
-                    updatePlayButton();
-                    updateStatus(t(
-                        "Cliquez sur Lecture pour démarrer.",
-                        "Click Play to start playback."
-                    ));
-                });
+            try {
+                await audio.play();
+                updateStatus();
+            } catch (error) {
+                console.warn("[SiriusMusic] Lecture bloquée :", error);
+
+                updateStatus(t(
+                    "Clique sur Lecture pour démarrer.",
+                    "Click Play to start."
+                ));
+            }
         } else {
             updateStatus();
-            updatePlayButton();
         }
-    });
 
-    state.audio.addEventListener("error", function handleError() {
-        updateStatus(t(
-            "Impossible de lire ce fichier audio.",
-            "Unable to play this audio file."
-        ));
         updatePlayButton();
-    }, { once: true });
+        saveState();
+    };
 
+    audio.onerror = () => {
+        console.error(
+            "[SiriusMusic] Erreur audio :",
+            track.url,
+            audio.error
+        );
+
+        updateStatus(t(
+            "Fichier introuvable ou format non lisible : " + track.name,
+            "File missing or unsupported format: " + track.name
+        ));
+
+        updatePlayButton();
+    };
+
+    audio.src = track.url;
+    audio.load();
+
+    updateTrackDisplay();
+    updatePlayButton();
     saveState();
 }
 
@@ -645,27 +844,27 @@ async function togglePlayback() {
 
     if (state.audio.paused) {
         if (!state.audio.src) {
-            await playTrack(state.currentIndex);
+            playTrack(state.currentIndex);
             return;
         }
 
-        state.audio.play()
-            .then(() => {
-                updatePlayButton();
-                updateStatus();
-                saveState();
-            })
-            .catch(() => {
-                updateStatus(t(
-                    "La lecture n'a pas pu démarrer.",
-                    "Playback could not start."
-                ));
-            });
+        try {
+            await state.audio.play();
+            updateStatus();
+        } catch (error) {
+            console.warn("[SiriusMusic] Lecture impossible :", error);
+
+            updateStatus(t(
+                "La lecture a été bloquée. Réessaie avec Lecture.",
+                "Playback was blocked. Try pressing Play again."
+            ));
+        }
     } else {
         state.audio.pause();
-        updatePlayButton();
         saveState();
     }
+
+    updatePlayButton();
 }
 
 function nextTrack() {
@@ -686,7 +885,7 @@ function previousTrack() {
 }
 
 /* =========================================================
-   PROGRESSION ET VOLUME
+   PROGRESSION
    ========================================================= */
 
 function updateProgress() {
@@ -713,56 +912,68 @@ function updateProgress() {
 }
 
 /* =========================================================
-   COMMANDES ET ÉVÉNEMENTS
+   COMMANDES
    ========================================================= */
 
 function connectControls() {
     const audio = state.audio;
 
-    document.getElementById("sm-toggle")
-        .addEventListener("click", () => {
-            const panel = document.getElementById("sm-panel");
-
+    document.getElementById("sm-toggle").addEventListener(
+        "click",
+        () => {
             state.isOpen = !state.isOpen;
 
-            panel.classList.toggle("sm-visible", state.isOpen);
-        });
+            document.getElementById("sm-panel")
+                .classList.toggle("sm-visible", state.isOpen);
+        }
+    );
 
-    document.getElementById("sm-close")
-        .addEventListener("click", () => {
+    document.getElementById("sm-close").addEventListener(
+        "click",
+        () => {
             state.isOpen = false;
+
             document.getElementById("sm-panel")
                 .classList.remove("sm-visible");
-        });
+        }
+    );
 
-    document.getElementById("sm-play")
-        .addEventListener("click", togglePlayback);
+    document.getElementById("sm-play").addEventListener(
+        "click",
+        togglePlayback
+    );
 
-    document.getElementById("sm-next")
-        .addEventListener("click", nextTrack);
+    document.getElementById("sm-next").addEventListener(
+        "click",
+        nextTrack
+    );
 
-    document.getElementById("sm-prev")
-        .addEventListener("click", previousTrack);
+    document.getElementById("sm-prev").addEventListener(
+        "click",
+        previousTrack
+    );
 
-    document.getElementById("sm-progress")
-        .addEventListener("input", event => {
+    document.getElementById("sm-progress").addEventListener(
+        "input",
+        event => {
             if (!Number.isFinite(audio.duration)) return;
 
             audio.currentTime =
                 (Number(event.target.value) / 100) * audio.duration;
 
             updateProgress();
-        });
+        }
+    );
 
-    document.getElementById("sm-volume")
-        .addEventListener("input", event => {
+    document.getElementById("sm-volume").addEventListener(
+        "input",
+        event => {
             audio.volume = Number(event.target.value);
             saveState();
-        });
+        }
+    );
 
-    audio.addEventListener("timeupdate", () => {
-        updateProgress();
-    });
+    audio.addEventListener("timeupdate", updateProgress);
 
     audio.addEventListener("play", () => {
         updatePlayButton();
@@ -775,8 +986,6 @@ function connectControls() {
     });
 
     audio.addEventListener("ended", nextTrack);
-
-    audio.addEventListener("loadedmetadata", updateProgress);
 
     window.addEventListener("pagehide", saveState);
 }
@@ -791,13 +1000,19 @@ async function initSiriusMusic() {
     const saved = loadSavedState();
 
     if (saved && Number.isFinite(saved.volume)) {
-        state.audio.volume = Math.max(0, Math.min(1, saved.volume));
-        document.getElementById("sm-volume").value = state.audio.volume;
+        state.audio.volume = Math.max(
+            0,
+            Math.min(1, saved.volume)
+        );
+
+        document.getElementById("sm-volume").value =
+            state.audio.volume;
     } else {
         state.audio.volume = 0.7;
     }
 
     state.isLoading = true;
+
     updateTrackDisplay();
     updateStatus();
 
@@ -829,34 +1044,29 @@ async function initSiriusMusic() {
         updateTrackDisplay();
         updateStatus();
 
-        if (saved?.wasPlaying) {
-            await playTrack(
-                savedIndex,
-                Number(saved.currentTime) || 0,
-                true
-            );
-        } else {
-            await playTrack(savedIndex, 0, false);
-        }
+        // On restaure la piste et la position.
+        // Le navigateur peut demander un clic pour relancer l'audio.
+        playTrack(
+            savedIndex,
+            Number(saved?.currentTime) || 0,
+            Boolean(saved?.wasPlaying)
+        );
 
     } catch (error) {
-        console.error("[SiriusMusic]", error);
+        console.error("[SiriusMusic] ERREUR FATALE :", error);
 
         state.isLoading = false;
 
         updateTrackDisplay();
 
-        updateStatus(t(
-            "Erreur lors du chargement. Vérifiez le dépôt GitHub.",
-            "Loading error. Check the GitHub repository."
-        ));
+        updateStatus(
+            t("Erreur : ", "Error: ") + error.message
+        );
     }
-
-    translateInterface();
 }
 
 /* =========================================================
-   SURVEILLANCE DE LA LANGUE DU SITE
+   TRADUCTION AUTOMATIQUE
    ========================================================= */
 
 function watchLanguage() {
