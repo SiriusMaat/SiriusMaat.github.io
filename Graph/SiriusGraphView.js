@@ -3,7 +3,7 @@
    SIRIUS'MAAT — SIRIUS GRAPH VIEW
    Interactive Lore Graph powered by Cytoscape.js
 
-   Version: 3.0.0
+   Version: 4.0.0
 
    Dépendances :
    - SiriusGraph.js
@@ -24,7 +24,16 @@
 (function () {
   "use strict";
 
-  if (window.__SIRIUS_GRAPH_VIEW__) return;
+  // Autorise le remplacement d'une ancienne version déjà présente sur la page.
+  // Sans cela, le garde-fou global pouvait empêcher la nouvelle interface
+  // de s'initialiser si un ancien script avait été chargé auparavant.
+  if (window.SiriusGraphView && window.SiriusGraphView.version === "4.0.0") return;
+  if (window.SiriusGraphView && typeof window.SiriusGraphView.destroy === "function") {
+    try { window.SiriusGraphView.destroy(); } catch (error) {
+      console.warn("[SiriusGraphView] Remplacement de l'ancienne interface :", error);
+    }
+  }
+  window.__SIRIUS_GRAPH_VIEW__ = false;
   window.__SIRIUS_GRAPH_VIEW__ = true;
 
 
@@ -37,7 +46,7 @@
       "https://unpkg.com/cytoscape@3.30.4/dist/cytoscape.min.js",
 
     graphTitle: "Sirius’Maat",
-    graphSubtitle: "Exploration du lore · réseau de connaissances",
+    graphSubtitle: "Exploration du lore",
 
     // Lanceur discret.
     buttonText: "◈",
@@ -228,6 +237,8 @@
 
         border: 1px solid rgba(173, 157, 207, .24);
         border-radius: 50%;
+        appearance: none;
+        -webkit-appearance: none;
 
         background: rgba(15, 24, 41, .92);
         color: #d0c0f3;
@@ -266,11 +277,14 @@
         position: fixed;
         inset: 0;
 
-        z-index: 999999;
+        z-index: 2147483000;
 
         display: none;
         flex-direction: column;
-
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        isolation: isolate;
         overflow: hidden;
 
         background: ${CONFIG.background};
@@ -280,7 +294,10 @@
       }
 
       #sirius-graph-overlay.sg-open {
-        display: flex;
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
       }
 
 
@@ -336,11 +353,15 @@
       #sirius-graph-controls {
         display: flex;
         align-items: center;
-        gap: 7px;
+        justify-content: flex-end;
+        gap: 9px;
+        min-width: 0;
       }
 
       #sirius-graph-search {
-        width: min(280px, 30vw);
+        width: min(320px, 34vw);
+        min-width: 120px;
+        flex: 1 1 260px;
 
         padding: 9px 12px;
 
@@ -369,21 +390,28 @@
       }
 
       .sg-header-button {
-        padding: 8px 12px;
+        flex: 0 0 auto;
+        min-height: 36px;
+        padding: 8px 13px;
         border: 1px solid rgba(133,153,190,.24);
         border-radius: 9px;
         background: linear-gradient(180deg, #1a2941, #142137);
         color: #dce5f7;
 
         cursor: pointer;
-
-        font: inherit;
+        appearance: none;
+        -webkit-appearance: none;
+        white-space: nowrap;
+        font-family: inherit;
         font-size: 11px;
-
-        transition: background .2s, border-color .2s;
+        font-weight: 600;
+        line-height: 1;
+        box-shadow: 0 2px 8px rgba(0,0,0,.14);
+        transition: background .2s, border-color .2s, transform .2s;
       }
 
       .sg-header-button:hover {
+        transform: translateY(-1px);
         background: #263958;
         border-color: rgba(174,157,225,.72);
         box-shadow: 0 0 0 3px rgba(151,128,211,.08);
@@ -394,28 +422,6 @@
         border-color: rgba(176,151,235,.72);
         background: linear-gradient(180deg, #453866, #30294c);
         box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 0 18px rgba(142,113,208,.13);
-      }
-
-      .sg-layout-group {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        padding: 3px;
-        border: 1px solid rgba(133,153,190,.16);
-        border-radius: 11px;
-        background: rgba(7,13,24,.45);
-      }
-
-      .sg-layout-group .sg-header-button {
-        padding: 7px 9px;
-        border-color: transparent;
-        background: transparent;
-        font-size: 10px;
-      }
-
-      .sg-layout-group .sg-header-button[aria-pressed="true"] {
-        background: #40365f;
-        border-color: rgba(176,151,235,.35);
       }
 
       #sirius-graph-close {
@@ -751,22 +757,12 @@
 
         #sirius-graph-controls {
           width: 100%;
-          flex-wrap: wrap;
-        }
-
-        .sg-layout-group {
-          order: 3;
-          width: 100%;
-          justify-content: center;
-        }
-
-        .sg-layout-group .sg-header-button {
-          flex: 1;
+          flex-wrap: nowrap;
         }
 
         #sirius-graph-search {
-          flex: 1;
-          width: auto;
+          flex: 1 1 auto;
+          width: 1%;
           min-width: 0;
         }
 
@@ -854,13 +850,6 @@
             autocomplete="off"
             aria-label="Rechercher dans le graphe"
           >
-
-          <div class="sg-layout-group" role="group" aria-label="Disposition du graphe">
-            <button class="sg-header-button" id="sirius-graph-layout-force" type="button"
-              aria-pressed="true" title="Réseau libre, comme la vue graphique d'Obsidian">Réseau</button>
-            <button class="sg-header-button" id="sirius-graph-layout-tree" type="button"
-              aria-pressed="false" title="Disposition en arbre">Arbre</button>
-          </div>
 
           <button
             class="sg-header-button"
@@ -950,6 +939,10 @@
 
     document.body.appendChild(overlay);
 
+    // Empêche les gestionnaires globaux du site (menus, popups, clic extérieur)
+    // de traiter un clic dans le graphe comme un clic destiné à le fermer.
+    overlay.addEventListener("click", event => event.stopPropagation());
+
 
     // Lanceur discret.
 
@@ -964,7 +957,11 @@
       "Ouvrir le graphe de Sirius’Maat"
     );
 
-    launcher.addEventListener("click", open);
+    launcher.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      open();
+    });
 
     document.body.appendChild(launcher);
 
@@ -972,19 +969,17 @@
     // Commandes.
 
     getElement("sirius-graph-close")
-      .addEventListener("click", close);
+      .addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        close();
+      });
 
     getElement("sirius-graph-reset")
       .addEventListener("click", fitGraph);
 
     getElement("sirius-graph-search")
       .addEventListener("input", handleSearch);
-
-    getElement("sirius-graph-layout-force")
-      .addEventListener("click", () => setLayoutMode("force"));
-
-    getElement("sirius-graph-layout-tree")
-      .addEventListener("click", () => setLayoutMode("tree"));
 
 
     // Fermeture avec Escape.
@@ -995,6 +990,8 @@
         event.key === "Escape" &&
         isOpen
       ) {
+        event.preventDefault();
+        event.stopPropagation();
         close();
       }
 
@@ -2216,40 +2213,58 @@
 
   async function open() {
 
-    if (isOpen) return;
-
-    isOpen = true;
-
-    previousFocus = document.activeElement;
-
     const overlay = getElement("sirius-graph-overlay");
 
-    if (!overlay) return;
+    // Ne jamais verrouiller l'état "ouvert" si l'interface n'existe pas.
+    if (!overlay) {
+      console.error("[SiriusGraphView] Interface introuvable : ouverture annulée.");
+      return;
+    }
 
+    if (isOpen) {
+      // Réaffirme l'affichage si une feuille CSS du site l'a écrasé.
+      overlay.classList.add("sg-open");
+      overlay.style.setProperty("display", "flex", "important");
+      overlay.style.setProperty("visibility", "visible", "important");
+      overlay.style.setProperty("opacity", "1", "important");
+      overlay.style.setProperty("pointer-events", "auto", "important");
+      if (cy) requestAnimationFrame(() => cy && isOpen && cy.resize());
+      return;
+    }
+
+    previousFocus = document.activeElement;
     previousBodyOverflow = document.body.style.overflow;
+    isOpen = true;
 
+    // L'ouverture est immédiate : elle ne dépend pas du téléchargement
+    // de Cytoscape ni de la construction des données du graphe.
     overlay.classList.add("sg-open");
-
+    overlay.style.setProperty("display", "flex", "important");
+    overlay.style.setProperty("visibility", "visible", "important");
+    overlay.style.setProperty("opacity", "1", "important");
+    overlay.style.setProperty("pointer-events", "auto", "important");
     document.body.style.overflow = "hidden";
 
-
-    await initializeGraph();
-
-
     requestAnimationFrame(() => {
-
-      if (!cy || !isOpen) return;
-
-      cy.resize();
-
+      if (cy && isOpen) cy.resize();
     });
 
-
-    const search = getElement("sirius-graph-search");
-
-    if (search) {
-      search.focus({ preventScroll: true });
+    try {
+      await initializeGraph();
+    } catch (error) {
+      // Une erreur de données ne doit jamais refermer la fenêtre.
+      console.error("[SiriusGraphView] Le panneau reste ouvert malgré l'erreur :", error);
+      showLoading("Le graphe n'a pas pu être chargé. Consulte la console pour le détail.");
     }
+
+    requestAnimationFrame(() => {
+      if (!isOpen) return;
+      overlay.classList.add("sg-open");
+      overlay.style.setProperty("display", "flex", "important");
+      overlay.style.setProperty("visibility", "visible", "important");
+      overlay.style.setProperty("opacity", "1", "important");
+      if (cy) cy.resize();
+    });
 
   }
 
@@ -2268,6 +2283,10 @@
 
     if (overlay) {
       overlay.classList.remove("sg-open");
+      overlay.style.removeProperty("display");
+      overlay.style.removeProperty("visibility");
+      overlay.style.removeProperty("opacity");
+      overlay.style.removeProperty("pointer-events");
     }
 
     document.body.style.overflow = previousBodyOverflow;
@@ -2357,7 +2376,7 @@
 
   window.SiriusGraphView = {
 
-    version: "3.0.0",
+    version: "4.0.0",
 
     open,
     close,
@@ -2395,7 +2414,7 @@
     createInterface();
 
     console.info(
-      "[SiriusGraphView] Interface 3.0.0 prête."
+      "[SiriusGraphView] Interface 4.0.0 prête."
     );
 
   }
