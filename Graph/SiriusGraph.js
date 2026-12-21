@@ -1,17 +1,24 @@
+
 /* ============================================================
    SIRIUS'MAAT — SIRIUS GRAPH
    Automatic Lore Knowledge Graph
-   Version: 1.0.0
+   Version: 2.0.0
 
-   Rôle :
-   - Détecter les noms connus de Sirius'Maat dans les articles.
-   - Reconnaître leurs variantes typographiques et linguistiques.
+   SOURCE CANONIQUE :
+   - LoreWindows.js
+
+   RÔLE :
+   - Lire automatiquement les entrées de SiriusLoreWindows.
+   - Construire les entités depuis les titres FR / EN.
+   - Reconnaître les variantes et les noms composés.
+   - Détecter les mentions dans les articles.
+   - Lire les liens explicites [data-lore].
+   - Relier les articles aux entités correspondantes.
    - Identifier les articles présents dans le DOM.
-   - Construire automatiquement les connexions entre articles.
-   - Générer des données compatibles avec Cytoscape.js.
-   - Observer les articles ajoutés dynamiquement.
+   - Observer les modifications pertinentes du contenu.
+   - Produire des données compatibles avec Cytoscape.js.
 
-   Aucun mode édition.
+   Aucun registre d'entités indépendant.
    Aucune modification du contenu des articles.
    Aucune dépendance externe.
 
@@ -21,7 +28,11 @@
    window.SiriusGraph.getElements()
    window.SiriusGraph.getStats()
    window.SiriusGraph.getEntities()
+   window.SiriusGraph.getArticleMentions(id)
+   window.SiriusGraph.getArticle(id)
    window.SiriusGraph.onUpdate(callback)
+   window.SiriusGraph.detectMentions(text)
+   window.SiriusGraph.destroy()
 
    ============================================================ */
 
@@ -38,7 +49,13 @@
 
   const CONFIG = {
 
-    // Sélecteurs des articles à analyser.
+    /*
+     * Sélecteurs des zones contenant les articles.
+     *
+     * On privilégie les sélecteurs explicites du site.
+     * "article" reste accepté comme solution générale.
+     */
+
     articleSelectors: [
       "[data-lore-article]",
       "[data-lore-id]",
@@ -50,7 +67,10 @@
       "article"
     ],
 
-    // Zones qui ne doivent jamais être analysées.
+    /*
+     * Zones ignorées pendant l'analyse textuelle.
+     */
+
     ignoredSelectors: [
       "script",
       "style",
@@ -72,624 +92,61 @@
       ".lore-navigation",
       ".breadcrumb",
       ".article-footer",
-      ".article-header-navigation"
+      ".article-header-navigation",
+      ".sirius-lore-window",
+      ".sirius-lore-tooltip",
+      "#sirius-lore-window",
+      "#sirius-lore-tooltip",
+      "#sirius-graph-overlay"
     ],
 
-    // Observer les modifications du site.
+    /*
+     * Observer les modifications pertinentes du DOM.
+     */
+
     observeDOM: true,
 
-    // Délai de regroupement des modifications.
-    debounceDelay: 350,
+    debounceDelay: 450,
 
-    // Nombre maximal de caractères analysés par article.
-    // 0 = aucune limite.
+    /*
+     * 0 = aucune limite.
+     */
+
     maxArticleLength: 0,
 
-    // Les articles sans correspondance restent dans le graphe.
+    /*
+     * Conserver les articles même s'ils n'ont
+     * aucune connexion avec une entité.
+     */
+
     keepUnconnectedArticles: true,
 
-    // Une mention doit être présente au moins une fois.
     minimumMentions: 1,
 
-    // Fusionner les articles ayant le même identifiant.
-    deduplicateArticles: true,
+    /*
+     * Les articles sans identifiant explicite
+     * utilisent leur titre comme base d'identifiant.
+     */
 
-    // Utiliser les titres comme identifiants de secours.
     generateIdFromTitle: true,
 
-    // Afficher les avertissements dans la console.
+    /*
+     * Un alias court peut produire beaucoup de faux positifs.
+     * Les alias d'une seule lettre ne sont jamais utilisés.
+     */
+
+    minimumAliasLength: 2,
+
+    /*
+     * Afficher les informations de diagnostic.
+     */
+
     debug: false
   };
 
 
   /* ============================================================
-     2. REGISTRE DES ENTITÉS DE SIRIUS'MAAT
-
-     Chaque clé est un identifiant permanent.
-     name = nom canonique.
-     aliases = variantes reconnues.
-     type = catégorie de l'entité.
-
-     Les variantes ne créent jamais de doublons.
-     ============================================================ */
-
-  const ENTITIES = {
-
-    /* --------------------------------------------------------
-       MONDE ET COSMOLOGIE
-       -------------------------------------------------------- */
-
-    "sirius-maat": {
-      name: "Sirius’Maat",
-      type: "world",
-      aliases: [
-        "Sirius Maat",
-        "Sirius'Maat",
-        "Sirius’ Mat",
-        "Sirius Mat",
-        "Sirius-Maat",
-        "Sirius Maat"
-      ]
-    },
-
-    "maat": {
-      name: "Maat",
-      type: "concept",
-      aliases: [
-        "Maat"
-      ]
-    },
-
-    "crabborea": {
-      name: "Crabborea",
-      type: "place",
-      aliases: []
-    },
-
-    "shatrium": {
-      name: "Shatrium",
-      type: "place",
-      aliases: [
-        "Shatrium"
-      ]
-    },
-
-    "zone-pivotage": {
-      name: "Zone de Pivotage",
-      type: "place",
-      aliases: [
-        "Zone du Pivotage"
-      ]
-    },
-
-    "calendrier-gravitationnel": {
-      name: "Calendrier Gravitationnel",
-      type: "concept",
-      aliases: []
-    },
-
-    "champ-accelerateur": {
-      name: "Champ Accélérateur",
-      type: "concept",
-      aliases: [
-        "Champ Accelerateur"
-      ]
-    },
-
-    "anneaux": {
-      name: "Anneaux",
-      type: "concept",
-      aliases: []
-    },
-
-    "couronne-rahalilo": {
-      name: "Couronne de Rahalilo",
-      type: "object",
-      aliases: []
-    },
-
-    "alium-rahalium": {
-      name: "Alium-Rahalium",
-      type: "concept",
-      aliases: [
-        "Alium Rahalium"
-      ]
-    },
-
-
-    /* --------------------------------------------------------
-       DIVINITÉS ET ESPRITS
-       -------------------------------------------------------- */
-
-    "grail": {
-      name: "Grail",
-      type: "deity",
-      aliases: [
-        "Saint Grail",
-        "l'Esprit de Grail",
-        "Esprit de Grail"
-      ]
-    },
-
-    "asharana": {
-      name: "Asharana",
-      type: "deity",
-      aliases: []
-    },
-
-    "ali-rahalilo": {
-      name: "Ali-Rahalilo",
-      type: "deity",
-      aliases: [
-        "Ali Rahalilo",
-        "Rahalilo"
-      ]
-    },
-
-    "krackabraham": {
-      name: "Krackabraham",
-      type: "deity",
-      aliases: [
-        "Krakabraham",
-        "Krak-Abraham",
-        "Krack-Abraham",
-        "Krak Abraham",
-        "Krack Abraham"
-      ]
-    },
-
-    "o-nace": {
-      name: "O’Nacé",
-      type: "deity",
-      aliases: [
-        "O'Nacé",
-        "O Nacé",
-        "O-Nacé",
-        "O'Nace",
-        "O Nace",
-        "O-Nace"
-      ]
-    },
-
-    "sha-thri": {
-      name: "Sha-Thri",
-      type: "deity",
-      aliases: [
-        "Sha Thri",
-        "Sha'Thri",
-        "Sha’Thri",
-        "Shathri"
-      ]
-    },
-
-    "haleine-sha-thri": {
-      name: "Haleine de Sha-Thri",
-      type: "concept",
-      aliases: [
-        "Haleine de Sha Thri",
-        "Haleine de Sha'Thri",
-        "Haleine de Sha’Thri"
-      ]
-    },
-
-
-    /* --------------------------------------------------------
-       PERSONNAGES ET INDIVIDUS
-       -------------------------------------------------------- */
-
-    "doc-rogar": {
-      name: "Doc’Rogar",
-      type: "person",
-      aliases: [
-        "Doc'Rogar",
-        "Doc Rogar",
-        "Doc-Rogar",
-        "DocRogar",
-        "le Doc’Rogar",
-        "le Frère du Ciel",
-        "Frère du Ciel"
-      ]
-    },
-
-    "oshycawe": {
-      name: "Oshycawe",
-      type: "person",
-      aliases: []
-    },
-
-    "rabaram": {
-      name: "Rabaram",
-      type: "person",
-      aliases: [
-        "Gag’Némon Rabaram",
-        "Gag'Némon Rabaram",
-        "Gag Némon Rabaram",
-        "Gag-Némon Rabaram"
-      ]
-    },
-
-    "poth-breter": {
-      name: "Poth Breter",
-      type: "person",
-      aliases: [
-        "Poth’Breter",
-        "Poth-Breter"
-      ]
-    },
-
-    "bhenlac": {
-      name: "Bhenlac",
-      type: "person",
-      aliases: [
-        "Archidruide Bhenlac"
-      ]
-    },
-
-
-    /* --------------------------------------------------------
-       PEUPLES ET CIVILISATIONS
-       -------------------------------------------------------- */
-
-    "granians": {
-      name: "Granians",
-      type: "people",
-      aliases: [
-        "Granian",
-        "Graniane",
-        "Granianes",
-        "Granien",
-        "Graniens"
-      ]
-    },
-
-    "crabbs": {
-      name: "Crabbs",
-      type: "people",
-      aliases: [
-        "Crabb",
-        "Crabbs"
-      ]
-    },
-
-    "crabbs-terrans": {
-      name: "Crabbs Terrans",
-      type: "people",
-      aliases: [
-        "Crabb Terran",
-        "Terrans",
-        "Terran"
-      ]
-    },
-
-    "tabaxis": {
-      name: "Tabaxis",
-      type: "people",
-      aliases: [
-        "Tabaxi",
-        "Tabaxis"
-      ]
-    },
-
-    "thri-kreen": {
-      name: "Thri-Kreen",
-      type: "people",
-      aliases: [
-        "Thri Kreen",
-        "Thri’Kreen",
-        "Shra-Kreen",
-        "Shra Kreen"
-      ]
-    },
-
-    "aquaan": {
-      name: "Aquaan",
-      type: "people",
-      aliases: [
-        "Aquaan"
-      ]
-    },
-
-    "aquaan-soraa": {
-      name: "Aquaan Sooraa",
-      type: "people",
-      aliases: [
-        "Aquaan-Sooraa"
-      ]
-    },
-
-    "auraan": {
-      name: "Auraan",
-      type: "people",
-      aliases: []
-    },
-
-    "tar-auraan": {
-      name: "Tar Auraan",
-      type: "place",
-      aliases: [
-        "Tar-Auraan"
-      ]
-    },
-
-    "tar-manawaa": {
-      name: "Tar Manawaa",
-      type: "place",
-      aliases: [
-        "Tar-Manawaa"
-      ]
-    },
-
-    "at ah-nam": {
-      name: "Atah’Nam",
-      type: "place",
-      aliases: [
-        "Atah'Nam",
-        "Atah Nam",
-        "Atah-Nam"
-      ]
-    },
-
-    "altiens": {
-      name: "Altiens",
-      type: "people",
-      aliases: [
-        "Altien"
-      ]
-    },
-
-    "gnomes-hauteurs": {
-      name: "Gnomes des hauteurs",
-      type: "people",
-      aliases: [
-        "Gnome des hauteurs",
-        "Gnomes de hauteur"
-      ]
-    },
-
-    "freres-ciel": {
-      name: "Frères du Ciel",
-      type: "people",
-      aliases: [
-        "Frère du Ciel",
-        "Freres du Ciel",
-        "Frere du Ciel"
-      ]
-    },
-
-    "geants": {
-      name: "Géants",
-      type: "people",
-      aliases: [
-        "Géant",
-        "Geants",
-        "Geant",
-        "Géante",
-        "Géantes",
-        "Geante",
-        "Geantes"
-      ]
-    },
-
-    "shaman-geant": {
-      name: "Shaman Géant",
-      type: "person",
-      aliases: [
-        "Shaman Geant",
-        "Shamane Géant",
-        "Shamane Geant",
-        "Shamans Géants",
-        "Shamans Geants"
-      ]
-    },
-
-
-    /* --------------------------------------------------------
-       CRÉATURES
-       -------------------------------------------------------- */
-
-    "beniela": {
-      name: "Bénie’La",
-      type: "creature",
-      aliases: [
-        "Bénie'La",
-        "Bénie-La",
-        "Bénie La",
-        "Benie'La",
-        "Benie-La",
-        "Benie La",
-        "Bénie’Las",
-        "Bénie'Las",
-        "Benie'Las"
-      ]
-    },
-
-    "aluines-pequel": {
-      name: "Aluines-Pêquel",
-      type: "creature",
-      aliases: [
-        "Aluine-Pêquel",
-        "Aluines Pequel",
-        "Aluine Pequel",
-        "Aluines-Pequel",
-        "Aluine-Pequel",
-        "Aluines de Pêluqê",
-        "Aluine de Pêluqê",
-        "Aluines de Peluque",
-        "Aluine de Peluque"
-      ]
-    },
-
-
-    /* --------------------------------------------------------
-       RÉGIONS, VILLES ET LIEUX
-       -------------------------------------------------------- */
-
-    "nu-reyu": {
-      name: "Nu’Reyu",
-      type: "place",
-      aliases: [
-        "Nu'Reyu",
-        "Nu Reyu",
-        "Nu-Reyu"
-      ]
-    },
-
-    "irodeus": {
-      name: "Irodeus",
-      type: "place",
-      aliases: []
-    },
-
-    "rachamel": {
-      name: "Rachamel",
-      type: "place",
-      aliases: []
-    },
-
-    "manarier": {
-      name: "Manarier",
-      type: "place",
-      aliases: [
-        "Manarien"
-      ]
-    },
-
-    "tel-rhiod": {
-      name: "Tel’Rhiod",
-      type: "place",
-      aliases: [
-        "Tel'Rhiod",
-        "Tel Rhiod",
-        "Tel-Rhiod"
-      ]
-    },
-
-    "ropustopol": {
-      name: "Ropustopol",
-      type: "place",
-      aliases: []
-    },
-
-    "santa-epirre": {
-      name: "Santa’Epirre",
-      type: "place",
-      aliases: [
-        "Santa'Epirre",
-        "Santa Epirre",
-        "Santa-Epirre"
-      ]
-    },
-
-    "tar-lenga-am": {
-      name: "Tar’Lenga’Am",
-      type: "place",
-      aliases: [
-        "Tar'Lenga'Am",
-        "Tar Lenga Am",
-        "Tar-Lenga-Am"
-      ]
-    },
-
-    "tar-pararyie": {
-      name: "Tar’Pararyie",
-      type: "place",
-      aliases: [
-        "Tar'Pararyie",
-        "Tar Pararyie",
-        "Tar-Pararyie"
-      ]
-    },
-
-    "papurika": {
-      name: "Papurika",
-      type: "place",
-      aliases: []
-    },
-
-    "rabaram-montagne": {
-      name: "Montagne de Rabaram",
-      type: "place",
-      aliases: [
-        "Montagne Rabaram"
-      ]
-    },
-
-    "amarynthe": {
-      name: "Amarynthe",
-      type: "place",
-      aliases: []
-    },
-
-    "rabaram-cite": {
-      name: "Rabaram",
-      type: "place",
-      aliases: []
-    },
-
-
-    /* --------------------------------------------------------
-       ORGANISATIONS ET INSTITUTIONS
-       -------------------------------------------------------- */
-
-    "stellarium": {
-      name: "Stellarium",
-      type: "organization",
-      aliases: []
-    },
-
-    "conseil-chanym": {
-      name: "Conseil de Chanym",
-      type: "organization",
-      aliases: [
-        "Conseil des Chanym"
-      ]
-    },
-
-    "manarisme": {
-      name: "Manarisme",
-      type: "concept",
-      aliases: [
-        "Manariste",
-        "Manariérisme"
-      ]
-    },
-
-
-    /* --------------------------------------------------------
-       CALENDRIER ET HISTOIRE
-       -------------------------------------------------------- */
-
-    "calendrier-amarynthien": {
-      name: "Calendrier Amarynthien",
-      type: "concept",
-      aliases: [
-        "Calendrier Amarynthien",
-        "Calendrier Amarynthien"
-      ]
-    },
-
-    "chute-tar-ormene": {
-      name: "Chute de Tar’Ormène",
-      type: "event",
-      aliases: [
-        "Chute de Tar'Ormène",
-        "Chute de Tar Ormène",
-        "Chute de Tar-Ormène",
-        "Chute de Tar Ormene"
-      ]
-    },
-
-    "crp": {
-      name: "CRP",
-      type: "concept",
-      aliases: []
-    }
-
-  };
-
-
-  /* ============================================================
-     3. UTILITAIRES DE NORMALISATION
+     2. NORMALISATION
      ============================================================ */
 
   function normalizeText(value) {
@@ -699,8 +156,18 @@
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/[’‘`´]/g, "'")
       .replace(/[‐‑‒–—]/g, "-")
+      .replace(/\s+/g, " ")
       .toLowerCase()
       .trim();
+
+  }
+
+
+  function slugify(value) {
+
+    return normalizeText(value)
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
 
   }
 
@@ -712,19 +179,30 @@
   }
 
 
+  /*
+   * Produit une expression régulière qui accepte :
+   * - les variantes d'apostrophes ;
+   * - les variantes de tirets ;
+   * - les espaces à la place des tirets ;
+   * - les accents ou leur absence.
+   */
+
   function aliasToRegex(alias) {
 
     let value = normalizeText(alias);
 
     value = escapeRegex(value);
 
-    // Apostrophes interchangeables.
-    value = value.replace(/'/g, "['’‘`]");
+    value = value.replace(
+      /'/g,
+      "['’‘`´]"
+    );
 
-    // Tirets et espaces interchangeables.
-    value = value.replace(/[- ]+/g, "[-‐‑‒–—\\s]+");
+    value = value.replace(
+      /-/g,
+      "[-‐‑‒–—\\s]+"
+    );
 
-    // Frontières de mots Unicode.
     return new RegExp(
       "(^|[^\\p{L}\\p{N}])(" +
       value +
@@ -735,53 +213,371 @@
   }
 
 
+  /*
+   * Identifiant déterministe utilisé lorsque plusieurs
+   * articles possèdent le même titre.
+   */
+
+  function hashString(value) {
+
+    let hash = 2166136261;
+
+    for (let i = 0; i < value.length; i++) {
+      hash ^= value.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+
+    return (hash >>> 0).toString(36);
+
+  }
+
+
   /* ============================================================
-     4. INDEXATION DES ALIAS
+     3. LECTURE DE LOREWINDOWS
      ============================================================ */
 
-  const ALIAS_INDEX = [];
+  /*
+   * LoreWindows est l'unique registre canonique.
+   *
+   * Chaque entrée peut contenir :
+   *
+   * {
+   *   fr: {
+   *     title,
+   *     category,
+   *     description
+   *   },
+   *   en: {
+   *     title,
+   *     category,
+   *     description
+   *   },
+   *   aliases: [],
+   *   type: ""
+   * }
+   *
+   * Les propriétés facultatives sont tolérées.
+   */
 
-  Object.entries(ENTITIES).forEach(([id, entity]) => {
+  function getLoreAPI() {
 
-    const aliases = new Set([
-      entity.name,
-      ...(entity.aliases || [])
-    ]);
+    return window.SiriusLoreWindows || null;
 
-    aliases.forEach(alias => {
+  }
 
-      if (!alias || alias.length < 2) return;
 
-      ALIAS_INDEX.push({
-        id,
-        name: entity.name,
-        alias,
-        type: entity.type,
-        regex: aliasToRegex(alias),
-        priority: normalizeText(alias).length
+  function getLoreData() {
+
+    const api = getLoreAPI();
+
+    if (!api || !api.data || typeof api.data !== "object") {
+      return null;
+    }
+
+    return api.data;
+
+  }
+
+
+  /*
+   * Transforme les catégories de LoreWindows
+   * en types compréhensibles par le graphe.
+   *
+   * Les catégories originales restent conservées
+   * dans les données du nœud.
+   */
+
+  function inferEntityType(entry, fr, en) {
+
+    const explicitType =
+      entry.type ||
+      entry.entityType ||
+      entry.graphType;
+
+    if (explicitType) {
+      return normalizeText(explicitType);
+    }
+
+    const category = normalizeText(
+      (fr && fr.category) ||
+      (en && en.category) ||
+      entry.category ||
+      ""
+    );
+
+    const combined = category + " " +
+      normalizeText(fr && fr.title) + " " +
+      normalizeText(en && en.title);
+
+    if (
+      /divinit|dieu|deesse|deity|god|goddess|gag'nemon|gagnemon/.test(combined)
+    ) {
+      return "deity";
+    }
+
+    if (
+      /personnage|individu|person|character|heros|hero/.test(category)
+    ) {
+      return "person";
+    }
+
+    if (
+      /peuple|civilisation|race|people|species|peoples/.test(category)
+    ) {
+      return "people";
+    }
+
+    if (
+      /creature|animal|bete|faune|monstre|creatures/.test(category)
+    ) {
+      return "creature";
+    }
+
+    if (
+      /lieu|ville|cite|region|pays|territoire|montagne|place|location|region/.test(category)
+    ) {
+      return "place";
+    }
+
+    if (
+      /organisation|institution|conseil|faction|guild|organization/.test(category)
+    ) {
+      return "organization";
+    }
+
+    if (
+      /evenement|histoire|historique|event|history/.test(category)
+    ) {
+      return "event";
+    }
+
+    if (
+      /objet|artefact|relique|equipement|object|artifact/.test(category)
+    ) {
+      return "object";
+    }
+
+    if (
+      /concept|notion|mecanisme|systeme|calendar|calendrier/.test(category)
+    ) {
+      return "concept";
+    }
+
+    if (
+      /monde|cosmologie|world|cosmology/.test(category)
+    ) {
+      return "world";
+    }
+
+    return "entity";
+
+  }
+
+
+  /*
+   * Extrait les noms, variantes et informations
+   * d'une entrée LoreWindows.
+   */
+
+  function parseLoreEntry(key, entry) {
+
+    if (!entry || typeof entry !== "object") {
+      return null;
+    }
+
+    const fr = entry.fr || {};
+    const en = entry.en || {};
+
+    const frenchTitle =
+      fr.title ||
+      entry.title ||
+      entry.name ||
+      "";
+
+    const englishTitle =
+      en.title ||
+      entry.englishTitle ||
+      "";
+
+    const canonicalName =
+      frenchTitle ||
+      englishTitle ||
+      key;
+
+    const aliases = new Set();
+
+    [
+      key,
+      canonicalName,
+      frenchTitle,
+      englishTitle,
+      ...(Array.isArray(entry.aliases) ? entry.aliases : []),
+      ...(Array.isArray(entry.alternatives) ? entry.alternatives : []),
+      ...(Array.isArray(entry.names) ? entry.names : [])
+    ].forEach(value => {
+
+      if (typeof value !== "string") return;
+
+      const cleaned = value.trim();
+
+      if (cleaned.length < CONFIG.minimumAliasLength) return;
+
+      aliases.add(cleaned);
+
+    });
+
+    /*
+     * Si la clé est un slug, on ne l'ajoute pas
+     * comme variante textuelle artificielle.
+     *
+     * Exemple :
+     * "aluine-de-peluqe" ne devient pas automatiquement
+     * un alias "aluine de peluque".
+     */
+
+    if (
+      key &&
+      key.includes("-") &&
+      !frenchTitle &&
+      !englishTitle
+    ) {
+      aliases.delete(key);
+    }
+
+    const category =
+      fr.category ||
+      en.category ||
+      entry.category ||
+      "";
+
+    const description =
+      fr.description ||
+      en.description ||
+      entry.description ||
+      "";
+
+    return {
+      id: slugify(key),
+      key,
+      name: canonicalName,
+      frenchTitle,
+      englishTitle,
+      category,
+      description,
+      type: inferEntityType(entry, fr, en),
+      aliases: Array.from(aliases),
+      url:
+        fr.url ||
+        en.url ||
+        entry.url ||
+        null,
+      raw: entry
+    };
+
+  }
+
+
+  /*
+   * Construit le registre à partir de LoreWindows.
+   * Il est relu à chaque reconstruction du graphe :
+   * aucune copie permanente du registre n'est conservée.
+   */
+
+  function getEntityRegistry() {
+
+    const data = getLoreData();
+
+    if (!data) return [];
+
+    const entities = [];
+
+    Object.entries(data).forEach(([key, entry]) => {
+
+      const parsed = parseLoreEntry(key, entry);
+
+      if (!parsed || !parsed.id || !parsed.name) return;
+
+      entities.push(parsed);
+
+    });
+
+    return entities;
+
+  }
+
+
+  /* ============================================================
+     4. INDEX DES ALIAS
+     ============================================================ */
+
+  function buildAliasIndex(entities) {
+
+    const index = [];
+
+    entities.forEach(entity => {
+
+      entity.aliases.forEach(alias => {
+
+        if (!alias || alias.length < CONFIG.minimumAliasLength) {
+          return;
+        }
+
+        index.push({
+          id: entity.id,
+          key: entity.key,
+          name: entity.name,
+          type: entity.type,
+          alias,
+          normalizedAlias: normalizeText(alias),
+          regex: aliasToRegex(alias),
+          priority: normalizeText(alias).length
+        });
+
       });
 
     });
 
-  });
+    /*
+     * Les noms les plus longs sont traités en premier.
+     * Cela évite de détecter un nom court à l'intérieur
+     * d'un nom composé.
+     */
 
-  // Les noms les plus longs passent avant les noms courts.
-  ALIAS_INDEX.sort((a, b) => b.priority - a.priority);
+    index.sort((a, b) => {
+      return b.priority - a.priority;
+    });
+
+    return index;
+
+  }
 
 
   /* ============================================================
      5. DÉTECTION DES MENTIONS
      ============================================================ */
 
-  function detectMentions(text) {
+  /*
+   * Détecte les mentions en donnant la priorité :
+   * 1. aux alias les plus longs ;
+   * 2. aux correspondances non ambiguës ;
+   * 3. à une seule entité par portion de texte.
+   *
+   * Si deux entités possèdent exactement le même alias,
+   * la mention textuelle est ignorée plutôt que d'être
+   * attribuée arbitrairement à l'une d'elles.
+   */
+
+  function detectMentionsWithIndex(text, aliasIndex) {
 
     const mentions = new Map();
 
-    if (!text) return mentions;
+    if (!text || !aliasIndex.length) {
+      return mentions;
+    }
 
     const occupied = [];
 
-    for (const entry of ALIAS_INDEX) {
+    for (const entry of aliasIndex) {
 
       entry.regex.lastIndex = 0;
 
@@ -792,29 +588,56 @@
         const start = match.index + match[1].length;
         const end = start + match[2].length;
 
-        // Évite qu'un alias court soit détecté dans un alias long.
-        const overlaps = occupied.some(range =>
-          start < range.end && end > range.start
-        );
+        const overlaps = occupied.some(range => {
+          return start < range.end && end > range.start;
+        });
 
         if (overlaps) continue;
 
-        occupied.push({ start, end });
+        /*
+         * Recherche les autres entités qui possèdent
+         * exactement le même alias normalisé.
+         */
+
+        const conflictingEntries = aliasIndex.filter(candidate => {
+          return (
+            candidate.normalizedAlias === entry.normalizedAlias &&
+            candidate.id !== entry.id
+          );
+        });
+
+        if (conflictingEntries.length > 0) {
+          continue;
+        }
+
+        occupied.push({
+          start,
+          end
+        });
 
         if (!mentions.has(entry.id)) {
+
           mentions.set(entry.id, {
             id: entry.id,
+            key: entry.key,
             name: entry.name,
             type: entry.type,
             count: 0,
-            variants: new Set()
+            variants: new Set(),
+            positions: []
           });
+
         }
 
         const item = mentions.get(entry.id);
 
         item.count++;
         item.variants.add(match[2]);
+
+        item.positions.push({
+          start,
+          end
+        });
 
       }
 
@@ -825,26 +648,59 @@
   }
 
 
+  function detectMentions(text) {
+
+    const entities = getEntityRegistry();
+    const index = buildAliasIndex(entities);
+
+    return detectMentionsWithIndex(text, index);
+
+  }
+
+
   /* ============================================================
      6. IDENTIFICATION DES ARTICLES
      ============================================================ */
 
+  function getArticleSelector() {
+
+    return CONFIG.articleSelectors.join(",");
+
+  }
+
+
   function getArticleRoots() {
 
-    const selector = CONFIG.articleSelectors.join(",");
+    const selector = getArticleSelector();
 
     let roots = Array.from(
       document.querySelectorAll(selector)
     );
 
-    // Évite d'analyser plusieurs fois un article imbriqué.
+    /*
+     * On conserve uniquement les racines les plus hautes.
+     * Un article ne doit pas être analysé plusieurs fois
+     * à cause de ses conteneurs internes.
+     */
+
     roots = roots.filter(root => {
 
-      return !roots.some(other =>
-        other !== root && other.contains(root)
-      );
+      return !roots.some(other => {
+        return (
+          other !== root &&
+          other.contains(root)
+        );
+      });
 
     });
+
+    /*
+     * Fallback limité à <main>.
+     *
+     * On n'utilise volontairement jamais document.body :
+     * cela risquerait de transformer toute la page,
+     * ses menus et ses fenêtres flottantes en un seul article.
+     */
 
     if (!roots.length) {
 
@@ -852,8 +708,6 @@
 
       if (main) {
         roots = [main];
-      } else if (document.body) {
-        roots = [document.body];
       }
 
     }
@@ -881,16 +735,9 @@
       text = text.slice(0, CONFIG.maxArticleLength);
     }
 
-    return text.replace(/\s+/g, " ").trim();
-
-  }
-
-
-  function slugify(value) {
-
-    return normalizeText(value)
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
+    return text
+      .replace(/\s+/g, " ")
+      .trim();
 
   }
 
@@ -899,7 +746,8 @@
 
     const explicit =
       root.getAttribute("data-lore-title") ||
-      root.getAttribute("data-title");
+      root.getAttribute("data-title") ||
+      root.getAttribute("data-article-title");
 
     if (explicit) return explicit.trim();
 
@@ -907,58 +755,177 @@
       "h1, .article-title, .lore-title, [data-lore-title]"
     );
 
-    if (heading) return heading.textContent.trim();
+    if (heading && heading.textContent.trim()) {
+      return heading.textContent.trim();
+    }
 
-    const title = document.title
+    const documentTitle = document.title
       .replace(/\s*[|–—-]\s*Sirius.*/i, "")
       .trim();
 
-    return title || "Article sans titre";
+    return documentTitle || "Article sans titre";
 
   }
 
 
-  function getArticleId(root, title) {
+  function getArticleId(root, title, text) {
 
     const explicit =
       root.getAttribute("data-lore-id") ||
       root.getAttribute("data-article-id") ||
       root.id;
 
-    if (explicit) return slugify(explicit);
-
-    if (CONFIG.generateIdFromTitle) {
-      return slugify(title);
+    if (explicit) {
+      return slugify(explicit);
     }
 
-    return "article-" + Math.random().toString(36).slice(2);
+    if (CONFIG.generateIdFromTitle) {
+
+      const base = slugify(title) || "article";
+
+      /*
+       * Le hash évite les collisions entre deux articles
+       * ayant le même titre, sans utiliser de valeur aléatoire.
+       */
+
+      return base + "-" + hashString(
+        text.slice(0, 1200)
+      );
+
+    }
+
+    return "article-" + hashString(text);
+
+  }
+
+
+  /*
+   * Les liens [data-lore] sont des relations explicites.
+   * Ils sont collectés avant le nettoyage du texte.
+   */
+
+  function getExplicitLoreReferences(root) {
+
+    const references = new Set();
+
+    root.querySelectorAll("[data-lore]").forEach(link => {
+
+      const key = link.getAttribute("data-lore");
+
+      if (key) {
+        references.add(String(key));
+      }
+
+    });
+
+    return references;
 
   }
 
 
   /* ============================================================
-     7. CORRESPONDANCE ENTRE ARTICLES ET ENTITÉS
+     7. CORRESPONDANCE ARTICLE / ENTITÉ
      ============================================================ */
 
-  function findEntityForTitle(title) {
+  function findEntityForTitle(title, entities) {
 
     const normalizedTitle = normalizeText(title);
 
-    for (const entry of ALIAS_INDEX) {
+    if (!normalizedTitle) return null;
 
-      if (normalizeText(entry.alias) === normalizedTitle) {
-        return entry.id;
+    const matches = [];
+
+    entities.forEach(entity => {
+
+      const found = entity.aliases.some(alias => {
+        return normalizeText(alias) === normalizedTitle;
+      });
+
+      if (found) {
+        matches.push(entity);
       }
 
+    });
+
+    /*
+     * Un titre correspondant à plusieurs entités
+     * n'est pas associé automatiquement.
+     */
+
+    if (matches.length !== 1) {
+      return null;
     }
 
-    return null;
+    return matches[0];
 
   }
 
 
   /* ============================================================
-     8. CONSTRUCTION DU GRAPHE
+     8. CONSTRUCTION DES ARTICLES
+     ============================================================ */
+
+  function collectArticles(entities, aliasIndex) {
+
+    const roots = getArticleRoots();
+
+    const articles = [];
+    const usedIds = new Set();
+
+    roots.forEach(root => {
+
+      const title = getArticleTitle(root);
+      const text = getCleanText(root);
+
+      let id = getArticleId(root, title, text);
+
+      if (!id) return;
+
+      /*
+       * Sécurité supplémentaire en cas de collision
+       * entre identifiants explicitement fournis.
+       */
+
+      if (usedIds.has(id)) {
+        id += "-" + hashString(
+          title + text.slice(0, 500)
+        );
+      }
+
+      usedIds.add(id);
+
+      const mentions = detectMentionsWithIndex(
+        text,
+        aliasIndex
+      );
+
+      const explicitReferences =
+        getExplicitLoreReferences(root);
+
+      const matchingEntity =
+        findEntityForTitle(title, entities);
+
+      articles.push({
+        id,
+        title,
+        textLength: text.length,
+        mentions,
+        explicitReferences,
+        matchingEntityId: matchingEntity
+          ? matchingEntity.id
+          : null,
+        root
+      });
+
+    });
+
+    return articles;
+
+  }
+
+
+  /* ============================================================
+     9. CONSTRUCTION DU GRAPHE
      ============================================================ */
 
   let graphData = {
@@ -968,54 +935,102 @@
   };
 
   let articleCache = new Map();
+  let entityCache = new Map();
 
   let updateCallbacks = new Set();
 
 
   function buildGraph() {
 
-    const roots = getArticleRoots();
+    const entities = getEntityRegistry();
 
-    const articles = [];
-    const articleByEntity = new Map();
+    if (!getLoreData()) {
 
-    roots.forEach(root => {
-
-      const title = getArticleTitle(root);
-      const id = getArticleId(root, title);
-
-      if (!id) return;
-
-      const text = getCleanText(root);
-      const mentions = detectMentions(text);
-
-      const article = {
-        id,
-        title,
-        textLength: text.length,
-        mentions,
-        root
+      graphData = {
+        nodes: [],
+        edges: [],
+        elements: []
       };
 
-      articles.push(article);
+      articleCache.clear();
+      entityCache.clear();
 
-      const matchingEntity = findEntityForTitle(title);
+      if (CONFIG.debug) {
+        console.warn(
+          "[SiriusGraph] SiriusLoreWindows n'est pas encore disponible."
+        );
+      }
 
-      if (matchingEntity) {
-        articleByEntity.set(matchingEntity, article);
+      notifyUpdate();
+
+      return graphData;
+
+    }
+
+    const aliasIndex = buildAliasIndex(entities);
+
+    const articles = collectArticles(
+      entities,
+      aliasIndex
+    );
+
+    const nodes = [];
+    const edges = [];
+
+    const articleByEntity = new Map();
+    const articleIds = new Set();
+
+
+    /* --------------------------------------------------------
+       A. INDEXER LES ARTICLES CORRESPONDANT À UNE FICHE
+       -------------------------------------------------------- */
+
+    articles.forEach(article => {
+
+      if (article.matchingEntityId) {
+
+        articleByEntity.set(
+          article.matchingEntityId,
+          article
+        );
+
       }
 
     });
 
 
-    const nodes = [];
-    const edges = [];
+    /* --------------------------------------------------------
+       B. CRÉER TOUS LES NŒUDS D'ENTITÉS
+       -------------------------------------------------------- */
 
-    const articleIds = new Set();
-    const entityIds = new Set();
+    const nextEntityCache = new Map();
+
+    entities.forEach(entity => {
+
+      nextEntityCache.set(entity.id, entity);
+
+      nodes.push({
+        data: {
+          id: "entity:" + entity.id,
+          name: entity.name,
+          type: entity.type,
+          entityId: entity.id,
+          loreKey: entity.key,
+          category: entity.category,
+          description: entity.description,
+          url: entity.url,
+          aliases: entity.aliases,
+          articleAvailable: articleByEntity.has(entity.id)
+        }
+      });
+
+    });
 
 
-    // Première passe : créer tous les nœuds d'articles.
+    /* --------------------------------------------------------
+       C. CRÉER LES NŒUDS D'ARTICLES
+       -------------------------------------------------------- */
+
     articles.forEach(article => {
 
       if (articleIds.has(article.id)) return;
@@ -1028,46 +1043,32 @@
           name: article.title,
           type: "article",
           articleId: article.id,
-          textLength: article.textLength
+          textLength: article.textLength,
+          matchingEntityId: article.matchingEntityId
         }
       });
 
     });
 
 
-    // Deuxième passe : créer les entités mentionnées.
+    /* --------------------------------------------------------
+       D. RELIER LES MENTIONS AUX ENTITÉS
+       -------------------------------------------------------- */
+
     articles.forEach(article => {
 
       article.mentions.forEach((mention, entityId) => {
 
-        if (!entityIds.has(entityId)) {
-
-          entityIds.add(entityId);
-
-          const entity = ENTITIES[entityId];
-
-          nodes.push({
-            data: {
-              id: "entity:" + entityId,
-              name: entity.name,
-              type: entity.type,
-              entityId,
-              articleAvailable: articleByEntity.has(entityId)
-            }
-          });
-
+        if (mention.count < CONFIG.minimumMentions) {
+          return;
         }
-
-        if (mention.count < CONFIG.minimumMentions) return;
 
         const source = "article:" + article.id;
         const target = "entity:" + entityId;
 
-        const edgeId = source + "->" + target;
-
         edges.push({
           data: {
-            id: edgeId,
+            id: source + "->" + target,
             source,
             target,
             type: "mention",
@@ -1081,35 +1082,98 @@
     });
 
 
-    // Troisième passe : relier les entités à leurs articles.
-    articleByEntity.forEach((article, entityId) => {
+    /* --------------------------------------------------------
+       E. RELIER LES DATA-LORE EXPLICITES
+       -------------------------------------------------------- */
 
-      const source = "entity:" + entityId;
-      const target = "article:" + article.id;
+    articles.forEach(article => {
 
-      const exists = edges.some(edge =>
-        edge.data.source === source &&
-        edge.data.target === target
-      );
+      article.explicitReferences.forEach(key => {
 
-      if (!exists) {
+        const entity = entities.find(item => {
+          return item.key === key;
+        });
+
+        if (!entity) return;
+
+        const source = "article:" + article.id;
+        const target = "entity:" + entity.id;
+
+        const existing = edges.find(edge => {
+          return (
+            edge.data.source === source &&
+            edge.data.target === target
+          );
+        });
+
+        if (existing) {
+
+          existing.data.explicit = true;
+
+          return;
+
+        }
 
         edges.push({
           data: {
             id: source + "->" + target,
             source,
             target,
-            type: "article-reference",
-            count: 0
+            type: "mention",
+            count: 0,
+            variants: [],
+            explicit: true
           }
         });
 
-      }
+      });
 
     });
 
 
-    // Retirer les articles isolés si demandé.
+    /* --------------------------------------------------------
+       F. RELIER CHAQUE FICHE À SON ARTICLE
+       -------------------------------------------------------- */
+
+    articleByEntity.forEach((article, entityId) => {
+
+      const source = "entity:" + entityId;
+      const target = "article:" + article.id;
+
+      const exists = edges.some(edge => {
+
+        return (
+          (
+            edge.data.source === source &&
+            edge.data.target === target
+          ) ||
+          (
+            edge.data.source === target &&
+            edge.data.target === source
+          )
+        );
+
+      });
+
+      if (exists) return;
+
+      edges.push({
+        data: {
+          id: source + "->" + target,
+          source,
+          target,
+          type: "article-reference",
+          count: 0
+        }
+      });
+
+    });
+
+
+    /* --------------------------------------------------------
+       G. RETIRER LES ARTICLES ISOLÉS SI DEMANDÉ
+       -------------------------------------------------------- */
+
     let finalNodes = nodes;
 
     if (!CONFIG.keepUnconnectedArticles) {
@@ -1121,34 +1185,63 @@
         connected.add(edge.data.target);
       });
 
-      finalNodes = nodes.filter(node =>
-        connected.has(node.data.id)
-      );
+      finalNodes = nodes.filter(node => {
+
+        if (node.data.type !== "article") {
+          return true;
+        }
+
+        return connected.has(node.data.id);
+
+      });
 
     }
 
 
+    /* --------------------------------------------------------
+       H. FINALISER LES DONNÉES
+       -------------------------------------------------------- */
+
+    const finalNodeIds = new Set(
+      finalNodes.map(node => node.data.id)
+    );
+
+    const finalEdges = edges.filter(edge => {
+
+      return (
+        finalNodeIds.has(edge.data.source) &&
+        finalNodeIds.has(edge.data.target)
+      );
+
+    });
+
     const elements = [
       ...finalNodes,
-      ...edges
+      ...finalEdges
     ];
 
     graphData = {
       nodes: finalNodes,
-      edges,
+      edges: finalEdges,
       elements
     };
 
     articleCache = new Map(
-      articles.map(article => [article.id, article])
+      articles.map(article => [
+        article.id,
+        article
+      ])
     );
 
+    entityCache = nextEntityCache;
+
     if (CONFIG.debug) {
-      console.log("[SiriusGraph] Graphe reconstruit :", {
-        articles: articles.length,
-        nodes: finalNodes.length,
-        edges: edges.length
-      });
+
+      console.info(
+        "[SiriusGraph] Graphe reconstruit :",
+        getStats()
+      );
+
     }
 
     notifyUpdate();
@@ -1159,19 +1252,128 @@
 
 
   /* ============================================================
-     9. MISE À JOUR ET OBSERVATION DU DOM
+     10. OBSERVATION DU DOM
      ============================================================ */
 
   let observer = null;
   let debounceTimer = null;
 
 
+  function isIgnoredMutationTarget(target) {
+
+    if (!target || target.nodeType !== Node.ELEMENT_NODE) {
+
+      target = target
+        ? target.parentElement
+        : null;
+
+    }
+
+    if (!target || !target.closest) return true;
+
+    return CONFIG.ignoredSelectors.some(selector => {
+
+      try {
+        return Boolean(target.closest(selector));
+      } catch (_) {
+        return false;
+      }
+
+    });
+
+  }
+
+
+  function isInsideArticle(target) {
+
+    if (!target) return false;
+
+    const element = target.nodeType === Node.ELEMENT_NODE
+      ? target
+      : target.parentElement;
+
+    if (!element) return false;
+
+    const selector = getArticleSelector();
+
+    return Boolean(
+      element.closest(selector)
+    );
+
+  }
+
+
+  function mutationContainsArticle(node) {
+
+    if (!node || node.nodeType !== Node.ELEMENT_NODE) {
+      return false;
+    }
+
+    const selector = getArticleSelector();
+
+    if (node.matches && node.matches(selector)) {
+      return true;
+    }
+
+    return Boolean(
+      node.querySelector &&
+      node.querySelector(selector)
+    );
+
+  }
+
+
+  function shouldRefreshForMutation(mutation) {
+
+    if (isIgnoredMutationTarget(mutation.target)) {
+      return false;
+    }
+
+    if (mutation.type === "characterData") {
+      return isInsideArticle(mutation.target);
+    }
+
+    if (mutation.type === "childList") {
+
+      /*
+       * Une modification à l'intérieur d'un article
+       * peut modifier ses mentions.
+       */
+
+      if (isInsideArticle(mutation.target)) {
+        return true;
+      }
+
+      /*
+       * Un article peut être ajouté ou retiré.
+       */
+
+      const changedNodes = [
+        ...mutation.addedNodes,
+        ...mutation.removedNodes
+      ];
+
+      return changedNodes.some(mutationContainsArticle);
+
+    }
+
+    return false;
+
+  }
+
+
   function scheduleRefresh() {
 
-    clearTimeout(debounceTimer);
+    if (debounceTimer) {
+      window.clearTimeout(debounceTimer);
+    }
 
-    debounceTimer = setTimeout(() => {
+    debounceTimer = window.setTimeout(() => {
+
+      debounceTimer = null;
+
       buildGraph();
+
     }, CONFIG.debounceDelay);
 
   }
@@ -1181,18 +1383,13 @@
 
     if (!CONFIG.observeDOM || observer) return;
 
+    if (!document.body) return;
+
     observer = new MutationObserver(mutations => {
 
-      const relevant = mutations.some(mutation => {
-
-        if (mutation.type === "childList") {
-          return mutation.addedNodes.length > 0 ||
-                 mutation.removedNodes.length > 0;
-        }
-
-        return mutation.type === "characterData";
-
-      });
+      const relevant = mutations.some(
+        shouldRefreshForMutation
+      );
 
       if (relevant) {
         scheduleRefresh();
@@ -1210,19 +1407,28 @@
 
 
   /* ============================================================
-     10. API CYTOSCAPE
+     11. DONNÉES POUR CYTOSCAPE
      ============================================================ */
+
+  function cloneData(data) {
+
+    return Object.assign({}, data);
+
+  }
+
 
   function getData() {
 
     return {
-      nodes: graphData.nodes.map(node => ({
-        ...node.data
-      })),
 
-      edges: graphData.edges.map(edge => ({
-        ...edge.data
-      }))
+      nodes: graphData.nodes.map(node => {
+        return cloneData(node.data);
+      }),
+
+      edges: graphData.edges.map(edge => {
+        return cloneData(edge.data);
+      })
+
     };
 
   }
@@ -1230,63 +1436,229 @@
 
   function getElements() {
 
-    return graphData.elements.map(element => ({
-      data: {
-        ...element.data
-      }
-    }));
+    return graphData.elements.map(element => {
+
+      return {
+        data: cloneData(element.data)
+      };
+
+    });
 
   }
 
 
+  /* ============================================================
+     12. STATISTIQUES
+     ============================================================ */
+
   function getStats() {
 
+    const entityNodes = graphData.nodes.filter(node => {
+      return node.data.type !== "article";
+    });
+
+    const articleNodes = graphData.nodes.filter(node => {
+      return node.data.type === "article";
+    });
+
+    const mentionEdges = graphData.edges.filter(edge => {
+      return edge.data.type === "mention";
+    });
+
+    const referenceEdges = graphData.edges.filter(edge => {
+      return edge.data.type === "article-reference";
+    });
+
     return {
-      articles: articleCache.size,
+
+      articles: articleNodes.length,
+
+      entities: entityNodes.length,
+
       nodes: graphData.nodes.length,
+
       edges: graphData.edges.length,
+
+      mentions: mentionEdges.length,
+
+      articleReferences: referenceEdges.length,
+
       entitiesDetected: new Set(
-        graphData.edges
-          .filter(edge => edge.data.type === "mention")
-          .map(edge => edge.data.target)
-      ).size
+        mentionEdges.map(edge => edge.data.target)
+      ).size,
+
+      loreEntries: entityCache.size
+
     };
 
   }
 
 
+  /* ============================================================
+     13. ACCÈS AUX ENTITÉS
+     ============================================================ */
+
   function getEntities() {
 
-    return Object.entries(ENTITIES).map(([id, entity]) => ({
-      id,
+    return Array.from(entityCache.values()).map(entity => {
+
+      return {
+
+        id: entity.id,
+
+        key: entity.key,
+
+        name: entity.name,
+
+        frenchTitle: entity.frenchTitle,
+
+        englishTitle: entity.englishTitle,
+
+        type: entity.type,
+
+        category: entity.category,
+
+        description: entity.description,
+
+        aliases: [...entity.aliases],
+
+        url: entity.url
+
+      };
+
+    });
+
+  }
+
+
+  function getEntity(entityId) {
+
+    const id = slugify(entityId);
+
+    const entity = entityCache.get(id);
+
+    if (!entity) return null;
+
+    return {
+
+      id: entity.id,
+
+      key: entity.key,
+
       name: entity.name,
+
       type: entity.type,
-      aliases: [...(entity.aliases || [])]
-    }));
+
+      category: entity.category,
+
+      description: entity.description,
+
+      aliases: [...entity.aliases],
+
+      url: entity.url
+
+    };
+
+  }
+
+
+  /* ============================================================
+     14. ACCÈS AUX ARTICLES
+     ============================================================ */
+
+  function getArticle(articleId) {
+
+    if (!articleId) return null;
+
+    const id = slugify(articleId);
+
+    const article = articleCache.get(id);
+
+    if (!article) return null;
+
+    return {
+
+      id: article.id,
+
+      title: article.title,
+
+      textLength: article.textLength,
+
+      matchingEntityId: article.matchingEntityId,
+
+      mentions: Array.from(
+        article.mentions.values()
+      ).map(item => {
+
+        return {
+
+          id: item.id,
+
+          key: item.key,
+
+          name: item.name,
+
+          type: item.type,
+
+          count: item.count,
+
+          variants: Array.from(item.variants)
+
+        };
+
+      }),
+
+      explicitReferences: Array.from(
+        article.explicitReferences
+      )
+
+    };
 
   }
 
 
   function getArticleMentions(articleId) {
 
-    const article = articleCache.get(slugify(articleId));
+    const article = articleCache.get(
+      slugify(articleId)
+    );
 
     if (!article) return [];
 
-    return Array.from(article.mentions.values()).map(item => ({
-      id: item.id,
-      name: item.name,
-      type: item.type,
-      count: item.count,
-      variants: Array.from(item.variants)
-    }));
+    return Array.from(
+      article.mentions.values()
+    ).map(item => {
+
+      return {
+
+        id: item.id,
+
+        key: item.key,
+
+        name: item.name,
+
+        type: item.type,
+
+        count: item.count,
+
+        variants: Array.from(item.variants)
+
+      };
+
+    });
 
   }
 
 
+  /* ============================================================
+     15. ÉVÉNEMENTS DE MISE À JOUR
+     ============================================================ */
+
   function onUpdate(callback) {
 
-    if (typeof callback !== "function") return;
+    if (typeof callback !== "function") {
+      return function () {};
+    }
 
     updateCallbacks.add(callback);
 
@@ -1299,15 +1671,22 @@
 
   function notifyUpdate() {
 
-    const data = getElements();
+    const elements = getElements();
     const stats = getStats();
 
     updateCallbacks.forEach(callback => {
 
       try {
-        callback(data, stats);
+
+        callback(elements, stats);
+
       } catch (error) {
-        console.error("[SiriusGraph] Erreur callback :", error);
+
+        console.error(
+          "[SiriusGraph] Erreur dans un callback :",
+          error
+        );
+
       }
 
     });
@@ -1315,7 +1694,7 @@
     window.dispatchEvent(
       new CustomEvent("siriusgraph:update", {
         detail: {
-          elements: data,
+          elements,
           stats
         }
       })
@@ -1325,12 +1704,13 @@
 
 
   /* ============================================================
-     11. INITIALISATION
+     16. INITIALISATION
      ============================================================ */
 
   function init() {
 
     buildGraph();
+
     startObserver();
 
     console.info(
@@ -1342,12 +1722,12 @@
 
 
   /* ============================================================
-     12. API PUBLIQUE
+     17. API PUBLIQUE
      ============================================================ */
 
   window.SiriusGraph = {
 
-    version: "1.0.0",
+    version: "2.0.0",
 
     refresh: buildGraph,
 
@@ -1358,6 +1738,10 @@
     getStats,
 
     getEntities,
+
+    getEntity,
+
+    getArticle,
 
     getArticleMentions,
 
@@ -1374,26 +1758,53 @@
         observer = null;
       }
 
-      clearTimeout(debounceTimer);
+      if (debounceTimer) {
+        window.clearTimeout(debounceTimer);
+        debounceTimer = null;
+      }
+
       updateCallbacks.clear();
 
+      articleCache.clear();
+      entityCache.clear();
+
+      graphData = {
+        nodes: [],
+        edges: [],
+        elements: []
+      };
+
       window.__SIRIUS_GRAPH__ = false;
+
+      delete window.SiriusGraph;
 
     }
 
   };
 
 
-  // Attendre que le DOM soit disponible.
+  /* ============================================================
+     18. DÉMARRAGE
+     ============================================================ */
+
+  function start() {
+
+    init();
+
+  }
+
+
   if (document.readyState === "loading") {
 
-    document.addEventListener("DOMContentLoaded", init, {
-      once: true
-    });
+    document.addEventListener(
+      "DOMContentLoaded",
+      start,
+      { once: true }
+    );
 
   } else {
 
-    init();
+    start();
 
   }
 
