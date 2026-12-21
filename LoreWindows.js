@@ -1007,7 +1007,7 @@
     add("cirepupe", "Cire’Pupe", "Cité géante",
         "Cire’Pupe est une cité géante située au centre de Sirius’Maat, bâtie sur un territoire saturé de nappes de Pet-Troll et de Dhiarresel. Le sol y est noir, épais et instable, traversé de fissures suintantes et de geysers bitumineux pouvant atteindre plusieurs kilomètres de hauteur. Les Géants de Cire’Pupe éprouvent une profonde aversion pour le Manarier.",
         "Cire’Pupe", "Giant City",
-        "Cire’Pupe is a Giant city located in the center of Sirius’Maat, built on territory saturated with deposits of Pet-Troll and Dhiarresel. The ground is black, thick and unstable, crossed by seeping fissures and bituminous geysers that can reach several kilometers in height. The Giants of Cire’Pupe have a deep aversion to Manarier.",
+        "Cire’Pupe is a Giant city located in the center of Sirius’Maat, built on territory saturated with deposits of Shart-Troll and Dhiarresel. The ground is black, thick and unstable, crossed by seeping fissures and bituminous geysers that can reach several kilometers in height. The Giants of Cire’Pupe have a deep aversion to Manarier.",
         "http://siriusmaat.github.io/CirePupe"
     );
     add("lelle", "Lelle", "Cité géante", "", "Lelle", "Giant City", "");
