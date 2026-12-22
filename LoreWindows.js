@@ -1329,16 +1329,22 @@
         style.textContent = `
             .maat-lore-term {
                 color: inherit;
-                text-decoration: underline dotted rgba(201, 174, 119, .78);
+                text-decoration-line: underline;
+                text-decoration-style: solid;
+                text-decoration-color: rgba(190, 161, 105, .58);
+                text-decoration-thickness: 1px;
                 text-underline-offset: 3px;
+                text-decoration-skip-ink: auto;
                 cursor: help;
-                transition: color .16s ease, text-decoration-color .16s ease;
+                transition: color .18s ease, text-decoration-color .18s ease,
+                            text-decoration-thickness .18s ease;
             }
 
             .maat-lore-term:hover,
             .maat-lore-term:focus-visible {
-                color: #e5c98e;
-                text-decoration-color: #e5c98e;
+                color: #e8d2a7;
+                text-decoration-color: rgba(224, 194, 137, .95);
+                text-decoration-thickness: 1.5px;
                 outline: none;
             }
 
@@ -1581,8 +1587,12 @@
     function textNodeCanBeScanned(node) {
         const parent = node.parentElement;
         if (!parent || !node.nodeValue || !node.nodeValue.trim()) return false;
+
+        // Détection auto uniquement dans les paragraphes, pas dans les titres,
+        // menus, cartes, boutons ou autres éléments qui structurent la page.
+        if (!parent.closest("p")) return false;
         if (parent.closest(blockedSelector)) return false;
-        if (parent.closest("h1, h2, h3") && node.nodeValue.trim().length < 3) return false;
+
         return true;
     }
 
