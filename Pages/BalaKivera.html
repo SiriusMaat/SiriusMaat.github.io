@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080f20">
+  <meta name="description" content="Bala’Kivera, Gag’Némon Ancien de la météo et des passages — Sirius’Maat.">
+  <title>Bala’Kivera — Veilleuse des Abysses | Sirius’Maat</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --night:#080f20;
+      --night2:#0d1930;
+      --panel:#101d34;
+      --panel2:#142541;
+      --gold:#c9a96a;
+      --gold2:#ead7a5;
+      --ivory:#eee9dc;
+      --muted:#a9b1bf;
+      --line:rgba(201,169,106,.24);
+      --serif:"Crimson Pro",Georgia,serif;
+      --display:"Cinzel",Georgia,serif;
+      --sans:"Montserrat",Arial,sans-serif;
+    }
+
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth;scroll-padding-top:95px;background:var(--night)}
+    body {
+      margin:0;
+      min-height:100vh;
+      color:var(--ivory);
+      background:
+        radial-gradient(ellipse at 50% 0%,rgba(55,78,117,.20),transparent 48%),
+        linear-gradient(180deg,#080f20 0%,#0b1427 55%,#080f20 100%);
+      font-family:var(--serif);
+      font-size:19px;
+      line-height:1.68;
+      overflow-x:hidden;
+    }
+    body:before {
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      opacity:.12;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+    }
+    a {color:inherit;text-decoration:none}
+    button {font:inherit}
+
+    /* Navigation commune aux pages de lore */
+    .topbar {
+      position:sticky;
+      top:0;
+      z-index:30;
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 clamp(20px,5vw,78px);
+      background:rgba(6,12,24,.90);
+      border-bottom:1px solid rgba(201,169,106,.16);
+      backdrop-filter:blur(18px);
+    }
+    .brand {display:flex;align-items:center;min-width:220px}
+    .brand-name {
+      display:block;
+      color:var(--gold2);
+      font:600 16px var(--display);
+      letter-spacing:.2em;
+    }
+    .brand-sub {
+      display:block;
+      margin-top:5px;
+      color:#929cad;
+      font:8px var(--sans);
+      letter-spacing:.25em;
+    }
+    .top-actions {display:flex;align-items:center;gap:10px}
+    .lang-btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:38px;
+      min-height:36px;
+      padding:8px 11px;
+      border:1px solid var(--line);
+      background:transparent;
+      color:var(--gold2);
+      cursor:pointer;
+      transition:background .25s,border-color .25s;
+    }
+    .lang-btn {font:600 10px var(--sans);letter-spacing:.12em}
+    .lang-btn:hover {
+      background:rgba(201,169,106,.1);
+      border-color:var(--gold);
+    }
+
+    .breadcrumb-wrap {width:min(1160px,calc(100% - 40px));margin:28px auto 0}
+    .breadcrumb {
+      display:flex;align-items:center;flex-wrap:wrap;gap:10px;
+      color:#929cad;font:500 9px var(--sans);letter-spacing:.12em;text-transform:uppercase;
+    }
+    .breadcrumb a {color:var(--gold);transition:color .2s}
+    .breadcrumb a:hover {color:var(--gold2)}
+    .breadcrumb-separator {color:#647187}
+    .breadcrumb-current {color:#d7d4ca}
+
+    .page-intro {text-align:center;padding:65px 22px 34px}
+    .eyebrow {
+      display:inline-flex;align-items:center;gap:14px;
+      color:var(--gold);font:500 9px var(--sans);
+      letter-spacing:.34em;text-transform:uppercase;
+    }
+    .eyebrow:before,.eyebrow:after {
+      content:"";width:34px;height:1px;background:var(--gold);opacity:.7;
+    }
+    .page-intro h1 {
+      margin:22px 0 13px;color:#f2e6c9;
+      font:500 clamp(34px,6vw,62px)/1.12 var(--display);
+      letter-spacing:.055em;
+    }
+    .page-intro p {
+      max-width:690px;margin:0 auto;color:var(--muted);
+      font:20px/1.5 var(--serif);
+    }
+    .intro-ornament {
+      display:flex;align-items:center;justify-content:center;gap:14px;
+      margin:25px auto 0;color:var(--gold);font-size:13px;
+    }
+    .intro-ornament:before,.intro-ornament:after {
+      content:"";width:55px;height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold));
+    }
+    .intro-ornament:after {transform:rotate(180deg)}
+
+    .article-section {width:min(1000px,calc(100% - 40px));margin:0 auto 90px}
+    .article-shell {
+      position:relative;overflow:hidden;
+      padding:clamp(24px,5vw,58px);
+      border:1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 58%),
+        linear-gradient(145deg,rgba(16,29,52,.97),rgba(7,15,30,.98));
+      box-shadow:0 25px 80px rgba(0,0,0,.2);
+    }
+    .article-shell:before,.article-shell:after {
+      content:"✧";position:absolute;color:rgba(201,169,106,.32);
+      font-size:21px;pointer-events:none;
+    }
+    .article-shell:before {top:17px;left:19px}
+    .article-shell:after {bottom:17px;right:19px}
+    .article-header {position:relative;z-index:1;text-align:center;padding:8px 0 30px}
+    .seal {
+      width:105px;height:105px;margin:0 auto 24px;
+      display:grid;place-items:center;border:1px solid rgba(201,169,106,.4);
+      border-radius:50%;background:radial-gradient(circle,#1b3b54,#0a1b2b 75%);
+      box-shadow:0 0 0 7px rgba(201,169,106,.035),0 0 40px rgba(109,171,192,.09);
+    }
+    .seal svg {width:82px;height:82px}
+    .article-header h2 {
+      margin:0 0 12px;color:var(--gold2);
+      font:500 clamp(22px,3vw,30px)/1.3 var(--display);
+    }
+    .article-subtitle {max-width:650px;margin:0 auto;color:#c5cbd0;font:italic 19px/1.5 var(--serif)}
+    .article-byline {
+      margin-top:17px;color:var(--gold);
+      font:600 9px var(--sans);letter-spacing:.15em;text-transform:uppercase;
+    }
+    .article-rule {height:1px;margin:28px 0 34px;background:linear-gradient(90deg,transparent,#d5b36a88,transparent)}
+    .article-body {position:relative;z-index:1;color:#e3e2dc;font:19px/1.78 var(--serif)}
+    .article-body p {margin:0 0 23px;text-align:justify}
+    .article-body p:first-child:first-letter {
+      float:left;padding:8px 10px 0 0;color:var(--gold);font:600 55px/.85 var(--display);
+    }
+    .article-body h3 {
+      margin:48px 0 10px;color:var(--gold2);
+      font:500 clamp(20px,2.8vw,27px)/1.35 var(--display);
+      letter-spacing:.025em;
+    }
+    .article-body h3:first-child {margin-top:0}
+    .section-ornament {margin:19px 0 27px;color:var(--gold);text-align:center;font-size:15px;letter-spacing:.3em}
+
+    /* Sections introductives communes aux pages Gag’Némons */
+    .reference-details {margin:0 0 13px;border:1px solid rgba(201,169,106,.22);background:rgba(9,19,36,.58)}
+    .reference-details summary {
+      position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;
+      padding:17px 20px;color:var(--gold2);cursor:pointer;list-style:none;
+      font:600 10px/1.5 var(--sans);letter-spacing:.13em;text-transform:uppercase;
+    }
+    .reference-details summary::-webkit-details-marker {display:none}
+    .reference-details summary:after {content:"＋";color:var(--gold);font:18px var(--serif);transition:transform .2s}
+    .reference-details[open] summary:after {content:"−"}
+    .reference-details summary:hover {background:rgba(201,169,106,.07)}
+    .reference-content {padding:0 22px 18px;color:#d5d4ce;font:18px/1.7 var(--serif)}
+    .reference-content p {margin:0 0 13px;text-align:left}
+    .reference-content p:last-child {margin-bottom:0}
+    .reference-intro {margin-bottom:34px}
+    .wip-note {
+      display:flex;align-items:center;gap:12px;margin:0 0 31px;padding:13px 16px;
+      border:1px solid rgba(201,169,106,.25);background:rgba(201,169,106,.055);
+      color:#d9cfb9;font:500 9px/1.6 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+    }
+    .wip-note span {color:var(--gold2);font-size:16px}
+    .mineral-panel {
+      margin:31px 0 0;padding:25px clamp(18px,3vw,30px);
+      border:1px solid rgba(119,164,190,.23);
+      background:linear-gradient(135deg,rgba(26,55,78,.32),rgba(10,22,39,.35));
+    }
+    .mineral-panel h3 {margin:0 0 17px;color:#c7dce7;font:500 20px var(--display)}
+    .mineral-panel .article-body {font-size:18px}
+    .mineral-panel .article-body p:last-child {margin-bottom:0}
+
+    .gag-directory {margin:54px 0 0;padding-top:30px;border-top:1px solid var(--line)}
+    .gag-directory h3 {
+      margin:0 0 8px;text-align:center;color:var(--gold2);
+      font:500 20px var(--display);letter-spacing:.04em;
+    }
+    .directory-caption {margin:0 0 22px;text-align:center;color:var(--muted);font:italic 17px var(--serif)}
+    .gag-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .gag-item {
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      min-width:0;padding:13px 15px;border:1px solid rgba(201,169,106,.17);
+      background:rgba(255,255,255,.018);transition:background .2s,border-color .2s;
+    }
+    .gag-item:hover {background:rgba(201,169,106,.07);border-color:rgba(201,169,106,.45)}
+    .gag-item .gag-name {color:#f0d18a;font:500 13px var(--display);letter-spacing:.04em}
+    .gag-item .gag-page {flex:none;color:#9daabd;font:500 8px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+    .article-closing {
+      max-width:680px;margin:38px auto 0;color:#c9c6ba;text-align:center;
+      font:italic 18px/1.6 var(--serif);
+    }
+
+    footer {padding:35px 20px 42px;text-align:center;color:var(--muted)}
+    .footer-rule {width:min(240px,60%);height:1px;margin:0 auto 25px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    footer strong {color:var(--gold2);font:600 12px var(--display);letter-spacing:.2em}
+    footer p {margin:10px auto 0;font:14px/1.6 var(--serif)}
+    .legal-notice {max-width:760px;font:10px/1.7 var(--sans);opacity:.7}
+
+    @media(max-width:700px) {
+      .topbar {height:70px;padding:0 17px}
+      .brand {min-width:0}
+      .brand-name {font-size:14px}
+      .breadcrumb-wrap {margin-top:22px}
+      .page-intro {padding:52px 18px 29px}
+      .article-section {width:calc(100% - 24px)}
+      .article-shell {padding:26px 19px}
+      .article-body p {text-align:left}
+      .gag-list {grid-template-columns:1fr}
+      .reference-content {padding:0 17px 17px}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html {scroll-behavior:auto}
+      *,*:before,*:after {transition:none!important;animation:none!important}
+    }
+  </style>
+</head>
+
+<body data-progress-page="balakivera">
+<header class="topbar">
+  <a class="brand" href="../index.html" aria-label="Sirius’Maat — accueil">
+    <span><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub" id="brandSub">PORTAIL OFFICIEL</span></span>
+  </a>
+  <div class="top-actions">
+    <button class="lang-btn" id="langToggle" type="button" aria-label="Passer en anglais">EN</button>
+  </div>
+</header>
+
+<div class="breadcrumb-wrap">
+  <nav class="breadcrumb" aria-label="Fil d’Ariane">
+    <a href="../index.html" id="breadcrumbHome">Accueil</a>
+    <span class="breadcrumb-separator">/</span>
+    <span class="breadcrumb-current" id="breadcrumbCurrent">Bala’Kivera</span>
+  </nav>
+</div>
+
+<main>
+  <section class="page-intro">
+    <div class="eyebrow" data-fr="LES GAG’NÉMONS ANCIENS" data-en="THE ANCIENT GAG’NÉMONS">LES GAG’NÉMONS ANCIENS</div>
+    <h1>Bala’Kivera</h1>
+    <p data-fr="La Veilleuse des Abysses" data-en="Watcher of the Abyss">La Veilleuse des Abysses</p>
+    <div class="intro-ornament">✧</div>
+  </section>
+
+  <section class="article-section">
+    <div class="article-shell">
+      <header class="article-header">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none">
+            <path d="M16 57c0-8 7-14 16-14 3-10 12-16 23-16 13 0 23 9 24 21 7 1 12 7 12 14 0 8-7 14-16 14H31c-9 0-15-8-15-19Z" stroke="#d5b36a" stroke-width="1.6"/>
+            <path d="M43 57 34 73h13l-5 15 24-27H52l7-14" stroke="#d5b36a" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M18 20c9 4 13 11 13 20m39-22c-4 7-4 13-1 19M14 86c7-4 13-5 20-3m38 1c6-4 11-5 17-4" stroke="#d5b36a" stroke-width="1.1" opacity=".8"/>
+          </svg>
+        </div>
+        <h2 data-fr-html="Gag’Nemon Bala’Kivera" data-en-html="Gag’Nemon Bala’Kivera">Gag’Nemon Bala’Kivera</h2>
+        <p class="article-subtitle" data-fr="La Sœur Tempestive" data-en="The Tempestuous Sister">La Sœur Tempestive</p>
+        <p class="article-byline" data-fr="Gag’Némon Ancien · Météo · Passages" data-en="Ancient Gag’Némon · Weather · Passages">Gag’Némon Ancien · Météo · Passages</p>
+      </header>
+
+      <div class="article-rule"></div>
+
+      <div class="reference-intro">
+        <details class="reference-details">
+          <summary data-fr="Qu’est-ce qu’un Gag’Némon ?" data-en="What is a Gag’Némon?">Qu’est-ce qu’un Gag’Némon ?</summary>
+          <div class="reference-content">
+            <p data-fr-html="Les Gag’Némons sont d’immenses montagnes anciennes de Sirius’Maat. Chacune porte également le nom d’une divinité, appelée Frère ou Sœur de la montagne. Le nom de Bala’Kivera désigne ainsi la montagne elle-même et l’être qui lui est associé." data-en-html="The Gag’Némons are immense ancient mountains of Sirius’Maat. Each also bears the name of a deity, known as the mountain’s Brother or Sister. The name Bala’Kivera therefore refers both to the mountain itself and to the being associated with it.">Les Gag’Némons sont d’immenses montagnes anciennes de Sirius’Maat. Chacune porte également le nom d’une divinité, appelée Frère ou Sœur de la montagne. Le nom de Bala’Kivera désigne ainsi la montagne elle-même et l’être qui lui est associé.</p>
+          </div>
+        </details>
+
+        <details class="reference-details">
+          <summary data-fr="Qu’est-ce qu’un Cristalchimiste ?" data-en="What is a Crystal Alchemist?">Qu’est-ce qu’un Cristalchimiste ?</summary>
+          <div class="reference-content">
+            <p data-fr-html="Les Cristalchimistes sont capables de communiquer avec les Némons et de faire appel à leurs pouvoirs. Cette pratique, appelée Cristalchimie, repose sur l’écoute, la compréhension et la confiance : un Némon est un être conscient, jamais un simple outil." data-en-html="Crystal Alchemists can communicate with Némons and draw upon their powers. This practice, known as Crystal Alchemy, relies on listening, understanding and trust: a Némon is a conscious being, never a mere tool.">Les Cristalchimistes sont capables de communiquer avec les Némons et de faire appel à leurs pouvoirs. Cette pratique, appelée Cristalchimie, repose sur l’écoute, la compréhension et la confiance : un Némon est un être conscient, jamais un simple outil.</p>
+          </div>
+        </details>
+
+        <details class="reference-details">
+          <summary data-fr="Qu’est-ce qu’un Némon ?" data-en="What is a Némon?">Qu’est-ce qu’un Némon ?</summary>
+          <div class="reference-content">
+            <p data-fr-html="Les Némons sont des minéraux conscients présents dans les Gag’Némons. Ils possèdent leur propre personnalité et peuvent communiquer par télépathie, au moyen de mots, d’images ou d’émotions." data-en-html="Némons are conscious minerals found within the Gag’Némons. They possess their own personalities and can communicate telepathically through words, images or emotions.">Les Némons sont des minéraux conscients présents dans les Gag’Némons. Ils possèdent leur propre personnalité et peuvent communiquer par télépathie, au moyen de mots, d’images ou d’émotions.</p>
+          </div>
+        </details>
+      </div>
+
+      <article class="article-body">
+        <h3 data-fr-html="Bala’Kivera, Gag’Némon Ancien" data-en-html="Bala’Kivera, Ancient Gag’Némon">Bala’Kivera, Gag’Némon Ancien</h3>
+        <div class="section-ornament">✧ ───── ✧</div>
+        <p data-fr-html="Bala’Kivera est le Gag’Némon de la météo et des passages. Reconnue comme Veilleuse des abysses, elle veille sur la frontière entre Sirius’Maat et les mondes hostiles qui s’étendent au-delà." data-en-html="Bala’Kivera is the Gag’Némon of weather and passages. Known as the Watcher of the Abyss, she watches over the boundary between Sirius’Maat and the hostile worlds beyond.">Bala’Kivera est le Gag’Némon de la météo et des passages. Reconnue comme Veilleuse des abysses, elle veille sur la frontière entre Sirius’Maat et les mondes hostiles qui s’étendent au-delà.</p>
+
+        <h3 data-fr="Histoire" data-en="History">Histoire</h3>
+        <div class="section-ornament">✧ ───── ✧</div>
+        <p data-fr-html="Née Demi-Terraan, Bala’Kivera est la fille d’Asharana et d’Atah’Nam. Elle grandit pendant la rébellion Terraan contre les Shrakrull et prit part à de nombreuses batailles. Elle fut reconnue comme Archidruidesse, aux côtés de sa mère, Atah’Nam." data-en-html="Born a Half-Terraan, Bala’Kivera is the daughter of Asharana and Atah’Nam. She grew up during the Terraan rebellion against the Shrakrull and took part in many battles. She was recognised as an Archdruidess, alongside her mother, Atah’Nam.">Née Demi-Terraan, Bala’Kivera est la fille d’Asharana et d’Atah’Nam. Elle grandit pendant la rébellion Terraan contre les Shrakrull et prit part à de nombreuses batailles. Elle fut reconnue comme Archidruidesse, aux côtés de sa mère, Atah’Nam.</p>
+        <p data-fr-html="Lors de la brèche du portail des mondes, Sha-Tri tenta de ramener d’autres divinités Shrakrull. Pour l’en empêcher, Bala’Kivera et Atah’Nam unirent les Archidruides du Continent. Malgré leurs efforts, leur puissance ne suffisait pas." data-en-html="When the breach in the Worlds’ Portal occurred, Sha-Tri attempted to bring other Shrakrull deities into the world. To prevent this, Bala’Kivera and Atah’Nam united the Archdruids of the Continent. Despite their efforts, their combined strength was not enough.">Lors de la brèche du portail des mondes, Sha-Tri tenta de ramener d’autres divinités Shrakrull. Pour l’en empêcher, Bala’Kivera et Atah’Nam unirent les Archidruides du Continent. Malgré leurs efforts, leur puissance ne suffisait pas.</p>
+        <p data-fr-html="Dans un moment de désespoir, Bala’Kivera forgea un lien avec une veine d’Asharium et s’interposa entre Sirius’Maat et les Shrakrull. Asharana, voyant sa fille se sacrifier, intervint pour la soutenir et l’éleva au statut de Gag’Némon." data-en-html="In a moment of despair, Bala’Kivera forged a bond with a vein of Asharium and placed herself between Sirius’Maat and the Shrakrull. Seeing her daughter’s sacrifice, Asharana intervened to support her and raised her to the status of a Gag’Némon.">Dans un moment de désespoir, Bala’Kivera forgea un lien avec une veine d’Asharium et s’interposa entre Sirius’Maat et les Shrakrull. Asharana, voyant sa fille se sacrifier, intervint pour la soutenir et l’éleva au statut de Gag’Némon.</p>
+        <p data-fr-html="Ainsi, Bala’Kivera fut reconnue comme Gag’Némon de la météo et Veilleuse des abysses. Depuis, elle s’interpose entre Sirius’Maat et les mondes hostiles au-delà, protégeant le Continent de ce qui pourrait franchir cette frontière." data-en-html="Thus, Bala’Kivera was recognised as the Gag’Némon of weather and the Watcher of the Abyss. Since then, she has stood between Sirius’Maat and the hostile worlds beyond, protecting the Continent from whatever might cross that boundary.">Ainsi, Bala’Kivera fut reconnue comme Gag’Némon de la météo et Veilleuse des abysses. Depuis, elle s’interpose entre Sirius’Maat et les mondes hostiles au-delà, protégeant le Continent de ce qui pourrait franchir cette frontière.</p>
+        <p data-fr-html="Bala’Kivera est également considérée comme la sœur de Bhenlac. Tous deux représentent des forces gardiennes : Bala’Kivera protège le Continent de l’haleine de Sha-Tri, tandis que Bhenlac le protège en scellant les passages menant au noyau de Shatrium." data-en-html="Bala’Kivera is also regarded as Bhenlac’s sister. The two embody guardian forces: Bala’Kivera protects the Continent from Sha-Tri’s breath, while Bhenlac protects it by sealing the passages leading to the core of Shatrium.">Bala’Kivera est également considérée comme la sœur de Bhenlac. Tous deux représentent des forces gardiennes : Bala’Kivera protège le Continent de l’haleine de Sha-Tri, tandis que Bhenlac le protège en scellant les passages menant au noyau de Shatrium.</p>
+
+        <h3 data-fr="Apparence" data-en="Appearance">Apparence</h3>
+        <div class="section-ornament">✧ ───── ✧</div>
+        <p data-fr-html="Bala’Kivera couvre la moitié gauche de son visage d’un masque d’Asharium, qui dissimule une cicatrice nécrotique infligée par l’haleine de Sha-Tri. Elle se manifeste sous la forme d’une Terraan à la carapace bleu nuit, presque noire, ornée de motifs orange foncé, couleur de la Rouille." data-en-html="Bala’Kivera covers the left half of her face with an Asharium mask, concealing a necrotic scar inflicted by Sha-Tri’s breath. She manifests as a Terraan with a midnight-blue, almost black carapace, decorated with dark orange patterns — the colour of Rust.">Bala’Kivera couvre la moitié gauche de son visage d’un masque d’Asharium, qui dissimule une cicatrice nécrotique infligée par l’haleine de Sha-Tri. Elle se manifeste sous la forme d’une Terraan à la carapace bleu nuit, presque noire, ornée de motifs orange foncé, couleur de la Rouille.</p>
+        <p data-fr-html="En sa présence, l’air semble sous pression, comme à l’approche d’un orage. Son unique œil brille comme un éclair, presque aveuglant, et représente sa volonté immortelle." data-en-html="In her presence, the air feels charged, as it does before a storm. Her single eye shines like lightning, almost blinding, embodying her undying will.">En sa présence, l’air semble sous pression, comme à l’approche d’un orage. Son unique œil brille comme un éclair, presque aveuglant, et représente sa volonté immortelle.</p>
+      </article>
+
+      <section class="gag-directory" aria-labelledby="gagDirectoryTitle">
+        <h3 id="gagDirectoryTitle" data-fr="Les autres Gag’Némons" data-en="The Other Gag’Némons">Les autres Gag’Némons</h3>
+        <p class="directory-caption" data-fr="Découvrir les autres Frères et Sœurs de la montagne." data-en="Discover the other Brothers and Sisters of the Mountain.">Découvrir les autres Frères et Sœurs de la montagne.</p>
+        <div class="gag-list">
+          <div class="gag-item">Bhenlac<a class="gag-page" href="Bhenlac.html" data-fr="Voir la page ↗" data-en="Open page ↗">Voir la page ↗</a></div>
+          <div class="gag-item">Lino<a class="gag-page" href="Lino.html" data-fr="Voir la page ↗" data-en="Open page ↗">Voir la page ↗</a></div>
+          <div class="gag-item">Gongue<a class="gag-page" href="Gongue.html" data-fr="Voir la page ↗" data-en="Open page ↗">Voir la page ↗</a></div>
+          <div class="gag-item">Doc’Rogar<a class="gag-page" href="DocRogar.html" data-fr="Voir la page ↗" data-en="Open page ↗">Voir la page ↗</a></div>
+          <div class="gag-item">Poth’Breter<a class="gag-page" href="PothBreter.html" data-fr="Voir la page ↗" data-en="Open page ↗">Voir la page ↗</a></div>
+          <div class="gag-item">Rabaram<a class="gag-page" href="Rabaram.html" data-fr="Voir la page ↗" data-en="Open page ↗">Voir la page ↗</a></div>
+        </div>
+      </section>
+
+      <p class="article-closing" data-fr="Bala’Kivera veille toujours sur les passages au-delà du Continent. Cette page sera enrichie au fil de l’établissement de son lore." data-en="Bala’Kivera continues to watch over the passages beyond the Continent. This page will be expanded as her lore develops.">Bala’Kivera veille toujours sur les passages au-delà du Continent. Cette page sera enrichie au fil de l’établissement de son lore.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-rule"></div><strong>SIRIUS’MAAT</strong>
+  <p id="footerLine">Portail officiel de l’univers Sirius’Maat.</p>
+  <p class="legal-notice" id="legalNotice">© Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.</p>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const langToggle = $("langToggle");
+  let currentLanguage = "fr";
+  try { currentLanguage = localStorage.getItem("siriusmaat-language") || "fr"; } catch (_) {}
+  if (!["fr", "en"].includes(currentLanguage)) currentLanguage = "fr";
+  const translations = {
+    fr: {home:"Accueil", breadcrumb:"Bala’Kivera", brand:"PORTAIL OFFICIEL", footer:"Portail officiel de l’univers Sirius’Maat.", legal:"© Sirius’Maat — Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z."},
+    en: {home:"Home", breadcrumb:"Bala’Kivera", brand:"OFFICIAL PORTAL", footer:"Official portal of the Sirius’Maat universe.", legal:"© Sirius’Maat — All rights reserved. The universe, names, texts and illustrations are the intellectual property of T.T and N.Z."}
+  };
+  function setLanguage(language) {
+    currentLanguage = language;
+    try { localStorage.setItem("siriusmaat-language", language); } catch (_) {}
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-fr][data-en]").forEach(el => { el.textContent = el.dataset[language]; });
+    document.querySelectorAll("[data-fr-html][data-en-html]").forEach(el => { el.innerHTML = el.dataset[language + "Html"]; });
+    $("breadcrumbHome").textContent = translations[language].home;
+    $("breadcrumbCurrent").textContent = translations[language].breadcrumb;
+    $("brandSub").textContent = translations[language].brand;
+    $("footerLine").textContent = translations[language].footer;
+    $("legalNotice").textContent = translations[language].legal;
+    langToggle.textContent = language === "fr" ? "EN" : "FR";
+    langToggle.setAttribute("aria-label", language === "fr" ? "Switch to English" : "Passer en français");
+  }
+  langToggle.addEventListener("click", () => setLanguage(currentLanguage === "fr" ? "en" : "fr"));
+  setLanguage(currentLanguage);
+})();
+</script>
+
+<!-- Le loader global est à la racine du site ; cette page est dans /Pages/. -->
+<script type="module" src="../SiriusMaat.js"></script>
+</body>
+</html>
