@@ -1,7 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
-
-<!DOCTYPE html>
 
 <html lang="fr">
 <head>
@@ -12,7 +9,7 @@
 <title>Les Crabb, Sirius’Maat</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&amp;family=Crimson+Pro:wght@300;400;500;600&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
  :root {
  --night:#080f20;--night2:#0d1930;--panel:#101d34;--panel2:#142541;
@@ -23,7 +20,7 @@
  *{box-sizing:border-box}
  html{scroll-behavior:smooth;scroll-padding-top:92px}
  body{margin:0;min-height:100vh;color:var(--ivory);background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);font-family:var(--serif);overflow-x:hidden}
- body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter](http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)'%3E%3Cfilter) id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
  a{color:inherit;text-decoration:none}button{font:inherit}
  .topbar{position:sticky;top:0;z-index:30;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,78px);background:rgba(6,12,24,.88);border-bottom:1px solid rgba(201,169,106,.16);backdrop-filter:blur(18px)}
  .brand{display:flex;align-items:center;min-width:220px}.brand-name{font:600 16px var(--display);letter-spacing:.2em;color:var(--gold2)}.brand-sub{display:block;margin-top:5px;font:8px var(--sans);letter-spacing:.25em;color:#929cad}
@@ -66,25 +63,162 @@
  :focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
  @media(max-width:640px){.topbar{height:68px;padding:0 17px}.brand{min-width:0}.brand-name{font-size:13px;letter-spacing:.12em}.brand-sub{font-size:7px}.top-actions{gap:6px}.lang-btn{padding:8px 10px;font-size:9px}.breadcrumb-wrap{width:calc(100% - 34px);margin-top:22px}.breadcrumb{font-size:8px;gap:8px}.page-intro{padding:48px 18px 28px}.article-section{width:calc(100% - 24px);margin-bottom:60px}.article-shell{padding:25px 19px}.article-body{font-size:18px}.article-body p{text-align:left}.article-quote{padding:20px 18px}}
  @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
- </style>
+/* Dossiers complémentaires — présentation en chemise d’archives */
+.dossier-launch{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;min-height:42px;margin-top:10px;padding:0 14px;border:1px solid rgba(201,169,106,.42);border-left:3px solid var(--gold);border-radius:2px;background:linear-gradient(110deg,rgba(201,169,106,.12),rgba(8,15,32,.96) 58%);color:var(--gold2);cursor:pointer;font:600 9px var(--sans);letter-spacing:.11em;text-transform:uppercase;box-shadow:0 7px 24px rgba(0,0,0,.22);transition:background .22s,border-color .22s,transform .22s}
+.dossier-launch:before{content:"▤";font-size:15px;color:var(--gold)}
+.dossier-launch:hover,.dossier-launch:focus-visible{border-color:var(--gold);background:linear-gradient(110deg,rgba(201,169,106,.2),#142541 72%);transform:translateX(2px)}
+.dossier-backdrop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;background:rgba(2,7,16,.82);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+.dossier-backdrop.is-open{opacity:1;visibility:visible}
+.dossier-window{position:relative;display:flex;flex-direction:column;width:min(1080px,97vw);height:min(820px,92vh);overflow:hidden;border:1px solid rgba(201,169,106,.5);background:#111d30;box-shadow:0 34px 110px #000c;transform:translateY(18px) scale(.985);transition:transform .32s cubic-bezier(.2,.75,.2,1)}
+.dossier-backdrop.is-open .dossier-window{transform:translateY(0) scale(1)}
+.dossier-top{flex:0 0 70px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#0a1425,#17243a 55%,#0a1425)}
+.dossier-kicker{color:var(--gold);font:600 8px var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.dossier-title{margin:5px 0 0;color:var(--gold2);font:500 17px var(--display);letter-spacing:.075em}
+.dossier-close{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);background:transparent;color:var(--gold2);font-size:21px;cursor:pointer;transition:background .2s,border-color .2s}
+.dossier-close:hover,.dossier-close:focus-visible{background:rgba(201,169,106,.13);border-color:var(--gold)}
+.dossier-workspace{flex:1;min-height:0;display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;overflow:hidden;padding:24px clamp(16px,3vw,34px) 28px;background:radial-gradient(ellipse at 80% 0%,rgba(68,89,120,.18),transparent 48%),#0b1628}
+.dossier-index{align-self:start;position:sticky;top:0;display:flex;flex-direction:column;gap:8px;padding:12px 0}
+.dossier-index:before{content:"REGISTRE / INDEX";display:block;margin:0 0 8px 4px;color:#8996a8;font:600 8px var(--sans);letter-spacing:.17em}
+.dossier-index button{position:relative;width:100%;min-height:48px;padding:10px 12px 10px 16px;border:1px solid rgba(201,169,106,.19);border-left:2px solid rgba(201,169,106,.35);background:rgba(17,29,48,.78);color:#c5cbd0;text-align:left;cursor:pointer;font:600 9px/1.5 var(--sans);letter-spacing:.055em;transition:color .2s,background .2s,border-color .2s,transform .2s}
+.dossier-index button:hover,.dossier-index button.is-active{border-color:rgba(201,169,106,.65);border-left:3px solid var(--gold);background:rgba(201,169,106,.11);color:var(--gold2);transform:translateX(2px)}
+#dossierPapers{min-width:0;min-height:0;overflow:auto;padding:5px 12px 24px 4px;scrollbar-color:#806f4e #111d30;scrollbar-width:thin}
+.dossier-paper{display:none;position:relative;isolation:isolate;width:min(100%,760px);min-height:100%;margin:0 auto;padding:clamp(25px,4vw,48px) clamp(24px,5vw,58px) 38px;color:#292d30;background:radial-gradient(ellipse at 13% 18%,rgba(116,91,59,.16) 0 1.2%,transparent 8%),radial-gradient(ellipse at 88% 73%,rgba(139,102,72,.13) 0 1%,transparent 7%),radial-gradient(ellipse at 72% 9%,rgba(93,105,105,.10) 0 .8%,transparent 6%),radial-gradient(ellipse at 24% 91%,rgba(145,111,77,.11) 0 1%,transparent 7%),linear-gradient(90deg,#e2dccd 0,#f0ecdf 3.5%,#f0ecdf 96%,#d9d1c1 100%);border:1px solid #c2b8a5;box-shadow:0 18px 42px #0007;}
+.dossier-paper.is-active{display:block;animation:dossierPageIn .28s ease both}
+.dossier-paper>*{position:relative;z-index:1}
+.dossier-paper:before{content:"";position:absolute;z-index:0;inset:12px;border:1px solid rgba(94,87,72,.22);background:radial-gradient(ellipse at 4% 7%,rgba(105,78,48,.10),transparent 18%),radial-gradient(ellipse at 96% 94%,rgba(105,78,48,.08),transparent 16%);pointer-events:none}
+.dossier-paper:after{content:"";position:absolute;left:26px;top:0;bottom:0;width:1px;background:rgba(171,93,76,.23);pointer-events:none}
+@keyframes dossierPageIn{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.dossier-paper h3{position:relative;margin:0 0 25px;padding:0 105px 16px 0;border-bottom:1px solid #aaa18f;color:#303943;font:600 clamp(18px,2.5vw,23px)/1.35 var(--display);letter-spacing:.025em}
+.dossier-paper h4{margin:27px 0 9px;padding-left:12px;border-left:2px solid #9b8050;color:#5a5142;font:700 11px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.dossier-paper p{position:relative;margin:0 0 15px;color:#33383b;font:17px/1.62 var(--serif);text-align:justify;white-space:pre-line}
+.dossier-stamp{position:absolute;right:clamp(25px,4vw,48px);top:clamp(23px,4vw,42px);padding:6px 9px;border:1px solid #9e6557;color:#985c4e;font:700 8px var(--sans);letter-spacing:.12em;transform:rotate(-2deg)}
+.dossier-meta{margin-top:27px;padding-top:13px;border-top:1px solid #b9b09f;color:#6b6a63;font:8px/1.7 var(--sans);letter-spacing:.09em;text-transform:uppercase}
+@media(max-width:700px){.dossier-backdrop{padding:7px}.dossier-window{width:100%;height:95vh}.dossier-top{flex-basis:62px;padding:0 14px}.dossier-title{font-size:14px}.dossier-workspace{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:10px 10px 14px}.dossier-index{position:static;flex-direction:row;gap:6px;padding:3px 0 8px;overflow-x:auto}.dossier-index:before{display:none}.dossier-index button{flex:1 0 auto;width:auto;min-height:40px;padding:8px 10px;text-align:center;font-size:8px}#dossierPapers{padding:2px 2px 18px}.dossier-paper{min-height:auto;padding:28px 22px 30px 29px}.dossier-paper:after{left:17px}.dossier-paper h3{padding-right:0;padding-top:38px}.dossier-stamp{top:20px;right:22px}.dossier-paper p{font-size:16px;text-align:left}.dossier-launch{width:auto;min-height:40px;padding:0 11px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.dossier-backdrop,.dossier-window,.dossier-launch,.dossier-paper.is-active{transition:none!important;animation:none!important}}
+
+/* Navigation persistante : les commandes restent ancrées à l’écran pendant le défilement. */
+/* Navigation fixe : boutons empilés, panneau indépendant du flux */
+#sectionNav.section-nav{
+ position:fixed !important;
+ left:18px !important;
+ top:46vh !important;
+ bottom:auto !important;
+ z-index:1000 !important;
+ transform:translateY(-50%) !important;
+ display:flex !important;
+ flex-direction:column !important;
+ align-items:flex-start !important;
+ gap:10px !important;
+ width:max-content;
+ max-width:calc(100vw - 24px);
+}
+#sectionNav .section-nav-toggle,
+#sectionNav .dossier-launch{
+ position:relative;
+ z-index:1001;
+ pointer-events:auto;
+}
+#sectionNav .section-nav-panel{
+ position:absolute !important;
+ left:calc(100% + 10px) !important;
+ top:0 !important;
+ bottom:auto !important;
+ z-index:1002;
+ width:230px;
+ max-height:min(70vh,620px);
+ overflow:auto;
+}
+@media(max-width:640px){
+ #sectionNav.section-nav{
+  left:12px !important;
+  top:auto !important;
+  bottom:14px !important;
+  transform:none !important;
+  max-width:calc(100vw - 24px);
+ }
+ #sectionNav .section-nav-panel{
+  left:0 !important;
+  top:auto !important;
+  bottom:calc(100% + 10px) !important;
+  width:min(235px,calc(100vw - 30px)) !important;
+  max-height:min(62vh,520px) !important;
+ }
+ #sectionNav .dossier-launch{
+  max-width:calc(100vw - 24px);
+  white-space:normal;
+ }
+}
+
+
+/* Dossier complémentaire : discret au repos, lisible au survol, replié à l’ouverture. */
+#sectionNav .dossier-launch{
+ box-sizing:border-box;
+ width:44px !important;
+ min-width:44px;
+ max-width:44px !important;
+ height:42px;
+ min-height:42px;
+ margin-top:0;
+ padding:0 13px;
+ overflow:hidden;
+ white-space:nowrap;
+ opacity:.72;
+ border-color:rgba(201,169,106,.68);
+ background:rgba(8,15,32,.62);
+ box-shadow:0 4px 15px rgba(0,0,0,.20);
+ transition:width .28s ease,max-width .28s ease,opacity .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+#sectionNav .dossier-launch:before{flex:0 0 auto;opacity:.75}
+#sectionNav .dossier-launch:hover,
+#sectionNav .dossier-launch:focus-visible,
+#sectionNav .dossier-launch:focus{
+ width:236px !important;
+ max-width:min(236px,calc(100vw - 30px)) !important;
+ opacity:1;
+ border-color:rgba(201,169,106,.72);
+ background:linear-gradient(110deg,rgba(201,169,106,.2),rgba(8,15,32,.97) 58%);
+ box-shadow:0 7px 24px rgba(0,0,0,.22);
+}
+#sectionNav.is-dossier-open .dossier-launch{
+ width:44px !important;
+ max-width:44px !important;
+ opacity:.68;
+ border-color:rgba(201,169,106,.62);
+ background:rgba(8,15,32,.56);
+ pointer-events:none;
+}
+@media(hover:none){
+ #sectionNav .dossier-launch{opacity:.72;border-color:rgba(201,169,106,.68);background:rgba(8,15,32,.62)}
+ #sectionNav .dossier-launch:active{opacity:1;width:220px !important;max-width:calc(100vw - 30px) !important}
+}
+@media(max-width:640px){
+ #sectionNav .dossier-launch:hover,
+ #sectionNav .dossier-launch:focus-visible,
+ #sectionNav .dossier-launch:focus{width:220px !important;max-width:calc(100vw - 30px) !important}
+}
+
+</style>
 </head>
 <body data-progress-page="crabbs">
 <header class="topbar">
 <a aria-label="Sirius’Maat, accueil" class="brand" href="../../index.html">
-<span><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub" id="brandSub">PORTAIL OFFICIEL</span></span>
+<span class="brand-lockup"><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub" id="brandSub">PORTAIL OFFICIEL</span></span>
 </a>
 <div class="top-actions">
 <button aria-label="Passer en anglais" class="lang-btn" id="langToggle" type="button">EN</button>
 </div>
 </header>
 <div class="breadcrumb-wrap">
-<nav aria-label="Fil d’Ariane" class="breadcrumb"><a href="../../index.html" id="breadcrumbHome">Accueil</a></nav>
+<nav aria-label="Fil d’Ariane" class="breadcrumb"><a href="../../index.html" id="breadcrumbHome">Accueil</a><span class="breadcrumb-separator" aria-hidden="true">/</span><span class="breadcrumb-current" id="breadcrumbCurrent">Les Crabb</span></nav>
 </div>
 <aside aria-label="Navigation dans l’article" class="section-nav" id="sectionNav">
 <button aria-controls="sectionNavPanel" aria-expanded="false" aria-label="Ouvrir le sommaire" class="section-nav-toggle" id="sectionNavToggle" type="button">
 <span aria-hidden="true" class="nav-toggle-icon"><i></i><i></i><i></i></span>
 <span class="nav-toggle-label" data-en="Contents" data-en-html="Contents" data-fr="Sommaire" data-fr-html="Sommaire">Sommaire</span>
 </button>
+
+<button aria-haspopup="dialog" aria-controls="dossierBackdrop" class="dossier-launch" id="dossierOpen" type="button" data-en="Additional files" data-fr="Dossiers complémentaires">Dossiers complémentaires</button>
+
 <nav aria-label="Sections de la page" class="section-nav-panel" id="sectionNavPanel" inert="">
 <p class="section-nav-heading" data-en="IN THIS ARTICLE" data-en-html="IN THIS ARTICLE" data-fr="DANS CET ARTICLE" data-fr-html="DANS CET ARTICLE">DANS CET ARTICLE</p>
 <a class="section-nav-link is-active" data-en="Introduction" data-en-html="Introduction" data-fr="Introduction" data-fr-html="Introduction" href="#introduction">Introduction</a>
@@ -191,13 +325,63 @@
 </div>
 </section>
 </main>
+
+<div aria-hidden="true" aria-labelledby="dossierMainTitle" aria-modal="true" class="dossier-backdrop" id="dossierBackdrop" role="dialog">
+ <div class="dossier-window">
+  <header class="dossier-top">
+   <div><h2 class="dossier-title" id="dossierMainTitle" data-en="Supplementary research files" data-fr="Dossiers complémentaires">Dossiers complémentaires</h2></div>
+   <button aria-label="Close files" class="dossier-close" id="dossierClose" type="button">×</button>
+  </header>
+  <div class="dossier-workspace">
+   <nav aria-label="Research files" class="dossier-index">
+    <button data-target="0" data-en="01 · Biology" data-fr="01 · Biologie">01 · Biologie</button>
+    <button data-target="1" data-en="02 · Stasis" data-fr="02 · Stase">02 · Stase</button>
+    <button data-target="2" data-en="03 · Symbiosis" data-fr="03 · Symbiose">03 · Symbiose</button>
+   </nav>
+   <div id="dossierPapers">
+<section class="dossier-paper"><span class="dossier-stamp">01 / BIOLOGIE</span><h3 data-en="Culture Crabb: Social Gender and Reproduction" data-fr="Culture Crabb : Genre Social et Reproduction">Culture Crabb : Genre Social et Reproduction</h3>
+<h4 data-en="Introduction" data-fr="Introduction">Introduction</h4>
+<p data-en="Gender among the Crabb differs from that of most humanoids. It is neither assigned at birth nor socially imposed. This is due to the complete absence of a “biological” gender among this people; the Crabb have never needed one, as they benefit from an extremely flexible reproductive system. Before continuing with Crabb gender, a purely social or personal idea among them, let us explore their reproductive system in detail (this is a scientific article; if you have too much rabaram in your head, go read a “spicy” book):" data-fr="Le Genre est différent chez les Crabb que chez le plupart d&#x27;humanoïdes. Il n&#x27;est pas assigné à la naissance, ni imposé socialement. Ceci est dû à l&#x27;inexistence totale d&#x27;un genre &quot;biologique&quot; chez ce peuple; les Crabb n&#x27;en ont jamais eu besoin, car ils bénéficient d&#x27;un système reproductif extrêmement flexible. Avant de continuer sur le Genre des Crabb, une idée purement sociale ou personnelle chez eux, allons explorer leur système reproductif en détail (ceci est un article scientifique, si vous avez du rabaram dans votre tête, allez lire un livre &quot;épicé&quot;):">Le Genre est différent chez les Crabb que chez le plupart d&#x27;humanoïdes. Il n&#x27;est pas assigné à la naissance, ni imposé socialement. Ceci est dû à l&#x27;inexistence totale d&#x27;un genre &quot;biologique&quot; chez ce peuple; les Crabb n&#x27;en ont jamais eu besoin, car ils bénéficient d&#x27;un système reproductif extrêmement flexible. Avant de continuer sur le Genre des Crabb, une idée purement sociale ou personnelle chez eux, allons explorer leur système reproductif en détail (ceci est un article scientifique, si vous avez du rabaram dans votre tête, allez lire un livre &quot;épicé&quot;):</p>
+<h4 data-en="Reproduction" data-fr="Reproduction">Reproduction</h4>
+<p data-en="The Crabb are oviparous, and most individuals can create a single type of reproductive cell: the Crabb egg. The Crabb egg is a complete genetic capsule. A Crabb can theoretically create a cloned child (Lagaal Faldoon creates clones frequently; he likes seeing his face everywhere) genetically identical to itself, without requiring another Crabb. Ideally (and this is amplified by the natural instincts of most Crabb), a Crabb seeks to mate with one or several (my preference) other Crabb. The Crabb mix their cells and lay eggs with diverse genetic material, randomly gathered from their partners’ ancestral lineages. This is also why a Crabb can be a mixture of many different parents. After copulation, the eggs develop partly inside the Crabb before being laid." data-fr="Les Crabb sont ovipares, et la majorité des individus sont capables de créer un seul type de cellule reproductif; l&#x27;œuf Crabb. L&#x27;œuf Crabb est une capsule génétique complète, un Crabb peut, théoriquement, créer un enfant clone (Lagaal Faldoon crée des clones fréquemment, il aime voir son visage partout) génétiquement identique a soi même, sans nécessiter d&#x27;un autre Crabb. Idéalement (et ceci est amplifié par les instincts naturels du plupart des Crabb), un Crabb cherche a s&#x27;accoupler avec un, ou plusieurs (ma préférence), autres Crabb. Les Crabb mélangent leurs cellules et pondent des œufs avec des génétiques diverses, ramassés aléatoirement des lignées ancestrales de leurs partenaires. Ceci est aussi la raison pourquoi un Crabb peut être mixte de beaucoup de parents différents. Après la copulation, les œufs se développent en partie dans le Crabb, avant d&#x27;être pondu.">Les Crabb sont ovipares, et la majorité des individus sont capables de créer un seul type de cellule reproductif; l&#x27;œuf Crabb. L&#x27;œuf Crabb est une capsule génétique complète, un Crabb peut, théoriquement, créer un enfant clone (Lagaal Faldoon crée des clones fréquemment, il aime voir son visage partout) génétiquement identique a soi même, sans nécessiter d&#x27;un autre Crabb. Idéalement (et ceci est amplifié par les instincts naturels du plupart des Crabb), un Crabb cherche a s&#x27;accoupler avec un, ou plusieurs (ma préférence), autres Crabb. Les Crabb mélangent leurs cellules et pondent des œufs avec des génétiques diverses, ramassés aléatoirement des lignées ancestrales de leurs partenaires. Ceci est aussi la raison pourquoi un Crabb peut être mixte de beaucoup de parents différents. Après la copulation, les œufs se développent en partie dans le Crabb, avant d&#x27;être pondu.</p>
+<p data-en="The laying period requires more or less interaction from the parents, depending on the Crabb type. The eggs of warm-blooded Crabb — Ignaan and Terraans — require the parents’ body heat to develop. Those of cold-blooded Crabb — Aquaans and Roch — can generally be left buried somewhere. Roch eggs, in particular, are extremely hard, to the point of being mistaken for stone. The eggs of warm-blooded Crabb — Auraan and Arcanis — require body heat too, but in smaller amounts than their warm-blooded counterparts. A Crabb embryo spends 2–6 months in its parent’s abdomen, then is laid as an egg, which hatches after another 2–6 months. A baby Crabb is almost fully developed and can move around within minutes of birth, although its shell remains soft and fragile for several days afterward. After a month or two, it begins learning the structures of other Crabb’s pincer-clicks, learning to speak. Over the following years it learns its shell abilities and grows quickly, becoming an adult at around 10 years old (Momocha took 20 years, but he is twice as large as a normal Roch). As specified elsewhere, it can live up to 500 years, as long as it does not die of natural causes… or less natural ones, such as giants." data-fr="La période de ponte nécessite plus ou moins d&#x27;interaction des parents, dépendant du type Crabb. Les œufs des Crabb au sang chaud; Ignaan et Terraans, nécessitent la chaleur corporelle des parents pour se développer. Ceux au sang froid; Aquaans et Roch, peuvent généralement être laissés enterrés quelque part. Les œufs Roch, en particulier, sont extrêmement durs, au point d&#x27;être confondus pour de la pierre. Les œufs des Crabb au sang tiède; Auraan et Arcanis, nécessitent de la chaleur corporelle mais en plus petite quantité que leur contreparties au sang chaud. Un Crabb embryon passe 2-6 mois dans l&#x27;abdomen de son parent, puis est pondu en œuf, qui éclore après encore 2-6 mois. Un bébé Crabb est presque entièrement développé, et peut se mobiliser en quelques minutes après sa naissance, malgré que sa carapace reste molle et fragile pendant plusieurs jours suivant sa naissance. Après un mois ou deux il commence a apprendre les structures de claquements de pinces d&#x27;autre Crabb, apprenant a parler. Au fil des prochaines années ils apprends ses capacités de carapaces et grandit rapidement, devenant adulte autour de l&#x27;âge de 10 ans (Momocha a pris 20 ans, mais il est deux fois plus gros qu&#x27;un Roch normal). Comme spécifié autre part, il peut vivre jusqu&#x27;à 500 ans, tant qu&#x27;il ne meurt pas de causes naturelles...ou moins naturelles, comme les géants.">La période de ponte nécessite plus ou moins d&#x27;interaction des parents, dépendant du type Crabb. Les œufs des Crabb au sang chaud; Ignaan et Terraans, nécessitent la chaleur corporelle des parents pour se développer. Ceux au sang froid; Aquaans et Roch, peuvent généralement être laissés enterrés quelque part. Les œufs Roch, en particulier, sont extrêmement durs, au point d&#x27;être confondus pour de la pierre. Les œufs des Crabb au sang tiède; Auraan et Arcanis, nécessitent de la chaleur corporelle mais en plus petite quantité que leur contreparties au sang chaud. Un Crabb embryon passe 2-6 mois dans l&#x27;abdomen de son parent, puis est pondu en œuf, qui éclore après encore 2-6 mois. Un bébé Crabb est presque entièrement développé, et peut se mobiliser en quelques minutes après sa naissance, malgré que sa carapace reste molle et fragile pendant plusieurs jours suivant sa naissance. Après un mois ou deux il commence a apprendre les structures de claquements de pinces d&#x27;autre Crabb, apprenant a parler. Au fil des prochaines années ils apprends ses capacités de carapaces et grandit rapidement, devenant adulte autour de l&#x27;âge de 10 ans (Momocha a pris 20 ans, mais il est deux fois plus gros qu&#x27;un Roch normal). Comme spécifié autre part, il peut vivre jusqu&#x27;à 500 ans, tant qu&#x27;il ne meurt pas de causes naturelles...ou moins naturelles, comme les géants.</p>
+<h4 data-en="Gender" data-fr="Genre">Genre</h4>
+<p data-en="The idea of gender appeared among Terraan Crabb with the first clerics of Grail on the continent. Called the “Balance” by these Terraans, they interpreted a duality in Grail: gentleness and rigidity. From these ideas they interpreted a Gender (“type” of individual): feminine, masculine, or a mixture of both. Despite a few (sarcasm) differences due to Crabb nature, these ideas are more or less identical to their humanoid equivalents. Occasional visits from humanoid travellers and the recent establishment of certain colonies (such as the Gnomes of Pêluqê) distinguished the idea of gender among other Crabb peoples." data-fr="L&#x27;idée du Genre est apparue chez les Crabb Terraan avec les premiers clerics de Grail du continent. Nommé la &quot;Balance&quot; par ces Terraans, ils avaient interprété une dualité a Grail: la douceur et la rigidité. De ces Idées ils ont interprété un Genre (&quot;type&quot; d&#x27;individu); féminin, masculin ou un mélange des deux. Malgré quelques petites (sarcasme) facettes différentes due a la nature Crabb, ces idées sont plus ou moins identiques a leur équivalent humanoïde. La visite occasionnelle de voyageurs humanoïdes et l&#x27;établissement récent de certaines colonies (comme les Gnomes de Pêluqê) a distingué l&#x27;idée du genre aux autres peuples Crabb.">L&#x27;idée du Genre est apparue chez les Crabb Terraan avec les premiers clerics de Grail du continent. Nommé la &quot;Balance&quot; par ces Terraans, ils avaient interprété une dualité a Grail: la douceur et la rigidité. De ces Idées ils ont interprété un Genre (&quot;type&quot; d&#x27;individu); féminin, masculin ou un mélange des deux. Malgré quelques petites (sarcasme) facettes différentes due a la nature Crabb, ces idées sont plus ou moins identiques a leur équivalent humanoïde. La visite occasionnelle de voyageurs humanoïdes et l&#x27;établissement récent de certaines colonies (comme les Gnomes de Pêluqê) a distingué l&#x27;idée du genre aux autres peuples Crabb.</p>
+<p data-en="The Auraans, faced with the binary Gender system, decided to improve and explore this idea. Who would want to live limited like that? They took pity and invented hundreds of different genders for peoples so limited in their existence. The exception was the elves, themselves beings whose gender extends beyond limits, who instantly felt a spiritual bond with the Auraans. One cannot imagine two more closely connected species on the Continent (Shrakrull and Giant, literally)." data-fr="Les Auraans, face au système de Genre binaire, ont décidé d&#x27;améliorer et d&#x27;explorer cette idée. Qui voudrait vivre limité comme ça ? Ils ont pris pitié et ont inventé des centaines de différents genres pour les peuples si limités dans leur existence. L&#x27;exception étaient les elfes, eu aussi des créatures au genre au-delà des limites, qui ont instantanément ressenti un lien spirituel envers les Auraans. On ne peut pas imaginer deux espèces plus liées sur le Continent (Shrakrull et Géant, littéralement).">Les Auraans, face au système de Genre binaire, ont décidé d&#x27;améliorer et d&#x27;explorer cette idée. Qui voudrait vivre limité comme ça ? Ils ont pris pitié et ont inventé des centaines de différents genres pour les peuples si limités dans leur existence. L&#x27;exception étaient les elfes, eu aussi des créatures au genre au-delà des limites, qui ont instantanément ressenti un lien spirituel envers les Auraans. On ne peut pas imaginer deux espèces plus liées sur le Continent (Shrakrull et Géant, littéralement).</p>
+<p data-en="The Ignaans integrated gender into their society, along with all other ideas. It is nothing extraordinary: one can do what one wants with it, keep its rules, break them, whatever, as long as one finds joy in it." data-fr="Les Ignaans ont intégré le genre dans leur société, avec tout les autres idées. Celle-ci n&#x27;est rien d&#x27;extraordinaire, on peut faire ce qu&#x27;on veut avec, garder ses règles, les briser, peu importe tant qu&#x27;on y trouve joie.">Les Ignaans ont intégré le genre dans leur société, avec tout les autres idées. Celle-ci n&#x27;est rien d&#x27;extraordinaire, on peut faire ce qu&#x27;on veut avec, garder ses règles, les briser, peu importe tant qu&#x27;on y trouve joie.</p>
+<p data-en="The Aquaans, generally, simply… refused." data-fr="Les Aquaans, en général, on simplement...refusé.">Les Aquaans, en général, on simplement...refusé.</p>
+<p data-en="“What are these ideas? We are Crabb, our ‘gender’ is Crabb, it’s simple. Grail is a single entity, not these strange categories.”" data-fr="&quot;C&#x27;est quoi ces idées, nous sommes Crabb, notre &#x27;genre&#x27; est Crabb, c&#x27;est simple. Grail est une seule entité, pas ces catégories bizzares.&quot;">&quot;C&#x27;est quoi ces idées, nous sommes Crabb, notre &#x27;genre&#x27; est Crabb, c&#x27;est simple. Grail est une seule entité, pas ces catégories bizzares.&quot;</p>
+<p data-en="The Roch appreciate organised social categories on one hand, but dislike those same categories when they interfere with efficiency (what a horror), so their view of gender is mixed." data-fr="Les Roch apprécient des catégories sociales organisées d&#x27;un côté, mais n&#x27;aiment pas ces mêmes catégories si elles interférent avec l&#x27;efficacité (quel horreur), alors leur vue du genre est mélangée.">Les Roch apprécient des catégories sociales organisées d&#x27;un côté, mais n&#x27;aiment pas ces mêmes catégories si elles interférent avec l&#x27;efficacité (quel horreur), alors leur vue du genre est mélangée.</p>
+<p data-en="The Arcanis find Technomagical mysteries more interesting (me too, Antilia, why are we writing this?), but some are fascinated by the personality aspects of the divinities and see gender as part of these energies (some also want to become part of their divinities in a much more intimate way)." data-fr="Les Arcanis trouvent les mystères Technomagiques plus intéressants (moi aussi, Antilia pourquoi on écrit ça ?), mais certains sont fascinés par les aspects de personnalité des divinités et voient le genre comme une partie de ces énergies (certains veulent aussi faire parti de leur divinités d&#x27;une façon bien plus intime).">Les Arcanis trouvent les mystères Technomagiques plus intéressants (moi aussi, Antilia pourquoi on écrit ça ?), mais certains sont fascinés par les aspects de personnalité des divinités et voient le genre comme une partie de ces énergies (certains veulent aussi faire parti de leur divinités d&#x27;une façon bien plus intime).</p>
+<div class="dossier-meta" data-en="STELLARIUM · TAR AMARYNTHE · VAN’ESSAN · RESEARCH BY CHELYN DRAGAND" data-fr="STELLARIUM · TAR AMARYNTHE · VAN’ESSAN · RECHERCHES DE CHELYN DRAGAND">STELLARIUM · TAR AMARYNTHE · VAN’ESSAN · RECHERCHES DE CHELYN DRAGAND</div></section>
+<section class="dossier-paper"><span class="dossier-stamp">02 / PHÉNOMÈNES</span><h3 data-en="Crabb Stasis" data-fr="La Métastase Crabb">La Métastase Crabb</h3>
+<h4 data-en="Crabb Stasis" data-fr="La Métastase Crabb">La Métastase Crabb</h4>
+<p data-en="In periods of extreme hardship, such as famine or another catastrophe (such as an invasion by a parasitic species), a Crabb can suspend itself in stasis, ceasing to age and requiring very few resources to survive. A kind of extreme hibernation, stasis is maintained until conditions improve or the Crabb lacks nutrition, which wakes it again. If well fed, a Crabb can maintain this stasis for almost 5,000 years, as long as it is not disturbed (it will simply become mentally disturbed)." data-fr="En période de difficulté extrême, comme une famine ou autre catastrophe (comme une invasion d&#x27;une race de parasites), un Crabb peut se suspendre en stase, cessant de vieillir et nécessitant très peu de ressources pour survivre. Une sorte d&#x27;hibernation extrême, la stase se maintient jusqu&#x27;à ce que les conditions s&#x27;améliorent ou le Crabb manque de nutrition, ce qui l&#x27;éveille de nouveau. S&#x27;il est bien nourri, un Crabb peut maintenir cette stase pendant presque 5000 ans, tant qu&#x27;il n&#x27;est pas dérangé (il deviendra juste dérangé mentalement).">En période de difficulté extrême, comme une famine ou autre catastrophe (comme une invasion d&#x27;une race de parasites), un Crabb peut se suspendre en stase, cessant de vieillir et nécessitant très peu de ressources pour survivre. Une sorte d&#x27;hibernation extrême, la stase se maintient jusqu&#x27;à ce que les conditions s&#x27;améliorent ou le Crabb manque de nutrition, ce qui l&#x27;éveille de nouveau. S&#x27;il est bien nourri, un Crabb peut maintenir cette stase pendant presque 5000 ans, tant qu&#x27;il n&#x27;est pas dérangé (il deviendra juste dérangé mentalement).</p>
+<p data-en="Some Crabb have learned to activate the state of stasis voluntarily in order to survive for tens of thousands of years, thus able to experience a large part of the Continent’s history. Called Eons, they are true living libraries, having accumulated such an amount of knowledge that some have become strange, their consciousness sliding toward madness under the weight of millennia (it’s no worse than the weight of Momocha)." data-fr="Certains Crabb ont appris a activer l&#x27;état de stase volontairement pour survivre pendant des dizaines de milliers d&#x27;années, ainsi capable d&#x27;expériencer une grande partie de l&#x27;histoire du Continent. Nommé les Eons, ils sont de véritables librairies vivantes, ayant accumulé une telle quantité de savoir que certains sont devenus étranges, leur conscience glissant vers la folie sous le poids des millénaires (C&#x27;est pas pire que le poids de Momocha)">Certains Crabb ont appris a activer l&#x27;état de stase volontairement pour survivre pendant des dizaines de milliers d&#x27;années, ainsi capable d&#x27;expériencer une grande partie de l&#x27;histoire du Continent. Nommé les Eons, ils sont de véritables librairies vivantes, ayant accumulé une telle quantité de savoir que certains sont devenus étranges, leur conscience glissant vers la folie sous le poids des millénaires (C&#x27;est pas pire que le poids de Momocha)</p>
+<div class="dossier-meta" data-en="STELLARIUM · TAR AMARYNTHE · VAN’ESSAN · RESEARCH BY CHELYN DRAGAND" data-fr="STELLARIUM · TAR AMARYNTHE · VAN’ESSAN · RECHERCHES DE CHELYN DRAGAND">STELLARIUM · TAR AMARYNTHE · VAN’ESSAN · RECHERCHES DE CHELYN DRAGAND</div></section>
+<section class="dossier-paper"><span class="dossier-stamp">03 / SYMBIOSE</span><h3 data-en="Half-Crabbs" data-fr="Demi-Crabbs">Demi-Crabbs</h3>
+<h4 data-en="Half-Crabbs" data-fr="Demi-Crabbs">Demi-Crabbs</h4>
+<p data-en="A fascinating phenomenon appears when a Crabb seeks to mate with another humanoid: the Crabb’s body adapts to its partner at the molecular level, creating Half-Crabbs. Remarkably, the Crabb’s frequent sexual partners (they want the shell) also begin to show Half-Crabb traits (careful what you wish for). Crabb cells are so resilient that they partially “infect” other humanoids. Although this phenomenon is rare and generally beneficial, resembling more of a symbiosis (slightly cancerous), it still raises metaphysical and moral questions. Are we witnessing the influence of Sha-Tri? Does this call into question the nature of Crabb as humanoids, bringing them closer to monstrosities? In some extreme cases, a complete transformation into a Crabb has been observed. Would this demonstrate the biological superiority of the Crabb, or is even thinking in that direction dangerous (they’re just thoughts, Antilia…)? Perhaps we have discovered here the moral code of Launî Resine, the reason behind their questionable actions (Yes.)?" data-fr="Un phénomène fascinant se révèle quand un Crabb cherche à s&#x27;accoupler avec un autre humanoïde; le corps du Crabb s&#x27;adapte à son partenaire au niveau moléculaire, créant des Demi-Crabb. Incroyablement, les partenaires sexuels fréquents de Crabb (ils veulent la carapace) commencent aussi à montrer des traits Demi-Crabb (attention au veux qui deviennent réels). Les cellules Crabb sont si  coriaces qu&#x27;ils _infectent_ partiellement d&#x27;autres humanoïdes. Même si ce phénomène est rare et généralement bénéfique, ressemblant plus a une symbiose (légèrement cancéreuse), celà pose toujours des questions métaphysiques et morales. Est-on en train de témoigner l&#x27;influence de Sha-Tri ? Est ce que ça met en question la nature des Crabb en tant qu&#x27;humanoïdes, les rapprochant ainsi de monstruosités ? Dans certains cas extrêmes, une transformation totale en Crabb a été observée. Celà montrerais la supériorité biologique des Crabb, ou est-ce que même penser dans cette direction est dangereux (ces que des pensées, Antilia..) ? Peut-être à t&#x27;on découvert ici le codex moral de Launî Resine, la raison derrière leur actions questionnables (Oui.) ?
+D&#x27;un autre point de vue, la magie peut agir similairement, est ce que qu&#x27;on la condamne (comment ?), ou est-ce qu&#x27;on accepte simplement la nature des choses (Krackabraham compte pas) telle qu&#x27;elle est ?
+Par chance, la rareté du phénomène (et les efforts par les gouvernements Crabb de garder cette information secrète) nous laisse le temps de refléter sur ces questions, sans trop perturber la population générale (Pas comme si les Géants le feraient...)">Un phénomène fascinant se révèle quand un Crabb cherche à s&#x27;accoupler avec un autre humanoïde; le corps du Crabb s&#x27;adapte à son partenaire au niveau moléculaire, créant des Demi-Crabb. Incroyablement, les partenaires sexuels fréquents de Crabb (ils veulent la carapace) commencent aussi à montrer des traits Demi-Crabb (attention au veux qui deviennent réels). Les cellules Crabb sont si  coriaces qu&#x27;ils _infectent_ partiellement d&#x27;autres humanoïdes. Même si ce phénomène est rare et généralement bénéfique, ressemblant plus a une symbiose (légèrement cancéreuse), celà pose toujours des questions métaphysiques et morales. Est-on en train de témoigner l&#x27;influence de Sha-Tri ? Est ce que ça met en question la nature des Crabb en tant qu&#x27;humanoïdes, les rapprochant ainsi de monstruosités ? Dans certains cas extrêmes, une transformation totale en Crabb a été observée. Celà montrerais la supériorité biologique des Crabb, ou est-ce que même penser dans cette direction est dangereux (ces que des pensées, Antilia..) ? Peut-être à t&#x27;on découvert ici le codex moral de Launî Resine, la raison derrière leur actions questionnables (Oui.) ?
+D&#x27;un autre point de vue, la magie peut agir similairement, est ce que qu&#x27;on la condamne (comment ?), ou est-ce qu&#x27;on accepte simplement la nature des choses (Krackabraham compte pas) telle qu&#x27;elle est ?
+Par chance, la rareté du phénomène (et les efforts par les gouvernements Crabb de garder cette information secrète) nous laisse le temps de refléter sur ces questions, sans trop perturber la population générale (Pas comme si les Géants le feraient...)</p>
+<div class="dossier-meta" data-en="STELLARIUM · TAR AMARYNTHE · VAN’ESSAN · RESEARCH BY CHELYN DRAGAND" data-fr="STELLARIUM · TAR AMARYNTHE · VAN’ESSAN · RECHERCHES DE CHELYN DRAGAND">STELLARIUM · TAR AMARYNTHE · VAN’ESSAN · RECHERCHES DE CHELYN DRAGAND</div></section>
+   <p class="dossier-meta" data-en="By Antilia Chanya and Chelyn Dragand · Stellarium, Tar Amarynthe, Van’Essan" data-fr="Par Antilia Chanya et Chelyn Dragand · Stellarium, Tar Amarynthe, Van’Essan">Par Antilia Chanya et Chelyn Dragand · Stellarium, Tar Amarynthe, Van’Essan</p>
+   </div>
+  </div>
+ </div>
+</div>
+
 <footer>
-<div class="footer-rule"></div>
-<strong>SIRIUS’MAAT</strong>
-<div data-en="One world, a thousand stories." data-en-html="One world, a thousand stories." data-fr="Un monde, mille histoires." data-fr-html="Un monde, mille histoires.">Un monde, mille histoires.</div>
-<div class="legal-notice" data-en="The texts and elements of this universe belong to their creator." data-en-html="The texts and elements of this universe belong to their creator." data-fr="Les textes et éléments de cet univers appartiennent à leur créateur." data-fr-html="Les textes et éléments de cet univers appartiennent à leur créateur.">Les textes et éléments de cet univers appartiennent à leur créateur.</div>
+ <div class="footer-rule"></div>
+ <strong>SIRIUS’MAAT</strong>
+ <p id="footerLine">Portail officiel de l’univers Sirius’Maat.</p>
+ <p class="legal-notice" id="legalNotice">© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.</p>
 </footer>
-<script type="module" src="../../SiriusMaat.js"></script>
+<script src="../../SiriusMaat.js"></script>
+<script src="../../LoreWindows.js"></script>
+<script src="../../LoreWindows_extension.js"></script>
 <script>
 (() => {
  const toggle = document.getElementById('langToggle');
@@ -260,5 +444,79 @@
  }
 })();
 </script>
+
+<script>
+(() => {
+ "use strict";
+ const backdrop = document.getElementById('dossierBackdrop');
+ const openButton = document.getElementById('dossierOpen');
+ const closeButton = document.getElementById('dossierClose');
+ const index = backdrop && backdrop.querySelector('.dossier-index');
+ const papers = backdrop ? [...backdrop.querySelectorAll('.dossier-paper')] : [];
+ if (!backdrop || !openButton || !closeButton || !index || !papers.length) return;
+ let previousFocus = null;
+ const applyLanguage = () => {
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
+  backdrop.querySelectorAll('[data-en],[data-fr]').forEach(el => {
+   const value = el.getAttribute('data-' + lang);
+   if (value !== null) el.textContent = value;
+  });
+ };
+ const selectPaper = (number) => {
+  const selected = Math.max(0, Math.min(papers.length - 1, Number(number) || 0));
+  papers.forEach((paper, i) => {
+   paper.classList.toggle('is-active', i === selected);
+   paper.setAttribute('aria-hidden', String(i !== selected));
+  });
+  index.querySelectorAll('button[data-target]').forEach(button => {
+   const active = Number(button.dataset.target) === selected;
+   button.classList.toggle('is-active', active);
+   button.setAttribute('aria-pressed', String(active));
+  });
+  const scroller = document.getElementById('dossierPapers');
+  if (scroller) scroller.scrollTop = 0;
+ };
+ const open = () => {
+  previousFocus = document.activeElement;
+  applyLanguage();
+  selectPaper(0);
+  backdrop.classList.add('is-open');
+  document.getElementById('sectionNav')?.classList.add('is-dossier-open');
+  backdrop.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  closeButton.focus();
+ };
+ const close = () => {
+  backdrop.classList.remove('is-open');
+  document.getElementById('sectionNav')?.classList.remove('is-dossier-open');
+  backdrop.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+  else openButton.focus();
+ };
+ openButton.addEventListener('click', open);
+ closeButton.addEventListener('click', close);
+ backdrop.addEventListener('click', event => { if (event.target === backdrop) close(); });
+ index.addEventListener('click', event => {
+  const button = event.target.closest('button[data-target]');
+  if (button) selectPaper(button.dataset.target);
+ });
+ document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && backdrop.classList.contains('is-open')) close();
+  if (event.key === 'Tab' && backdrop.classList.contains('is-open')) {
+   const focusables = [...backdrop.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];
+   if (!focusables.length) return;
+   const first = focusables[0], last = focusables[focusables.length - 1];
+   if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
+ });
+ const observer = new MutationObserver(applyLanguage);
+ observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+ selectPaper(0);
+ applyLanguage();
+})();
+</script>
+
 </body>
 </html>
