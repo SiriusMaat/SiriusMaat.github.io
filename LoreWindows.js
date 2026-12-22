@@ -1,19 +1,14 @@
 /* ============================================================
-   SIRIUS’MAAT — LORE WINDOWS
-   Fenêtres flottantes de lore — Français / English
-   Fichier : LoreWindows.js
+   SIRIUS’MAAT — FENÊTRES DE LORE
+   Notices contextuelles — Français / English
 
-   Identifiants historiques conservés.
-   Alias normalisés vers les entrées canoniques.
-   Liens existants conservés ; liens absents :
-   https://siriusmaat.github.io/
-   Aucun lien vers le dépôt Obsidian.
+   Les noms présents dans les pages sont repérés automatiquement.
+   Une fiche n'affiche un lien que si une page interne est définie.
+   Les catégories distinguent les Gag’Némons des Némons-cristaux.
    ============================================================ */
 
 (() => {
     "use strict";
-
-    const DEFAULT_URL = "https://siriusmaat.github.io/";
 
     /* ------------------------------------------------------------
        DONNÉES DU LORE
@@ -23,22 +18,20 @@
 
     function add(key, frTitle, frCategory, frDescription,
                  enTitle, enCategory, enDescription,
-                 url = DEFAULT_URL) {
+                 url = null) {
 
         LORE[key] = {
             fr: {
                 title: frTitle,
                 category: frCategory,
                 description: frDescription,
-                url,
-                linkLabel: "Consulter la page"
+                url
             },
             en: {
                 title: enTitle,
                 category: enCategory,
                 description: enDescription,
-                url,
-                linkLabel: "Visit the page"
+                url
             }
         };
     }
@@ -215,18 +208,18 @@
 
     add(
         "doc-rogar",
-        "Doc’Rogar", "Gag’Némon",
+        "Doc’Rogar", "Gag’Némon (Primordial)",
         "Doc’Rogar est une figure importante parmi les gnomes des hauteurs. Connu sous le nom de Frère du Ciel, il est également le cinquième Frère Gag’Némon. Les Gag’Némons sont des êtres profondément liés à leur Montagne d'Origine, qui porte le même nom. Il en existe six primordiaux.",
-        "Doc’Rogar", "Gag’Némon",
+        "Doc’Rogar", "Gag’Némon (Primordial)",
         "Doc’Rogar is an important figure among the gnomes of the heights. Known as the Brother of the Sky, he is also the fifth Gag’Némon Brother. Gag’Némons are beings deeply connected to their Origin Mountain, which bears the same name. Six primordial Gag’Némons exist.",
         "https://siriusmaat.github.io/Pages/DocRogar.html"
     );
 
     add(
         "gag-nemons",
-        "Gag’Némons", "Montagnes anciennes / Divinités",
+        "Gag’Némons", "Gag’Némons (Ensemble)",
         "Les Gag’Némons sont d’immenses montagnes anciennes de Sirius’Maat. Chacune porte également le nom d’une divinité, appelée Frère ou Sœur de la montagne. Le nom désigne donc à la fois la montagne réelle et la divinité qui lui est associée.",
-        "Gag’Némons", "Ancient Mountains / Deities",
+        "Gag’Némons", "Gag’Némons (Overview)",
         "The Gag’Némons are immense ancient mountains of Sirius’Maat. Each also bears the name of a deity, known as the mountain’s Brother or Sister. The name therefore refers both to the real mountain and to its associated deity."
     );
 
@@ -248,45 +241,45 @@
 
     add(
         "gongue",
-        "Gongue", "Gag’Némon",
+        "Gongue", "Gag’Némon (Primordial)",
         "Gongue est le Frère Vengeur. Autrefois le Frère le plus proche de Saint Grail, il a été transformé par une corruption d'origine inconnue en Briseur de l'Équilibre et seigneur de la Non-Mort. Les lacs sulfureux de sa montagne abritent le Gongium, le plus dangereux des Némons connus.",
-        "Gongue", "Gag’Némon",
+        "Gongue", "Gag’Némon (Primordial)",
         "Gongue is the Vengeful Brother. Once the Brother closest to Saint Grail, he was transformed by an unknown corruption into the Breaker of Equilibrium and lord of Undeath. The sulfurous lakes of his mountain contain Gongium, the most dangerous known Némon.",
         "https://siriusmaat.github.io/Pages/Gongue.html"
     );
 
     add(
         "lino",
-        "Lino", "Gag’Némon",
+        "Lino", "Gag’Némon (Primordial)",
         "Lino est un Gag’Némon dont les cavernes les plus profondes abritent le Linium. Dans cette montagne, le temps ne s’écoule pas au même rythme qu’à l’extérieur : une heure passée sous terre peut correspondre à une décennie au-dehors. Les profondeurs de Lino sont donc particulièrement dangereuses à explorer.",
-        "Lino", "Gag’Némon",
+        "Lino", "Gag’Némon (Primordial)",
         "Lino is a Gag’Némon whose deepest caverns contain Linium. Within this mountain, time does not pass at the same rate as outside: an hour spent underground may correspond to a decade beyond it. Lino’s depths are therefore particularly dangerous to explore.",
         "http://siriusmaat.github.io/Pages/Lino.html"
     );
 
     add(
         "bhenlac",
-        "Bhenlac", "Gag’Némon",
+        "Bhenlac", "Gag’Némon (Primordial)",
         "Bhenlac est le Frère Gardien et le troisième des Frères Gag’Némons. Il veille sur le Manarier. Sa montagne abrite des civils, des espèces végétales et animales, ainsi que des soldats blessés, retraités ou incapables de poursuivre le combat. Ses cavernes renferment le Bhenlium, un minéral semblable au fer qui émet une lumière intense et changeante. Autoritaire et obstiné, le Bhenlium cherche à imposer sa volonté à son porteur, qui doit apprendre à lui tenir tête pour le maîtriser. Les veines de Bhenlium sont surveillées par le Manarier, dont les forces protègent la région contre les Géants de Cirepupe afin d’empêcher une corruption semblable à celle qui a frappé Gongue.",
-        "Bhenlac", "Gag’Némon",
+        "Bhenlac", "Gag’Némon (Primordial)",
         "Bhenlac is the Guardian Brother and the third of the Gag’Némon Brothers. He watches over Manarier. His mountain shelters civilians, plant and animal species, as well as wounded, retired and otherwise unfit soldiers. Its caverns contain Bhenlium, an iron-like mineral that emits an intense, shifting light. Authoritarian and stubborn, Bhenlium seeks to impose its will upon its bearer, who must learn to stand their ground to master it. The veins of Bhenlium are monitored by Manarier, whose forces protect the region against the Giants of Cirepupe to prevent corruption similar to that which struck Gongue.",
         "https://siriusmaat.github.io/Pages/Bhenlac.html"
     );
 
     add(
         "rabaram",
-        "Rabaram", "Gag’Némon",
+        "Rabaram", "Gag’Némon (Primordial)",
         "",
-        "Rabaram", "Gag’Némon",
+        "Rabaram", "Gag’Némon (Primordial)",
         "",
         "https://siriusmaat.github.io/Pages/Rabaram.html"
     );
 
     add(
         "rabarium",
-        "Rabarium", "Gag’Némon",
+        "Rabarium", "Némon (Crystal)",
         "Le Rabarium se trouve sur les pentes de Gag’Nemon Rabaram. Ce Némon à la silhouette de flamme change lentement de couleur et se déplace librement : il roule dans son environnement et transforme les matières selon ses envies. Attiré par les individus imaginatifs, il communique en inondant leurs pensées d’images et de possibilités. Curieux, joueur et imprévisible, il est très courant chez les Cristalchimistes et particulièrement apprécié des architectes pour construire, entretenir et transformer les grandes cités. À Tar’Ormène, ses fragments s’aventurent parfois dans les rues et modifient les bâtiments. Le service de lutte contre les nuisibles d’Ormène (OPCD) tente de les ramener à la montagne, mais ils s’échappent souvent, d’où son surnom de « Minéral des Imbéciles ».",
-        "Rabarium", "Gag’Némon",
+        "Rabarium", "Némon (Crystal)",
         "Rabarium is found on the slopes of Gag’Nemon Rabaram. This flame-shaped Némon slowly changes colour and moves freely: it rolls through its surroundings and transforms materials according to its whims. Drawn to imaginative individuals, it communicates by flooding their thoughts with images and possibilities. Curious, playful and unpredictable, it is widely used by Crystal Alchemists and particularly valued by architects for building, maintaining and transforming the great cities. In Tar’Ormène, its fragments sometimes wander into the streets and alter buildings. The Ormène Pest Control Department (OPCD) tries to return them to the mountain, but they often escape, earning it the nickname ‘Mineral of Fools.’"
     );
 
@@ -316,17 +309,17 @@
 
     add(
         "bretium",
-        "Bretium", "Gag’Némon",
+        "Bretium", "Némon (Crystal)",
         "Le Bretium se développe près du Pilier du Savoir de Gag’Nemon Poth Breter. Ce minéral blanc scintillant est parcouru de filaments dorés lumineux. Némon introspectif et généralement coopératif, il remet volontiers en question les pensées de son Cristalchimiste et lui transmet ses propres réflexions. Il est le Némon le plus étroitement lié à Maat et permet de manipuler les forces d’équilibre et de distance. Le Pilier du Savoir, entièrement constitué de Bretium pur, est presque indestructible.",
-        "Bretium", "Gag’Némon",
+        "Bretium", "Némon (Crystal)",
         "Bretium grows near the Pillar of Knowledge of Gag’Nemon Poth Breter. This sparkling white mineral is crossed by luminous golden filaments. An introspective and generally cooperative Némon, it readily questions its Crystal Alchemist’s thoughts and transmits its own reflections to them. It is the Némon most closely connected to Maat and allows the forces of balance and distance to be manipulated. The Pillar of Knowledge, made entirely of pure Bretium, is almost indestructible."
     );
 
     add(
         "gongium",
-        "Gongium", "Gag’Némon",
+        "Gongium", "Némon (Crystal)",
         "Le Gongium est le plus dangereux des Némons connus. Immergé dans les lacs sulfureux de Gag’Nemon Gongue, il est noir comme l'obsidienne, visqueux et parcouru d'un faible éclat vert émeraude. Il agit sur les frontières entre la vie et la mort, peut provoquer des mutations monstrueuses, créer des abominations ou ramener certains morts-vivants à la vie. Il semble dépourvu de conscience véritable, se déplace de manière autonome et provoque des mutations aléatoires chez les êtres vivants qui s'en approchent. Son extraction est extrêmement dangereuse. Les Géants semblent également chercher à s'en procurer, pour des raisons inconnues.",
-        "Gongium", "Gag’Némon",
+        "Gongium", "Némon (Crystal)",
         "Gongium is the most dangerous known Némon. Submerged in the sulfurous lakes of Gag’Nemon Gongue, it is black as obsidian, viscous and threaded with a faint emerald-green glow. It acts upon the boundaries between life and death, can cause monstrous mutations, create abominations or bring certain undead back to life. It appears to lack true consciousness, moves autonomously and causes random mutations in living beings that approach it. Its extraction is extremely dangerous. The Giants also appear to be seeking it, for unknown reasons."
     );
 
@@ -388,25 +381,25 @@
 
     add(
         "linium",
-        "Linium", "Gag’Némon",
+        "Linium", "Némon (Crystal)",
         "Le Linium est un minéral aux reflets violacés, semblable à une goutte de mercure. Il se trouve dans les cavernes les plus profondes de Gag’Nemon Lino et agit sur le temps ainsi que sur les futurs possibles. Il communique rarement directement avec son porteur : il lui transmet plutôt des visions intuitives. Sa maîtrise exige une confiance absolue entre le minéral et son Cristalchimiste. Les seuls ordres connus à en faire usage sont le Stellarium et les Morgguh Lin’Rul.",
-        "Linium", "Gag’Némon",
+        "Linium", "Némon (Crystal)",
         "Linium is a mineral with violet reflections, resembling a drop of mercury. It is found in the deepest caverns of Gag’Nemon Lino and acts upon time and possible futures. It rarely communicates directly with its bearer, instead conveying intuitive visions. Mastering it requires absolute trust between the mineral and its Crystal Alchemist. The only known orders to use it are the Stellarium and the Morgguh Lin’Rul."
     );
 
     add(
         "rogarium",
-        "Rogarium", "Gag’Némon",
+        "Rogarium", "Némon (Crystal)",
         "",
-        "Rogarium", "Gag’Némon",
+        "Rogarium", "Némon (Crystal)",
         ""
     );
 
     add(
         "bhenlium",
-        "Bhenlium", "Gag’Némon",
+        "Bhenlium", "Némon (Crystal)",
         "Le Bhenlium est un minéral semblable au fer, parcouru d’une lumière intense et changeante. Il se trouve dans les cavernes de Gag’Nemon Bhenlac. Autoritaire et obstiné, il cherche à imposer sa volonté à son porteur, qui doit apprendre à lui tenir tête avant de le maîtriser. Les veines de Bhenlium sont surveillées par le Manarier afin de protéger Bhenlac contre une corruption semblable à celle qui a frappé Gongue.",
-        "Bhenlium", "Gag’Némon",
+        "Bhenlium", "Némon (Crystal)",
         "Bhenlium is an iron-like mineral filled with an intense, shifting light. It is found in the caverns of Gag’Nemon Bhenlac. Authoritarian and stubborn, it seeks to impose its will upon its bearer, who must learn to stand their ground before mastering it. The veins of Bhenlium are monitored by Manarier to protect Bhenlac from corruption similar to that which struck Gongue."
     );
 
@@ -609,9 +602,9 @@
 
     add(
         "poth-breter",
-        "Poth Breter", "Gag’Némon",
+        "Poth Breter", "Gag’Némon (Primordial)",
         "Poth Breter est le Frère Sage. Sa montagne abrite le Pilier du Savoir, une immense colonne presque indestructible entièrement constituée de Bretium pur. Elle traverse la montagne et renferme la plus ancienne bibliothèque du continent, antérieure aux grandes bibliothèques des Rochs et de Sooraa. Poth Breter a relié le Pilier à un fragment de Shatrium situé à proximité, lui permettant d'en absorber certaines propriétés.",
-        "Poth Breter", "Gag’Némon",
+        "Poth Breter", "Gag’Némon (Primordial)",
         "Poth Breter is the Wise Brother. His mountain houses the Pillar of Knowledge, an immense, almost indestructible column made entirely of pure Bretium. It runs through the mountain and contains the oldest library on the continent, predating the great libraries of the Rochs and Sooraa. Poth Breter connected the Pillar to a nearby fragment of Shatrium, allowing it to absorb some of its properties.",
         "https://siriusmaat.github.io/Pages/PothBreter.html"
     );
@@ -1233,500 +1226,576 @@
         "forts-de-grail": "forts-de-grail"
     };
 
-    function normalizeKey(key) {
-        if (key === null || key === undefined) return null;
 
-        const raw = String(key).trim().toLowerCase();
-        if (!raw) return null;
+    /* ------------------------------------------------------------
+       NORMALISATION ET INDEX DES NOMS
+       ------------------------------------------------------------ */
 
-        const normalizeAlias = value => String(value)
-            .trim()
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .replace(/[’‘`´]/g, "'")
-            .replace(/[‐‑‒–—]/g, "-")
-            .replace(/[\s_]+/g, "-")
-            .replace(/-+/g, "-");
+    const normalizeText = value => String(value ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[’‘`´]/g, "'")
+        .replace(/[‐‑‒–—]/g, "-")
+        .toLocaleLowerCase()
+        .replace(/\s+/g, " ")
+        .trim();
 
-        const normalized = normalizeAlias(raw);
+    const normalizeKey = value => normalizeText(value)
+        .replace(/[\s_]+/g, "-")
+        .replace(/-+/g, "-");
 
-        if (LORE[raw]) return raw;
-        if (LORE[normalized]) return normalized;
+    const aliasIndex = new Map();
 
-        if (ALIASES[raw]) return ALIASES[raw];
-        if (ALIASES[normalized]) return ALIASES[normalized];
+    for (const [key, entry] of Object.entries(LORE)) {
+        aliasIndex.set(normalizeKey(key), key);
+        aliasIndex.set(normalizeKey(entry.fr.title), key);
+        aliasIndex.set(normalizeKey(entry.en.title), key);
+    }
 
-        // Résolution tolérante des anciennes variantes :
-        // accents, apostrophes typographiques, espaces et tirets.
-        for (const [alias, canonicalKey] of Object.entries(ALIASES)) {
-            if (normalizeAlias(alias) === normalized) {
-                return canonicalKey;
-            }
+    for (const [alias, canonicalKey] of Object.entries(ALIASES)) {
+        if (LORE[canonicalKey]) aliasIndex.set(normalizeKey(alias), canonicalKey);
+    }
+
+    const names = [];
+
+    for (const [key, entry] of Object.entries(LORE)) {
+        const candidates = [
+            entry.fr.title,
+            entry.en.title,
+            ...Object.entries(ALIASES)
+                .filter(([, canonicalKey]) => canonicalKey === key)
+                .map(([alias]) => alias)
+        ];
+
+        for (const name of new Set(candidates.filter(Boolean))) {
+            // Les fiches sans texte descriptif restent accessibles via un
+            // éventuel data-lore manuel, mais ne polluent pas la détection.
+            if (!entry.fr.description && !entry.en.description && !entry.fr.url) continue;
+            names.push({ name, key });
         }
+    }
 
-        // Dernier recours : certaines anciennes clés ont été
-        // écrites avec des séparateurs différents.
-        for (const canonicalKey of Object.keys(LORE)) {
-            if (normalizeAlias(canonicalKey) === normalized) {
-                return canonicalKey;
-            }
+    names.sort((a, b) => b.name.length - a.name.length);
+
+    const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    const detectorPattern = names.length
+        ? new RegExp(
+            `(?<![\\p{L}\\p{N}])(${names.map(item => escapeRegex(item.name)).join("|")})(?![\\p{L}\\p{N}])`,
+            "giu"
+        )
+        : null;
+
+    /* ------------------------------------------------------------
+       LANGUE ET LIENS INTERNES
+       ------------------------------------------------------------ */
+
+    function currentLanguage() {
+        return (document.documentElement.lang || "fr").toLowerCase().startsWith("en")
+            ? "en"
+            : "fr";
+    }
+
+    function internalPage(url) {
+        if (!url) return null;
+
+        try {
+            const parsed = new URL(url, window.location.origin);
+            const allowedHosts = new Set([
+                window.location.hostname.toLowerCase(),
+                "siriusmaat.github.io"
+            ]);
+
+            if (!allowedHosts.has(parsed.hostname.toLowerCase())) return null;
+            if (parsed.pathname === "/" && !parsed.search && !parsed.hash) return null;
+
+            return parsed.pathname + parsed.search + parsed.hash;
+        } catch {
+            return null;
         }
-
-        return null;
     }
 
     /* ------------------------------------------------------------
-       LANGUE
+       APPARENCE
        ------------------------------------------------------------ */
 
-    function getLanguage() {
-        const htmlLanguage = document.documentElement.lang;
+    const STYLE_ID = "maat-lexicon-window-style";
 
-        if (htmlLanguage && htmlLanguage.toLowerCase().startsWith("en")) {
-            return "en";
-        }
-
-        return "fr";
-    }
-
-    /* ------------------------------------------------------------
-       STYLE DES FENÊTRES
-       ------------------------------------------------------------ */
-
-    const STYLE_ID = "sirius-lore-windows-style";
-
-    function injectStyles() {
+    function installAppearance() {
         if (document.getElementById(STYLE_ID)) return;
 
         const style = document.createElement("style");
         style.id = STYLE_ID;
-
         style.textContent = `
-            .sirius-lore-link {
+            .maat-lore-term {
                 color: inherit;
-                text-decoration: underline;
-                text-decoration-style: dotted;
-                text-decoration-color: #b99b62;
+                text-decoration: underline dotted rgba(201, 174, 119, .78);
                 text-underline-offset: 3px;
-                cursor: pointer;
-                transition: color .2s ease;
+                cursor: help;
+                transition: color .16s ease, text-decoration-color .16s ease;
             }
 
-            .sirius-lore-link:hover {
-                color: #d9bd80;
+            .maat-lore-term:hover,
+            .maat-lore-term:focus-visible {
+                color: #e5c98e;
+                text-decoration-color: #e5c98e;
+                outline: none;
             }
 
-            #sirius-lore-window {
+            #maat-lore-card {
                 position: fixed;
-                z-index: 99999;
-                width: min(360px, calc(100vw - 32px));
-                max-height: min(420px, calc(100vh - 32px));
+                z-index: 2147483000;
+                width: min(370px, calc(100vw - 28px));
+                max-height: min(430px, calc(100vh - 28px));
                 overflow-y: auto;
-                padding: 20px 22px;
                 box-sizing: border-box;
-
-                color: #e8dfca;
+                padding: 19px 21px 15px;
+                color: #e8e0d0;
                 background:
-                    linear-gradient(
-                        145deg,
-                        rgba(25, 34, 48, .98),
-                        rgba(10, 15, 25, .99)
-                    );
-
-                border: 1px solid rgba(185, 155, 98, .65);
-                border-radius: 7px;
-
-                box-shadow:
-                    0 12px 40px rgba(0, 0, 0, .65),
-                    inset 0 0 20px rgba(185, 155, 98, .05);
-
+                    radial-gradient(ellipse at top left, rgba(181, 145, 83, .10), transparent 58%),
+                    linear-gradient(145deg, rgba(25, 34, 48, .985), rgba(9, 14, 24, .995));
+                border: 1px solid rgba(190, 161, 105, .62);
+                border-radius: 8px;
+                box-shadow: 0 16px 46px rgba(0, 0, 0, .58),
+                            inset 0 0 24px rgba(190, 161, 105, .035);
                 opacity: 0;
                 visibility: hidden;
-                transform: translateY(7px);
-
-                transition:
-                    opacity .18s ease,
-                    transform .18s ease,
-                    visibility .18s ease;
-
+                transform: translateY(6px);
+                transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
                 pointer-events: none;
                 font-family: inherit;
             }
 
-            #sirius-lore-window.sirius-lore-visible {
+            #maat-lore-card.is-visible {
                 opacity: 1;
                 visibility: visible;
                 transform: translateY(0);
                 pointer-events: auto;
             }
 
-            #sirius-lore-window .lore-category {
-                margin-bottom: 7px;
-                color: #c4a66c;
-                font-size: 10px;
+            #maat-lore-card .maat-lore-category {
+                margin: 0 0 8px;
+                color: #c9ae77;
+                font-size: 9px;
+                line-height: 1.4;
                 font-weight: 700;
-                letter-spacing: 2px;
+                letter-spacing: 1.65px;
                 text-transform: uppercase;
             }
 
-            #sirius-lore-window .lore-title {
-                margin: 0 0 12px;
-                color: #f0dfb9;
-                font-size: 21px;
+            #maat-lore-card .maat-lore-title {
+                margin: 0 0 11px;
+                color: #f1dfb8;
+                font-family: "Cinzel", Georgia, serif;
+                font-size: 20px;
                 line-height: 1.25;
                 font-weight: 600;
             }
 
-            #sirius-lore-window .lore-description {
+            #maat-lore-card .maat-lore-description {
                 margin: 0;
-                color: #d4d0c7;
-                font-size: 13px;
-                line-height: 1.7;
+                color: #d5d0c6;
+                font-size: 12.5px;
+                line-height: 1.72;
                 white-space: pre-line;
             }
 
-            #sirius-lore-window .lore-footer {
+            #maat-lore-card .maat-lore-bottom {
                 display: flex;
-                justify-content: space-between;
+                justify-content: flex-end;
                 align-items: center;
                 gap: 12px;
-                margin-top: 17px;
-                padding-top: 12px;
-                border-top: 1px solid rgba(185, 155, 98, .25);
+                margin-top: 16px;
+                padding-top: 10px;
+                border-top: 1px solid rgba(190, 161, 105, .22);
             }
 
-            #sirius-lore-window .lore-link {
-                color: #d7b878;
-                font-size: 12px;
+            #maat-lore-card .maat-lore-page {
+                color: #d7bd83;
+                font-size: 11px;
                 text-decoration: none;
             }
 
-            #sirius-lore-window .lore-link:hover {
-                color: #f0dfb9;
+            #maat-lore-card .maat-lore-page:hover {
+                color: #f3e2bd;
                 text-decoration: underline;
             }
 
-            #sirius-lore-window .lore-close {
-                padding: 3px 7px;
-                color: #b8ae9a;
+            #maat-lore-card .maat-lore-close {
+                position: absolute;
+                top: 8px;
+                right: 10px;
+                padding: 2px 5px;
+                color: #a99e89;
                 background: transparent;
                 border: 0;
+                font: inherit;
+                font-size: 17px;
                 cursor: pointer;
-                font-size: 18px;
-                line-height: 1;
             }
 
-            #sirius-lore-window .lore-close:hover {
-                color: #fff;
+            #maat-lore-card .maat-lore-close:hover {
+                color: #f1dfb8;
+            }
+
+            @media (max-width: 600px) {
+                #maat-lore-card {
+                    width: min(370px, calc(100vw - 22px));
+                    padding: 17px 17px 13px;
+                }
+                #maat-lore-card .maat-lore-title {
+                    font-size: 18px;
+                    padding-right: 15px;
+                }
             }
 
             @media (prefers-reduced-motion: reduce) {
-                #sirius-lore-window {
+                #maat-lore-card,
+                .maat-lore-term {
                     transition: none;
                 }
             }
         `;
-
         document.head.appendChild(style);
     }
 
     /* ------------------------------------------------------------
-       CRÉATION DE LA FENÊTRE
+       FENÊTRE DE NOTICE
        ------------------------------------------------------------ */
 
-    let tooltip = null;
-    let activeLink = null;
-    let hideTimeout = null;
+    let card = null;
+    let currentTerm = null;
+    let closeTimer = null;
 
-    function createWindow() {
-        if (tooltip) return tooltip;
+    function cancelClose() {
+        if (closeTimer !== null) {
+            window.clearTimeout(closeTimer);
+            closeTimer = null;
+        }
+    }
 
-        tooltip = document.createElement("aside");
-        tooltip.id = "sirius-lore-window";
-        tooltip.setAttribute("role", "dialog");
-        tooltip.setAttribute("aria-live", "polite");
+    function closeCard() {
+        cancelClose();
+        if (card) card.classList.remove("is-visible");
+        currentTerm = null;
+    }
 
-        tooltip.innerHTML = `
-            <div class="lore-category"></div>
-            <h3 class="lore-title"></h3>
-            <p class="lore-description"></p>
-            <div class="lore-footer">
-                <a class="lore-link" hidden></a>
-                <button class="lore-close" type="button"
-                    aria-label="Close">×</button>
+    function delayClose() {
+        cancelClose();
+        closeTimer = window.setTimeout(closeCard, 210);
+    }
+
+    function makeCard() {
+        if (card) return card;
+
+        card = document.createElement("aside");
+        card.id = "maat-lore-card";
+        card.setAttribute("role", "dialog");
+        card.setAttribute("aria-live", "polite");
+        card.innerHTML = `
+            <button class="maat-lore-close" type="button" aria-label="Close">×</button>
+            <p class="maat-lore-category"></p>
+            <h3 class="maat-lore-title"></h3>
+            <p class="maat-lore-description"></p>
+            <div class="maat-lore-bottom">
+                <a class="maat-lore-page" hidden></a>
             </div>
         `;
+        document.body.appendChild(card);
 
-        document.body.appendChild(tooltip);
+        card.addEventListener("pointerenter", cancelClose);
+        card.addEventListener("pointerleave", delayClose);
+        card.querySelector(".maat-lore-close").addEventListener("click", closeCard);
 
-        tooltip.addEventListener("mouseenter", cancelHide);
-        tooltip.addEventListener("mouseleave", scheduleHide);
-
-        tooltip.querySelector(".lore-close").addEventListener("click", hide);
-
-        return tooltip;
+        return card;
     }
 
-    /* ------------------------------------------------------------
-       AFFICHAGE
-       ------------------------------------------------------------ */
+    function placeCard(anchor) {
+        if (!card) return;
 
-    function show(key, element) {
-        const canonicalKey = normalizeKey(key);
-        const entry = canonicalKey ? LORE[canonicalKey] : null;
+        const margin = 11;
+        const rect = anchor ? anchor.getBoundingClientRect() : null;
+        const width = card.offsetWidth;
+        const height = card.offsetHeight;
 
+        let left = rect ? rect.left + rect.width / 2 - width / 2
+                        : (window.innerWidth - width) / 2;
+        let top = rect ? rect.bottom + 9
+                       : (window.innerHeight - height) / 2;
+
+        if (rect && top + height > window.innerHeight - margin) {
+            top = rect.top - height - 9;
+        }
+
+        left = Math.max(margin, Math.min(left, window.innerWidth - width - margin));
+        top = Math.max(margin, Math.min(top, window.innerHeight - height - margin));
+
+        card.style.left = `${left}px`;
+        card.style.top = `${top}px`;
+    }
+
+    function openNotice(key, anchor) {
+        const entry = LORE[key];
         if (!entry) return;
 
-        cancelHide();
+        cancelClose();
 
-        const language = getLanguage();
-        const data = entry[language] || entry.fr;
+        const lang = currentLanguage();
+        const content = entry[lang] || entry.fr;
+        const panel = makeCard();
 
-        const windowElement = createWindow();
+        panel.querySelector(".maat-lore-category").textContent = content.category || "";
+        panel.querySelector(".maat-lore-title").textContent = content.title || "";
+        panel.querySelector(".maat-lore-description").textContent = content.description || "";
 
-        windowElement.querySelector(".lore-category").textContent =
-            data.category || "";
+        const pageLink = panel.querySelector(".maat-lore-page");
+        const page = internalPage(content.url);
 
-        windowElement.querySelector(".lore-title").textContent =
-            data.title || "";
-
-        windowElement.querySelector(".lore-description").textContent =
-            data.description || "";
-
-        const link = windowElement.querySelector(".lore-link");
-
-        if (data.url) {
-            link.href = data.url;
-            link.textContent = data.linkLabel || "En savoir plus";
-            link.hidden = false;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
+        if (page) {
+            pageLink.href = page;
+            pageLink.textContent = lang === "en" ? "Explore the page" : "Consulter la page";
+            pageLink.hidden = false;
+            pageLink.target = "_self";
+            pageLink.removeAttribute("rel");
         } else {
-            link.hidden = true;
-            link.removeAttribute("href");
+            pageLink.hidden = true;
+            pageLink.removeAttribute("href");
         }
 
-        activeLink = element || null;
-
-        windowElement.classList.add("sirius-lore-visible");
-        positionWindow(element);
+        currentTerm = anchor || null;
+        panel.classList.add("is-visible");
+        placeCard(anchor);
     }
 
     /* ------------------------------------------------------------
-       POSITIONNEMENT
+       DÉTECTION AUTOMATIQUE DANS LE TEXTE
        ------------------------------------------------------------ */
 
-    function positionWindow(element) {
-        if (!tooltip) return;
+    const blockedSelector = [
+        "a", "button", "input", "textarea", "select",
+        "script", "style", "code", "pre", "noscript",
+        "[contenteditable='true']", "[data-no-lore]",
+        ".maat-lore-term", "#maat-lore-card", "[data-lore]"
+    ].join(",");
 
-        const margin = 12;
-        const width = tooltip.offsetWidth;
-        const height = tooltip.offsetHeight;
+    function textNodeCanBeScanned(node) {
+        const parent = node.parentElement;
+        if (!parent || !node.nodeValue || !node.nodeValue.trim()) return false;
+        if (parent.closest(blockedSelector)) return false;
+        if (parent.closest("h1, h2, h3") && node.nodeValue.trim().length < 3) return false;
+        return true;
+    }
 
-        let x = (window.innerWidth - width) / 2;
-        let y = (window.innerHeight - height) / 2;
+    function wrapTextNode(node) {
+        if (!detectorPattern || !textNodeCanBeScanned(node)) return false;
 
-        if (element) {
-            const rect = element.getBoundingClientRect();
+        const textValue = node.nodeValue;
+        detectorPattern.lastIndex = 0;
 
-            x = rect.left + rect.width / 2 - width / 2;
-            y = rect.bottom + 10;
+        const matches = [...textValue.matchAll(detectorPattern)];
+        if (!matches.length) return false;
 
-            if (y + height > window.innerHeight - margin) {
-                y = rect.top - height - 10;
+        const fragment = document.createDocumentFragment();
+        let cursor = 0;
+
+        for (const match of matches) {
+            const start = match.index;
+            const end = start + match[0].length;
+            const key = names.find(item =>
+                normalizeText(item.name) === normalizeText(match[0])
+            )?.key;
+
+            if (!key || start < cursor) continue;
+
+            if (start > cursor) {
+                fragment.appendChild(document.createTextNode(textValue.slice(cursor, start)));
             }
+
+            const term = document.createElement("span");
+            term.className = "maat-lore-term";
+            term.dataset.maatLore = key;
+            term.setAttribute("role", "button");
+            term.setAttribute("tabindex", "0");
+            term.textContent = match[0];
+            fragment.appendChild(term);
+
+            cursor = end;
         }
 
-        x = Math.max(
-            margin,
-            Math.min(x, window.innerWidth - width - margin)
-        );
-
-        y = Math.max(
-            margin,
-            Math.min(y, window.innerHeight - height - margin)
-        );
-
-        tooltip.style.left = `${x}px`;
-        tooltip.style.top = `${y}px`;
-    }
-
-    /* ------------------------------------------------------------
-       FERMETURE
-       ------------------------------------------------------------ */
-
-    function hide() {
-        if (!tooltip) return;
-
-        tooltip.classList.remove("sirius-lore-visible");
-        activeLink = null;
-    }
-
-    function scheduleHide() {
-        cancelHide();
-
-        hideTimeout = window.setTimeout(() => {
-            hide();
-        }, 180);
-    }
-
-    function cancelHide() {
-        if (hideTimeout) {
-            window.clearTimeout(hideTimeout);
-            hideTimeout = null;
+        if (cursor === 0) return false;
+        if (cursor < textValue.length) {
+            fragment.appendChild(document.createTextNode(textValue.slice(cursor)));
         }
+
+        node.parentNode.replaceChild(fragment, node);
+        return true;
     }
 
-    /* ------------------------------------------------------------
-       INITIALISATION DES LIENS
-       ------------------------------------------------------------ */
+    function scanText(root = document.body) {
+        if (!root || !detectorPattern) return;
 
-    let delegatedEventsInstalled = false;
-
-    function getLoreLink(target) {
-        if (!target || typeof target.closest !== "function") return null;
-        return target.closest("[data-lore]");
-    }
-
-    function isInsideLoreWindow(target) {
-        return !!(
-            target &&
-            typeof target.closest === "function" &&
-            target.closest("#sirius-lore-window")
-        );
-    }
-
-    function init(root = document) {
-        injectStyles();
-        createWindow();
-
-        // L'initialisation est déléguée au document : les liens ajoutés
-        // plus tard par setLanguage() (innerHTML) restent fonctionnels.
-        if (root && root.querySelectorAll) {
-            root.querySelectorAll("[data-lore]").forEach(link => {
-                const key = link.dataset.lore;
-                if (normalizeKey(key)) {
-                    link.classList.add("sirius-lore-link");
+        const walker = document.createTreeWalker(
+            root,
+            NodeFilter.SHOW_TEXT,
+            {
+                acceptNode(node) {
+                    return textNodeCanBeScanned(node)
+                        ? NodeFilter.FILTER_ACCEPT
+                        : NodeFilter.FILTER_REJECT;
                 }
-            });
-        }
+            }
+        );
 
-        if (delegatedEventsInstalled) return;
-        delegatedEventsInstalled = true;
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(wrapTextNode);
+    }
 
+    /* ------------------------------------------------------------
+       ÉVÉNEMENTS : SURVOL, CLIC ET CLAVIER
+       ------------------------------------------------------------ */
+
+    function termFromTarget(target) {
+        if (!target || typeof target.closest !== "function") return null;
+        return target.closest(".maat-lore-term, [data-lore]");
+    }
+
+    function keyFromTerm(term) {
+        if (!term) return null;
+        if (term.dataset.maatLore && LORE[term.dataset.maatLore]) return term.dataset.maatLore;
+
+        const raw = term.dataset.lore || term.getAttribute("data-lore");
+        return aliasIndex.get(normalizeKey(raw)) || null;
+    }
+
+    function connectInteractions() {
         document.addEventListener("pointerover", event => {
-            const link = getLoreLink(event.target);
-            if (!link || isInsideLoreWindow(event.target)) return;
-            if (event.relatedTarget && link.contains(event.relatedTarget)) return;
+            if (event.pointerType !== "mouse") return;
+            const term = termFromTarget(event.target);
+            if (!term || (event.relatedTarget && term.contains(event.relatedTarget))) return;
 
-            const key = link.dataset.lore;
-            if (normalizeKey(key)) show(key, link);
+            const key = keyFromTerm(term);
+            if (key) openNotice(key, term);
         });
 
         document.addEventListener("pointerout", event => {
-            const link = getLoreLink(event.target);
-            if (!link || isInsideLoreWindow(event.target)) return;
-            if (event.relatedTarget && link.contains(event.relatedTarget)) return;
-            scheduleHide();
+            const term = termFromTarget(event.target);
+            if (!term || (event.relatedTarget && term.contains(event.relatedTarget))) return;
+            delayClose();
         });
 
         document.addEventListener("focusin", event => {
-            const link = getLoreLink(event.target);
-            if (!link || isInsideLoreWindow(event.target)) return;
-
-            const key = link.dataset.lore;
-            if (normalizeKey(key)) show(key, link);
+            const term = termFromTarget(event.target);
+            const key = keyFromTerm(term);
+            if (term && key) openNotice(key, term);
         });
 
         document.addEventListener("focusout", event => {
-            const link = getLoreLink(event.target);
-            if (!link || isInsideLoreWindow(event.target)) return;
-            scheduleHide();
+            const term = termFromTarget(event.target);
+            if (term) delayClose();
         });
 
         document.addEventListener("click", event => {
-            const link = getLoreLink(event.target);
-            if (!link || isInsideLoreWindow(event.target)) return;
+            const term = termFromTarget(event.target);
 
-            const key = link.dataset.lore;
-            if (!normalizeKey(key)) return;
+            if (term) {
+                const key = keyFromTerm(term);
+                if (key) {
+                    event.preventDefault();
+                    openNotice(key, term);
+                }
+                return;
+            }
 
-            event.preventDefault();
+            if (!event.target.closest("#maat-lore-card")) closeCard();
+        });
 
-            // Un clic doit toujours ouvrir la fiche.
-            // Sur écran tactile, pointerover peut déjà l'avoir ouverte
-            // avant click : un toggle la refermerait immédiatement.
-            show(key, link);
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") closeCard();
+            if ((event.key === "Enter" || event.key === " ") &&
+                termFromTarget(event.target)) {
+                event.preventDefault();
+                const term = termFromTarget(event.target);
+                const key = keyFromTerm(term);
+                if (key) openNotice(key, term);
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            if (card?.classList.contains("is-visible")) placeCard(currentTerm);
+        });
+
+        window.addEventListener("scroll", () => {
+            if (card?.classList.contains("is-visible")) placeCard(currentTerm);
+        }, { passive: true });
+    }
+
+    /* ------------------------------------------------------------
+       OBSERVATION DES CHANGEMENTS DE PAGE
+       ------------------------------------------------------------ */
+
+    let scanQueued = false;
+
+    function queueScan() {
+        if (scanQueued) return;
+        scanQueued = true;
+
+        window.requestAnimationFrame(() => {
+            scanQueued = false;
+            scanText(document.body);
         });
     }
 
-    /* ------------------------------------------------------------
-       API PUBLIQUE
-       ------------------------------------------------------------ */
+    function startLexicon() {
+        if (!document.body || document.documentElement.dataset.maatLexiconReady === "true") return;
 
-    window.SiriusLoreWindows = {
-        version: "2.1.0",
-        init,
-        show,
-        hide,
+        document.documentElement.dataset.maatLexiconReady = "true";
+        installAppearance();
+        makeCard();
+        scanText(document.body);
+        connectInteractions();
 
-        refreshLanguage: () => {
-            if (activeLink && activeLink.isConnected) {
-                const key = activeLink.dataset.lore;
-                if (key) show(key, activeLink);
-            } else if (activeLink) {
-                hide();
+        const observer = new MutationObserver(records => {
+            let shouldScan = false;
+            let languageChanged = false;
+
+            for (const record of records) {
+                if (record.type === "attributes" && record.attributeName === "lang") {
+                    languageChanged = true;
+                    continue;
+                }
+
+                if (record.type === "childList") {
+                    const target = record.target;
+                    if (target.nodeType === Node.ELEMENT_NODE &&
+                        target.closest && target.closest("#maat-lore-card")) continue;
+
+                    if ([...record.addedNodes].some(node =>
+                        node.nodeType === Node.TEXT_NODE ||
+                        (node.nodeType === Node.ELEMENT_NODE &&
+                         !node.closest?.("#maat-lore-card"))
+                    )) shouldScan = true;
+                }
             }
-        },
 
-        getEntries: () => Object.keys(LORE),
-
-        getCanonicalKey: normalizeKey,
-
-        data: LORE,
-
-        aliases: ALIASES
-    };
-
-    /* ------------------------------------------------------------
-       DÉMARRAGE AUTOMATIQUE
-       ------------------------------------------------------------ */
-
-    function announceLoreReady() {
-        window.dispatchEvent(new CustomEvent("sirius:lore-ready", {
-            detail: {
-                version: "2.1.0",
-                entries: Object.keys(LORE).length
+            if (languageChanged && currentTerm?.isConnected) {
+                openNotice(keyFromTerm(currentTerm), currentTerm);
             }
-        }));
 
-        // Si SiriusGraph a démarré avant LoreWindows, il a pu
-        // construire un graphe vide. On lui demande de relire
-        // la source canonique dès qu'elle devient disponible.
-        if (
-            window.SiriusGraph &&
-            typeof window.SiriusGraph.refresh === "function"
-        ) {
-            try {
-                window.SiriusGraph.refresh();
-            } catch (error) {
-                console.error(
-                    "[SiriusLoreWindows] Impossible d'actualiser SiriusGraph :",
-                    error
-                );
-            }
-        }
+            if (shouldScan) queueScan();
+        });
+
+        observer.observe(document.documentElement, {
+            subtree: true,
+            childList: true,
+            attributes: true,
+            attributeFilter: ["lang"]
+        });
     }
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => {
-            init();
-            announceLoreReady();
-        }, { once: true });
+        document.addEventListener("DOMContentLoaded", startLexicon, { once: true });
     } else {
-        init();
-        announceLoreReady();
+        startLexicon();
     }
-
 })();
