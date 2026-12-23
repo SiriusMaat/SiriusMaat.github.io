@@ -1,6 +1,6 @@
 /*
  * Sirius'Maat — registre et cristalchimie
- * Version 2.1 — sélection tactile persistante, arbre optimisé mobile
+ * Version 2.2 — Aurocérium, Kiverium et nouvelles distinctions
  *
  * À charger sur les pages :
  * <script src="Achievements.js" defer></script>
@@ -185,6 +185,48 @@
     ['long-watch','⧖',
       ['La longue veille','Tu as passé quinze minutes sur le portail.','Le temps a fini par remarquer ta présence.'],
       ['The Long Watch','You spent fifteen minutes on the portal.','Time has finally noticed your presence.']
+    ],
+    ['buried-brother','◈',
+      ['Le Frère enfoui','Tu as retrouvé la trace d’Aurocérus.','Même sous la montagne, certaines présences ne disparaissent pas.'],
+      ['The Buried Brother','You found the trail of Aurocerus.','Even beneath the mountain, some presences never truly vanish.'],
+      'auro'
+    ],
+    ['storm-keeper','⌁',
+      ['La mémoire des nuages','Tu as étudié les travaux de Bala’Kivera.','La météo n’est pas une création : c’est un langage qu’il faut apprendre à diriger.'],
+      ['Keeper of the Storm','You studied Bala’Kivera’s work.','Weather is not something to create, but a language to learn to guide.'],
+      'kiver'
+    ],
+    ['violet-pressure','✧',
+      ['Le cœur sous pression','Tu as transmuté l’Aurocérium.','La pression n’a pas brisé le cristal. Elle lui a appris à retenir l’énergie.'],
+      ['Heart Under Pressure','You transmuted Aurocerium.','Pressure did not break the crystal. It taught it to hold energy.']
+    ],
+    ['living-current','ϟ',
+      ['Le courant vivant','Tu as transmuté le Kiverium.','La tempête suit désormais une direction, sans qu’il soit nécessaire de la faire naître.'],
+      ['The Living Current','You transmuted Kiverium.','The storm now has a direction, without needing to be created.']
+    ],
+    ['twin-resonance','⟡',
+      ['Deux résonances','Tu as obtenu l’Aurocérium et le Kiverium.','La pression des profondeurs et le mouvement du ciel se répondent.'],
+      ['Twin Resonance','You obtained Aurocerium and Kiverium.','The pressure of the deep and the motion of the sky answer one another.']
+    ],
+    ['pressure-sovereign','⬡',
+      ['Maître de la pression','Tu as équipé le cosmétique de l’Aurocérium.','Les anneaux se resserrent. Les éclats restent intacts.'],
+      ['Master of Pressure','You equipped Aurocerium’s cosmetic.','The rings tighten. The shards remain whole.']
+    ],
+    ['sky-conductor','ϟ',
+      ['Conducteur des courants','Tu as équipé le cosmétique du Kiverium.','Les lignes de la tempête se plient à une trajectoire.'],
+      ['Conductor of Currents','You equipped Kiverium’s cosmetic.','The storm’s paths bend into a single trajectory.']
+    ],
+    ['tenfold-alchemy','✺',
+      ['Dix transmutations','Tu as créé dix cristaux différents.','L’arbre ne ressemble plus à une découverte. Il ressemble à une œuvre.'],
+      ['Tenfold Alchemy','You created ten different crystals.','The tree no longer looks like a discovery. It looks like a work of art.']
+    ],
+    ['krackabrahams-eye','◉',
+      ['L’Œil de Krakabraham','Tu as éveillé l’Œil de Krakabraham.','Il ne regarde pas le monde. Il vérifie ce que le monde lui cache.'],
+      ['Krakabraham’s Eye','You awakened Krakabraham’s Eye.','It does not look at the world. It checks what the world is hiding.']
+    ],
+    ['heart-of-furnace','✹',
+      ['Le Cœur de la Fournaise','Tu as achevé la poursuite de Krakabraham à travers le portail.','Il fallait vraiment traverser tout le site pour mériter ça ? Apparemment, oui.'],
+      ['Heart of the Furnace','You completed Krakabraham’s chase across the portal.','You really had to cross the whole site to earn this? Apparently, yes.']
     ]
   ];
 
@@ -320,6 +362,16 @@
       name:'Grail',
       fr:'Grail se souvient de choses que les archives n’ont même pas pensé à noter.',
       en:'Grail remembers things the archives never even thought to write down.'
+    },
+    auro: {
+      name:'Auro',
+      fr:'Auro garde une pression immense dans une structure qui refuse de céder. Il préfère accumuler avant de répondre.',
+      en:'Auro holds immense pressure in a structure that refuses to yield. It prefers to gather before answering.'
+    },
+    kiver: {
+      name:'Kiver',
+      fr:'Kiver suit les courants déjà présents. Il ne crée pas la tempête : il lui indique une voie.',
+      en:'Kiver follows currents that are already there. It does not create the storm; it gives it a path.'
     }
   };
 
@@ -348,7 +400,9 @@
     raha:['Il y a de la place pour tout le monde.','There is room for everyone.'],
     liloha:['C’est exactement ce que je disais.','That is exactly what I was saying.'],
     rilola:['Vous pourriez au moins vous écouter.','You could at least listen to each other.'],
-    grail:['Je vous entends depuis bien avant votre arrivée.','I have heard you since long before you arrived.']
+    grail:['Je vous entends depuis bien avant votre arrivée.','I have heard you since long before you arrived.'],
+    auro:['Ne force pas. La pression travaille déjà.','Do not force it. The pressure is already at work.'],
+    kiver:['La tempête était là avant nous. Je ne fais que lui montrer le chemin.','The storm was here before us. I only show it the way.']
   };
 
   const FRAGMENT_PAIR_LINES = {
@@ -489,6 +543,28 @@
       cosmeticName:'Sceau de Grail',
       cosmeticDesc:'Un immense sceau ancien se dessine lentement derrière les pages : cercles concentriques, glyphes rayonnants et poussière d’or en suspension.',
       effect:'grail'
+    },
+    {
+      id:'aurocerium',
+      parts:['ium','auro'],
+      name:'Cristal d’Aurocérium',
+      kind:'crystal',
+      fr:'L’Aurocérium est un cristal pourpre parcouru de zigzagues lumineux. Il supporte une pression extrême, emmagasine l’énergie et peut la restituer sans céder.',
+      en:'Aurocerium is a purple crystal crossed by luminous zigzags. It withstands extreme pressure, stores energy, and can release it without yielding.',
+      cosmeticName:'Couronne de Pression',
+      cosmeticDesc:'Un champ de compression pourpre se déploie autour de la page. Des anneaux concentriques se resserrent puis relâchent leur énergie en ondes silencieuses ; des éclats anguleux orbitent dans une gravité impossible, parcourus de veines violettes et d’éclairs blancs.',
+      effect:'aurocerium'
+    },
+    {
+      id:'kiverium',
+      parts:['ium','kiver'],
+      name:'Cristal de Kiverium',
+      kind:'crystal',
+      fr:'Le Kiverium se forme sous le souffle de Sha-Thri, près du sommet de Bala’Kivera. Ce cristal d’Asharium, parcouru de particules infimes de Shatrium, canalise les phénomènes météorologiques déjà présents sans jamais créer le temps qu’il dirige.',
+      en:'Kiverium forms beneath Sha-Thri’s Breath, near Bala’Kivera’s summit. This Asharium crystal, threaded with minute Shatrium particles, channels weather phenomena that already exist without ever creating the weather it guides.',
+      cosmeticName:'Convergence de l’Orage',
+      cosmeticDesc:'Des courants atmosphériques parcourent l’écran en spirales immenses. Des arcs bleu-blanc se ramifient entre des nœuds de plasma, des voiles d’aurore se déplacent comme des fronts nuageux et des particules électriques suivent des trajectoires qui se recomposent sans cesse.',
+      effect:'kiverium'
     }
   ];
 
@@ -667,7 +743,7 @@
   // ============================================================
 
   const defaults = {
-    version:7,
+    version:8,
     pages:[],
     unlocked:[],
     secret:false,
@@ -717,7 +793,7 @@
       return {
         ...defaults,
         ...value,
-        version:7,
+        version:8,
         unlocked,
         secret:unlocked.includes('secret'),
         pages:Array.isArray(value.pages)?[...new Set(value.pages)]:[],
@@ -6455,7 +6531,14 @@
     unlock('convergence');
     if(state.crafted.length>=1)unlock('first-crystal');
     if(state.crafted.length>=5)unlock('crystal-garden');
+    if(state.crafted.length>=10)unlock('tenfold-alchemy');
     if(state.crafted.length>=RECIPES.length)unlock('crystal-master');
+
+    if(recipe.id==='aurocerium')unlock('violet-pressure');
+    if(recipe.id==='kiverium')unlock('living-current');
+    if(state.crafted.includes('aurocerium')&&state.crafted.includes('kiverium')){
+      unlock('twin-resonance');
+    }
 
     playSound('forge');
     render();
@@ -6655,6 +6738,9 @@
 
     state.equipped=state.equipped===id?'':id;
 
+    if(state.equipped==='aurocerium')unlock('pressure-sovereign');
+    if(state.equipped==='kiverium')unlock('sky-conductor');
+
     save();
     applyCosmetic();
     render();
@@ -6717,7 +6803,9 @@
     krackabraham:['#ffe7a0','#ffb52e','#fff8d7'],
     shatri:['#c6a77b','#806247','#e5d1a8','#f2e4c5'],
     'ali-rahalilo':['#b9dcff','#cdbaff','#ead7a5'],
-    grail:['#fff0c5','#d7b96f','#fffaf0']
+    grail:['#fff0c5','#d7b96f','#fffaf0'],
+    aurocerium:['#d8a4ff','#8d42d6','#54217f','#f4e5ff','#b67cff'],
+    kiverium:['#e6fbff','#7cecff','#38a6df','#9a8cff','#f5faff']
   };
 
   function startAtmosphere(){
@@ -6806,6 +6894,13 @@
         particle.kind='droplet';particle.y=randomBetween(-20,atmosphereHeight+20);
         particle.vy=randomBetween(.35,1.35);particle.vx=randomBetween(-.35,.35);
         particle.life=randomBetween(95,180);particle.size=randomBetween(2,6);break;
+      case 'aurocerium':
+        particle.kind='pressure';particle.vx*=.22;particle.vy*=.22;
+        particle.life=randomBetween(105,190);particle.size=randomBetween(7,19);break;
+      case 'kiverium':
+        particle.kind='plasma';particle.vx=randomBetween(-1.1,1.1);
+        particle.vy=randomBetween(-1.4,1.4);particle.life=randomBetween(38,76);
+        particle.size=randomBetween(8,22);break;
       default:
         particle.kind='flow';particle.size=randomBetween(4,12);
     }
@@ -6815,7 +6910,8 @@
   function spawnAtmosphere(effect,now){
     const intervals={
       rabarium:210,bretium:520,linium:680,gongium:520,bhenlium:650,
-      ashararna:115,krackabraham:190,shatri:180,'ali-rahalilo':210,grail:360,rogarium:270
+      ashararna:115,krackabraham:190,shatri:180,'ali-rahalilo':210,grail:360,rogarium:270,
+      aurocerium:165,kiverium:105
     };
     const interval=intervals[effect]||500;
     if(now-atmosphereLastSpawn<interval)return;
@@ -6877,8 +6973,51 @@
       atmosphereFrame=0;
       return;
     }
-    // Les deux cristaux élémentaires ont une signature de décor à part entière.
-    if(effect==='ashararna'){
+    // Deux nouvelles signatures : compression profonde et courant orageux.
+    if(effect==='aurocerium'){
+      const phase=now*.00042;
+      ctx.save();
+      const cx=atmosphereWidth*.5,cy=atmosphereHeight*.52;
+      const radius=Math.max(atmosphereWidth,atmosphereHeight)*.62;
+      const glow=ctx.createRadialGradient(cx,cy,12,cx,cy,radius);
+      glow.addColorStop(0,'#8d42d61c');glow.addColorStop(.52,'#54217f12');glow.addColorStop(1,'#080b1b00');
+      ctx.fillStyle=glow;ctx.fillRect(0,0,atmosphereWidth,atmosphereHeight);
+      ctx.translate(cx,cy);
+      for(let ring=0;ring<5;ring++){
+        const pulse=Math.sin(phase+ring*.8);
+        ctx.beginPath();
+        ctx.ellipse(0,0,(65+ring*43)*(1+pulse*.035),(24+ring*18)*(1-pulse*.045),phase*.18+ring*.13,0,Math.PI*2);
+        ctx.globalAlpha=.12+ring*.012;ctx.strokeStyle=ring%2?'#d8a4ff':'#8d42d6';
+        ctx.lineWidth=ring===0?1.8:1;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=14;ctx.stroke();
+      }
+      ctx.shadowBlur=0;
+      for(let i=0;i<12;i++){
+        const angle=phase*.45+i*Math.PI/6;
+        const r=115+Math.sin(phase+i)*18;
+        ctx.globalAlpha=.13;ctx.strokeStyle='#e8caff';ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(Math.cos(angle)*r,Math.sin(angle)*r*.55);
+        ctx.lineTo(Math.cos(angle+.08)*(r+24),Math.sin(angle+.08)*(r+24)*.55);ctx.stroke();
+      }
+      ctx.restore();
+    }else if(effect==='kiverium'){
+      const phase=now*.00028;
+      ctx.save();
+      const sky=ctx.createLinearGradient(0,0,atmosphereWidth,atmosphereHeight);
+      sky.addColorStop(0,'#102d4a08');sky.addColorStop(.5,'#48c9f018');sky.addColorStop(1,'#8068e018');
+      ctx.fillStyle=sky;ctx.fillRect(0,0,atmosphereWidth,atmosphereHeight);
+      for(let band=0;band<5;band++){
+        ctx.beginPath();
+        for(let x=0;x<=atmosphereWidth+10;x+=10){
+          const y=atmosphereHeight*(.17+band*.16)+Math.sin(x*.004+phase+band*.9)*24+
+            Math.sin(x*.011-phase*1.6+band)*8;
+          if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        }
+        ctx.globalAlpha=.11;ctx.strokeStyle=['#b7f6ff','#5bd8f5','#9a8cff','#e4fcff','#6aa9ff'][band];
+        ctx.lineWidth=band===2?2:1;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=12;ctx.stroke();
+      }
+      ctx.shadowBlur=0;
+      ctx.restore();
+    }else if(effect==='ashararna'){
       const phase=now*.00034;
       ctx.save();
       for(let band=0;band<3;band++){
@@ -7091,6 +7230,26 @@
           ctx.globalAlpha=alpha*.32;ctx.strokeStyle=p.color;ctx.lineWidth=1;
           ctx.beginPath();ctx.ellipse(p.x,p.y+p.size, p.size*1.8,p.size*.55,0,0,Math.PI*2);ctx.stroke();
         }
+      }else if(p.kind==='pressure'){
+        ctx.save();ctx.globalAlpha=alpha*.8;ctx.translate(p.x,p.y);ctx.rotate(p.phase+p.age*.012);
+        ctx.strokeStyle=p.color;ctx.fillStyle=p.color;ctx.lineWidth=1.15;
+        ctx.shadowColor=p.color;ctx.shadowBlur=15;
+        ctx.beginPath();ctx.moveTo(0,-p.size);ctx.lineTo(p.size*.48,-p.size*.12);
+        ctx.lineTo(p.size*.28,p.size*.9);ctx.lineTo(-p.size*.42,p.size*.55);
+        ctx.lineTo(-p.size*.62,-p.size*.24);ctx.closePath();ctx.stroke();
+        ctx.globalAlpha=alpha*.28;ctx.beginPath();ctx.arc(0,0,p.size*(1.2+Math.sin(p.age*.12)*.25),0,Math.PI*2);ctx.stroke();
+        ctx.shadowBlur=0;ctx.restore();
+      }else if(p.kind==='plasma'){
+        ctx.save();ctx.globalAlpha=alpha*.85;ctx.strokeStyle=p.color;ctx.lineWidth=1.35;
+        ctx.shadowColor=p.color;ctx.shadowBlur=16;
+        const sway=Math.sin(p.age*.16+p.phase)*p.size*.7;
+        ctx.beginPath();ctx.moveTo(p.x-p.size*.45,p.y-p.size);
+        ctx.lineTo(p.x+sway,p.y-p.size*.25);
+        ctx.lineTo(p.x-p.size*.18,p.y+p.size*.12);
+        ctx.lineTo(p.x+p.size*.5,p.y+p.size);
+        ctx.stroke();
+        ctx.globalAlpha=alpha*.3;ctx.beginPath();ctx.arc(p.x,p.y,p.size*.85+p.age*.08,0,Math.PI*2);ctx.stroke();
+        ctx.shadowBlur=0;ctx.restore();
       }else if(p.kind==='tectonic'){
         ctx.save();ctx.globalAlpha=alpha*.82;ctx.translate(p.x,p.y);ctx.rotate(p.phase+p.age*.002);
         ctx.fillStyle=p.color;ctx.strokeStyle='#f7e7c4aa';ctx.lineWidth=.8;
@@ -7399,6 +7558,10 @@
     if(id==='calendar')unlock('calendar');
     if(id==='chronology')unlock('chronology');
 
+    // Nouvelles archives de Gag'Némons et de Cristalchimie.
+    if(/aurocerus|aurocerium/.test(id))unlock('buried-brother');
+    if(/balakivera|kiverium/.test(id))unlock('storm-keeper');
+
     if(state.pages.length>=3)unlock('wanderer');
     if(state.pages.length>=5)unlock('cartographer');
     if(state.pages.length>=8)unlock('archivist');
@@ -7648,6 +7811,10 @@
         state=load();
         render();
       }
+
+      if(event.key==='bom-chase-secret-v1'&&event.newValue){
+        unlock('heart-of-furnace');
+      }
     });
   }
 
@@ -7661,7 +7828,16 @@
     trackVisits();
     if(state.crafted.length>=1)unlock('first-crystal');
     if(state.crafted.length>=5)unlock('crystal-garden');
+    if(state.crafted.length>=10)unlock('tenfold-alchemy');
+    if(state.crafted.includes('aurocerium'))unlock('violet-pressure');
+    if(state.crafted.includes('kiverium'))unlock('living-current');
+    if(state.crafted.includes('aurocerium')&&state.crafted.includes('kiverium'))unlock('twin-resonance');
+    if(state.pages.some(page=>/aurocerus|aurocerium/.test(page)))unlock('buried-brother');
+    if(state.pages.some(page=>/balakivera|kiverium/.test(page)))unlock('storm-keeper');
     if(state.crafted.length>=RECIPES.length)unlock('crystal-master');
+    try{
+      if(localStorage.getItem('bom-chase-secret-v1'))unlock('heart-of-furnace');
+    }catch(_){}
     recordPage(currentPageId());
     trackLinks();
     trackScroll();
@@ -7669,6 +7845,9 @@
     listenForSecret();
     observeLanguageToggle();
     startAtmosphere();
+
+    document.addEventListener('siriusmaat:krackabraham-eye',()=>unlock('krackabrahams-eye'));
+    document.addEventListener('siriusmaat:heart-of-furnace',()=>unlock('heart-of-furnace'));
 
     addEventListener('pageshow',()=>{
       state=load();
@@ -7690,6 +7869,18 @@
     },
 
     unlock,
+
+    // Pont de liaison pour les interactions de Bom Krackabraham.
+    signal:(name)=>{
+      const signals={
+        eye:'krackabrahams-eye',
+        'krackabrahams-eye':'krackabrahams-eye',
+        furnace:'heart-of-furnace',
+        'heart-of-furnace':'heart-of-furnace'
+      };
+      const id=signals[String(name||'').toLowerCase()];
+      return id?unlock(id):false;
+    },
 
     getState:()=>{
       return JSON.parse(JSON.stringify(state));
