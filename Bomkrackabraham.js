@@ -15,7 +15,7 @@
  *   étincelles et grand titre animé.
  * - L'explosion ne bloque pas la page : aucun clic intercepté,
  *   aucun défilement désactivé, aucun contenu du site modifié.
- * - Plus de 30 tours, dont 20 nouvelles facéties surprenantes.
+ * - Plus de 50 tours, dont des effets de cristalchimie spectaculaires.
  * - Grande explosion déclenchée par une probabilité à chaque clic.
  * - Le cristal reste dans la partie supérieure de l'écran.
  *
@@ -514,50 +514,57 @@
   // ------------------------------------------------------------
 
   const greetings = [
-    "Oh ! Bonjour ! Je ne faisais absolument rien de suspect.",
-    "Vous tombez bien. J'avais justement besoin d'un témoin.",
-    "J'ai une idée. Elle est probablement excellente. Probablement.",
-    "Psst. Vous savez garder un secret ? Moi non plus.",
-    "Bienvenue ! Attention, j'ai peut-être déplacé la gravité.",
-    "Je suis très occupé. Enfin... j'étais occupé. Maintenant je vous parle.",
-    "J'ai quelque chose dans ma poche. Enfin, je crois.",
-    "Tout est sous contrôle. À peu près.",
-    "Vous avez vu quelque chose briller ? C'était sûrement moi.",
-    "Je connais un tour formidable. Il me manque juste la fin."
+    "Oh, vous voilà. J'avais justement besoin de quelqu'un qui a l'air moins intelligent que moi. C'était difficile à trouver.",
+    "Salut ! Vous avez une tête à cliquer sur tout ce qui brille. Nous allons bien nous entendre.",
+    "Bienvenue. Ne touchez à rien. Enfin, touchez. J'adore voir les conséquences.",
+    "Ah, un visiteur ! Faites comme chez vous, mais avec moins d'assurance.",
+    "Vous êtes venu chercher la connaissance ? Mauvaise adresse. Ici, on fait exploser les problèmes.",
+    "J'étais en pleine réflexion. Puis vous êtes arrivé. J'ai perdu le fil, merci beaucoup.",
+    "Ne vous inquiétez pas, je suis un professionnel. Enfin, personne ne m'a encore interdit de pratiquer.",
+    "Oh ! Un humain. J'en avais justement besoin pour tester une théorie très peu rassurante.",
+    "Vous avez l'air malin. C'est mignon, cette confiance.",
+    "Entrez, entrez ! Le niveau intellectuel était déjà bas, mais on peut creuser."
   ];
 
   const idleLines = [
-    "Hmm... et si je faisais ça ? Non. Trop spectaculaire.",
-    "Je pourrais vous montrer un tour. Mais je vais attendre.",
-    "Un petit cristal, de grandes ambitions.",
-    "Je me demande si les cailloux ont le sens de l'humour.",
-    "Je suis certain d'avoir rangé cette idée quelque part.",
-    "Une étincelle par-ci, une étincelle par-là...",
-    "Je ne suis pas distrait. Je réfléchis dans plusieurs directions.",
-    "Vous croyez que la gravité a déjà pris des vacances ?",
-    "Je pourrais faire une démonstration. Mais le suspense !"
+    "Je pourrais vous expliquer ce que je fais. Mais j'ai peur que ça vous donne mal à la tête.",
+    "Vous réfléchissez ? Courage. Ça a l'air nouveau pour vous.",
+    "J'ai compté vos neurones. Ils étaient en réunion. Aucun n'a répondu.",
+    "Je m'ennuie. Vous aussi ? Parfait, on a déjà un point commun.",
+    "Vous savez ce qui est fascinant chez vous ? Votre capacité à rester perplexe devant une page web.",
+    "J'allais faire une bêtise, mais vous avez déjà commencé.",
+    "Ne bougez pas. Je cherche le bouton qui augmente votre QI. Il doit être quelque part.",
+    "Je viens d'avoir une idée brillante. Ça change de l'ambiance générale ici.",
+    "Vous pouvez cliquer. C'est probablement la décision la plus réfléchie de votre journée."
   ];
 
   const jokes = [
-    "Pourquoi les montagnes ne racontent-elles jamais de secrets ? Parce qu'elles ont toujours quelque chose à cacher.",
-    "J'ai essayé de compter les étincelles. J'ai perdu le compte à la première.",
-    "Savez-vous ce qu'un cristal dit à un autre ? Rien. Ils sont plutôt facettés.",
-    "J'ai demandé à une pierre si elle allait bien. Elle m'a répondu : « Je tiens le roc. »",
-    "Mon meilleur tour ? Faire croire que je savais ce que je faisais.",
-    "J'ai une excellente mémoire. Elle est juste parfois rangée ailleurs.",
-    "La matière et moi, on s'entend très bien. Sauf quand elle ne coopère pas.",
-    "Si tu es au volant, tu es un cerf... un cerveau lent !"
+    "Si tu es au volant, tu es un cerf... un cerveau lent !",
+    "J'ai voulu vous expliquer une blague. Mais j'ai vu votre regard et j'ai préféré faire un dessin.",
+    "Vous savez pourquoi je ne joue jamais aux échecs avec vous ? Je n'aime pas les parties à sens unique.",
+    "J'ai demandé à votre cerveau s'il était disponible. Il a répondu : « Veuillez laisser un message après le bip. »",
+    "Vous avez deux qualités : vous êtes unique, et vous me donnez beaucoup de travail.",
+    "Je ne dis pas que vous êtes lent... mais une tortue vient de vous doubler en marche arrière.",
+    "J'ai essayé de vous prendre au sérieux. L'expérience a duré trois secondes. Nouveau record !",
+    "Vous êtes la preuve vivante qu'on peut ouvrir une page sans forcément comprendre ce qu'on y fait.",
+    "Même une pierre a plus de répartie. Et pourtant, elle ne parle pas.",
+    "Je voulais faire une blague sur votre intelligence, mais je ne frappe pas les choses déjà au sol.",
+    "Votre esprit est comme un navigateur avec 47 onglets : beaucoup de bruit, et on ne sait pas d'où ça vient.",
+    "Vous avez un talent rare : rendre le silence intéressant.",
+    "J'ai vu des idées plus rapides dans une file d'attente.",
+    "Ne le prenez pas mal. Enfin si, prenez-le un peu mal, c'est plus drôle.",
+    "Vous êtes peut-être un génie incompris. Surtout incompris, pour l'instant."
   ];
 
   const trickLines = [
-    "TADAA ! Vous avez vu ? Moi non plus, mais c'était joli.",
-    "Un tour de cristal. Garantie approximative.",
-    "Et hop ! Un peu de magie pour la route.",
-    "Regardez bien... Trop tard !",
-    "Je l'avais dans ma poche depuis le début.",
-    "C'est un tour très ancien. Je viens de l'inventer.",
-    "Une petite étincelle ne fait jamais de mal.",
-    "Vous n'avez rien vu. Mais vous avez tout vu."
+    "TADAA ! Vous avez cligné des yeux ? Dommage, c'était le meilleur moment de votre journée.",
+    "Voilà. La magie existe. Votre capacité à comprendre, beaucoup moins.",
+    "Et hop ! J'ai encore réussi. Vous, en revanche, vous regardez.",
+    "Regardez bien... Ah, trop tard. Il fallait suivre.",
+    "C'était un tour difficile. Pour vous, apparemment, même le regarder était compliqué.",
+    "Je l'avais prévu depuis le début. Contrairement à votre dernière décision.",
+    "Une petite démonstration de talent. Je sais, ça fait beaucoup d'un coup.",
+    "Vous n'avez rien compris ? Parfait, le spectacle est réussi."
   ];
 
   function say(message, duration = CONFIG.messageDuration) {
@@ -738,13 +745,357 @@
     return elements.length;
   }
 
+
+  // ------------------------------------------------------------
+  // GROSSE CRISTALCHIMIE : effets spectaculaires, temporaires
+  // ------------------------------------------------------------
+
+  function fxLayer() {
+    let layer = document.getElementById("bomk-fx-layer");
+    if (!layer) {
+      layer = make("div");
+      layer.id = "bomk-fx-layer";
+      layer.setAttribute("aria-hidden", "true");
+      Object.assign(layer.style, {
+        position: "fixed", inset: "0", zIndex: "78",
+        pointerEvents: "none", overflow: "hidden"
+      });
+      document.body.appendChild(layer);
+    }
+    return layer;
+  }
+
+  function addFxStyle(element, styles) {
+    Object.assign(element.style, styles);
+    fxLayer().appendChild(element);
+    return element;
+  }
+
+  function crystalShard(x, y, size = 18, color = "#ff573b") {
+    const shard = make("div");
+    Object.assign(shard.style, {
+      position: "fixed", left: `${x}px`, top: `${y}px`,
+      width: `${size}px`, height: `${size * 1.45}px`,
+      background: `linear-gradient(135deg,#fff4cf 0%,${color} 38%,#4a0615 100%)`,
+      clipPath: "polygon(50% 0,100% 28%,78% 100%,18% 88%,0 30%)",
+      border: "1px solid rgba(255,230,180,.8)",
+      filter: `drop-shadow(0 0 9px ${color})`,
+      opacity: "0"
+    });
+    fxLayer().appendChild(shard);
+    return shard;
+  }
+
+  function crystalRain() {
+    const layer = fxLayer();
+    const count = CONFIG.reducedMotion ? 9 : 30;
+    for (let i = 0; i < count; i++) {
+      const shard = crystalShard(rand(0, innerWidth), -40, rand(8, 22),
+        pick(["#ff563d", "#ffb13b", "#d91e48", "#ffe2a1"]));
+      shard.animate?.([
+        { transform: `translateY(0) rotate(0deg) scale(.4)`, opacity: 0 },
+        { opacity: 1, offset: .12 },
+        { transform: `translateY(${innerHeight + 100}px) rotate(${rand(-360,360)}deg) scale(1)`, opacity: 0 }
+      ], { duration: rand(1700, 3300), delay: rand(0, 900), easing: "cubic-bezier(.2,.7,.3,1)" });
+      later(() => shard.remove(), 4500);
+    }
+    say("J’ai fait pleuvoir des cristaux. La météo vient de prendre une décision très discutable.", 4800);
+    animateCrystal("bomk-excited");
+  }
+
+  function summonOrbitingShards() {
+    const p = crystalPosition();
+    const count = CONFIG.reducedMotion ? 3 : 7;
+    const shards = [];
+    for (let i = 0; i < count; i++) {
+      const shard = crystalShard(p.x, p.y, rand(10, 18), "#ff9a42");
+      shards.push(shard);
+      const angle = (Math.PI * 2 * i) / count;
+      const radius = rand(65, 115);
+      shard.animate?.([
+        { transform: "translate(-50%,-50%) rotate(0) scale(.2)", opacity: 0 },
+        { transform: `translate(calc(-50% + ${Math.cos(angle)*radius}px),calc(-50% + ${Math.sin(angle)*radius}px)) rotate(180deg) scale(1)`, opacity: 1, offset: .45 },
+        { transform: `translate(calc(-50% + ${Math.cos(angle)*radius*1.35}px),calc(-50% + ${Math.sin(angle)*radius*1.35}px)) rotate(540deg) scale(.1)`, opacity: 0 }
+      ], { duration: 1700, easing: "ease-in-out" });
+      later(() => shard.remove(), 1900);
+    }
+    say("Sept facettes viennent de se mettre en orbite. Oui, je contrôle aussi la gravité. Vous contrôlez à peine votre souris.", 5000);
+  }
+
+  function constellation() {
+    const targets = safePageElements("h1,h2,h3,figure,img", 10);
+    if (targets.length < 2) {
+      say("Il me faut au moins deux points dans cet univers. Même pour faire une constellation, cette page manque de contenu.");
+      return;
+    }
+    const layer = fxLayer();
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    Object.assign(svg.style, { position: "absolute", inset: "0", width: "100%", height: "100%", overflow: "visible" });
+    const points = targets.map(el => {
+      const r = el.getBoundingClientRect();
+      return { x: r.left + r.width/2, y: r.top + r.height/2 };
+    });
+    for (let i = 0; i < points.length - 1; i++) {
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", points[i].x); line.setAttribute("y1", points[i].y);
+      line.setAttribute("x2", points[i+1].x); line.setAttribute("y2", points[i+1].y);
+      line.setAttribute("stroke", "#ffb45b"); line.setAttribute("stroke-width", "2");
+      line.setAttribute("stroke-linecap", "round"); line.setAttribute("filter", "drop-shadow(0 0 5px #ff5b36)");
+      line.style.strokeDasharray = "1000"; line.style.strokeDashoffset = "1000";
+      svg.appendChild(line);
+      line.animate?.([{ strokeDashoffset: 1000, opacity: 0 }, { strokeDashoffset: 0, opacity: 1 }, { opacity: 0 }],
+        { duration: 2400, delay: i * 90, easing: "ease-out" });
+    }
+    points.forEach((pt, i) => {
+      const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y); dot.setAttribute("r", "4");
+      dot.setAttribute("fill", "#fff0bd"); dot.setAttribute("filter", "drop-shadow(0 0 7px #ff7b32)");
+      svg.appendChild(dot);
+      dot.animate?.([{ opacity: 0, r: 1 }, { opacity: 1, r: 6 }, { opacity: 0, r: 2 }],
+        { duration: 1500, delay: i * 100 });
+    });
+    layer.appendChild(svg);
+    later(() => svg.remove(), 2900);
+    say("J’ai relié les points importants de cette page. Voilà. Même le hasard a plus de méthode que vous.", 4700);
+  }
+
+  function dimensionalRift() {
+    const layer = fxLayer();
+    const portal = make("div");
+    Object.assign(portal.style, {
+      position: "absolute", left: "50%", top: "50%",
+      width: "min(65vmin,440px)", aspectRatio: "1",
+      border: "3px solid #ffd18a", borderRadius: "50%",
+      boxShadow: "0 0 25px #ff3d29, inset 0 0 35px #ff6b32, 0 0 90px #b80d2c",
+      background: "radial-gradient(ellipse,rgba(255,220,150,.38),rgba(115,0,28,.16) 42%,transparent 70%)",
+      transform: "translate(-50%,-50%) scale(.02) rotate(0deg)",
+      opacity: "0"
+    });
+    layer.appendChild(portal);
+    portal.animate?.([
+      { transform: "translate(-50%,-50%) scale(.02) rotate(0deg)", opacity: 0 },
+      { transform: "translate(-50%,-50%) scale(1) rotate(180deg)", opacity: 1, offset: .28 },
+      { transform: "translate(-50%,-50%) scale(1.25) rotate(540deg)", opacity: .85, offset: .72 },
+      { transform: "translate(-50%,-50%) scale(1.8) rotate(720deg)", opacity: 0 }
+    ], { duration: 2200, easing: "cubic-bezier(.2,.8,.2,1)" });
+    for (let i = 0; i < 3; i++) {
+      const ring = make("div");
+      Object.assign(ring.style, {
+        position: "absolute", left: "50%", top: "50%",
+        width: `${25 + i*18}vmin`, aspectRatio: "1",
+        border: "1px solid rgba(255,190,100,.9)", borderRadius: "50%",
+        transform: "translate(-50%,-50%)", boxShadow: "0 0 16px #ff5b35"
+      });
+      layer.appendChild(ring);
+      ring.animate?.([{ transform: "translate(-50%,-50%) scale(.2) rotate(0)", opacity: 0 },
+        { transform: `translate(-50%,-50%) scale(${1.4+i*.25}) rotate(${360+i*120}deg)`, opacity: 0 }],
+        { duration: 2100, delay: i*100 });
+      later(() => ring.remove(), 2400);
+    }
+    later(() => portal.remove(), 2400);
+    say("J’ouvre une faille dimensionnelle. Si quelque chose en sort, dites-lui que je ne suis pas là.", 5000);
+  }
+
+  function pageInversion() {
+    const root = document.documentElement;
+    const old = root.style.filter;
+    root.animate?.([
+      { filter: "invert(0) hue-rotate(0deg)" },
+      { filter: "invert(1) hue-rotate(180deg)" },
+      { filter: "invert(1) hue-rotate(260deg)" },
+      { filter: "invert(0) hue-rotate(360deg)" }
+    ], { duration: 1500, easing: "steps(1,end)" });
+    say("J’ai retourné les lois de la réalité. Ne paniquez pas : votre niveau reste le même dans les deux dimensions.", 4700);
+  }
+
+  function magneticField() {
+    const elements = safePageElements("h1,h2,h3,figure,img,p", 12);
+    const p = crystalPosition();
+    elements.forEach((el, i) => {
+      const r = el.getBoundingClientRect();
+      const dx = p.x - (r.left + r.width/2);
+      const dy = p.y - (r.top + r.height/2);
+      const scale = Math.min(1, 75 / Math.max(75, Math.hypot(dx,dy)));
+      el.animate?.([
+        { transform: "translate(0,0) rotate(0deg)" },
+        { transform: `translate(${dx*scale*.22}px,${dy*scale*.22}px) rotate(${dx > 0 ? 1.5 : -1.5}deg)`, offset: .55 },
+        { transform: "translate(0,0) rotate(0deg)" }
+      ], { duration: 1250, delay: i*45, easing: "cubic-bezier(.2,.8,.2,1)" });
+    });
+    say("Champ magnétique activé. La page entière répond à mes facettes. Vous, vous répondez toujours à côté.", 4700);
+  }
+
+  function crystalLightning() {
+    const target = safePageElements("h1,h2,figure,img", 1)[0];
+    const start = crystalPosition();
+    const endRect = target?.getBoundingClientRect();
+    const end = endRect
+      ? { x: endRect.left + endRect.width/2, y: endRect.top + endRect.height/2 }
+      : { x: innerWidth/2, y: innerHeight/2 };
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    Object.assign(svg.style, { position: "fixed", inset: "0", width: "100%", height: "100%", zIndex: "84", pointerEvents: "none" });
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const midX = (start.x + end.x)/2;
+    const d = `M ${start.x} ${start.y} L ${midX+rand(-55,55)} ${(start.y+end.y)/2+rand(-45,45)} L ${end.x} ${end.y}`;
+    path.setAttribute("d", d); path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "#fff1b9"); path.setAttribute("stroke-width", "4");
+    path.setAttribute("stroke-linejoin", "round"); path.setAttribute("filter", "drop-shadow(0 0 8px #ff4b27)");
+    path.style.strokeDasharray = "1000"; path.style.strokeDashoffset = "1000";
+    svg.appendChild(path); document.body.appendChild(svg);
+    path.animate?.([{ strokeDashoffset: 1000, opacity: 0 }, { strokeDashoffset: 0, opacity: 1 }, { opacity: 0 }],
+      { duration: 850, easing: "ease-out" });
+    later(() => svg.remove(), 1000);
+    say("ÉCLAIR CRISTALLIN ! Je viens de connecter deux points de l’espace. Vous, essayez déjà de connecter deux idées.", 4700);
+  }
+
+  function pageLevitation() {
+    const elements = safePageElements("figure,img,h1,h2,h3,blockquote", 10);
+    elements.forEach((el, i) => {
+      const distance = rand(24, 75);
+      el.animate?.([
+        { transform: "translate3d(0,0,0) rotateX(0deg)", filter: "drop-shadow(0 0 0 transparent)" },
+        { transform: `translate3d(${rand(-12,12)}px,${-distance}px,35px) rotateX(${rand(-8,8)}deg)`, filter: "drop-shadow(0 18px 10px rgba(0,0,0,.22))", offset: .45 },
+        { transform: "translate3d(0,0,0) rotateX(0deg)", filter: "drop-shadow(0 0 0 transparent)" }
+      ], { duration: 1900, delay: i*85, easing: "ease-in-out" });
+    });
+    say("J’ai désactivé la gravité. Profitez du spectacle : c’est la seule fois où votre attention va décoller.", 4700);
+  }
+
+  function cloneCrystalSwarm() {
+    const p = crystalPosition();
+    const count = CONFIG.reducedMotion ? 3 : 9;
+    for (let i = 0; i < count; i++) {
+      const clone = crystal.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("aria-label");
+      clone.removeAttribute("title");
+      clone.disabled = true;
+      Object.assign(clone.style, {
+        position: "fixed", left: `${p.x}px`, top: `${p.y}px`,
+        width: `${rand(16,34)}px`, height: `${rand(22,43)}px`,
+        zIndex: "85", pointerEvents: "none", opacity: "0",
+        filter: "drop-shadow(0 0 9px #ff462f)"
+      });
+      document.body.appendChild(clone);
+      const angle = Math.PI*2*i/count;
+      const radius = rand(100, Math.min(260, Math.max(110, innerWidth*.35)));
+      clone.animate?.([
+        { transform: "translate(-50%,-50%) scale(.1) rotate(0)", opacity: 0 },
+        { transform: `translate(calc(-50% + ${Math.cos(angle)*radius}px),calc(-50% + ${Math.sin(angle)*radius}px)) scale(1) rotate(${rand(-180,180)}deg)`, opacity: 1, offset: .4 },
+        { transform: "translate(-50%,-50%) scale(.05) rotate(720deg)", opacity: 0 }
+      ], { duration: 1900, delay: i*55, easing: "cubic-bezier(.2,.8,.2,1)" });
+      later(() => clone.remove(), 2200);
+    }
+    say("Je viens de me démultiplier. Ne cherchez pas à compter : les chiffres vous ont déjà abandonné.", 4700);
+  }
+
+  function realityGlitch() {
+    const layer = fxLayer();
+    const bands = CONFIG.reducedMotion ? 3 : 9;
+    for (let i = 0; i < bands; i++) {
+      const band = make("div");
+      Object.assign(band.style, {
+        position: "absolute", left: "0", top: `${rand(0,95)}%`,
+        width: "100%", height: `${rand(3,18)}px`,
+        background: i%2 ? "rgba(255,40,45,.28)" : "rgba(255,190,95,.32)",
+        mixBlendMode: "screen", opacity: "0"
+      });
+      layer.appendChild(band);
+      band.animate?.([
+        { transform: "translateX(-100%)", opacity: 0 },
+        { transform: `translateX(${rand(-12,12)}px)`, opacity: 1, offset: .25 },
+        { transform: "translateX(100%)", opacity: 0 }
+      ], { duration: rand(350,700), delay: i*55 });
+      later(() => band.remove(), 1100);
+    }
+    crystal.animate?.([
+      { transform: "translateX(0)" }, { transform: "translateX(9px)" },
+      { transform: "translateX(-7px)" }, { transform: "translateX(0)" }
+    ], { duration: 650 });
+    say("La réalité vient de buguer. Je crois que j’ai trouvé votre dimension d’origine.", 4300);
+  }
+
+  function pageGetsPulledApart() {
+    const elements = safePageElements("h1,h2,h3,figure,img,blockquote", 12);
+    elements.forEach((el, i) => {
+      const x = rand(-1,1)*Math.min(130, innerWidth*.18);
+      const y = rand(-1,1)*Math.min(100, innerHeight*.14);
+      el.animate?.([
+        { transform: "translate(0,0) scale(1)", opacity: 1 },
+        { transform: `translate(${x}px,${y}px) scale(.94) rotate(${rand(-5,5)}deg)`, opacity: .72, offset: .45 },
+        { transform: "translate(0,0) scale(1)", opacity: 1 }
+      ], { duration: 1350, delay: i*45, easing: "cubic-bezier(.2,.8,.2,1)" });
+    });
+    say("J’ai séparé les fragments de cette réalité, puis je les ai recollés. Vous auriez fait tomber la moitié.", 4700);
+  }
+
+  function summonFireflies() {
+    const layer = fxLayer();
+    const count = CONFIG.reducedMotion ? 8 : 24;
+    for (let i = 0; i < count; i++) {
+      const mote = make("div");
+      const size = rand(3,8);
+      Object.assign(mote.style, {
+        position: "absolute", left: `${rand(0,innerWidth)}px`, top: `${rand(0,innerHeight)}px`,
+        width: `${size}px`, height: `${size}px`, borderRadius: "50%",
+        background: pick(["#fff1bd","#ffb24c","#ff573b"]),
+        boxShadow: "0 0 10px 4px rgba(255,130,50,.6)", opacity: "0"
+      });
+      layer.appendChild(mote);
+      mote.animate?.([
+        { transform: "translate(0,0) scale(.3)", opacity: 0 },
+        { transform: `translate(${rand(-100,100)}px,${rand(-120,120)}px) scale(1.5)`, opacity: 1, offset: .45 },
+        { transform: `translate(${rand(-180,180)}px,${rand(-180,180)}px) scale(.1)`, opacity: 0 }
+      ], { duration: rand(1400,2600), delay: rand(0,500), easing: "ease-in-out" });
+      later(() => mote.remove(), 3300);
+    }
+    say("J’ai réveillé les petites lumières cachées dans les facettes. Elles vous trouvent un peu terne, mais elles sont polies.", 4700);
+  }
+
+  function pageSpotlight() {
+    const layer = fxLayer();
+    const p = crystalPosition();
+    const spotlight = make("div");
+    Object.assign(spotlight.style, {
+      position: "absolute", inset: "0",
+      background: `radial-gradient(circle 115px at ${p.x}px ${p.y}px, transparent 0 70px, rgba(4,5,14,.88) 145px)`,
+      opacity: "0"
+    });
+    layer.appendChild(spotlight);
+    spotlight.animate?.([{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .78 }, { opacity: 0 }],
+      { duration: 1900, easing: "ease-in-out" });
+    later(() => spotlight.remove(), 2100);
+    say("Extinction générale. Une seule chose mérite la lumière ici. Indice : ce n’est pas vous.", 4300);
+  }
+
+  function crystalPulseWave() {
+    const p = crystalPosition();
+    const layer = fxLayer();
+    for (let i = 0; i < 4; i++) {
+      const ring = make("div");
+      Object.assign(ring.style, {
+        position: "absolute", left: `${p.x}px`, top: `${p.y}px`,
+        width: "20px", height: "20px", border: "2px solid #ffb75d",
+        borderRadius: "50%", boxShadow: "0 0 18px #ff4b32",
+        transform: "translate(-50%,-50%)", opacity: "0"
+      });
+      layer.appendChild(ring);
+      ring.animate?.([
+        { width: "20px", height: "20px", opacity: 1, borderWidth: "4px" },
+        { width: `${Math.max(innerWidth,innerHeight)*1.7}px`, height: `${Math.max(innerWidth,innerHeight)*1.7}px`, opacity: 0, borderWidth: "1px" }
+      ], { duration: 1700, delay: i*230, easing: "ease-out" });
+      later(() => ring.remove(), 2800);
+    }
+    say("Onde de choc cristalline. J’ai fait vibrer tout l’écran. Vous pouvez applaudir, ça changera.", 4300);
+  }
+
   const tricks = [
     {
       name: "Petit bond",
       run() {
         animateCrystal("bomk-excited");
         sparkBurst(6);
-        say("Hop ! Vous avez vu ce bond ? J'ai presque touché le plafond.");
+        say("Joli bond, hein ? Essayez de faire pareil. Ah non, vous risqueriez de réfléchir avant d’agir.");
       }
     },
     {
@@ -758,14 +1109,14 @@
       name: "Petite explosion",
       run() {
         miniExplosion();
-        say("Une explosion miniature ! Je travaille sur le modèle géant.");
+        say("Une mini-explosion. Je garde la vraie pour le jour où vous aurez enfin compris quelque chose.");
       }
     },
     {
       name: "Étincelles",
       run() {
         sparkBurst(10);
-        say("J'ai trouvé des étincelles dans ma poche. Elles étaient froissées.");
+        say("J’ai trouvé des étincelles dans ma poche. Elles avaient l’air plus brillantes que vous.");
       }
     },
     {
@@ -777,7 +1128,7 @@
            { transform: "rotate(360deg) scale(1)" }],
           { duration: 900, easing: "ease-in-out" }
         );
-        say("Un tour sur moi-même. C'est important pour l'équilibre.");
+        say("Un tour sur moi-même. Je vérifie que je suis toujours plus équilibré que vous.");
       }
     },
     {
@@ -788,7 +1139,7 @@
           crystal.classList.remove("bomk-sleep");
           sparkBurst(5);
         }, 1100);
-        say("Et maintenant... je disparais ! Ah. Non. Je suis encore là.");
+        say("Et maintenant, je disparais ! ...Raté. Même moi je n’arrive pas à vous oublier.");
       }
     },
     {
@@ -802,7 +1153,7 @@
           { duration: 1200, easing: "ease-in-out" }
         );
         sparkBurst(6);
-        say("Je l'appelle le tour du prisme. Original, n'est-ce pas ?");
+        say("Je l’appelle le tour du prisme. J’aurais pu l’appeler « le truc que vous ne saurez jamais faire », mais c’était trop long.");
       }
     },
     {
@@ -813,7 +1164,7 @@
       name: "Mauvaise foi",
       run() {
         animateCrystal("bomk-wink");
-        say("Je n'ai rien fait. Et si j'ai fait quelque chose, c'était prévu.");
+        say("Je n’ai rien fait. Vous avez juste cligné des yeux au mauvais moment. Comme d’habitude.");
       }
     },
     {
@@ -821,7 +1172,7 @@
       run() {
         sparkBurst(8);
         pop("ABRACADABOM !");
-        say("Un tour sorti tout droit de ma poche. Ne demandez pas laquelle.");
+        say("Un tour sorti tout droit de ma poche. Vous, gardez vos mains loin de vos idées, elles sont déjà dangereuses.");
       }
     },
     {
@@ -834,7 +1185,7 @@
            { transform: "rotate(0)" }],
           { duration: 850, easing: "ease-in-out" }
         );
-        say("Je maîtrise parfaitement cette figure. Enfin, presque.");
+        say("Je maîtrise parfaitement cette figure. C’est fou ce qu’on peut faire quand on sait réfléchir.");
       }
     },
     {
@@ -842,13 +1193,13 @@
       run() {
         moveCrystal();
         sparkBurst(4);
-        say("Vous m'avez vu bouger ? Non ? Parfait.");
+        say("Vous m’avez vu bouger ? Non ? Évidemment. Votre sens de l’observation est en vacances.");
       }
     },
     {
       name: "Détective",
       run() {
-        say(`Je vous ai démasqué ! Vous utilisez ${browser.name} sur ${platform}. Je suis très observateur.`, 4800);
+        say(`Je vous ai démasqué ! ${browser.name} sur ${platform}. Vous pensiez vraiment passer inaperçu ? Audacieux. Pas malin, mais audacieux.`, 4800);
         animateCrystal("bomk-wink");
       }
     },
@@ -877,7 +1228,7 @@
       name: "Lecture de pensée",
       run() {
         const title = document.querySelector("h1")?.innerText?.trim() || document.title || "cette page";
-        say(`Je lis dans vos pensées... Vous pensez à « ${title.slice(0, 75)} ». Avouez !`, 4800);
+        say(`Je lis dans vos pensées... Vous pensez à « ${title.slice(0, 75)} ». C’est donc ça, le grand mystère de votre esprit ?`, 4800);
         animateCrystal("bomk-wink");
       }
     },
@@ -886,7 +1237,7 @@
       run() {
         const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
         const percent = Math.round((scrollY / max) * 100);
-        say(`Je prédis votre position : vous êtes à environ ${percent} % de la page. Mes facettes ne mentent jamais.`, 4700);
+        say(`Vous êtes à ${percent} % de la page. Même votre progression est prévisible. Impressionnant.`, 4700);
         sparkBurst(7);
       }
     },
@@ -894,7 +1245,7 @@
       name: "Détecteur de langue",
       run() {
         const lang = document.documentElement.lang || "une langue mystérieuse";
-        say(`Cette page parle en « ${lang} ». Je parle couramment... explosion.`, 4200);
+        say(`Cette page parle en « ${lang} ». Moi, je parle toutes les langues. Vous, vous avez parfois du mal avec les boutons.`, 4200);
         animateCrystal("bomk-excited");
       }
     },
@@ -904,7 +1255,7 @@
         const now = new Date();
         const day = now.toLocaleDateString("fr-FR", { weekday: "long" });
         const date = now.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
-        say(`L'oracle annonce : nous sommes ${day} ${date}. Une journée parfaite pour les expériences douteuses.`, 4700);
+        say(`L’oracle annonce : nous sommes ${day} ${date}. Une nouvelle journée pour tenter de vous rendre un peu plus intéressant.`, 4700);
         sparkBurst(5);
       }
     },
@@ -912,7 +1263,7 @@
       name: "Vision des titres",
       run() {
         const count = document.querySelectorAll("h1,h2,h3,h4,h5,h6").length;
-        say(`Je vois ${count} titre${count > 1 ? "s" : ""} sur cette page. Ils ont tous l'air très sérieux.`, 4200);
+        say(`Je vois ${count} titre${count > 1 ? "s" : ""}. Enfin quelque chose ici qui a l’air d’avoir un objectif.`, 4200);
         animatePageElements("h1,h2,h3", [
           { transform: "translateY(0) scale(1)" },
           { transform: "translateY(-5px) scale(1.025)" },
@@ -924,7 +1275,7 @@
       name: "Inventaire des images",
       run() {
         const count = document.images.length;
-        say(`Inventaire terminé : ${count} image${count > 1 ? "s" : ""} repérée${count > 1 ? "s" : ""}. Je n'en ai volé aucune. Pour l'instant.`, 4400);
+        say(`${count} image${count > 1 ? "s" : ""} repérée${count > 1 ? "s" : ""}. J’ai trouvé de quoi regarder. C’est déjà plus que ce que vous faites avec le texte.`, 4400);
         sparkBurst(6);
       }
     },
@@ -932,7 +1283,7 @@
       name: "Compteur de paragraphes",
       run() {
         const count = document.querySelectorAll("p").length;
-        say(`J'ai compté ${count} paragraphes. Oui, un cristal peut faire des mathématiques.`, 4200);
+        say(`${count} paragraphes. J’ai tout compté. Vous, vous avez probablement sauté jusqu’à cette phrase.`, 4200);
         animateCrystal("bomk-wink");
       }
     },
@@ -940,7 +1291,7 @@
       name: "Le grand recensement",
       run() {
         const words = (document.body.innerText || "").trim().split(/\s+/).filter(Boolean).length;
-        say(`Il y a environ ${words} mots visibles ici. J'ai tout lu. Enfin... j'ai survolé avec beaucoup de talent.`, 4700);
+        say(`Environ ${words} mots. J’ai tout lu. Vous aussi ? Non ? Quelle surprise.`, 4700);
         pop("LECTURE EXPRESS !");
       }
     },
@@ -948,7 +1299,7 @@
       name: "Radar à liens",
       run() {
         const count = document.querySelectorAll("a[href]").length;
-        say(`Mon radar détecte ${count} liens. Aucun ne m'échappera. Enfin, sauf ceux qui sont cachés.`, 4300);
+        say(`${count} liens détectés. Vous allez cliquer au hasard, je le sens. J’appelle ça de l’intuition.`, 4300);
         animatePageElements("a[href]", [
           { filter: "brightness(1)" },
           { filter: "brightness(1.8)" },
@@ -959,7 +1310,7 @@
     {
       name: "Mesure dimensionnelle",
       run() {
-        say(`Votre fenêtre mesure ${innerWidth} × ${innerHeight} pixels. J'ai sorti ma règle microscopique.`, 4300);
+        say(`${innerWidth} × ${innerHeight} pixels. Voilà une mesure précise. Ça vous changera des décisions prises au hasard.`, 4300);
         crystal.animate?.(
           [{ transform: "scale(1)" }, { transform: "scale(1.5)" }, { transform: "scale(1)" }],
           { duration: 700 }
@@ -975,7 +1326,7 @@
           { transform: "translate(-5px,3px) rotate(-1deg)" },
           { transform: "translate(0,0) rotate(0deg)" }
         ], { duration: 1100, limit: 5, stagger: 75 });
-        say(count ? "J'ai déplacé quelques objets par la pensée. Regardez bien... et hop, tout revient !" : "Je voulais déplacer quelque chose, mais cette page est déjà parfaitement rangée.", 4500);
+        say(count ? "J’ai déplacé quelques objets par la pensée. Oui, je sais, c’est impressionnant. Essayez déjà de déplacer vos idées." : "Je voulais déplacer quelque chose, mais cette page est déjà parfaitement rangée.", 4500);
       }
     },
     {
@@ -987,7 +1338,7 @@
           { transform: "translateX(-7px)" },
           { transform: "translateX(0)" }
         ], { duration: 900, limit: 8, stagger: 85 });
-        say(count ? "Tous les titres viennent de s'incliner devant moi. C'est normal." : "Même les titres se cachent quand j'arrive.");
+        say(count ? "Tous les titres s’inclinent devant moi. Enfin un peu de respect sur cette page." : "Même les titres se cachent quand j'arrive.");
       }
     },
     {
@@ -998,7 +1349,7 @@
           { transform: "translateY(-12px) rotate(2deg)" },
           { transform: "translateY(0) rotate(0)" }
         ], { duration: 650, limit: 7, stagger: 110 });
-        say(count ? "DOMINOOOO ! ... Bon, personne n'est tombé. Je manque encore de pratique." : "J'avais préparé un domino. Il n'y avait rien à faire tomber.");
+        say(count ? "DOMINOOOO ! Personne n’est tombé ? Même les objets ont plus de stabilité que vous." : "J'avais préparé un domino. Il n'y avait rien à faire tomber.");
       }
     },
     {
@@ -1008,7 +1359,7 @@
           { opacity: 1 }, { opacity: .35 }, { opacity: 1 },
           { opacity: .55 }, { opacity: 1 }
         ], { duration: 950, limit: 8, stagger: 45 });
-        say(count ? "La page vient de cligner des yeux. Vous l'avez vu aussi ?" : "J'ai essayé de faire cligner les images. Il n'y en a pas !");
+        say(count ? "La page vient de cligner des yeux. Vous aussi ? Ah non, c’est juste votre concentration qui a disparu." : "J'ai essayé de faire cligner les images. Il n'y en a pas !");
       }
     },
     {
@@ -1023,7 +1374,7 @@
             { duration: 1050, delay: index * 65 }
           );
         });
-        say("Je révèle les objets importants de cette page... Voilà. Enfin, je crois.", 4200);
+        say("Je révèle les objets importants de cette page. Ne vous inquiétez pas, je vais faire le tri à votre place.", 4200);
       }
     },
     {
@@ -1035,7 +1386,7 @@
           { transform: "scale(.985)" },
           { transform: "scale(1)" }
         ], { duration: 1000, limit: 6, stagger: 70 });
-        say(count ? "J'ai attiré les images vers moi. Elles sont revenues, elles ont du caractère." : "La gravité fonctionne. Dommage, il n'y a rien à attirer.");
+        say(count ? "J’ai attiré les images vers moi. Elles ont résisté moins longtemps que votre attention." : "La gravité fonctionne. Dommage, il n'y a rien à attirer.");
       }
     },
     {
@@ -1050,7 +1401,7 @@
           document.body.appendChild(rune);
           later(() => rune.remove(), 1400);
         }
-        say("J'ai dessiné six runes dans l'air. Ne me demandez pas ce qu'elles signifient.");
+        say("Six runes ! Elles signifient probablement quelque chose. Contrairement à votre dernière explication.");
       }
     },
     {
@@ -1058,7 +1409,7 @@
       run() {
         const title = document.querySelector("h1")?.innerText?.trim() || document.title || "Sirius’Maat";
         pop(title.slice(0, 34).toUpperCase());
-        say(`Je répète le nom de cette page : ${title.slice(0, 90)}. Ça sonne bien, non ?`, 4500);
+        say(`Je répète le nom de cette page : ${title.slice(0, 90)}. Au moins, ce titre a une personnalité.`, 4500);
       }
     },
     {
@@ -1097,7 +1448,7 @@
         spark.style.setProperty("--dy", `${rand(-95, -45)}px`);
         document.body.appendChild(spark);
         later(() => spark.remove(), 1100);
-        say("Je viens de repérer quelque chose que vous n'aviez pas remarqué. ...Non, je ne vous le dirai pas.", 4400);
+        say("J’ai repéré quelque chose que vous n’aviez pas remarqué. Ça ne devrait étonner personne.", 4400);
       }
     },
     {
@@ -1111,9 +1462,67 @@
            { transform: "rotate(0) scale(1)" }],
           { duration: 850, easing: "ease-in-out" }
         );
-        say("Je viens de me déplacer sans bouger. Essayez de comprendre ça.");
+        say("Je viens de me déplacer sans bouger. Prenez votre temps pour comprendre, je sais que ça peut être long.");
       }
     }
+,
+
+    {
+      name: "Pluie de cristaux",
+      run() { crystalRain(); }
+    },
+    {
+      name: "Orbite des facettes",
+      run() { summonOrbitingShards(); }
+    },
+    {
+      name: "Constellation vivante",
+      run() { constellation(); }
+    },
+    {
+      name: "Faille dimensionnelle",
+      run() { dimensionalRift(); }
+    },
+    {
+      name: "Inversion de réalité",
+      run() { pageInversion(); }
+    },
+    {
+      name: "Champ magnétique",
+      run() { magneticField(); }
+    },
+    {
+      name: "Éclair cristallin",
+      run() { crystalLightning(); }
+    },
+    {
+      name: "Gravité annulée",
+      run() { pageLevitation(); }
+    },
+    {
+      name: "Démultiplication",
+      run() { cloneCrystalSwarm(); }
+    },
+    {
+      name: "Glitch de réalité",
+      run() { realityGlitch(); }
+    },
+    {
+      name: "Fragmentation dimensionnelle",
+      run() { pageGetsPulledApart(); }
+    },
+    {
+      name: "Essaim de lucioles",
+      run() { summonFireflies(); }
+    },
+    {
+      name: "Extinction",
+      run() { pageSpotlight(); }
+    },
+    {
+      name: "Onde de choc",
+      run() { crystalPulseWave(); }
+    },
   ];
 
   function mischief() {
@@ -1124,7 +1533,7 @@
       tricks[index].run();
     } catch (error) {
       console.warn("[Krakabraham] Une facétie a échoué :", error);
-      say("Oups. Ce tour était encore en cours de perfectionnement.");
+      say("Oups. Petit défaut technique. Même les génies ont leurs limites. Les vôtres sont juste plus faciles à trouver.");
     }
     return tricks[index].name;
   }
@@ -1135,18 +1544,18 @@
 
   const surprises = [
     () => {
-      say(`HÉ ! Petite inspection technique : ${browser.name}, ${platform}. Beau choix !`, 4600);
+      say(`Inspection technique : ${browser.name}, ${platform}. Beau choix. Vous avez au moins réussi ça.`, 4600);
       animateCrystal("bomk-wink");
     },
     () => {
       moveCrystal();
       sparkBurst(9);
-      say("Je viens de me téléporter. Enfin, techniquement, j'ai juste changé de place.");
+      say("Téléportation réussie. Vous voyez ? Il suffit de savoir où on va. Essayez un jour.");
     },
     () => {
       pop("PLOP !");
       sparkBurst(8);
-      say("Une livraison spéciale : huit étincelles. Il en manque peut-être une.");
+      say("Huit étincelles livrées. J’en ai peut-être perdu une. Ça reste un meilleur bilan que vos dernières tentatives.");
     },
     () => {
       crystal.animate?.(
@@ -1155,18 +1564,18 @@
          { transform: "rotate(720deg) scale(1)" }],
         { duration: 1300, easing: "ease-in-out" }
       );
-      say("Je vérifie que mes facettes sont bien vissées.");
+      say("Je vérifie mes facettes. Vous devriez faire pareil avec vos neurones, ils ont l’air de se balader.");
     },
     () => {
       say(pick(idleLines), 3900);
       sparkBurst(4);
     },
     () => {
-      say("J'ai une annonce importante : vous êtes officiellement témoin de ma prochaine bêtise.", 4200);
+      say("Annonce officielle : vous êtes témoin. Ne touchez à rien, vous avez déjà assez aidé comme ça.", 4200);
       animateCrystal("bomk-excited");
     },
     () => {
-      say("Pssst... le secret de la magie ? Faire ça avec beaucoup d'assurance.", 4200);
+      say("Pssst... le secret de la magie ? Avoir du talent. Je sais, ça doit vous sembler exotique.", 4200);
       pop("CHUT !");
     }
   ];
@@ -1325,7 +1734,7 @@
   // Krakabraham ne surgit pas immédiatement devant le visiteur.
   later(() => {
     if (!document.hidden && !bubbleVisible) {
-      say("Au fait... je sais quel navigateur vous utilisez. Je vous le dirai si vous êtes sage.", 4300);
+      say("Au fait, je sais quel navigateur vous utilisez. Je pourrais aussi deviner votre mot de passe, mais je préfère ne pas être déçu deux fois.", 4300);
     }
   }, 9000);
 
