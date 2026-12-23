@@ -15,7 +15,10 @@
  *   étincelles et grand titre animé.
  * - L'explosion ne bloque pas la page : aucun clic intercepté,
  *   aucun défilement désactivé, aucun contenu du site modifié.
- * - Plus de 50 tours, dont des effets de cristalchimie spectaculaires.
+ * - Plus de 60 tours, dont des interactions directes avec le visiteur.
+ * - Cristal déplaçable à la souris ; collision contre les bords = explosion.
+ * - Menu contextuel au clic droit : poursuite, explosion, suivi, œil.
+ * - Course-poursuite multi-pages avec secret à débloquer.
  * - Grande explosion déclenchée par une probabilité à chaque clic.
  * - Le cristal reste dans la partie supérieure de l'écran.
  *
@@ -379,6 +382,52 @@
       100% { opacity: 0; transform: rotate(var(--angle)) scaleY(1); }
     }
 
+
+    #bomk-context-menu {
+      position: fixed;
+      z-index: 120;
+      min-width: 205px;
+      padding: 7px;
+      border: 1px solid rgba(255,174,103,.72);
+      border-radius: 13px;
+      background: rgba(18,12,23,.98);
+      box-shadow: 0 12px 36px rgba(0,0,0,.48), 0 0 24px rgba(255,78,35,.2);
+      color: #fff0d2;
+      font: 600 13px/1.35 system-ui,sans-serif;
+      backdrop-filter: blur(12px);
+    }
+    #bomk-context-menu button {
+      display: block; width: 100%; border: 0; border-radius: 8px;
+      padding: 10px 11px; background: transparent; color: inherit;
+      text-align: left; font: inherit; cursor: pointer;
+    }
+    #bomk-context-menu button:hover, #bomk-context-menu button:focus-visible {
+      outline: 0; background: rgba(255,113,58,.2); color: #ffd18a;
+    }
+    #bomk-context-menu .bomk-menu-title {
+      padding: 7px 10px 9px; color: #ffb36b; font: 800 11px/1.2 system-ui,sans-serif;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    #bomk-eye {
+      position: fixed; z-index: 86; width: 62px; height: 42px;
+      pointer-events: none; opacity: 0; transform: translate(-50%,-50%) scale(.2);
+      filter: drop-shadow(0 0 10px #ff633a);
+    }
+    #bomk-eye svg { width:100%; height:100%; overflow:visible; }
+    #bomk-eye.bomk-eye-active { opacity:1; transform:translate(-50%,-50%) scale(1); transition:transform .25s ease,opacity .25s ease; }
+    #bomk-crystal.bomk-dragging { cursor: grabbing; animation: none; transition: none !important; }
+    #bomk-crystal { cursor: grab; touch-action: none; }
+    .bomk-cursor-shard {
+      position: fixed; z-index: 84; width: 10px; height: 15px;
+      pointer-events:none; clip-path:polygon(50% 0,100% 30%,72% 100%,12% 83%,0 28%);
+      background:linear-gradient(135deg,#fff1c5,#ff6841 55%,#810c24);
+      filter:drop-shadow(0 0 7px #ff4c31);
+      animation:bomk-cursor-shard .7s ease-out forwards;
+    }
+    @keyframes bomk-cursor-shard {
+      to { opacity:0; transform:translate(var(--dx),var(--dy)) rotate(var(--spin)) scale(.1); }
+    }
+
     @media(max-width:600px) {
       #bomk-crystal { width: 37px; height: 47px; }
       #bomk-bubble { max-width: min(250px, calc(100vw - 32px)); font-size: 12px; }
@@ -438,6 +487,24 @@
   blast.setAttribute("aria-hidden", "true");
   document.body.appendChild(blast);
 
+  const contextMenu = make("div");
+  contextMenu.id = "bomk-context-menu";
+  contextMenu.hidden = true;
+  contextMenu.setAttribute("role", "menu");
+  contextMenu.innerHTML = `
+    <div class="bomk-menu-title">KRACKABRAHAM — COMMANDES</div>
+    <button type="button" data-action="chase" role="menuitem">🏃 Course-poursuite</button>
+    <button type="button" data-action="explode" role="menuitem">💥 BOM KRACKABRAHAM</button>
+    <button type="button" data-action="follow" role="menuitem">🧲 Suivre le curseur</button>
+    <button type="button" data-action="eye" role="menuitem">👁 Œil de Krakabraham</button>`;
+  document.body.appendChild(contextMenu);
+
+  const eye = make("div");
+  eye.id = "bomk-eye";
+  eye.setAttribute("aria-hidden", "true");
+  eye.innerHTML = `<svg viewBox="0 0 100 64"><path d="M4 32Q50 -8 96 32Q50 72 4 32Z" fill="#fff0cf" stroke="#ff713d" stroke-width="5"/><circle cx="50" cy="32" r="19" fill="#9e1029"/><circle id="bomk-eye-pupil" cx="50" cy="32" r="9" fill="#190b17"/><circle cx="46" cy="27" r="4" fill="#fff8df"/></svg>`;
+  document.body.appendChild(eye);
+
   // ------------------------------------------------------------
   // POSITIONNEMENT : TOUJOURS DANS LA PARTIE SUPÉRIEURE
   // ------------------------------------------------------------
@@ -479,6 +546,15 @@
     if (bubbleVisible) requestAnimationFrame(positionBubble);
   }
 
+  function placeCrystalAnywhere(x, y) {
+    const margin = 3;
+    const maxX = Math.max(margin, innerWidth - crystal.offsetWidth - margin);
+    const maxY = Math.max(margin, innerHeight - crystal.offsetHeight - margin);
+    crystal.style.left = `${clamp(x, margin, maxX)}px`;
+    crystal.style.top = `${clamp(y, margin, maxY)}px`;
+    if (bubbleVisible) requestAnimationFrame(positionBubble);
+  }
+
   function moveCrystal() {
     if (document.hidden) return;
     const b = crystalBounds();
@@ -502,12 +578,431 @@
 
   function scheduleMovement(delay = rand(CONFIG.movementMin, CONFIG.movementMax)) {
     clearTimeout(movementTimer);
-    if (document.hidden) return;
+    if (document.hidden || chaseWaiting) return;
     movementTimer = later(() => {
       moveCrystal();
       scheduleMovement();
     }, delay);
   }
+
+
+  // ------------------------------------------------------------
+  // INTERACTIONS : DRAG, ŒIL, CURSEUR ET COURSE-POURSUITE
+  // ------------------------------------------------------------
+
+  let dragging = false;
+  let dragDidMove = false;
+  let dragPointerId = null;
+  let dragOffsetX = 0;
+  let dragOffsetY = 0;
+  let dragLastX = 0;
+  let dragLastY = 0;
+  let dragLastAt = 0;
+  let wallHit = false;
+  let followMode = false;
+  let followTimer = 0;
+  let followFrame = 0;
+  let eyeTimer = 0;
+  let eyeActive = false;
+  let vanishTimer = 0;
+  let cursorMode = "";
+  let cursorFrame = 0;
+  let lastPointer = { x: innerWidth / 2, y: innerHeight / 2 };
+
+  const CHASE_KEY = "bomk-chase-route-v1";
+  const CHASE_REWARD_KEY = "bomk-chase-secret-v1";
+
+  function stopAutomaticMovement() {
+    clearTimeout(movementTimer);
+    clearTimeout(idleTimer);
+  }
+
+  function startFollowCursor(duration = 12000) {
+    clearTimeout(followTimer);
+    followMode = true;
+    stopAutomaticMovement();
+    say("Très bien. Je vous suis. Mais si vous m'emmenez dans un endroit stupide, je vous le ferai payer.", 4300);
+    const track = () => {
+      if (!followMode || document.hidden || dragging) return;
+      const b = crystalBounds();
+      placeCrystalAnywhere(lastPointer.x - crystal.offsetWidth/2, lastPointer.y - crystal.offsetHeight/2);
+      if (bubbleVisible) requestAnimationFrame(positionBubble);
+      followFrame = requestAnimationFrame(track);
+    };
+    cancelAnimationFrame(followFrame);
+    followFrame = requestAnimationFrame(track);
+    followTimer = later(() => {
+      followMode = false;
+      cancelAnimationFrame(followFrame);
+      say("Contrat terminé. Vous avez réussi à me faire suivre votre curseur. C'est votre accomplissement du jour.", 4300);
+      scheduleMovement();
+      scheduleIdleTrick();
+    }, duration);
+  }
+
+  function vanishForTenSeconds() {
+    clearTimeout(vanishTimer);
+    followMode = false;
+    cancelAnimationFrame(followFrame);
+    crystal.classList.add("bomk-gone");
+    crystal.setAttribute("aria-hidden", "true");
+    crystal.disabled = true;
+    hideBubble();
+    say("Je disparais dix secondes. Ne touchez à rien. Enfin, vous allez probablement le faire.", 4200);
+    vanishTimer = later(() => {
+      crystal.classList.remove("bomk-gone");
+      crystal.removeAttribute("aria-hidden");
+      crystal.disabled = false;
+      moveCrystal();
+      sparkBurst(12);
+      pop("SURPRISE.");
+      say("Dix secondes. Vous avez survécu sans moi ? Je suis presque déçu.", 4300);
+    }, 10000);
+  }
+
+  function activateEye(duration = 9000) {
+    clearTimeout(eyeTimer);
+    eyeActive = true;
+    eye.classList.add("bomk-eye-active");
+    eye.style.left = `${lastPointer.x}px`;
+    eye.style.top = `${lastPointer.y}px`;
+    say("L'ŒIL DE KRA CKABRAHAM EST OUVERT. Je vous vois. Oui, même quand vous faites semblant de travailler.", 4700);
+    eyeTimer = later(() => {
+      eyeActive = false;
+      eye.classList.remove("bomk-eye-active");
+      say("L'œil se referme. J'ai vu assez de choses pour aujourd'hui.", 3500);
+    }, duration);
+  }
+
+  function startCursorHunt(mode = "hunt", duration = 9000) {
+    clearTimeout(followTimer);
+    cursorMode = mode;
+    stopAutomaticMovement();
+    say(mode === "hunt"
+      ? "COUREZ. Je vous ai choisi comme cible. C'est un honneur, normalement."
+      : "Je vous repousse avec mon champ cristallin. Essayez de garder le contrôle, pour une fois.", 4300);
+    const run = () => {
+      if (!cursorMode || document.hidden || dragging) return;
+      const b = crystalBounds();
+      const cx = (parseFloat(crystal.style.left)||b.minX) + crystal.offsetWidth/2;
+      const cy = (parseFloat(crystal.style.top)||b.minY) + crystal.offsetHeight/2;
+      const dx = lastPointer.x-cx;
+      const dy = lastPointer.y-cy;
+      const distance = Math.max(1, Math.hypot(dx,dy));
+      const direction = mode === "hunt" ? 1 : -1;
+      const step = mode === "hunt" ? 9 : 13;
+      placeCrystalAnywhere(cx + dx/distance*step - crystal.offsetWidth/2,
+                              cy + dy/distance*step - crystal.offsetHeight/2);
+      cursorFrame = requestAnimationFrame(run);
+    };
+    cancelAnimationFrame(cursorFrame);
+    cursorFrame = requestAnimationFrame(run);
+    followTimer = later(() => {
+      cursorMode = "";
+      cancelAnimationFrame(cursorFrame);
+      say("Fin de la chasse. Vous avez eu de la chance : j'avais promis de ne pas utiliser toute ma puissance.", 4300);
+      scheduleMovement();
+    }, duration);
+  }
+
+  function cursorShardTrail() {
+    let count = 0;
+    const onMove = event => {
+      if (count++ % 3 !== 0) return;
+      const shard = make("i", "bomk-cursor-shard");
+      shard.style.left = `${event.clientX}px`;
+      shard.style.top = `${event.clientY}px`;
+      shard.style.setProperty("--dx", `${rand(-24,24)}px`);
+      shard.style.setProperty("--dy", `${rand(18,50)}px`);
+      shard.style.setProperty("--spin", `${rand(-180,180)}deg`);
+      document.body.appendChild(shard);
+      later(() => shard.remove(), 750);
+    };
+    document.addEventListener("pointermove", onMove);
+    say("Votre curseur laisse maintenant des éclats de mon énergie. Essayez de ne pas les perdre, ce serait gênant.", 4300);
+    later(() => {
+      document.removeEventListener("pointermove", onMove);
+      say("Fin de la traînée. J'ai nettoyé derrière vous. Comme d'habitude.", 3500);
+    }, 8500);
+  }
+
+  function teleportToCursor() {
+    placeCrystalAnywhere(lastPointer.x-crystal.offsetWidth/2, lastPointer.y-crystal.offsetHeight/2);
+    sparkBurst(12);
+    animateCrystal("bomk-excited");
+    say("Vous m'avez cherché ? J'étais déjà là. Suivez un peu.", 3600);
+  }
+
+  function createCursorEcho() {
+    const echo = crystal.cloneNode(true);
+    echo.id = "bomk-cursor-echo";
+    echo.disabled = true;
+    echo.setAttribute("aria-hidden","true");
+    Object.assign(echo.style, {
+      position:"fixed", zIndex:"79", width:"32px", height:"40px",
+      pointerEvents:"none", opacity:".48", filter:"grayscale(1) brightness(1.7) drop-shadow(0 0 8px #fff)",
+      transition:"left .12s linear,top .12s linear"
+    });
+    document.body.appendChild(echo);
+    const onMove = event => {
+      echo.style.left = `${event.clientX-16}px`;
+      echo.style.top = `${event.clientY-20}px`;
+    };
+    document.addEventListener("pointermove",onMove);
+    say("Un écho de moi vous accompagne. Il est silencieux. Profitez-en, ça ne durera pas.",4000);
+    later(() => {
+      document.removeEventListener("pointermove",onMove);
+      echo.remove();
+      say("L'écho est reparti. Il avait lui aussi des choses plus intéressantes à faire.",3500);
+    },10000);
+  }
+
+  function clickCreatesRift(event) {
+    const x = event.clientX, y = event.clientY;
+    const ring = make("div");
+    Object.assign(ring.style,{
+      position:"fixed",left:`${x}px`,top:`${y}px`,width:"12px",height:"12px",
+      border:"3px solid #ffb85d",borderRadius:"50%",zIndex:"88",
+      pointerEvents:"none",transform:"translate(-50%,-50%)",
+      boxShadow:"0 0 16px #ff4b2e, inset 0 0 12px #ff4b2e"
+    });
+    document.body.appendChild(ring);
+    ring.animate?.([{width:"12px",height:"12px",opacity:1,transform:"translate(-50%,-50%) rotate(0)"},
+      {width:"170px",height:"170px",opacity:0,transform:"translate(-50%,-50%) rotate(180deg)"}],
+      {duration:950,easing:"ease-out"});
+    later(()=>ring.remove(),1000);
+  }
+
+  function beginDrag(event) {
+    if (event.button !== 0 || crystal.disabled || followMode || cursorMode) return;
+    dragging = true;
+    dragDidMove = false;
+    wallHit = false;
+    dragPointerId = event.pointerId;
+    const rect = crystal.getBoundingClientRect();
+    dragOffsetX = event.clientX-rect.left;
+    dragOffsetY = event.clientY-rect.top;
+    dragLastX = event.clientX;
+    dragLastY = event.clientY;
+    dragLastAt = performance.now();
+    crystal.classList.add("bomk-dragging");
+    crystal.style.transition = "none";
+    crystal.setPointerCapture?.(event.pointerId);
+    stopAutomaticMovement();
+    hideBubble();
+    event.preventDefault();
+  }
+
+  function moveDrag(event) {
+    lastPointer = {x:event.clientX,y:event.clientY};
+    if (!dragging || event.pointerId !== dragPointerId || wallHit) return;
+    const maxX = innerWidth-crystal.offsetWidth-2;
+    const maxY = innerHeight-crystal.offsetHeight-2;
+    const x = event.clientX-dragOffsetX;
+    const y = event.clientY-dragOffsetY;
+    const now = performance.now();
+    const speed = Math.hypot(event.clientX-dragLastX,event.clientY-dragLastY) /
+      Math.max(1,now-dragLastAt);
+    dragLastX=event.clientX; dragLastY=event.clientY; dragLastAt=now;
+    dragDidMove = true;
+    const hit = x <= 1 || y <= 1 || x >= maxX || y >= maxY;
+    placeCrystalAnywhere(x,y);
+    if (hit && speed > .035) {
+      wallHit = true;
+      dragging = false;
+      crystal.classList.remove("bomk-dragging");
+      crystal.style.transition = "";
+      try { crystal.releasePointerCapture?.(event.pointerId); } catch {}
+      dragPointerId = null;
+      signatureExplosion("wall");
+      later(()=>say("POSE-MOI ! J'AI DIT POSE-MOI ! Tu viens littéralement de me fracasser contre le mur !",5000),250);
+      return;
+    }
+  }
+
+  function endDrag(event) {
+    if (!dragging || (dragPointerId !== null && event.pointerId !== dragPointerId)) return;
+    dragging=false;
+    dragPointerId=null;
+    crystal.classList.remove("bomk-dragging");
+    crystal.style.transition="";
+    if (dragDidMove) {
+      sparkBurst(4);
+      say("Bon. Maintenant, lâche-moi. Je ne suis pas une poignée de porte.",3600);
+      later(()=>{scheduleMovement();scheduleIdleTrick();},1200);
+      later(()=>{dragDidMove=false;},450);
+    }
+  }
+
+  crystal.addEventListener("pointerdown",beginDrag);
+  crystal.addEventListener("pointermove",moveDrag);
+  crystal.addEventListener("pointerup",endDrag);
+  crystal.addEventListener("pointercancel",endDrag);
+  document.addEventListener("pointermove",event=>{
+    lastPointer={x:event.clientX,y:event.clientY};
+    if (eyeActive) {
+      eye.style.left=`${event.clientX}px`;
+      eye.style.top=`${event.clientY}px`;
+      const pupil=document.getElementById("bomk-eye-pupil");
+      if(pupil) {
+        const dx=event.clientX-innerWidth/2, dy=event.clientY-innerHeight/2;
+        pupil.setAttribute("cx",String(50+clamp(dx/innerWidth*10,-8,8)));
+        pupil.setAttribute("cy",String(32+clamp(dy/innerHeight*8,-6,6)));
+      }
+    }
+  },{passive:true});
+
+  function closeContextMenu() { contextMenu.hidden=true; }
+  function openContextMenu(x,y) {
+    contextMenu.hidden=false;
+    const w=contextMenu.offsetWidth||220, h=contextMenu.offsetHeight||210;
+    contextMenu.style.left=`${clamp(x,8,innerWidth-w-8)}px`;
+    contextMenu.style.top=`${clamp(y,8,innerHeight-h-8)}px`;
+  }
+  crystal.addEventListener("contextmenu",event=>{
+    event.preventDefault();
+    openContextMenu(event.clientX,event.clientY);
+  });
+  document.addEventListener("pointerdown",event=>{
+    if(!contextMenu.hidden && !contextMenu.contains(event.target) && event.target!==crystal) closeContextMenu();
+  });
+  contextMenu.addEventListener("click",event=>{
+    const button=event.target.closest("button[data-action]");
+    if(!button) return;
+    const action=button.dataset.action;
+    closeContextMenu();
+    if(action==="chase") startChase();
+    if(action==="explode") signatureExplosion("manual");
+    if(action==="follow") startFollowCursor(12000);
+    if(action==="eye") activateEye(10000);
+  });
+
+  // ------------------------------------------------------------
+  // COURSE-POURSUITE ENTRE LES PAGES DU SITE
+  // ------------------------------------------------------------
+
+  function cleanPageUrl(href) {
+    try {
+      const url=new URL(href,location.href);
+      if(url.origin!==location.origin || !/^https?:$/.test(url.protocol)) return null;
+      url.hash="";
+      if(url.pathname===location.pathname && url.search===location.search) return null;
+      return url.href;
+    } catch { return null; }
+  }
+
+  function findMenuUrl() {
+    const links=[...document.querySelectorAll("a[href]")];
+    const menu=links.find(a=>/^(menu|accueil|home)$/i.test(a.textContent.trim()) ||
+      /menu|accueil|home/i.test(a.getAttribute("aria-label")||""));
+    if(menu) {
+      const menuUrl=cleanPageUrl(menu.href);
+      if(menuUrl) return menuUrl;
+    }
+    const root=new URL("/",location.href).href;
+    const index=new URL("index.html",location.href).href;
+    return root!==location.href ? root : index;
+  }
+
+  function chooseNextPage(visited) {
+    const candidates=[...document.querySelectorAll("a[href]")]
+      .map(a=>cleanPageUrl(a.href))
+      .filter(Boolean)
+      .filter(url=>!visited.includes(url));
+    const unique=[...new Set(candidates)];
+    if(!unique.length) return null;
+    // Favorise les liens de navigation du site, puis les autres pages internes.
+    const navCandidates=[...document.querySelectorAll("nav a[href],header a[href],.menu a[href],.navbar a[href]")]
+      .map(a=>cleanPageUrl(a.href)).filter(url=>url&&!visited.includes(url));
+    return pick([...new Set(navCandidates.length?navCandidates:unique)]);
+  }
+
+  function getChaseState() {
+    try { return JSON.parse(sessionStorage.getItem(CHASE_KEY)||"null"); } catch { return null; }
+  }
+  function setChaseState(state) {
+    try { sessionStorage.setItem(CHASE_KEY,JSON.stringify(state)); } catch {}
+  }
+  function startChase() {
+    stopAutomaticMovement();
+    clearTimeout(surpriseTimer);
+    chaseWaiting=false;
+    const menuUrl=findMenuUrl();
+    const total=Math.floor(rand(4,8));
+    const state={active:true,target:menuUrl,visited:[location.href],step:0,total,startedAt:Date.now()};
+    setChaseState(state);
+    say("COURSE-POURSUITE ACTIVÉE. Passe d'abord par le menu. Si tu arrives à me suivre, je te montrerai quelque chose que je réserve aux rares personnes capables de suivre une consigne.",6000);
+    later(()=>location.assign(menuUrl),1100);
+  }
+
+  function resumeChase() {
+    const state=getChaseState();
+    if(!state?.active) return;
+    const current=new URL(location.href); current.hash="";
+    const target=new URL(state.target,location.href); target.hash="";
+    if(current.href!==target.href) return;
+    stopAutomaticMovement();
+    clearTimeout(surpriseTimer);
+    placeCrystal(crystalBounds().maxX-12,crystalBounds().minY+20);
+    animateCrystal("bomk-excited",1200);
+    say(`TU M'AS SUIVI ! Étape ${state.step+1}. Clique-moi pour continuer. Et ne prends pas cet air fier, tu n'as encore rien gagné.`,6000);
+    chaseWaiting=true;
+  }
+
+  let chaseWaiting=false;
+  function continueChase() {
+    if(!chaseWaiting) return false;
+    chaseWaiting=false;
+    const state=getChaseState();
+    if(!state?.active) return false;
+    const visited=[...(state.visited||[]),location.href];
+    if(state.step>=state.total) {
+      state.active=false;
+      try { sessionStorage.removeItem(CHASE_KEY); localStorage.setItem(CHASE_REWARD_KEY,"1"); } catch {}
+      signatureExplosion("chase");
+      later(()=>{
+        pop("SECRET DÉBLOQUÉ !");
+        say("IMPOSSIBLE. Tu m'as suivi à travers toutes ces pages. Bon... tu as gagné. Je vais te montrer le secret de Krakabraham.",7000);
+        showChaseReward();
+      },700);
+      return true;
+    }
+    const next=chooseNextPage(visited);
+    if(!next) {
+      state.active=false;
+      try { sessionStorage.removeItem(CHASE_KEY); } catch {}
+      say("Plus aucune page à visiter. Ton site est trop petit pour mon talent. Je t'accorde quand même un demi-point.",5000);
+      return true;
+    }
+    state.visited=visited;
+    state.step++;
+    state.target=next;
+    setChaseState(state);
+    say("Trop lent ! La prochaine page. VITE !",2200);
+    later(()=>location.assign(next),650);
+    return true;
+  }
+
+  function showChaseReward() {
+    const reward=make("div");
+    Object.assign(reward.style,{
+      position:"fixed",inset:"0",zIndex:"130",display:"grid",placeItems:"center",
+      padding:"24px",background:"rgba(8,5,15,.9)",backdropFilter:"blur(9px)"
+    });
+    const panel=make("div");
+    Object.assign(panel.style,{
+      maxWidth:"460px",padding:"30px",border:"1px solid #ffb35f",borderRadius:"20px",
+      background:"linear-gradient(145deg,#30101c,#100c1c)",color:"#fff0d2",
+      textAlign:"center",boxShadow:"0 0 50px rgba(255,82,42,.35)",
+      font:"600 15px/1.6 system-ui,sans-serif"
+    });
+    panel.innerHTML=`<div style="font:900 12px system-ui;letter-spacing:.2em;color:#ffb35f">SECRET DE KRAKABRAHAM</div><h2 style="font:900 30px/1.1 Georgia,serif;margin:14px 0;color:#fff0cf">Le Cœur de la Fournaise</h2><p>Tu as réussi à suivre un cristal capricieux à travers le site entier. C'est statistiquement improbable. Je déteste devoir le reconnaître.</p><p style="color:#ffb35f">Une facette secrète vient d'être éveillée.</p><button type="button" style="margin-top:12px;padding:10px 18px;border:1px solid #ffb35f;border-radius:9px;background:#571729;color:#fff0d2;cursor:pointer">J'ai compris, génie</button>`;
+    panel.querySelector("button").addEventListener("click",()=>reward.remove());
+    reward.appendChild(panel);
+    document.body.appendChild(reward);
+    later(()=>reward.remove(),18000);
+  }
+
 
   // ------------------------------------------------------------
   // DIALOGUE
@@ -701,10 +1196,14 @@
     );
 
     say(
-      source === "automatic"
-        ? "BOM KRACKABRAHAM !!! ... Oups. C'était le bouton rouge. Je crois."
-        : "BOM KRACKABRAHAM !!! HÉHÉ ! Vous vouliez du spectacle ?",
-      4600
+      source === "wall"
+        ? "AAAAH ! TU M'AS COGNÉ CONTRE LE MUR ! LÂCHE-MOI ! JE SUIS UN CRISTAL ANCIEN, PAS UN PALLET DE HOCKEY !"
+        : source === "automatic"
+          ? "BOM KRACKABRAHAM !!! ... Oups. C'était le bouton rouge. Je crois."
+          : source === "chase"
+            ? "BOM KRACKABRAHAM !!! TU AS GAGNÉ. JE N'AVAIS PAS PRÉVU ÇA."
+            : "BOM KRACKABRAHAM !!! HÉHÉ ! Vous vouliez du spectacle ?",
+      5000
     );
 
     later(() => {
@@ -1523,6 +2022,54 @@
       name: "Onde de choc",
       run() { crystalPulseWave(); }
     },
+    {
+      name: "Œil de Krakabraham",
+      run() { activateEye(10000); }
+    },
+    {
+      name: "Je te suis",
+      run() { startFollowCursor(12000); }
+    },
+    {
+      name: "Disparition totale",
+      run() { vanishForTenSeconds(); }
+    },
+    {
+      name: "Chasse au visiteur",
+      run() { startCursorHunt("hunt", 9000); }
+    },
+    {
+      name: "Champ répulsif",
+      run() { startCursorHunt("repel", 9000); }
+    },
+    {
+      name: "Traînée de facettes",
+      run() { cursorShardTrail(); }
+    },
+    {
+      name: "Téléportation sur commande",
+      run() { teleportToCursor(); }
+    },
+    {
+      name: "Écho du cristal",
+      run() { createCursorEcho(); }
+    },
+    {
+      name: "Portails sous le curseur",
+      run() {
+        const handler = event => {
+          if(event.target.closest("#bomk-crystal,#bomk-context-menu")) return;
+          clickCreatesRift(event);
+        };
+        document.addEventListener("click",handler);
+        say("Cliquez n'importe où. Je vais ouvrir des mini-failles sous vos doigts. Évitez de cliquer sur vous-même, ce serait gênant.",5000);
+        later(()=>document.removeEventListener("click",handler),9000);
+      }
+    },
+    {
+      name: "Course-poursuite secrète",
+      run() { startChase(); }
+    },
   ];
 
   function mischief() {
@@ -1582,9 +2129,9 @@
 
   function scheduleSurprise(delay = rand(CONFIG.firstSurpriseDelayMin, CONFIG.firstSurpriseDelayMax)) {
     clearTimeout(surpriseTimer);
-    if (document.hidden) return;
+    if (document.hidden || chaseWaiting) return;
     surpriseTimer = later(() => {
-      if (!document.hidden && !bubbleVisible && !explosionInProgress) {
+      if (!document.hidden && !chaseWaiting && !bubbleVisible && !explosionInProgress) {
         if (Math.random() < CONFIG.automaticExplosionChance) {
           signatureExplosion("automatic");
         } else {
@@ -1597,7 +2144,7 @@
 
   function scheduleIdleTrick(delay = rand(CONFIG.idleTrickMin, CONFIG.idleTrickMax)) {
     clearTimeout(idleTimer);
-    if (document.hidden) return;
+    if (document.hidden || chaseWaiting) return;
     idleTimer = later(() => {
       if (!document.hidden && !bubbleVisible && Math.random() < .58) {
         pick([
@@ -1626,6 +2173,14 @@
 
   function onCrystalClick(event) {
     event.preventDefault();
+
+    if (dragDidMove) {
+      dragDidMove = false;
+      return;
+    }
+
+    if (continueChase()) return;
+
     clickCount++;
 
     // 4 % à chaque clic, indépendamment des clics précédents.
@@ -1682,6 +2237,7 @@
 
   const initialBounds = crystalBounds();
   placeCrystal(initialBounds.maxX, initialBounds.minY + 24);
+  resumeChase();
 
   scheduleIdleTrick(rand(18000, 32000));
   scheduleMovement(rand(3500, 6500));
@@ -1699,9 +2255,15 @@
     },
 
     miniExplosion,
+    startChase,
+    startFollowCursor,
+    activateEye,
+    vanish: vanishForTenSeconds,
 
     reappear() {
+      clearTimeout(vanishTimer);
       crystal.classList.remove("bomk-gone");
+      crystal.removeAttribute("aria-hidden");
       crystal.disabled = false;
       moveCrystal();
       scheduleIdleTrick();
