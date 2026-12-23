@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="theme-color" content="#080f20">
+ <meta name="description" content="Le Manarier, cité graniane et forteresse souterraine de Sirius’Maat.">
+ <title>Le Manarier, Sirius’Maat</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <style>
+ :root{--night:#080f20;--night2:#0d1930;--panel:#101d34;--panel2:#142541;--gold:#c9a96a;--gold2:#ead7a5;--ivory:#eee9dc;--muted:#a9b1bf;--line:rgba(201,169,106,.24);--serif:"Crimson Pro",Georgia,serif;--display:"Cinzel",Georgia,serif;--sans:"Montserrat",Arial,sans-serif}
+ *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
+ body{margin:0;min-height:100vh;color:var(--ivory);background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);font-family:var(--serif);overflow-x:hidden}
+ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+ a{color:inherit;text-decoration:none}button{font:inherit}
+ .topbar{position:sticky;top:0;z-index:30;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,78px);background:rgba(6,12,24,.88);border-bottom:1px solid rgba(201,169,106,.16);backdrop-filter:blur(18px)}
+ .brand{display:flex;align-items:center;min-width:220px}.brand-name{font:600 16px var(--display);letter-spacing:.2em;color:var(--gold2)}.brand-sub{display:block;margin-top:5px;font:8px var(--sans);letter-spacing:.25em;color:#929cad}
+ .top-actions{display:flex;align-items:center;gap:10px}.lang-btn{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:36px;padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--gold2);cursor:pointer;font:600 10px var(--sans);letter-spacing:.12em}
+ .breadcrumb-wrap{width:min(1160px,calc(100% - 40px));margin:28px auto 0}.breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#929cad;font:500 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}.breadcrumb a{color:var(--gold)}.breadcrumb-separator{color:#647187}.breadcrumb-current{color:#d7d4ca}
+ .page-intro{text-align:center;padding:64px 22px 32px}.eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font:500 9px var(--sans);letter-spacing:.34em;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+ .page-intro h1{margin:22px 0 13px;font:500 clamp(34px,6vw,62px)/1.12 var(--display);letter-spacing:.055em;color:#f2e6c9}.page-intro p{max-width:760px;margin:0 auto;color:var(--muted);font:20px/1.5 var(--serif)}
+ .feature-art{width:min(1320px,calc(100% - 40px));margin:20px auto 68px;position:relative}.feature-art img{display:block;width:100%;max-height:760px;object-fit:contain;background:#080f20;border:1px solid rgba(201,169,106,.28);box-shadow:0 28px 90px rgba(0,0,0,.38)}
+ .article-section{width:min(1080px,calc(100% - 40px));margin:0 auto 90px}.article-shell{position:relative;overflow:hidden;padding:clamp(24px,5vw,58px);border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 58%),linear-gradient(145deg,rgba(16,29,52,.97),rgba(7,15,30,.98));box-shadow:0 25px 80px rgba(0,0,0,.2)}
+ .article-header{text-align:center;padding:8px 0 30px}.article-header h2{margin:0 0 12px;color:var(--gold2);font:500 clamp(22px,3vw,30px)/1.3 var(--display)}.article-subtitle{max-width:720px;margin:0 auto;color:#c5cbd0;font:italic 19px/1.5 var(--serif)}
+ .article-rule{height:1px;margin:28px 0 34px;background:linear-gradient(90deg,transparent,#d5b36a88,transparent)}
+ .article-body{color:#e3e2dc;font:19px/1.78 var(--serif)}.article-body p{margin:0 0 22px;text-align:justify}.article-body p:first-child:first-letter{float:left;padding:8px 10px 0 0;color:var(--gold);font:600 55px/.85 var(--display)}
+ .article-body h3{margin:48px 0 21px;padding-bottom:12px;border-bottom:1px solid rgba(201,169,106,.2);color:var(--gold2);font:500 clamp(20px,2.6vw,25px)/1.35 var(--display);letter-spacing:.025em}.article-body h4{margin:34px 0 16px;color:#dfc58e;font:500 17px/1.4 var(--display);letter-spacing:.035em}
+ .article-body ul{padding-left:24px;margin:10px 0 28px}.article-body li{padding-left:5px;margin:0 0 12px}.article-body li::marker{color:var(--gold)}
+ .article-quote{margin:42px auto 20px;padding:24px 28px;border-left:2px solid var(--gold);background:rgba(201,169,106,.055);color:#e7d8b4;font:italic 21px/1.6 var(--serif)}.article-quote cite{display:block;margin-top:14px;color:#aeb6c2;text-align:right;font:500 9px/1.7 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+ .map-feature{width:min(1180px,calc(100% - 40px));margin:0 auto 90px}.map-frame{padding:clamp(12px,2vw,22px);border:1px solid var(--line);background:linear-gradient(145deg,#101d34,#080f20);box-shadow:0 25px 80px rgba(0,0,0,.25)}.map-frame img{display:block;width:100%;height:auto;max-height:820px;object-fit:contain}
+ footer{padding:36px 24px 43px;color:#858fa0;text-align:center;font:9px/1.9 var(--sans);letter-spacing:.08em}footer strong{color:var(--gold);font:500 13px var(--display);letter-spacing:.18em}.footer-rule{width:55px;height:1px;margin:0 auto 21px;background:var(--gold);opacity:.5}footer .legal-notice{max-width:900px;margin:14px auto 0;color:#aab2c0;font:10px/1.7 var(--sans);letter-spacing:.025em}
+ :focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+ @media(max-width:640px){.topbar{height:68px;padding:0 17px}.brand{min-width:0}.brand-name{font-size:13px;letter-spacing:.12em}.brand-sub{font-size:7px}.breadcrumb-wrap{width:calc(100% - 34px);margin-top:22px}.breadcrumb{font-size:8px;gap:8px}.page-intro{padding:48px 18px 25px}.feature-art{width:calc(100% - 22px);margin:12px auto 48px}.article-section,.map-feature{width:calc(100% - 24px);margin-bottom:60px}.article-shell{padding:25px 19px}.article-body{font-size:18px}.article-body p{text-align:left}.article-quote{padding:20px 18px}}
+ @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+ </style>
+</head>
+<body data-progress-page="manarier">
+<header class="topbar">
+ <a class="brand" href="../../../index.html" aria-label="Sirius’Maat, accueil"><span><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub" id="brandSub">PORTAIL OFFICIEL</span></span></a>
+ <div class="top-actions"><button class="lang-btn" id="langToggle" type="button" aria-label="Passer en anglais">EN</button></div>
+</header>
+<div class="breadcrumb-wrap"><nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="../../../index.html" id="breadcrumbHome">Accueil</a><span class="breadcrumb-separator">/</span><span class="breadcrumb-current" id="breadcrumbCurrent">Le Manarier</span></nav></div>
+<main>
+ <section class="page-intro">
+  <div class="eyebrow" data-fr="CITÉ GRANIANE" data-en="GRANIAN CITY">CITÉ GRANIANE</div>
+  <h1 data-fr="Le Manarier" data-en="The Manarier">Le Manarier</h1>
+  
+ </section>
+
+ <figure class="feature-art">
+  <img src="../../../Images/ArtManarier.png" alt="Illustration du Manarier, cité graniane" fetchpriority="high">
+ </figure>
+
+ <section class="article-section">
+  <div class="article-shell">
+   <header class="article-header">
+    <h2>Le Manarier</h2>
+    <p class="article-subtitle">« Sous la pierre, se trouve la véritable puissance, et chaque métal travaille pour nous. »</p>
+   </header>
+   <div class="article-rule"></div>
+   <article class="article-body" id="articleBody">
+    <h3>Géographie</h3>
+    <p>Le Manarier est la cité la plus peuplée des Granians sur Sirius’Maat, abritant environ 100 000 soldats. Construite en surface avec de la pierre et de la terre rouge, elle présente une architecture volontairement sobre, massive et stable. Cependant, son véritable cœur stratégique se trouve sous une immense pierre de 30 km de long, formant le toit du Bunker Manarien.</p>
+    <p>Sous cette structure s’étendent <strong>soixante-seize strates</strong>, qui descendent jusqu’à environ 50 kilomètres. Plus on descend, plus tout devient dense. La structure ressemble à une sorte de pyramide inversée : plus large en bas qu’en haut, comme si tout le poids du Manarier reposait, symboliquement et littéralement, sur ses plus petites couches profondes...</p>
+    <p>Cet ensemble constitue à la fois une forteresse, une usine de guerre et un centre de commandement pour les Granians du Manarier.</p>
+
+    <h3>Histoire</h3>
+    <p>Le Bunker n’a pas été construit par n’importe qui.</p>
+    <p>L’Original Granian de Diamant s’y est installé lui-même. À lui seul, il pouvait tenir tête à une armée de mille Géants.</p>
+    <blockquote class="article-quote">Ce n'est pas une exagération ! C'est une référence pour nous les Manariens !<cite>— L’Ancien Gaïan</cite></blockquote>
+    <p>Tout au Manarier part de cette époque.</p>
+    <p>À ses côtés se tenait l’Ancien Gaïan. Un des Premiers. Plus de 70 000 ans d’existence, et encore actif dans la mémoire stratégique du Manarier. C’est lui qui a posé les bases de la guerre telle qu’elle est menée aujourd’hui.</p>
+    <p>Il a été le premier Déporisateur. Le premier à comprendre qu’on ne combat pas les Géants de l’extérieur, mais de l’intérieur. Il est aussi le créateur du Palais de Grail, qui devint plus tard une inspiration pour la conception des Forts de Grail. Son héritage structure encore aujourd’hui l’ensemble des tactiques manariennes.</p>
+    <p>L’Original Granian de Diamant, lui, ne venait pas d’ici. Il venait de Nu’Reyu. Un autre monde. Ou autre chose. Personne ne sait vraiment. On sait juste qu’il a été envoyé, par une puissance inconnue.</p>
+    <p>Il a mené les premières guerres, stabilisé la situation… Puis il est reparti. Comme s’il n’avait fait que passer.</p>
+    <p>Avant de partir, il a laissé son fils. L’Ancien Granian de Diamant, afin d’assurer la continuité, disait-il.</p>
+    <p>Mais en observant l’état réel du monde, il comprit que Sirius’Maat était en équilibre fragile, proche de l’effondrement. Il envoya alors sa femme. Son arrivée a changé les choses. Pas de manière spectaculaire, mais suffisamment pour éviter l’effondrement. Les lignes ont tenu. Les pires offensives ont été repoussées. Le Manarier a survécu.</p>
+    <p>Mais personne n’a jamais parlé de victoire. Et une question demeure encore parmi les stratèges du Manarier :</p>
+    <blockquote class="article-quote">« Combien de temps tiendra-t-elle encore ? »</blockquote>
+
+    <h3>Politique et relations</h3>
+    <ul>
+     <li>Le Manarier dispose d'un excellent réseau diplomatique avec toutes les cités voisines, notamment Kamo, car il protège l’ensemble de la région du Koma.</li>
+     <li>Onix’Phe était autrefois un avant-poste manarien, aujourd’hui culturellement indépendant.</li>
+     <li>Il existe une rivalité ouverte avec Cire-Pupe, qui envoie des Granians de pétrole dans les camps et sur le front pour soutenir les Géants. Ces Granians sont conditionnés et endoctrinés, convaincus que les Granians du Manarier, pourtant leurs semblables, sont immoraux et doivent être détruits. Cette guerre fratricide démoralise profondément les troupes manariennes.</li>
+    </ul>
+
+    <h3>Population</h3>
+    <p>Le Manarier est avant tout une machine de guerre.</p>
+    <p>Environ 100 000 soldats Granians actifs. Formés, spécialisés, remplaçables.</p>
+    <p>Le commandement est composé d’élites issues de réincarnations militaires, anciens combattants du Manarier réincarnés.</p>
+    <p>Les civils existent, mais ils sont peu nombreux. Présents surtout dans les strates supérieures ou en surface. Le cœur du Manarier n’est pas fait pour eux. La majorité des civils préfèrent vivre sous la protection du Gag’Némon Bhenlac.</p>
+
+    <h3>Expérience et réincarnation</h3>
+    <p>Au Manarier, l'expérience est considérée comme une ressource aussi précieuse que les métaux rares. La réincarnation des Granians y occupe donc une place particulière.</p>
+    <p>Les anciens combattants réincarnés ne sont pas automatiquement réintégrés à leur ancien poste. Leur nouvelle incarnation peut présenter une matière différente, des capacités nouvelles ou des aptitudes qui ne correspondent plus à leur ancienne spécialisation. Un vétéran autrefois réputé pour sa résistance peut renaître avec une constitution beaucoup plus adaptée à l'analyse, à la fabrication ou à la coordination.</p>
+    <p>Cela ne diminue pas son expérience, mais oblige le commandement à distinguer la mémoire d'un combattant de sa fonction présente.</p>
+    <p>Les archives militaires conservent ainsi des traces des anciennes incarnations : campagnes menées, unités commandées, méthodes employées, erreurs commises et enseignements tirés. Ces informations permettent de reconnaître les continuités entre plusieurs incarnations sans considérer qu'un Granian doit nécessairement redevenir ce qu'il était.</p>
+    <p>Une réincarnation qui refuse de reprendre les armes n'est pas forcément considérée comme une désertion. Certains anciens combattants deviennent formateurs, analystes ou responsables de production. D'autres préfèrent ne plus participer directement aux conflits. Le Manarier a besoin de soldats, mais il a aussi besoin de ceux qui savent pourquoi les soldats meurent.</p>
+    <blockquote class="article-quote">« Ne demande pas à un ancien combattant combien de Géants il a tués. Demande-lui combien de fois il a empêché les autres de mourir. »</blockquote>
+
+    <h3>Structure</h3>
+    <p>La surface sert de couverture, de point d’ancrage, de première ligne.</p>
+    <p>Mais tout est pensé autour du Bunker (30 km de largeur, 50 de profondeur).</p>
+    <p>Chaque strate a une fonction : formation, production, détention, planification. Plus on descend, plus les accès sont restreints. Plus ce qui s’y trouve, l’information notamment, devient sensible.</p>
+
+    <h3>Corps et spécialisations</h3>
+    <p>L’armée manarienne est composée de spécialisations extrêmement rigoureuses. Chaque soldat est formé pour exploiter la taille des Géants comme une faiblesse :</p>
+    <ul>
+     <li><strong>Mineur d’Orifice</strong> : expert en infiltration, il pénètre les cavités naturelles ou créées dans les corps géants pour préparer les interventions internes.</li>
+     <li><strong>Spéléologue du Gigantisme</strong> : spécialiste de l’anatomie géante, il cartographie organes, flux et points de faiblesse.</li>
+     <li><strong>Déporisateur</strong> : unité d’élite fondée par l’Ancien Gaïan, il maîtrise les techniques de démolition de précision employées contre les Géants. Cette spécialisation est très populaire à Sirius’Maat.</li>
+     <li><strong>Hémafataliste</strong> : emploie des préparations chimiques conçues pour affaiblir et désorienter les Géants.</li>
+     <li><strong>Moine des Ongles</strong> : exploite les particularités physiques des Géants et leur environnement immédiat pour les neutraliser au cours des affrontements.</li>
+     <li><strong>Court-Circuiteur</strong> : perturbe les signaux nerveux des Géants afin de gêner leurs mouvements et leur coordination. L’archimage, titré Gag’Némon, Rabaram est un exemple connu de Court-Circuiteur.</li>
+     <li><strong>La Puce</strong> : unité de distraction ultra-mobile, équipée de bottes de saut, elle harcèle et détourne l’attention des Géants.</li>
+     <li><strong>La Lunette</strong> : crée des illusions tridimensionnelles directement dans le champ de vision des Géants pour les tromper ou les désorienter.</li>
+     <li><strong>Le Déquatre</strong> : unité lourde, extrêmement résistante et pointue, spécialisée dans la destruction des pieds et appuis des Géants. Grande majorité des recrues du Manarier, toutes équipées d’Armure de Déquatre.</li>
+     <li><strong>La Sphère</strong> : unité roulante qui vise à faire trébucher les Géants en perturbant leur équilibre.</li>
+     <li><strong>Le Gazeux</strong> : unité atypique, utilisant des émissions chimiques extrêmement puissantes pour distraire, perturber ou repousser les Géants. Souvent fait de soufre au Manarier et nommés les Sulfurieux.</li>
+    </ul>
+
+    <h3>Lieux notables</h3>
+    <blockquote class="article-quote">Si vous avez la chance de visiter le Manarier... Ne regardez pas la surface. Ce que vous voyez n'est là que pour tenir debout. Le vrai Manarier est en dessous.<cite>— Rougailles, Clerc Granian de Rang 5</cite></blockquote>
+    <h4>Bunker Manarien</h4>
+    <p>C’est le cœur absolu. Tout passe par là. Formation, production, commandement. Si le Bunker tombe, le Manarier disparaît avec lui.</p>
+    <blockquote class="article-quote">Une vieille légende manarienne raconte que le Manarier lui-même ne serait pas une simple cité. Il serait le corps de trois Granians gigantesques : Gar’Gomon, Gar’Gotar et Gan’Dor’rot, endormis sous la pierre. Personne ne sait si cette histoire vient d’un ancien mythe, d’une vérité oubliée ou d’une interprétation symbolique du Bunker. Au Manarier, personne ne prend vraiment le risque de vérifier.<cite>— Rougailles</cite></blockquote>
+    <h4>Strates profondes</h4>
+    <p>Peu de gens y descendent.</p>
+    <p>C’est là que sont testées les armes les plus instables. Là que certaines unités sont formées dans des conditions que même les vétérans évitent de décrire. Ce qui en sort…</p>
+
+    <h4>La Porte des Soixante-Seize</h4>
+    <p>Personne ne sait exactement ce qui se trouve derrière cette porte. Située dans les profondeurs du Bunker Manarien, elle constitue l'un des accès les plus strictement contrôlés de toute la cité. Son nom fait référence aux soixante-seize strates du Bunker, mais sa fonction véritable demeure inconnue de la plupart des soldats.</p>
+    <p>Les rares Granians autorisés à s'en approcher ne sont pas nécessairement informés de ce qu'elle protège.</p>
+    <p>Au Manarier, on apprend très tôt qu'il existe des portes qu'on ne doit pas chercher à ouvrir. Celle-ci en fait partie.</p>
+
+    <h4>Le Jardin des Maatières</h4>
+    <p>Au milieu de la pierre, du métal et des installations militaires du Manarier se trouve un lieu étonnamment paisible : le Jardin des Maatières.</p>
+    <p>Cet espace est consacré aux Granians dont la matière possède des propriétés végétales, ainsi qu'à l'étude et à la conservation de différentes formes de matière vivante. On y trouve des structures organiques, des formations végétales et des spécimens entretenus par des Granians spécialisés. Certaines installations servent à la recherche, d'autres à la culture de matières utiles aux ateliers et aux réparations.</p>
+    <p>Le Jardin des Maatières contraste fortement avec le reste du Bunker. Les circulations y sont plus lentes, les installations moins bruyantes et les espaces moins contraints par les exigences militaires. Certains soldats viennent simplement s'y reposer lorsqu'ils en ont l'autorisation. On y fait pousser des To'Tame.</p>
+
+    <h4>La Galerie des Pas</h4>
+    <p>La Galerie des Pas est l'un des lieux les plus singuliers du Manarier. Ce long couloir souterrain conserve les empreintes, les mesures et les reconstitutions des déplacements de Géants ayant marqué l'histoire militaire de la région.</p>
+    <p>Les traces y sont reproduites à différentes échelles, parfois directement dans la pierre. Certaines empreintes occupent une portion considérable du couloir. D'autres sont accompagnées de relevés anatomiques, de mesures de profondeur et de reconstitutions permettant d'étudier la manière dont un Géant répartissait son poids, déplaçait ses appuis ou modifiait sa démarche.</p>
+    <p>Les traces les plus impressionnantes appartiennent à certains des Shaman Géants les plus puissants et dangereux jamais rencontrés par les forces manariennes. <strong>Yaffar et Petite Julie</strong> figurent notamment parmi les noms conservés dans la Galerie.</p>
+    <p>Même les vétérans évitent parfois de s'attarder devant certaines reconstitutions.</p>
+
+    <h3>Figures connues</h3>
+    <h4>Lux B'Sal, le Déserteur de Cire-Pupe</h4>
+    <p>Rang 6 du Manarier</p>
+    <p>Lux B'Sal est un Granian de pétrole originaire de Cire-Pupe ayant déserté les forces qui soutenaient les Géants pour rejoindre le Manarier. Son ascension dans la hiérarchie militaire est particulièrement remarquable : il a progressivement gravi les rangs jusqu'à atteindre le Rang 6.</p>
+    <p>Son parcours reste néanmoins controversé. Pour certains, il représente la preuve qu'un Granian conditionné par Cire-Pupe peut s'affranchir de son endoctrinement et choisir librement son camp. Pour d'autres, son passé constitue un risque permanent.</p>
+    <p>Les autorités manariennes sont divisées sur son cas. Peut-on réellement lui faire confiance ? Est-il entièrement libre de ses pensées ? Certaines de ses convictions sont-elles encore le résultat de son ancien conditionnement ? Et surtout, comment distinguer ce qu'il pense véritablement de ce qu'on lui a appris à penser ?</p>
+    <p>Sa progression militaire rend ces questions d'autant plus délicates. Lux B'Sal n'est plus un simple transfuge placé sous surveillance. Il occupe désormais une position suffisamment importante pour que ses décisions puissent avoir des conséquences réelles sur les opérations du Manarier.</p>
+    <p>Son existence représente également un problème politique pour Cire-Pupe : un Granian de pétrole peut quitter ses rangs, combattre aux côtés du Manarier et y obtenir une reconnaissance militaire considérable.</p>
+
+    <h4>Gar'Andoriel, le Glaneur</h4>
+    <p>Récupérateur militaire</p>
+    <p>Gar'Andoriel est connu au Manarier sous le surnom du Glaneur. Ancien soldat spécialisé dans la récupération des restes granians après les batailles, il a participé à des opérations que peu d'autres auraient accepté d'entreprendre.</p>
+    <p>Il connaît les champs de bataille mieux que certains généraux. Il sait reconnaître les fragments de matière graniane parmi les restes d'une bataille et déterminer lesquels méritent d'être rapportés.</p>
+    <p>Son travail est rarement glorieux. Il implique de retourner dans des zones dangereuses, parfois longtemps après le départ des unités combattantes, et de fouiller des endroits lugubres.</p>
+    <p>Pourtant, des dizaines de Granians lui doivent leur possibilité de réincarnation. Il a ramené des fragments que l'on croyait perdus, retrouvé des restes au milieu de champs de bataille dévastés et permis à des soldats de ne pas disparaître définitivement.</p>
+    <p>Gar'Andoriel refuse qu'on le qualifie de héros. Il considère simplement qu'un soldat qui ne peut plus rentrer seul mérite qu'on aille le chercher.</p>
+
+    <h4>Anculume, le Géant qui a refusé de mourir</h4>
+    <p>Anculume est un Géant dont le nom figure depuis longtemps dans les archives stratégiques du Manarier. Il a survécu à plusieurs opérations qui auraient dû le neutraliser, devenant progressivement l'une des énigmes militaires les plus persistantes auxquelles les Granians aient été confrontés.</p>
+    <p>Les stratèges ont accumulé les rapports, les observations et les analyses de ses affrontements. Chaque opération semblait apporter une nouvelle information, sans jamais permettre de comprendre complètement comment Anculume parvenait à survivre.</p>
+    <p>Son squelette est aujourd'hui exposé dans la <strong>strate 12 du Bunker Manarien</strong>.</p>
+   </article>
+  </div>
+ </section>
+
+ <figure class="map-feature">
+  <div class="map-frame">
+   <img src="../../../Images/Le%20Manarier%20Carte.jpeg" alt="Carte du Manarier">
+  </div>
+ </figure>
+</main>
+<footer><div class="footer-rule"></div><strong>SIRIUS’MAAT</strong><div>Portail officiel de l’univers Sirius’Maat.</div><p class="legal-notice">© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.</p></footer>
+<script type="module" src="../../../SiriusMaat.js"></script>
+</body>
+</html>
