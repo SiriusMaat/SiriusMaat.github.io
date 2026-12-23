@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="theme-color" content="#080f20">
+ <meta name="description" content="Apparence, histoire, traditions, esprit collectif et cités des Tabaxis de Sirius’Maat.">
+ <title>Les Tabaxis, Sirius’Maat</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <style>
+ :root {
+ --night:#080f20;--night2:#0d1930;--panel:#101d34;--panel2:#142541;
+ --gold:#c9a96a;--gold2:#ead7a5;--ivory:#eee9dc;--muted:#a9b1bf;
+ --line:rgba(201,169,106,.24);--serif:"Crimson Pro",Georgia,serif;
+ --display:"Cinzel",Georgia,serif;--sans:"Montserrat",Arial,sans-serif;
+ }
+ *{box-sizing:border-box}
+ html{scroll-behavior:smooth;scroll-padding-top:92px}
+ body{margin:0;min-height:100vh;color:var(--ivory);background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);font-family:var(--serif);overflow-x:hidden}
+ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+ a{color:inherit;text-decoration:none}button{font:inherit}
+ .topbar{position:sticky;top:0;z-index:30;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,78px);background:rgba(6,12,24,.88);border-bottom:1px solid rgba(201,169,106,.16);backdrop-filter:blur(18px)}
+ .brand{display:flex;align-items:center;min-width:220px}.brand-name{font:600 16px var(--display);letter-spacing:.2em;color:var(--gold2)}.brand-sub{display:block;margin-top:5px;font:8px var(--sans);letter-spacing:.25em;color:#929cad}
+ .top-actions{display:flex;align-items:center;gap:10px}.lang-btn{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:36px;padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--gold2);cursor:pointer;font:600 10px var(--sans);letter-spacing:.12em;transition:background .25s,border-color .25s}.lang-btn:hover{background:rgba(201,169,106,.1);border-color:var(--gold)}
+ .breadcrumb-wrap{width:min(1160px,calc(100% - 40px));margin:28px auto 0}.breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#929cad;font:500 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}.breadcrumb a{color:var(--gold)}.breadcrumb a:hover{color:var(--gold2)}.breadcrumb-separator{color:#647187}.breadcrumb-current{color:#d7d4ca}
+ .page-intro{text-align:center;padding:65px 22px 34px}.eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font:500 9px var(--sans);letter-spacing:.34em;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+ .page-intro h1{margin:22px 0 13px;font:500 clamp(34px,6vw,62px)/1.12 var(--display);letter-spacing:.055em;color:#f2e6c9}.page-intro p{max-width:760px;margin:0 auto;color:var(--muted);font:20px/1.5 var(--serif)}
+ .intro-ornament:before,.intro-ornament:after{content:"";width:55px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.intro-ornament:after{transform:rotate(180deg)}
+ .article-section{width:min(1080px,calc(100% - 40px));margin:0 auto 90px}.article-shell{position:relative;overflow:hidden;padding:clamp(24px,5vw,58px);border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 58%),linear-gradient(145deg,rgba(16,29,52,.97),rgba(7,15,30,.98));box-shadow:0 25px 80px rgba(0,0,0,.2)}
+ 
+ .article-header{position:relative;z-index:1;text-align:center;padding:8px 0 30px}
+ .article-header h2{margin:0 0 12px;color:var(--gold2);font:500 clamp(22px,3vw,30px)/1.3 var(--display)}.article-subtitle{max-width:720px;margin:0 auto;color:#c5cbd0;font:italic 19px/1.5 var(--serif)}.article-byline{margin-top:17px;color:var(--gold);font:600 9px var(--sans);letter-spacing:.15em;text-transform:uppercase}
+ .article-rule{height:1px;margin:28px 0 34px;background:linear-gradient(90deg,transparent,#d5b36a88,transparent)}
+ .article-body{position:relative;z-index:1;color:#e3e2dc;font:19px/1.78 var(--serif)}.article-body p{margin:0 0 22px;text-align:justify}.article-body p:first-child:first-letter{float:left;padding:8px 10px 0 0;color:var(--gold);font:600 55px/.85 var(--display)}
+ .article-body h3{margin:48px 0 21px;padding-bottom:12px;border-bottom:1px solid rgba(201,169,106,.2);color:var(--gold2);font:500 clamp(20px,2.6vw,25px)/1.35 var(--display);letter-spacing:.025em}.article-body h4{margin:34px 0 16px;color:#dfc58e;font:500 17px/1.4 var(--display);letter-spacing:.035em}
+ .city-list{list-style:none;padding:0;margin:14px 0 30px}.city-list li{position:relative;margin:0 0 13px;padding-left:22px}.city-list li:before{content:"✧";position:absolute;left:0;top:1px;color:var(--gold);font-size:13px}.city-list strong{font-weight:600}
+ .article-quote{margin:42px auto 20px;padding:24px 28px;border-left:2px solid var(--gold);background:rgba(201,169,106,.055);color:#e7d8b4;font:italic 21px/1.6 var(--serif)}.article-quote cite{display:block;margin-top:14px;color:#aeb6c2;text-align:right;font:500 9px/1.7 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+ .article-closing{max-width:680px;margin:38px auto 0;color:#c9c6ba;text-align:center;font:italic 20px/1.6 var(--serif)}.article-closing:before{content:"✧";display:block;margin-bottom:12px;color:var(--gold);font-size:22px}.article-credit{margin-top:22px;color:#8296a4;text-align:center;font:9px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+ footer{padding:36px 24px 43px;color:#858fa0;text-align:center;font:9px/1.9 var(--sans);letter-spacing:.08em}footer strong{color:var(--gold);font:500 13px var(--display);letter-spacing:.18em}.footer-rule{width:55px;height:1px;margin:0 auto 21px;background:var(--gold);opacity:.5}footer .legal-notice{max-width:900px;margin:14px auto 0;color:#aab2c0;font:10px/1.7 var(--sans);letter-spacing:.025em}
+ .table-wrap{width:100%;overflow-x:auto;margin:24px 0 30px} .article-table{width:100%;border-collapse:collapse;color:#e3e2dc;font:17px/1.65 var(--serif)} .article-table th{padding:13px 15px;background:rgba(201,169,106,.10);color:var(--gold2);text-align:left;font:500 11px/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line)} .article-table td{padding:13px 15px;vertical-align:top;border-bottom:1px solid rgba(201,169,106,.13)} .article-table td:first-child{color:var(--gold2);white-space:nowrap} .article-table strong{font-weight:600} .article-body h4{margin:34px 0 16px;color:#dfc58e;font:500 17px/1.4 var(--display);letter-spacing:.035em} .article-body .article-credit{margin-top:32px;color:#8296a4;text-align:center;font:9px var(--sans);letter-spacing:.16em;text-transform:uppercase} :focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+ @media(max-width:640px){.topbar{height:68px;padding:0 17px}.brand{min-width:0}.brand-name{font-size:13px;letter-spacing:.12em}.brand-sub{font-size:7px}.top-actions{gap:6px}.lang-btn{padding:8px 10px;font-size:9px}.breadcrumb-wrap{width:calc(100% - 34px);margin-top:22px}.breadcrumb{font-size:8px;gap:8px}.page-intro{padding:48px 18px 28px}.article-section{width:calc(100% - 24px);margin-bottom:60px}.article-shell{padding:25px 19px}.article-body{font-size:18px}.article-body p{text-align:left}.article-quote{padding:20px 18px}}
+ @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+ </style>
+</head>
+<body data-progress-page="tabaxis">
+<header class="topbar">
+ <a class="brand" href="../../index.html" aria-label="Sirius’Maat, accueil">
+ <span><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub" id="brandSub">PORTAIL OFFICIEL</span></span>
+ </a>
+ <div class="top-actions">
+ <button class="lang-btn" id="langToggle" type="button" aria-label="Passer en anglais">EN</button>
+ </div>
+</header>
+
+<div class="breadcrumb-wrap">
+ <nav class="breadcrumb" aria-label="Fil d’Ariane">
+ <a href="../../index.html" id="breadcrumbHome">Accueil</a>
+ <span class="breadcrumb-separator">/</span>
+ <span class="breadcrumb-current" id="breadcrumbCurrent">Les Tabaxis</span>
+ </nav>
+</div>
+
+<main>
+ <section class="page-intro">
+ <div class="eyebrow" data-fr="PEUPLES DE SIRIUS’MAAT" data-en="PEOPLES OF SIRIUS’MAAT">PEUPLES DE SIRIUS’MAAT</div>
+ <h1 data-fr="Les Tabaxis" data-en="The Tabaxis">Les Tabaxis</h1>
+ <p data-fr="Un peuple félin, voyageur et gardien d’une mémoire partagée." data-en="A feline people of travellers and shared memory.">Un peuple félin, voyageur et gardien d’une mémoire partagée.</p>
+</section>
+
+ <section class="article-section">
+ <div class="article-shell">
+ <header class="article-header">
+<h2 data-fr="Les Tabaxis" data-en="The Tabaxis">Les Tabaxis</h2>
+ <p class="article-subtitle" data-fr="Apparence, origines, mémoire collective et traditions d’un peuple dont les histoires voyagent aussi loin que ses membres." data-en="Appearance, origins, shared memory and traditions of a people whose stories travel as far as its members.">Apparence, origines, mémoire collective et traditions d’un peuple dont les histoires voyagent aussi loin que ses membres.</p>
+ <p class="article-byline" data-fr="Dossier consacré au peuple tabaxi" data-en="A record concerning the Tabaxi people">Dossier consacré au peuple tabaxi</p>
+ </header>
+ <div class="article-rule"></div>
+
+ <article class="article-body" id="articleBody">
+<p><em>Extrait des carnets de Chelyn Dragand, Érudite en chef de Tar’Amarynthe, Van’Essan, Stellarium.</em></p>
+<blockquote class="article-quote"><span>« J'ai toujours trouvé amusant qu'un peuple aussi curieux ait une histoire aussi difficile à démêler. Les Tabaxis adorent les histoires, collectionnent les récits et posent des questions à tout le monde. Mais lorsqu'on leur demande d'où ils viennent, voilà qu'ils se mettent à regarder ailleurs. Très ailleurs. Parfois même derrière vous. Méfiez-vous, ils ont peut-être déjà trouvé une meilleure conversation. »</span></blockquote>
+<h3>Des chats, des queues et quelques problèmes d'identité</h3>
+<p>Commençons par le plus évident : les Tabaxis ressemblent à des félins humanoïdes. Enfin, c'est ce que répondent les gens qui n'ont jamais pris le temps de les regarder de près. Leur apparence varie considérablement selon les lignées. Certains arborent des traits évoquant les grands félins, avec une musculature puissante, une mâchoire marquée et un pelage tacheté. D'autres ont une silhouette plus fine, des oreilles longues et mobiles, des yeux particulièrement expressifs ou un pelage aux motifs que même les meilleurs teinturiers d'Amarynthe auraient du mal à reproduire.</p>
+<p>Leur visage, leurs griffes et leurs oreilles sont évidemment félins, mais leur queue mérite une attention particulière. Elle n'est pas qu'un appendice décoratif destiné à équilibrer leurs acrobaties. Elle accompagne leurs mouvements, traduit parfois leurs émotions et possède une importance culturelle considérable. Chez certaines lignées, elle constitue même un sujet politique. Oui, politique. J'ai déjà vu des gens se disputer pendant trois heures sur la longueur d'une moustache, alors une queue, imaginez.</p>
+<p>Les Tabaxis ont une démarche souple et une agilité remarquable. Ils apprécient les hauteurs, les passages étroits et les endroits où personne ne pense à regarder. Il est assez fréquent de découvrir un Tabaxi assis sur une poutre, un toit ou une corniche, alors que tout le monde le cherche depuis une heure. Ils ne sont pas nécessairement en train de vous espionner. Ils ont simplement trouvé une place intéressante. C'est une explication que j'ai moi-même utilisée, une fois, après avoir été surprise sur le toit du Stellarium.</p>
+<h3>Les premiers Tabaxis et le Grand Chat</h3>
+<p>J'ai entendu parler d'un être fascinant grâce à sa Multitude Ali-Rahalilo. Une histoire venue d'ailleurs, d'un monde qui n'est pas le nôtre, où les Tabaxis seraient les enfants d'une entité divine appelée le <strong>Cat Lord</strong>, ou Seigneur des Chats. Cette figure serait à l'origine de leur création, ayant mêlé les qualités des humanoïdes et des félins. Certains récits lui attribuent même le don d'un trait félin particulier à chacun de ses enfants.</p>
+<p>Je ne prétends pas que cette histoire soit celle de nos Tabaxis. Mais je trouve troublant qu'une légende aussi précise existe ailleurs. Peut-être s'agit-il d'un écho d'une origine commune, d'une divinité ayant traversé les mondes ? Aliha Rahilo n'est pas toujours très bavard lorsqu'on lui demande des preuves.</p>
+<p>Ce Grand Chat pourrait être une figure lointainement apparentée au Grand Tabaxi originel dont certaines traditions parlent. Je laisse cette question ouverte. Pour l'instant.</p>
+<h3>Un élevage de moutons ? Voilà qui explique les clochettes</h3>
+<p>J'ai une révélation qui risque de déplaire à certains de mes jeunes lecteurs Tabaxis, qui n’ont sûrement pas encore appris de leurs Anciens les histoires plus sombres de leur passé. Leurs ancêtres furent autrefois asservis par les Shrakrull.</p>
+<p>Et pas pour tenir compagnie à leurs maîtres, vous vous en doutez.</p>
+<p>Les Shrakrull les élevaient comme du bétail afin de récolter du Pet-Troll. Les Tabaxis étaient maintenus dans des populations contrôlées, surveillés et exploités selon les besoins de leurs gardiens. Leur reproduction, leurs déplacements et leurs conditions de vie étaient soumis à cette organisation. Ils n'étaient pas considérés comme un peuple, mais comme une ressource vivante. Une récolte qui marche, grimpe, griffe et, manifestement, finit par poser des problèmes.</p>
+<p>Il reste une question : comment un tel peuple a-t-il pu devenir capable de se révolter ?</p>
+<p>Je soupçonne Grail. Quand c’est pas ce vieux Krackabraham, c’est Grail, comme quoi.</p>
+<p>Son réveil, et l'influence qu'il exerça sur la matière et la vie, aurait pu provoquer chez les Tabaxis une évolution bien plus profonde que celle du corps. Peut-être leur a-t-il donné accès à quelque chose qu'ils possédaient déjà sans pouvoir l'exprimer : une conscience collective.</p>
+<p>Ce n'était peut-être pas une télépathie. Plutôt une prise de conscience progressive : les Tabaxis ne se percevaient plus comme des individus isolés, mais comme les membres d'un peuple. Un Tabaxi qui souffrait n'était plus simplement un Tabaxi qui souffrait. Il devenait une raison de se révolter.</p>
+<p>Et lorsqu'un troupeau commence à comprendre qu'il est un peuple, les bergers ont généralement de mauvaises surprises.</p>
+<h3>La Multitude et l'esprit collectif</h3>
+<p>Il ne faut pas confondre leur esprit collectif avec une conscience unique. Les Tabaxis ne pensent pas tous de la même manière, ne ressentent pas les mêmes choses et ne partagent pas automatiquement leurs souvenirs. Ils ont leurs querelles, leurs rivalités, leurs secrets et leurs petites rancunes. Croyez-moi, j'en ai rencontré suffisamment pour le confirmer.</p>
+<p>Leur particularité réside plutôt dans leur façon de construire une mémoire commune. Les récits, les chants, les anecdotes et les souvenirs transmis entre générations ont une importance considérable. Un événement vécu par une famille peut devenir une histoire connue dans une autre cité. Un voyageur peut rapporter une découverte à Rachamel et la retrouver racontée des années plus tard à Kamo, avec quelques détails supplémentaires. Et parfois, beaucoup trop de détails.</p>
+<h4>Les « Originaux » de Kamo et la lignée d'Yluke</h4>
+<p>Je sais déjà que je vais m'attirer des ennuis avec cette appellation, mais je vais employer le terme <strong>Tabaxis Originaux</strong> pour désigner les anciennes lignées de Kamo. Je vous prie de ne pas me jeter de To’Tame. Elles coûtent cher à Tar’Amarynthe.</p>
+<p>Les Tabaxis Originaux de Kamo ont une particularité génétique remarquable : ils naissent naturellement sans queue, marque de leur passé. Et oui, pour ceux qui ne le savent pas encore, les Tabaxis de Kamo, pour libérer leur peuples, on fait un serment, probablement celui le plus connu de Sirius’Maat: “Nous avons coupés nos queues pour ne jamais fuir”. Cette caractéristique distingue leurs anciennes lignées de celle d'Yluke, le grand conseiller Tabaxi de Chanym, dont les descendants présentent une constitution caudale bien plus développée.</p>
+<p>Et cette différence n'est pas restée dans les livres de généalogie.</p>
+<p>Au fil des générations, la queue est devenue un marqueur d'appartenance. Certains Tabaxis ont fini par considérer les lignées avec queue comme plus représentatives du peuple, tandis que d'autres revendiquent l'ancienneté et l'identité des lignées sans queue. Les préjugés ont pris racine, les distinctions se sont durcies et les individus ont parfois été jugés avant même d'avoir ouvert la bouche. Ou remué les oreilles, ce qui, chez les Tabaxis, revient parfois au même.</p>
+<p>Le plus ironique est que cette discrimination ne s'arrête pas aux différences de naissance. L'histoire de Kamo est liée au serment que j’ai évoqué plus haut. Une pratique devenue symbole de résistance, mais qui a aussi contribué à brouiller les frontières entre ceux qui sont nés sans queue et ceux qui ont choisi de s'en séparer. Parfois, à Kamo, les plus jeunes tabaxis les voient comme lâches, et faibles. Pourtant, ce n’est pas totalement justifié. Yluke, par exemple, a bel et bien participé à la Libération des Tabaxis. (Et oui, pour les curieux, mes sources affirment qu’il c’était également coupé la queue, mais Yluke mérite un article entier à lui même).</p>
+<p>Tandis qu’à Rachamel, les Tabaxis sans queue ont notamment connu le rejet, la discrimination et parfois même des violences. Une situation particulièrement absurde lorsqu'on se souvient que l'absence de queue peut être une caractéristique naturelle, un héritage ancestral ou le résultat d'un engagement historique. Trois réalités différentes, un même corps, et beaucoup trop de gens convaincus d'avoir le droit de décider ce qu'il signifie.</p>
+<p>Je me garderai bien de prétendre que toutes les lignées se détestent, ni que chaque Tabaxi se reconnaît dans ces divisions. Mais nier leur existence serait tout aussi malhonnête. La queue, ou son absence, est devenue un sujet politique, familial et culturel.</p>
+<p>Une queue ne devrait jamais déterminer la valeur d'un individu. Mais allez expliquer cela à deux familles qui se disputent depuis plusieurs générations. Je vous souhaite une bonne journée.</p>
+<h3>Quelques habitudes qui méritent d'être connues</h3>
+<p>J'ai remarqué que les Tabaxis ne demandent pas toujours « Comment allez-vous ? » lorsqu'ils rencontrent quelqu'un. Certains préfèrent demander : <strong>« Qu'as-tu vu aujourd'hui ? »</strong>. Une formule qui me plaît beaucoup. Elle suppose que chacun a quelque chose à raconter, même si la réponse est simplement « un caillou particulièrement rond ».</p>
+<p>J'ai vu un vieux Tabaxi écouter avec un sérieux admirable le récit d'une jeune voyageuse qui avait passé vingt minutes à observer une fourmi transporter une miette. Il lui a ensuite demandé si elle avait remarqué où la fourmi comptait l'emporter. Je crois qu'il était sincèrement déçu qu'elle ne le sache pas. Difficile de suivre la fourmie, étant donné qu’elle dépassait les 1 mètres de longeur et sprintait à 80km/h.</p>
+<p>Chez certains Tabaxis, raconter une histoire implique de préciser d'où elle vient. « Je l'ai vue », « on me l'a racontée à Kamo », « ma grand-mère la tenait d'un voyageur de Scavalles ». Une histoire peut traverser plusieurs cités, changer légèrement à chaque transmission, mais son origine reste importante.</p>
+<p>J'ai même rencontré des Tabaxis qui corrigeaient une histoire non pas parce qu'elle était fausse, mais parce que le narrateur avait oublié de mentionner celui qui la lui avait racontée. Une offense, paraît-il. Je trouve cela plutôt charmant. Dans certaines académies, on appelle cela le plagiat.</p>
+<p>Ne racontez pas deux fois la même chose à la même personne.</p>
+<p>Enfin, pas exactement de la même manière. Certains Tabaxis apprécient qu'un récit évolue avec son narrateur. Si vous racontez une aventure pour la seconde fois, on s'attendra à ce que vous ayez appris quelque chose entre-temps. Vous pouvez ajouter un détail oublié, corriger une erreur ou reconnaître que vous aviez mal compris un événement. Répéter mot pour mot son ancienne version peut donner l'impression que vous n'avez rien observé depuis.</p>
+<p>Cette habitude m'a valu quelques déconvenues. J'avais raconté à une famille de Scavalles mon arrivée à Tar'Amarynthe. Lorsqu'on m'a demandé de la raconter à nouveau le lendemain, j'ai repris exactement les mêmes mots. Un jeune Tabaxi m'a alors demandé si j'avais cessé de regarder le monde entre-temps. Je n'ai pas trouvé de réponse satisfaisante. Moi! Battue par un jeune Tabaxi! Hmpf!</p>
+<p>Les lieux ont plusieurs noms.</p>
+<p>Les Tabaxis voyageurs ne désignent pas toujours un endroit par son nom officiel. Ils lui donnent parfois un nom tiré d'une rencontre, d'un accident ou d'un détail mémorable. Une auberge peut devenir « celle où le cuisinier chante faux », un col « l'endroit où le vent vole les chapeaux » et un pont « celui qui a mangé la charrette ».</p>
+<h3>Les cités Tabaxis</h3>
+<p>Les Tabaxis ne possèdent pas de capitale unique gouvernant toutes les autres communautés.</p>
+<div class="table-wrap"><table class="article-table"><thead><tr><th>Cité ou communauté</th><th>Particularités connues</th></tr></thead><tbody>
+<tr><td><strong>Rachamel</strong></td><td>Capitale Tabaxi, bâtie sur des plateaux autour du Boabab, un immense arbre. La citée abrite les Conseillers de Chanym et ses pyramides en terrasses.</td></tr>
+<tr><td><strong>Scavalles</strong></td><td>Grande cité organisée autour des Trois Selammel, trois mystérieux Gag’Némons. D’ailleurs, à Scavalles, ils font sujet de tabou, et on préfère ne pas les appeler Gag’Némons.</td></tr>
+<tr><td><strong>Kamo</strong></td><td>Cité orientale d'environ 22 000 habitants, liée aux Tabaxis Originaux. Résidence de la plus jeune conseillère de Chanym, Van’Ilia Ténébris.</td></tr>
+<tr><td><strong>Rapilles</strong></td><td>Cité d'environ 12 000 habitants, connue notamment pour Papurika.</td></tr>
+<tr><td><strong>Dunever</strong></td><td>Communauté du nord-ouest chargée de surveiller un passage stratégique.</td></tr>
+<tr><td><strong>Chanym’No’U</strong></td><td>Communauté associée aux institutions et au Conseil de Chanym. Très axé sur la Politique.</td></tr>
+<tr><td><strong>Mare’Tabax</strong></td><td>Cité ou communauté Tabaxi dont l'histoire reste à documenter.</td></tr>
+<tr><td><strong>Bal’Eri</strong></td><td>Cité ou communauté Tabaxi dont l'histoire reste à documenter.</td></tr>
+</tbody></table></div>
+<p>Les routes reliant Kamo à Scavalles, Rachamel et Tar’Lenga’Am jouent un rôle important dans les échanges. Kamo entretient notamment une préférence commerciale pour les Bouaans plutôt que les habitants de Gar’Epirre. Je n'ai pas encore trouvé de raison suffisamment convaincante pour expliquer cette préférence. Et non, « ils ont de meilleurs prix » n'est pas une explication historique acceptable.</p>
+<p class="article-credit">Chelyn Dragand, Van’Essan, Tar’Amarynthe, Stellarium.</p>
+ </article>
+ <div class="article-rule"></div>
+ <p class="article-closing" data-fr="Chelyn Dragand, Van’Essan, Tar’Amarynthe, Stellarium." data-en="Chelyn Dragand, Van’Essan, Tar’Amarynthe, Stellarium.">Chelyn Dragand, Van’Essan, Tar’Amarynthe, Stellarium.</p>
+ <div class="article-credit" data-fr="Dossier consacré aux Tabaxis, Sirius’Maat" data-en="Record concerning the Tabaxis, Sirius’Maat">Dossier consacré aux Tabaxis, Sirius’Maat</div>
+ </div>
+ </section>
+</main>
+
+<footer>
+ <div class="footer-rule"></div>
+ <strong>SIRIUS’MAAT</strong>
+ <p id="footerLine">Portail officiel de l’univers Sirius’Maat.</p>
+ <p class="legal-notice" id="legalNotice">© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.</p>
+</footer>
+
+<script>
+(() => {
+ "use strict";
+ const $ = id => document.getElementById(id);
+ let currentLanguage = localStorage.getItem("siriusmaat-language");
+ if (!["fr","en"].includes(currentLanguage)) currentLanguage = "fr";
+ const langToggle = $("langToggle");
+ const translations = {
+ fr:{
+ home:"Accueil",races:"Races",breadcrumb:"Les Tabaxis",brand:"PORTAIL OFFICIEL",
+ footer:"Portail officiel de l’univers Sirius’Maat.",
+ legal:"© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z."
+ },
+ en:{
+ home:"Home",races:"Races",breadcrumb:"The Tabaxis",brand:"OFFICIAL PORTAL",
+ footer:"Official portal of the Sirius’Maat universe.",
+ legal:"© Sirius’Maat, All rights reserved. The universe, names, texts and illustrations are the intellectual property of T.T and N.Z."
+ }
+ };
+ function setLanguage(language) {
+ currentLanguage = language;
+ localStorage.setItem("siriusmaat-language",language);
+ document.documentElement.lang = language;
+ document.querySelectorAll("[data-fr][data-en]").forEach(el => {
+ el.textContent = el.dataset[language];
+ });
+ document.querySelectorAll("[data-fr-html][data-en-html]").forEach(el => {
+ el.innerHTML = el.dataset[language + "Html"];
+ });
+ $("breadcrumbHome").textContent = translations[language].home;
+ $("breadcrumbRaces").textContent = translations[language].races;
+ $("breadcrumbCurrent").textContent = translations[language].breadcrumb;
+ $("brandSub").textContent = translations[language].brand;
+ $("footerLine").textContent = translations[language].footer;
+ $("legalNotice").textContent = translations[language].legal;
+ langToggle.textContent = language === "fr" ? "EN" : "FR";
+ langToggle.setAttribute("aria-label",language === "fr" ? "Switch to English" : "Passer en français");
+ }
+ langToggle.addEventListener("click",() => setLanguage(currentLanguage === "fr" ? "en" : "fr"));
+ setLanguage(currentLanguage);
+})();
+</script>
+<script type="module" src="../../SiriusMaat.js"></script>
+</body>
+</html>
