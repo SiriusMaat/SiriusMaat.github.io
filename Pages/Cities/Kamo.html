@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="theme-color" content="#080f20">
+ <meta name="description" content="Kamo, cité tabaxi des caravanes et des routes de Sirius’Maat.">
+ <title>Kamo, Sirius’Maat</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <style>
+ :root{--night:#080f20;--night2:#0d1930;--panel:#101d34;--panel2:#142541;--gold:#c9a96a;--gold2:#ead7a5;--ivory:#eee9dc;--muted:#a9b1bf;--line:rgba(201,169,106,.24);--serif:"Crimson Pro",Georgia,serif;--display:"Cinzel",Georgia,serif;--sans:"Montserrat",Arial,sans-serif}
+ *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
+ body{margin:0;min-height:100vh;color:var(--ivory);background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);font-family:var(--serif);overflow-x:hidden}
+ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+ a{color:inherit;text-decoration:none}button{font:inherit}
+ .topbar{position:sticky;top:0;z-index:30;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,78px);background:rgba(6,12,24,.88);border-bottom:1px solid rgba(201,169,106,.16);backdrop-filter:blur(18px)}
+ .brand{display:flex;align-items:center;min-width:220px}.brand-name{font:600 16px var(--display);letter-spacing:.2em;color:var(--gold2)}.brand-sub{display:block;margin-top:5px;font:8px var(--sans);letter-spacing:.25em;color:#929cad}
+ .top-actions{display:flex;align-items:center;gap:10px}.lang-btn{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:36px;padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--gold2);cursor:pointer;font:600 10px var(--sans);letter-spacing:.12em}
+ .breadcrumb-wrap{width:min(1160px,calc(100% - 40px));margin:28px auto 0}.breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#929cad;font:500 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}.breadcrumb a{color:var(--gold)}.breadcrumb-separator{color:#647187}.breadcrumb-current{color:#d7d4ca}
+ .page-intro{text-align:center;padding:64px 22px 32px}.eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font:500 9px var(--sans);letter-spacing:.34em;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+ .page-intro h1{margin:22px 0 13px;font:500 clamp(34px,6vw,62px)/1.12 var(--display);letter-spacing:.055em;color:#f2e6c9}.page-intro p{max-width:760px;margin:0 auto;color:var(--muted);font:20px/1.5 var(--serif)}
+ .feature-art{width:min(1320px,calc(100% - 40px));margin:20px auto 68px;position:relative}.feature-art img{display:block;width:100%;max-height:760px;object-fit:contain;background:#080f20;border:1px solid rgba(201,169,106,.28);box-shadow:0 28px 90px rgba(0,0,0,.38)}
+ .article-section{width:min(1080px,calc(100% - 40px));margin:0 auto 90px}.article-shell{position:relative;overflow:hidden;padding:clamp(24px,5vw,58px);border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 58%),linear-gradient(145deg,rgba(16,29,52,.97),rgba(7,15,30,.98));box-shadow:0 25px 80px rgba(0,0,0,.2)}
+ .article-header{text-align:center;padding:8px 0 30px}.article-header h2{margin:0 0 12px;color:var(--gold2);font:500 clamp(22px,3vw,30px)/1.3 var(--display)}.article-subtitle{max-width:720px;margin:0 auto;color:#c5cbd0;font:italic 19px/1.5 var(--serif)}
+ .article-rule{height:1px;margin:28px 0 34px;background:linear-gradient(90deg,transparent,#d5b36a88,transparent)}
+ .article-body{color:#e3e2dc;font:19px/1.78 var(--serif)}.article-body p{margin:0 0 22px;text-align:justify}.article-body p:first-child:first-letter{float:left;padding:8px 10px 0 0;color:var(--gold);font:600 55px/.85 var(--display)}
+ .article-body h3{margin:48px 0 21px;padding-bottom:12px;border-bottom:1px solid rgba(201,169,106,.2);color:var(--gold2);font:500 clamp(20px,2.6vw,25px)/1.35 var(--display);letter-spacing:.025em}.article-body h4{margin:34px 0 16px;color:#dfc58e;font:500 17px/1.4 var(--display);letter-spacing:.035em}
+ .article-body ul{padding-left:24px;margin:10px 0 28px}.article-body li{padding-left:5px;margin:0 0 12px}.article-body li::marker{color:var(--gold)}
+ .article-quote{margin:42px auto 20px;padding:24px 28px;border-left:2px solid var(--gold);background:rgba(201,169,106,.055);color:#e7d8b4;font:italic 21px/1.6 var(--serif)}.article-quote cite{display:block;margin-top:14px;color:#aeb6c2;text-align:right;font:500 9px/1.7 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+ .map-feature{width:min(1180px,calc(100% - 40px));margin:0 auto 90px}.map-frame{padding:clamp(12px,2vw,22px);border:1px solid var(--line);background:linear-gradient(145deg,#101d34,#080f20);box-shadow:0 25px 80px rgba(0,0,0,.25)}.map-frame img{display:block;width:100%;height:auto;max-height:820px;object-fit:contain}
+ footer{padding:36px 24px 43px;color:#858fa0;text-align:center;font:9px/1.9 var(--sans);letter-spacing:.08em}footer strong{color:var(--gold);font:500 13px var(--display);letter-spacing:.18em}.footer-rule{width:55px;height:1px;margin:0 auto 21px;background:var(--gold);opacity:.5}footer .legal-notice{max-width:900px;margin:14px auto 0;color:#aab2c0;font:10px/1.7 var(--sans);letter-spacing:.025em}
+ :focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+ @media(max-width:640px){.topbar{height:68px;padding:0 17px}.brand{min-width:0}.brand-name{font-size:13px;letter-spacing:.12em}.brand-sub{font-size:7px}.breadcrumb-wrap{width:calc(100% - 34px);margin-top:22px}.breadcrumb{font-size:8px;gap:8px}.page-intro{padding:48px 18px 25px}.feature-art{width:calc(100% - 22px);margin:12px auto 48px}.article-section,.map-feature{width:calc(100% - 24px);margin-bottom:60px}.article-shell{padding:25px 19px}.article-body{font-size:18px}.article-body p{text-align:left}.article-quote{padding:20px 18px}}
+ @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+ </style>
+</head>
+<body data-progress-page="kamo">
+<header class="topbar">
+ <a class="brand" href="../../../index.html" aria-label="Sirius’Maat, accueil"><span><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub" id="brandSub">PORTAIL OFFICIEL</span></span></a>
+ <div class="top-actions"><button class="lang-btn" id="langToggle" type="button" aria-label="Passer en anglais">EN</button></div>
+</header>
+<div class="breadcrumb-wrap"><nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="../../../index.html" id="breadcrumbHome">Accueil</a><span class="breadcrumb-separator">/</span><span class="breadcrumb-current" id="breadcrumbCurrent">Kamo</span></nav></div>
+<main>
+ <section class="page-intro">
+  <div class="eyebrow" data-fr="CITÉ TABAXI" data-en="TABAXI CITY">CITÉ TABAXI</div>
+  <h1 data-fr="Kamo" data-en="Kamo">Kamo</h1>
+ </section>
+
+ <figure class="feature-art">
+  <img src="../../../Images/CarteKamo.jpeg" alt="Carte de Kamo" fetchpriority="high">
+ </figure>
+
+ <section class="article-section">
+  <div class="article-shell">
+   <header class="article-header">
+    <h2>Kamo</h2>
+    <p class="article-subtitle">« Nous avons coupé nos queues pour ne jamais fuir. » — citation célèbre de Sirius'Maat.</p>
+   </header>
+   <div class="article-rule"></div>
+   <article class="article-body" id="articleBody">
+
+<h3>Géographie</h3>
+<p>Kamo est une cité tabaxi perchée à l’est de Santa’Epirre, de l’autre côté d’un massif forestier montagneux dense et escarpé. Construite sur une succession de crêtes étroites, elle est reliée par des passerelles, des routes taillées dans la roche et des sentiers invisibles pour ceux qui ne connaissent pas la région.</p>
+<p>Les forêts environnantes sont épaisses, brumeuses et parcourues de chemins rapides que seuls les Tabaxis de Kamo maîtrisent parfaitement. On dit même que certains sentiers n’existent que parce qu’ils les empruntent régulièrement.</p>
+
+<h3>Économie</h3>
+<p>Kamo ne produit pas grand-chose. Et ce n’est pas un problème. Elle contrôle les routes. C'est une cité principalement tournée vers les caravanes marchandes. Les Tabaxis y organisent, escortent et sécurisent les flux commerciaux reliant Scavalles, Rachamel et Tar’Lenga’Am principalement.</p>
+<p>Les caravanes de Kamo sont réputées pour leur rapidité et leur sécurité. Chaque convoi est accompagné de combattants expérimentés, capables de réagir à des embuscades, des créatures ou des conflits politiques. Chaque caravane est pensée comme une opération. Itinéraire, timing, escorte et parfois même ses doubles, destinés à tromper d’éventuels attaquants. Il arrive qu’une caravane « officielle » ne transporte rien d’important, tandis que la véritable marchandise circule ailleurs, invisible. Une caravane escortée par Kamo arrive. Et quand ce n’est pas le cas… c’est que quelque chose de très grave s’est produit.</p>
+<p>Bien que Kamo collabore avec Tar’Lenga’Am pour les ressources agricoles, elle préfère traiter avec des partenaires flexibles comme les Bouaans plutôt qu’avec les structures rigides des habitants de Gar’Epirre.</p>
+
+<h3>Histoire</h3>
+<p><a href="../../../Chronology.html">Kamo n’a pas toujours été une cité libre.</a> Autrefois, ce territoire appartenait aux Géants, qui avaient capturé et réduit en esclavage les Tabaxis vivant dans la région.</p>
+<p>Les survivants libres firent alors un serment radical : ils se coupèrent la queue, symbole de leur identité, pour prouver qu’ils abandonneraient toute fuite et combattraient jusqu’à libérer les leurs. Certains récits disent que la première nuit après le serment, aucun Tabaxi ne dormit. Pas à cause de la douleur, mais parce qu’ils ne se reconnaissaient plus.</p>
+<p>C’est à cette époque que Van'Ilia Ténébris émergea. Stratège et inventrice, elle conçut les premiers Chars Tabaxis, transformant des survivants dispersés en une force organisée.</p>
+<p>À ses côtés combattait Moushtolmec, son premier fils, aujourd’hui considéré comme une légende vivante parmi les Tabaxis. Guerrier d’une férocité rare, il mena des opérations décisives contre les Géants, frappant leurs lignes avec une précision implacable.</p>
+<blockquote class="article-quote">Moushtolmec a enlevé aux Géants l’envie de la continuer !<cite>— Historien Tabaxi</cite></blockquote>
+<p>Son acte le plus célèbre reste l’assassinat de <strong>Bok-Ordur le Boucher</strong>, chef des Géants qui avait assiégé et envahi Kamo. En infiltrant leur campement et en éliminant leur commandant, Moushtolmec brisa la coordination ennemie et provoqua l’effondrement de leur domination sur la région.</p>
+<p>Grâce à ces victoires et à une discipline militaire nouvelle, les Tabaxis de Kamo reprirent leur territoire, libérèrent les prisonniers et anéantirent la présence géante.</p>
+<p>Après la guerre, certains Tabaxis ont quitté Kamo parce que rester signifiait continuer à porter ce serment. Selon certaines traditions, les survivants de cette guerre auraient ensuite fondé Scavalles et Rachamel. Cette version est contestée, mais lorsque l’on interroge Poth Breter, il se contente de répondre par des énigmes, laissant planer le doute.</p>
+<blockquote class="article-quote">Les Géants avaient la force. Nous avons choisi de ne plus reculer. C’était suffisant.<cite>— Vétéran sans queue</cite></blockquote>
+
+<h3>Politique</h3>
+<p>Kamo est gouvernée par des chefs de caravanes et des vétérans de guerre. L’autorité n’est pas liée à l’âge, mais à l’expérience. Le pouvoir n’est jamais fixe. Il circule presque autant que les caravanes. Un chef qui ne part plus sur les routes finit par perdre sa légitimité, lentement mais sûrement. On n’écoute que ceux qui reviennent. Ceux qui ont vu, qui ont traversé, qui ont survécu récemment.</p>
+<p>La cité valorise la loyauté, la discipline et l’efficacité. Les décisions sont souvent rapides, pragmatiques, et orientées vers la survie et la prospérité des convois.</p>
+<p>Contrairement à Rachamel et Scavalles, Kamo ne cherche pas à dominer culturellement les autres cités tabaxis. Elle préfère contrôler les routes commerciales… ce qui, en réalité, lui donne un pouvoir tout aussi significatif.</p>
+
+<h3>Spécialités</h3>
+<p>Kamo est célèbre pour ses guerriers. Les combattants de Kamo ne se battent presque jamais à l’arrêt. Leur manière de faire la guerre repose sur le mouvement constant, la pression, l’usure. Ils frappent en déplacement, défendent en déplacement, disparaissent dans les forêts avant même que l’ennemi comprenne d’où vient l’attaque.</p>
+<p>Les Chars Tabaxis, qui sont un héritage de Van'Ilia Ténébris, sont encore utilisés aujourd’hui mais ont évolué avec le temps : plus légers, plus rapides, parfois capables de se démonter et de se reconstruire en cours de trajet. Mais, la vraie spécialité de Kamo n’est pas une arme, c’est sa capacité à ne jamais être là où on l’attend.</p>
+
+<h3>Population</h3>
+<p>Kamo est la troisième plus vaste cité tabaxi de Sirius’Maat et compte environ 22 000 habitants, mais ce chiffre ne reflète jamais vraiment la réalité. Une partie de la population est constamment en mouvement, sur les routes, en mission, en transit.</p>
+<p>Une partie notable de la population est constituée de Tabaxis sans queue, héritiers du serment ancien. Ils sont respectés, parfois craints, et incarnent l’esprit combatif de la cité. La population est majoritairement composée de marchands, de guides, de combattants et de pisteurs.</p>
+<blockquote class="article-quote">Les Géants nous ont appris la peur. Ils pensaient que ça suffirait à nous briser. Ils avaient raison, au début. Alors on a fait quelque chose de simple : on a enlevé toute sortie à cette peur. On a coupé nos queues. Pas pour être courageux. Le courage, ça disparaît vite. On l’a fait pour ne plus avoir le choix.<cite>— Moushtolmec le Grand</cite></blockquote>
+
+<h3>Structure</h3>
+<p>La cité est organisée autour de routes principales servant de centres de départ pour les caravanes.</p>
+<p>Les entrées de la cité sont multiples, volontairement complexes et facilement défendables. Les chemins changent régulièrement, empêchant toute armée étrangère de s’y orienter correctement.</p>
+
+<h3>Lieux notables</h3>
+<h4>Les Ateliers de Van’Ilia</h4>
+<p>Zones où sont conçus et entretenus les Chars Tabaxis. Les plans originaux y sont conservés, et Van'Ilia Ténébris elle-même y habite.</p>
+<blockquote class="article-quote">Tu crois devoir choisir une route, mais ce n’est jamais la route qui décide de toi. Ce qui te définit, c’est le moment où tu continues alors que tu sais déjà que tu aurais dû t’arrêter… et celui, plus rare, où tu t’arrêtes alors que tout en toi te hurle d’avancer. Les faibles appellent ça hésiter. Les autres appellent ça comprendre. Car il y a des chemins qui mènent exactement là où tu voulais aller — et c’est pour cela qu’il ne faut surtout pas les suivre<cite>— Van'Ilia Ténébris, Conseillère de Chanym</cite></blockquote>
+
+<h4>La Grande place des Mille Pas</h4>
+<p>Centre commercial dynamique où se croisent marchands, voyageurs et caravanes. On y trouve des informations, des contrats… et parfois des trahisons. On dit que chaque jour, quelqu’un y ment parfaitement… et que personne ne sait qui.</p>
+
+   </article>
+  </div>
+ </section>
+</main>
+<footer><div class="footer-rule"></div><strong>SIRIUS’MAAT</strong><div>Portail officiel de l’univers Sirius’Maat.</div><p class="legal-notice">© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.</p></footer>
+<script type="module" src="../../../SiriusMaat.js"></script>
+</body>
+</html>
