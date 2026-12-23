@@ -32,10 +32,6 @@ const SIRIUS_NATIVE_MODULES = [
   {
     name: "LoreWindows",
     src: "./LoreWindows.js"
-  },
-  {
-    name: "SiriusGlobalEditor",
-    src: "./Utilities/SiriusGlobalEditor.js"
   }
 ];
 
