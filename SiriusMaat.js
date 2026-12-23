@@ -32,13 +32,16 @@ const SIRIUS_NATIVE_MODULES = [
   {
     name: "LoreWindows",
     src: "./LoreWindows.js"
+  },
+  {
+    name: "SiriusGlobalEditor",
+    src: "./Utilities/SiriusGlobalEditor.js"
   }
 ];
 
 /*
- * Les anciens imports statiques bloquaient TOUT le fichier si
- * un seul chemin était incorrect ou si un module échouait à
- * l'analyse. Les imports dynamiques isolent chaque erreur.
+ * Les imports dynamiques isolent chaque erreur : un module qui
+ * échoue ne bloque pas le chargement des autres.
  */
 async function loadNativeModules() {
   const results = [];
