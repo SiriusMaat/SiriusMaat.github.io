@@ -15,7 +15,8 @@
  *   étincelles et grand titre animé.
  * - L'explosion ne bloque pas la page : aucun clic intercepté,
  *   aucun défilement désactivé, aucun contenu du site modifié.
- * - Petits jeux, tours, blagues et réactions supplémentaires.
+ * - Plus de 30 tours, dont 20 nouvelles facéties surprenantes.
+ * - Grande explosion déclenchée par une probabilité à chaque clic.
  * - Le cristal reste dans la partie supérieure de l'écran.
  *
  * Note : la détection du navigateur repose sur les informations
@@ -44,8 +45,9 @@
     movementMin: 6500,
     movementMax: 11500,
 
-    rapidClickThreshold: 720,
-    rapidClickRequired: 4,
+    // Chaque clic a sa propre chance de déclencher la grande explosion.
+    // Pas de combo ni de nombre de clics à atteindre.
+    clickExplosionChance: 0.04,
 
     // Une explosion automatique peut arriver de temps en temps,
     // mais jamais juste après le chargement de la page.
@@ -712,6 +714,30 @@
 
   let lastTrick = -1;
 
+  // Petites facéties sur le contenu : on évite toujours les contrôles
+  // et les liens pour ne pas gêner la navigation.
+  function safePageElements(selector, limit = 8) {
+    return [...document.querySelectorAll(selector)]
+      .filter(element =>
+        !element.closest("a, button, input, select, textarea, [contenteditable='true']") &&
+        !element.closest("#bomk-crystal, #bomk-bubble, #bomk-blast") &&
+        element.getClientRects().length
+      )
+      .slice(0, limit);
+  }
+
+  function animatePageElements(selector, keyframes, options = {}) {
+    const elements = safePageElements(selector, options.limit || 8);
+    elements.forEach((element, index) => {
+      element.animate?.(keyframes, {
+        duration: options.duration || 900,
+        delay: index * (options.stagger || 65),
+        easing: options.easing || "ease-in-out"
+      });
+    });
+    return elements.length;
+  }
+
   const tricks = [
     {
       name: "Petit bond",
@@ -844,6 +870,249 @@
         say("Attention... 3... 2... 1... Ah non, pas encore.", 3600);
         animateCrystal("bomk-excited");
       }
+    },
+
+    // 20 nouvelles facéties : observations de la page et petits tours visuels.
+    {
+      name: "Lecture de pensée",
+      run() {
+        const title = document.querySelector("h1")?.innerText?.trim() || document.title || "cette page";
+        say(`Je lis dans vos pensées... Vous pensez à « ${title.slice(0, 75)} ». Avouez !`, 4800);
+        animateCrystal("bomk-wink");
+      }
+    },
+    {
+      name: "Clairvoyance verticale",
+      run() {
+        const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        const percent = Math.round((scrollY / max) * 100);
+        say(`Je prédis votre position : vous êtes à environ ${percent} % de la page. Mes facettes ne mentent jamais.`, 4700);
+        sparkBurst(7);
+      }
+    },
+    {
+      name: "Détecteur de langue",
+      run() {
+        const lang = document.documentElement.lang || "une langue mystérieuse";
+        say(`Cette page parle en « ${lang} ». Je parle couramment... explosion.`, 4200);
+        animateCrystal("bomk-excited");
+      }
+    },
+    {
+      name: "Oracle du calendrier",
+      run() {
+        const now = new Date();
+        const day = now.toLocaleDateString("fr-FR", { weekday: "long" });
+        const date = now.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+        say(`L'oracle annonce : nous sommes ${day} ${date}. Une journée parfaite pour les expériences douteuses.`, 4700);
+        sparkBurst(5);
+      }
+    },
+    {
+      name: "Vision des titres",
+      run() {
+        const count = document.querySelectorAll("h1,h2,h3,h4,h5,h6").length;
+        say(`Je vois ${count} titre${count > 1 ? "s" : ""} sur cette page. Ils ont tous l'air très sérieux.`, 4200);
+        animatePageElements("h1,h2,h3", [
+          { transform: "translateY(0) scale(1)" },
+          { transform: "translateY(-5px) scale(1.025)" },
+          { transform: "translateY(0) scale(1)" }
+        ], { duration: 850, limit: 6 });
+      }
+    },
+    {
+      name: "Inventaire des images",
+      run() {
+        const count = document.images.length;
+        say(`Inventaire terminé : ${count} image${count > 1 ? "s" : ""} repérée${count > 1 ? "s" : ""}. Je n'en ai volé aucune. Pour l'instant.`, 4400);
+        sparkBurst(6);
+      }
+    },
+    {
+      name: "Compteur de paragraphes",
+      run() {
+        const count = document.querySelectorAll("p").length;
+        say(`J'ai compté ${count} paragraphes. Oui, un cristal peut faire des mathématiques.`, 4200);
+        animateCrystal("bomk-wink");
+      }
+    },
+    {
+      name: "Le grand recensement",
+      run() {
+        const words = (document.body.innerText || "").trim().split(/\s+/).filter(Boolean).length;
+        say(`Il y a environ ${words} mots visibles ici. J'ai tout lu. Enfin... j'ai survolé avec beaucoup de talent.`, 4700);
+        pop("LECTURE EXPRESS !");
+      }
+    },
+    {
+      name: "Radar à liens",
+      run() {
+        const count = document.querySelectorAll("a[href]").length;
+        say(`Mon radar détecte ${count} liens. Aucun ne m'échappera. Enfin, sauf ceux qui sont cachés.`, 4300);
+        animatePageElements("a[href]", [
+          { filter: "brightness(1)" },
+          { filter: "brightness(1.8)" },
+          { filter: "brightness(1)" }
+        ], { duration: 700, limit: 7, stagger: 55 });
+      }
+    },
+    {
+      name: "Mesure dimensionnelle",
+      run() {
+        say(`Votre fenêtre mesure ${innerWidth} × ${innerHeight} pixels. J'ai sorti ma règle microscopique.`, 4300);
+        crystal.animate?.(
+          [{ transform: "scale(1)" }, { transform: "scale(1.5)" }, { transform: "scale(1)" }],
+          { duration: 700 }
+        );
+      }
+    },
+    {
+      name: "Télékinésie de cristal",
+      run() {
+        const count = animatePageElements("img, figure, .card, .calendar-card", [
+          { transform: "translate(0,0) rotate(0deg)" },
+          { transform: "translate(7px,-5px) rotate(1.5deg)" },
+          { transform: "translate(-5px,3px) rotate(-1deg)" },
+          { transform: "translate(0,0) rotate(0deg)" }
+        ], { duration: 1100, limit: 5, stagger: 75 });
+        say(count ? "J'ai déplacé quelques objets par la pensée. Regardez bien... et hop, tout revient !" : "Je voulais déplacer quelque chose, mais cette page est déjà parfaitement rangée.", 4500);
+      }
+    },
+    {
+      name: "Vague de révérence",
+      run() {
+        const count = animatePageElements("h1,h2,h3", [
+          { transform: "translateX(0)" },
+          { transform: "translateX(9px)" },
+          { transform: "translateX(-7px)" },
+          { transform: "translateX(0)" }
+        ], { duration: 900, limit: 8, stagger: 85 });
+        say(count ? "Tous les titres viennent de s'incliner devant moi. C'est normal." : "Même les titres se cachent quand j'arrive.");
+      }
+    },
+    {
+      name: "Dominos",
+      run() {
+        const count = animatePageElements("img, figure, blockquote", [
+          { transform: "translateY(0) rotate(0)" },
+          { transform: "translateY(-12px) rotate(2deg)" },
+          { transform: "translateY(0) rotate(0)" }
+        ], { duration: 650, limit: 7, stagger: 110 });
+        say(count ? "DOMINOOOO ! ... Bon, personne n'est tombé. Je manque encore de pratique." : "J'avais préparé un domino. Il n'y avait rien à faire tomber.");
+      }
+    },
+    {
+      name: "Clignement collectif",
+      run() {
+        const count = animatePageElements("img, figure", [
+          { opacity: 1 }, { opacity: .35 }, { opacity: 1 },
+          { opacity: .55 }, { opacity: 1 }
+        ], { duration: 950, limit: 8, stagger: 45 });
+        say(count ? "La page vient de cligner des yeux. Vous l'avez vu aussi ?" : "J'ai essayé de faire cligner les images. Il n'y en a pas !");
+      }
+    },
+    {
+      name: "Aura de détection",
+      run() {
+        const elements = safePageElements("h1,h2,h3,p,figure", 8);
+        elements.forEach((element, index) => {
+          element.animate?.(
+            [{ outline: "0 solid rgba(255,120,45,0)", outlineOffset: "0px" },
+             { outline: "2px solid rgba(255,120,45,.85)", outlineOffset: "4px" },
+             { outline: "0 solid rgba(255,120,45,0)", outlineOffset: "8px" }],
+            { duration: 1050, delay: index * 65 }
+          );
+        });
+        say("Je révèle les objets importants de cette page... Voilà. Enfin, je crois.", 4200);
+      }
+    },
+    {
+      name: "Attraction étrange",
+      run() {
+        const count = animatePageElements("img, figure", [
+          { transform: "scale(1)" },
+          { transform: "scale(1.045)" },
+          { transform: "scale(.985)" },
+          { transform: "scale(1)" }
+        ], { duration: 1000, limit: 6, stagger: 70 });
+        say(count ? "J'ai attiré les images vers moi. Elles sont revenues, elles ont du caractère." : "La gravité fonctionne. Dommage, il n'y a rien à attirer.");
+      }
+    },
+    {
+      name: "Rune passagère",
+      run() {
+        const p = crystalPosition();
+        for (let i = 0; i < 6; i++) {
+          const rune = make("div", "bomk-pop");
+          rune.textContent = pick(["✦", "◇", "✧", "ᛟ", "ᚱ"]);
+          rune.style.left = `${clamp(p.x + rand(-100, 100), 20, innerWidth - 20)}px`;
+          rune.style.top = `${clamp(p.y + rand(-70, 70), 20, innerHeight - 40)}px`;
+          document.body.appendChild(rune);
+          later(() => rune.remove(), 1400);
+        }
+        say("J'ai dessiné six runes dans l'air. Ne me demandez pas ce qu'elles signifient.");
+      }
+    },
+    {
+      name: "Écho du titre",
+      run() {
+        const title = document.querySelector("h1")?.innerText?.trim() || document.title || "Sirius’Maat";
+        pop(title.slice(0, 34).toUpperCase());
+        say(`Je répète le nom de cette page : ${title.slice(0, 90)}. Ça sonne bien, non ?`, 4500);
+      }
+    },
+    {
+      name: "Prédiction de navigation",
+      run() {
+        const hasScroll = document.documentElement.scrollHeight > innerHeight + 80;
+        const prediction = hasScroll
+          ? "Vous allez probablement faire défiler la page. Je le sens dans mes facettes."
+          : "Vous n'aurez presque pas besoin de faire défiler cette page. J'avais tout prévu.";
+        say(prediction, 4400);
+        moveCrystal();
+      }
+    },
+    {
+      name: "Mini-séisme",
+      run() {
+        const count = animatePageElements("img, figure, blockquote, h2", [
+          { transform: "translate(0,0)" },
+          { transform: "translate(2px,-2px)" },
+          { transform: "translate(-2px,1px)" },
+          { transform: "translate(1px,2px)" },
+          { transform: "translate(0,0)" }
+        ], { duration: 600, limit: 8, stagger: 35 });
+        say(count ? "Un mini-séisme ! Magnitude : absolument ridicule. Mais quelle classe." : "J'ai provoqué un séisme microscopique. Vous n'avez rien senti ?");
+      }
+    },
+    {
+      name: "Le regard du cristal",
+      run() {
+        const p = crystalPosition();
+        const spark = make("i", "bomk-spark");
+        spark.style.left = `${p.x}px`;
+        spark.style.top = `${p.y}px`;
+        spark.style.setProperty("--color", "#fff0bd");
+        spark.style.setProperty("--dx", `${rand(-18, 18)}px`);
+        spark.style.setProperty("--dy", `${rand(-95, -45)}px`);
+        document.body.appendChild(spark);
+        later(() => spark.remove(), 1100);
+        say("Je viens de repérer quelque chose que vous n'aviez pas remarqué. ...Non, je ne vous le dirai pas.", 4400);
+      }
+    },
+    {
+      name: "Déplacement des facettes",
+      run() {
+        moveCrystal();
+        crystal.animate?.(
+          [{ transform: "rotate(0) scale(1)" },
+           { transform: "rotate(25deg) scale(1.35)" },
+           { transform: "rotate(-18deg) scale(.9)" },
+           { transform: "rotate(0) scale(1)" }],
+          { duration: 850, easing: "ease-in-out" }
+        );
+        say("Je viens de me déplacer sans bouger. Essayez de comprendre ça.");
+      }
     }
   ];
 
@@ -941,27 +1210,17 @@
   }
 
   // ------------------------------------------------------------
-  // CLICS : QUATRE CLICS RAPIDES = GRANDE EXPLOSION
+  // CLICS : CHAQUE CLIC TIRE SA PROPRE PROBABILITÉ
   // ------------------------------------------------------------
 
   let clickCount = 0;
-  let rapidClickCount = 0;
-  let lastClickTime = 0;
 
   function onCrystalClick(event) {
     event.preventDefault();
-    const now = Date.now();
-
-    rapidClickCount = now - lastClickTime <= CONFIG.rapidClickThreshold
-      ? rapidClickCount + 1
-      : 1;
-
-    lastClickTime = now;
     clickCount++;
 
-    if (rapidClickCount >= CONFIG.rapidClickRequired) {
-      rapidClickCount = 0;
-      lastClickTime = 0;
+    // 4 % à chaque clic, indépendamment des clics précédents.
+    if (Math.random() < CONFIG.clickExplosionChance) {
       signatureExplosion("manual");
       return;
     }
