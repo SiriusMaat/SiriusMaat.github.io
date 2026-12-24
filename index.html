@@ -1425,6 +1425,124 @@
       .explorer-card{transition:none!important}
     }
 
+  
+    /* Sirius'Maat — finition propre et légère */
+    .explorer-carousel-frame{
+      padding:12px 18px 16px;
+      perspective:1600px;
+      overflow:hidden;
+    }
+    .explorer-grid{
+      height:clamp(320px,34vw,380px);
+      perspective:1600px;
+      contain:layout paint;
+    }
+    .explorer-card{
+      width:clamp(238px,27vw,320px);
+      height:clamp(270px,28vw,310px);
+      padding:22px 23px 19px;
+      border-radius:5px;
+      filter:none!important;
+      box-shadow:0 18px 38px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.055);
+      transition:
+        transform 620ms cubic-bezier(.2,.72,.18,1),
+        opacity 420ms ease,
+        border-color 250ms ease,
+        box-shadow 250ms ease;
+      will-change:auto;
+    }
+    .explorer-card[aria-current="true"]{
+      will-change:transform;
+      box-shadow:0 24px 48px rgba(0,0,0,.42),0 0 24px rgba(201,169,106,.09),inset 0 1px rgba(255,255,255,.07);
+    }
+    .explorer-card:hover,
+    .explorer-card:focus-visible{
+      z-index:30!important;
+      filter:none!important;
+      border-color:rgba(234,215,165,.78);
+      box-shadow:0 24px 48px rgba(0,0,0,.42),0 0 22px rgba(201,169,106,.11),inset 0 1px rgba(255,255,255,.07);
+    }
+    .explorer-card h3{
+      font-size:clamp(19px,1.8vw,23px);
+      line-height:1.18;
+      margin-bottom:9px;
+    }
+    .explorer-card p{
+      max-width:255px;
+      font-size:14px;
+      line-height:1.45;
+      color:#aab5c4;
+    }
+    .explorer-card-content{margin:17px 0 15px}
+    .explorer-card-index{margin-bottom:9px}
+    .explorer-card-orbit{width:128px;height:128px;right:-38px;top:32px}
+    .explorer-card-cta{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 11px;
+      border:1px solid rgba(201,169,106,.28);
+      border-radius:2px;
+      background:rgba(201,169,106,.055);
+      color:#e8d5a9;
+      font-size:8px;
+      font-weight:600;
+      letter-spacing:.09em;
+      text-transform:none;
+      white-space:nowrap;
+      transition:background 220ms ease,border-color 220ms ease;
+    }
+    .explorer-card:hover .explorer-card-cta,
+    .explorer-card:focus-visible .explorer-card-cta{
+      background:rgba(201,169,106,.12);
+      border-color:rgba(234,215,165,.55);
+    }
+    .explorer-card-cta b{
+      font-size:13px;
+      line-height:1;
+      transition:transform 220ms ease;
+    }
+    .explorer-card:hover .explorer-card-cta b{transform:translate(2px,-2px)}
+    .explorer-card-bottom{
+      padding-top:12px;
+      font-size:7px;
+      letter-spacing:.08em;
+    }
+    .explorer-arrow{
+      width:38px;
+      height:38px;
+      font-size:23px;
+      box-shadow:0 6px 18px rgba(0,0,0,.2);
+    }
+    .explorer-arrow-prev{left:10px}
+    .explorer-arrow-next{right:10px}
+    .explorer-arrow-prev:hover,.explorer-arrow-next:hover{
+      transform:translateY(-50%);
+      background:#15243b;
+      border-color:rgba(201,169,106,.65);
+    }
+    .explorer-progress span{transition:width 300ms ease}
+    .explorer-carousel-footer{padding-top:2px}
+    @media(max-width:760px){
+      .explorer-carousel-frame{padding:8px 12px 14px}
+      .explorer-grid{height:330px}
+      .explorer-card{width:min(70vw,290px);height:278px;padding:20px}
+      .explorer-card p{font-size:13px}
+      .explorer-card-content{margin:14px 0 12px}
+      .explorer-arrow{width:33px;height:33px;font-size:21px}
+    }
+    @media(max-width:420px){
+      .explorer-grid{height:315px}
+      .explorer-card{width:min(72vw,270px);height:266px;padding:18px}
+      .explorer-card h3{font-size:19px}
+      .explorer-card p{font-size:12px}
+      .explorer-card-bottom{font-size:6px}
+      .explorer-card-cta{padding:6px 8px;font-size:7px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .explorer-card,.explorer-progress span,.explorer-card-cta,.explorer-card-cta b{transition:none!important}
+    }
+
   </style>
 </head>
 
@@ -2497,7 +2615,7 @@
         <span class="explorer-card-top"><span>${escapeExplorer(categoryName)}</span><span class="explorer-card-icon" aria-hidden="true">${categoryForPage(page.path)==="gagnemons"?"✦":"◇"}</span></span>
         <span class="explorer-card-content"><span class="explorer-card-index">${String(index+1).padStart(2,"0")} / ${String(list.length).padStart(2,"0")}</span>
         <h3>${escapeExplorer(pageTitle(page.path))}</h3><p>${escapeExplorer(cardDescription(categoryForPage(page.path)))}</p></span>
-        <span class="explorer-card-bottom"><span>${escapeExplorer(meta)}</span><span class="explorer-card-cta">${currentLanguage === "fr" ? "DÉCOUVRIR" : "DISCOVER"} <b aria-hidden="true">↗</b></span></span>
+        <span class="explorer-card-bottom"><span>${escapeExplorer(meta)}</span><span class="explorer-card-cta">${currentLanguage === "fr" ? "Découvrir" : "Discover"} <b aria-hidden="true">↗</b></span></span>
       </a>`;
     }).join("");
 
@@ -2517,10 +2635,10 @@
 
       const distance = Math.abs(offset);
       const visible = distance <= 2;
-      const scale = distance === 0 ? 1 : distance === 1 ? .82 : .66;
-      const opacity = distance === 0 ? 1 : distance === 1 ? .72 : distance === 2 ? .34 : 0;
-      const depth = distance === 0 ? 90 : distance === 1 ? -70 : -230;
-      const blur = distance === 0 ? "0px" : distance === 1 ? ".35px" : "1.5px";
+      const scale = distance === 0 ? 1 : distance === 1 ? .78 : .62;
+      const opacity = distance === 0 ? 1 : distance === 1 ? .62 : distance === 2 ? .22 : 0;
+      const depth = distance === 0 ? 35 : distance === 1 ? -95 : -210;
+      const blur = "0px";
 
       card.style.setProperty("--slide-offset",String(offset));
       card.style.setProperty("--slide-depth",String(depth));
