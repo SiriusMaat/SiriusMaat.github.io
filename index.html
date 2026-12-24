@@ -1051,10 +1051,10 @@
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .explorer-shell{position:relative;width:100%;max-width:1180px;margin:0 auto;isolation:isolate}
     .explorer-shell:before{content:"";position:absolute;z-index:-1;inset:4% -5% 20%;pointer-events:none;background:radial-gradient(ellipse at 18% 20%,rgba(201,169,106,.09),transparent 42%),radial-gradient(ellipse at 82% 72%,rgba(71,111,157,.11),transparent 45%);filter:blur(22px);animation:explorerAura 12s ease-in-out infinite alternate}
-    .explorer-toolbar{display:grid;grid-template-columns:minmax(220px,1fr) minmax(170px,.36fr) 50px;gap:10px;margin:0 0 17px}
+    .explorer-toolbar{display:grid;grid-template-columns:minmax(230px,1.5fr) minmax(155px,.75fr) minmax(155px,.75fr) 50px;gap:10px;margin:0 0 13px}
     .explorer-search-wrap,.explorer-filter-wrap{position:relative;display:flex;align-items:center;min-width:0;border:1px solid var(--line);background:rgba(9,18,35,.82);transition:border-color .25s,box-shadow .25s,background .25s}
     .explorer-search-wrap>span{padding:0 0 0 16px;color:var(--gold);font:24px var(--serif)}
-    .explorer-search-wrap input,.explorer-filter-wrap select{width:100%;min-width:0;height:50px;border:0;outline:0;background:transparent;color:var(--ivory);font:11px var(--sans);letter-spacing:.035em;padding:0 14px}
+    .explorer-search-wrap input,.explorer-filter-wrap select{width:100%;min-width:0;height:50px;border:0;outline:0;background:transparent;color:var(--ivory);font:11px var(--sans);letter-spacing:.025em;padding:0 13px}
     .explorer-search-wrap input::placeholder{color:#929cad}
     .explorer-filter-wrap select{cursor:pointer;color:var(--gold2)}
     .explorer-filter-wrap option{background:#101d34;color:var(--ivory)}
@@ -1062,17 +1062,27 @@
     .explorer-refresh{height:50px;border:1px solid var(--line);background:rgba(201,169,106,.07);color:var(--gold2);font-size:23px;cursor:pointer;transition:transform .35s,border-color .25s,background .25s,box-shadow .25s}
     .explorer-refresh:hover{transform:rotate(180deg);border-color:var(--gold);background:rgba(201,169,106,.14);box-shadow:0 0 22px rgba(201,169,106,.12)}
     .explorer-refresh:disabled{opacity:.45;cursor:wait;animation:refreshSpin 1.2s linear infinite}
-    .explorer-status{min-height:22px;margin:0 0 17px;color:var(--muted);font:10px var(--sans);letter-spacing:.07em}
-    .explorer-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+    .explorer-status{min-height:22px;margin:0 0 17px;color:var(--muted);font:10px var(--sans);letter-spacing:.055em}
+    .explorer-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:15px}
     .explorer-count{display:inline-block;color:var(--gold2);font:500 27px var(--display);margin-right:10px;text-shadow:0 0 22px rgba(201,169,106,.22);animation:countGlow 4s ease-in-out infinite}
     .explorer-count-label{color:var(--muted);font:10px var(--sans);letter-spacing:.12em;text-transform:uppercase}
     .explorer-chip{padding:10px 15px;border:1px solid var(--line);background:rgba(201,169,106,.025);color:var(--gold2);font:600 9px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
     .explorer-chip[aria-pressed="true"],.explorer-chip:hover{transform:translateY(-2px);background:rgba(201,169,106,.13);border-color:var(--gold);box-shadow:0 5px 22px rgba(201,169,106,.09)}
-    .explorer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-    .explorer-card{--card-delay:0ms;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:158px;padding:20px 21px 18px;border:1px solid rgba(201,169,106,.2);background:linear-gradient(145deg,rgba(20,36,64,.82),rgba(9,18,35,.9));color:inherit;text-decoration:none;overflow:hidden;isolation:isolate;opacity:0;transform:translateY(15px) scale(.985);animation:explorerCardIn .65s cubic-bezier(.2,.75,.25,1) var(--card-delay) forwards;transition:transform .3s,border-color .3s,background .3s,box-shadow .3s}
+    .explorer-carousel-controls{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+    .explorer-carousel-arrows{display:flex;gap:6px}
+    .explorer-nav-button{width:34px;height:31px;border:1px solid var(--line);background:rgba(201,169,106,.045);color:var(--gold2);font:22px/1 var(--serif);cursor:pointer;transition:border-color .2s,background .2s}
+    .explorer-nav-button:hover:not(:disabled){border-color:var(--gold);background:rgba(201,169,106,.13)}
+    .explorer-nav-button:disabled{opacity:.3;cursor:not-allowed}
+    .explorer-autoplay{display:inline-flex;align-items:center;gap:8px;min-height:31px;padding:0 11px;border:1px solid var(--line);background:rgba(201,169,106,.035);color:var(--gold2);font:600 8px var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    .explorer-autoplay:hover{border-color:var(--gold);background:rgba(201,169,106,.1)}
+    .explorer-autoplay span:first-child{color:var(--gold);font-size:12px}
+    .explorer-carousel-hint{margin-left:auto;color:#8995a7;font:9px var(--sans);letter-spacing:.04em}
+    .explorer-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,calc((100% - 28px)/3));grid-template-rows:1fr;gap:14px;width:100%;overflow-x:auto;overflow-y:hidden;padding:7px 3px 20px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:rgba(201,169,106,.5) rgba(201,169,106,.07);-webkit-overflow-scrolling:touch}
+    .explorer-grid::-webkit-scrollbar{height:6px}.explorer-grid::-webkit-scrollbar-track{background:rgba(201,169,106,.07)}.explorer-grid::-webkit-scrollbar-thumb{background:rgba(201,169,106,.45);border-radius:10px}
+    .explorer-card{--card-delay:0ms;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:170px;padding:20px 21px 18px;border:1px solid rgba(201,169,106,.2);background:linear-gradient(145deg,rgba(20,36,64,.82),rgba(9,18,35,.9));color:inherit;text-decoration:none;overflow:hidden;isolation:isolate;scroll-snap-align:start;opacity:0;transform:translateY(15px) scale(.985);animation:explorerCardIn .65s cubic-bezier(.2,.75,.25,1) var(--card-delay) forwards;transition:transform .3s,border-color .3s,background .3s,box-shadow .3s}
     .explorer-card:before{content:"";position:absolute;z-index:-1;inset:-1px;background:linear-gradient(115deg,transparent 25%,rgba(234,215,165,.12) 48%,transparent 68%);transform:translateX(-130%);transition:transform .75s ease}
     .explorer-card:after{content:"";position:absolute;z-index:-1;width:130px;height:130px;right:-75px;bottom:-82px;border:1px solid rgba(201,169,106,.16);transform:rotate(45deg);box-shadow:0 0 0 16px rgba(201,169,106,.025),0 0 0 34px rgba(201,169,106,.018);transition:transform .45s,border-color .3s}
-    .explorer-card:hover,.explorer-card:focus-visible{transform:translateY(-6px) scale(1.012);border-color:rgba(201,169,106,.75);background:linear-gradient(145deg,rgba(31,49,78,.96),rgba(9,18,35,.97));box-shadow:0 16px 38px rgba(0,0,0,.2),0 0 24px rgba(201,169,106,.07);outline:none}
+    .explorer-card:hover,.explorer-card:focus-visible{transform:translateY(-5px) scale(1.008);border-color:rgba(201,169,106,.75);background:linear-gradient(145deg,rgba(31,49,78,.96),rgba(9,18,35,.97));box-shadow:0 16px 38px rgba(0,0,0,.2),0 0 24px rgba(201,169,106,.07);outline:none}
     .explorer-card:hover:before,.explorer-card:focus-visible:before{transform:translateX(130%)}
     .explorer-card:hover:after{transform:rotate(65deg) scale(1.12);border-color:rgba(201,169,106,.35)}
     .explorer-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--gold);font:9px var(--sans);letter-spacing:.16em;text-transform:uppercase}
@@ -1080,7 +1090,7 @@
     .explorer-card:hover .explorer-card-icon{transform:rotate(45deg) scale(1.15)}
     .explorer-card h3{margin:20px 0 8px;color:#eee4ce;font:500 17px var(--display);letter-spacing:.025em;overflow-wrap:anywhere}
     .explorer-card p{margin:0;color:#aeb8c7;font:13px/1.5 var(--serif);overflow-wrap:anywhere}
-    .explorer-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:17px;color:#b99d69;font:600 8px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+    .explorer-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:17px;color:#b99d69;font:600 8px var(--sans);letter-spacing:.1em;text-transform:uppercase}
     .explorer-card-bottom span:last-child{font-size:16px;transition:transform .25s}
     .explorer-card:hover .explorer-card-bottom span:last-child{transform:translate(4px,-2px)}
     .explorer-empty,.latest-empty{padding:27px;border:1px dashed var(--line);color:var(--muted);text-align:center;font:14px var(--serif)}
@@ -1096,6 +1106,13 @@
     .latest-card strong{margin:14px 0 8px;color:#eee4ce;font:500 16px var(--display);overflow-wrap:anywhere}
     .latest-card span{color:#9da9ba;font:10px/1.5 var(--sans);letter-spacing:.035em}
     .latest-card:hover{transform:translateY(-4px);border-color:rgba(201,169,106,.45);box-shadow:0 10px 28px rgba(0,0,0,.16)}
+    @keyframes explorerCardIn{to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes explorerAura{from{opacity:.55;transform:translate3d(-1%,0,0)}to{opacity:1;transform:translate3d(1%,1.5%,0)}}
+    @keyframes countGlow{0%,100%{text-shadow:0 0 8px rgba(201,169,106,.12)}50%{text-shadow:0 0 23px rgba(201,169,106,.38)}}
+    @keyframes refreshSpin{to{transform:rotate(360deg)}}
+    @media(max-width:850px){.explorer-toolbar{grid-template-columns:minmax(0,1fr) minmax(145px,.7fr) 48px}.explorer-search-wrap{grid-column:1/-1}.explorer-grid{grid-auto-columns:minmax(260px,calc((100% - 14px)/2))}}
+    @media(max-width:600px){.explorer-toolbar{grid-template-columns:1fr 1fr 44px}.explorer-search-wrap{grid-column:1/-1}.explorer-filter-wrap{min-width:0}.explorer-refresh{grid-column:3;grid-row:2}.explorer-grid{grid-auto-columns:minmax(245px,84vw)}.explorer-carousel-controls{flex-wrap:wrap}.explorer-carousel-hint{display:none}.explorer-card{min-height:150px}.latest-section{margin-top:50px}.latest-heading-row{align-items:start;flex-direction:column;gap:8px}.explorer-status{font-size:9px}.explorer-card h3{margin-top:15px}}
+    @media(prefers-reduced-motion:reduce){.hero-art,.hero-art>g circle,.hero-art>circle:first-of-type{animation:none!important}.explorer-shell:before,.explorer-count,.explorer-card,.latest-card,.explorer-refresh{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}.explorer-grid{scroll-behavior:auto}}
     @keyframes explorerCardIn{to{opacity:1;transform:translateY(0) scale(1)}}
     @keyframes explorerAura{from{opacity:.55;transform:translate3d(-1%,0,0)}to{opacity:1;transform:translate3d(1%,1.5%,0)}}
     @keyframes countGlow{0%,100%{text-shadow:0 0 8px rgba(201,169,106,.12)}50%{text-shadow:0 0 23px rgba(201,169,106,.38)}}
@@ -1267,16 +1284,30 @@
         <div class="explorer-toolbar">
           <label class="explorer-search-wrap">
             <span aria-hidden="true">⌕</span>
-            <input id="explorerSearch" type="search" placeholder="Rechercher une page…" autocomplete="off" aria-label="Rechercher une page">
+            <input id="explorerSearch" type="search" placeholder="Rechercher un article…" autocomplete="off" aria-label="Rechercher un article">
+          </label>
+          <label class="explorer-filter-wrap">
+            <span class="sr-only" id="explorerCategoryLabel">Catégorie</span>
+            <select id="explorerCategory" aria-labelledby="explorerCategoryLabel">
+              <option value="all">Toutes les catégories</option>
+              <option value="gods">Dieux</option>
+              <option value="cities">Cités</option>
+              <option value="creatures">Créatures</option>
+              <option value="peoples">Peuples</option>
+              <option value="utilities">Utilités</option>
+              <option value="chronology">Chronologie</option>
+              <option value="other">Autres pages</option>
+            </select>
           </label>
           <label class="explorer-filter-wrap">
             <span class="sr-only" id="explorerSortLabel">Trier les pages</span>
-            <select id="explorerSort" aria-label="Ordre de tri">
+            <select id="explorerSort" aria-labelledby="explorerSortLabel">
               <option value="name">Nom A–Z</option>
-              <option value="recent">Plus récentes</option>
+              <option value="recent">Modifications récentes</option>
+              <option value="oldest">Modifications anciennes</option>
             </select>
           </label>
-          <button class="explorer-refresh" id="explorerRefresh" type="button" aria-label="Actualiser" title="Actualiser">↻</button>
+          <button class="explorer-refresh" id="explorerRefresh" type="button" aria-label="Actualiser le catalogue" title="Actualiser le catalogue">↻</button>
         </div>
 
         <div class="explorer-status" id="explorerStatus" role="status" aria-live="polite">Connexion au catalogue du dépôt…</div>
@@ -1286,7 +1317,18 @@
           <button class="explorer-chip" id="explorerGagFilter" type="button" aria-pressed="false">Gag’Némons</button>
         </div>
 
-        <div class="explorer-grid" id="explorerGrid" aria-live="polite"></div>
+        <div class="explorer-carousel-controls" aria-label="Commandes du carrousel">
+          <div class="explorer-carousel-arrows">
+            <button class="explorer-nav-button" id="explorerPrev" type="button" aria-label="Articles précédents">‹</button>
+            <button class="explorer-nav-button" id="explorerNext" type="button" aria-label="Articles suivants">›</button>
+          </div>
+          <button class="explorer-autoplay" id="explorerAutoplay" type="button" aria-pressed="true">
+            <span id="explorerAutoplayIcon" aria-hidden="true">Ⅱ</span>
+            <span id="explorerAutoplayLabel">Défilement automatique</span>
+          </button>
+          <span class="explorer-carousel-hint" id="explorerCarouselHint">Faites défiler pour explorer les articles</span>
+        </div>
+        <div class="explorer-grid" id="explorerGrid" aria-live="polite" aria-label="Articles disponibles"></div>
         <div class="explorer-empty" id="explorerEmpty" hidden>Aucune page ne correspond à ces critères.</div>
 
         <section class="latest-section" aria-labelledby="latestHeading">
@@ -1672,18 +1714,7 @@
 
     document.getElementById("latestHeading").textContent = language === "fr" ? "Actualité" : "Latest updates";
     document.getElementById("latestEyebrow").textContent = language === "fr" ? "DERNIÈRES NOUVEAUTÉS" : "LATEST DISCOVERIES";
-    document.getElementById("explorerSearch").placeholder = language === "fr" ? "Rechercher une page…" : "Search for a page…";
-    document.getElementById("explorerSearch").setAttribute("aria-label", language === "fr" ? "Rechercher une page" : "Search for a page");
-    document.getElementById("explorerRefresh").setAttribute("aria-label", language === "fr" ? "Actualiser" : "Refresh");
-    document.getElementById("explorerSort").setAttribute("aria-label", language === "fr" ? "Ordre de tri" : "Sort order");
-    document.getElementById("explorerSortLabel").textContent = language === "fr" ? "Trier les pages" : "Sort pages";
-    document.querySelector('#explorerSort option[value="name"]').textContent = language === "fr" ? "Nom A–Z" : "Name A–Z";
-    document.querySelector('#explorerSort option[value="recent"]').textContent = language === "fr" ? "Plus récentes" : "Most recent";
-    if (typeof renderExplorer === "function" && repositoryPages.length) {
-      renderExplorer();
-      explorerStatus.textContent = explorerText().ready(repositoryPages.length);
-    }
-    if (typeof renderLatest === "function" && recentActivity.length) renderLatest();
+    if (typeof updateExplorerLanguage === "function") updateExplorerLanguage();
 
     document.getElementById("comingText").textContent =
       activeComing
@@ -1999,8 +2030,9 @@
     });
   });
 
-  /* Explorateur : pages du site, sans exposer leur emplacement */
+  /* Explorateur : catalogue classé, dates et carrousel */
   const explorerSearch = document.getElementById("explorerSearch");
+  const explorerCategory = document.getElementById("explorerCategory");
   const explorerSort = document.getElementById("explorerSort");
   const explorerGrid = document.getElementById("explorerGrid");
   const explorerStatus = document.getElementById("explorerStatus");
@@ -2009,30 +2041,83 @@
   const explorerEmpty = document.getElementById("explorerEmpty");
   const explorerGagFilter = document.getElementById("explorerGagFilter");
   const explorerRefresh = document.getElementById("explorerRefresh");
+  const explorerPrev = document.getElementById("explorerPrev");
+  const explorerNext = document.getElementById("explorerNext");
+  const explorerAutoplay = document.getElementById("explorerAutoplay");
+  const explorerAutoplayIcon = document.getElementById("explorerAutoplayIcon");
+  const explorerAutoplayLabel = document.getElementById("explorerAutoplayLabel");
   const latestGrid = document.getElementById("latestGrid");
   const latestEmpty = document.getElementById("latestEmpty");
   const latestUpdated = document.getElementById("latestUpdated");
   const REPOSITORY = "SiriusMaat/SiriusMaat.github.io";
   const BRANCH = "main";
+  const CATALOG_CACHE_KEY = "siriusmaat-explorer-cache-v3";
+  const CATALOG_CACHE_TTL = 10 * 60 * 1000;
+  const COMMIT_SCAN_LIMIT = 35;
   let repositoryPages = [];
   let recentActivity = [];
   let gagOnly = false;
+  let autoplayEnabled = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let autoplayTimer = null;
+  let loadSequence = 0;
 
   const explorerText = () => currentLanguage === "fr" ? {
-    loading:"Les archives s’ouvrent…", ready:n=>`${n} pages prêtes à être explorées.`, failed:"Impossible de charger les pages pour le moment. Réessayez dans un instant.", none:"Aucune page ne correspond à votre recherche.", pages:"pages à découvrir", gag:"Gag’Némons", noRecent:"Aucune nouveauté récente.", updated:"Mis à jour le", added:"Nouvelle page", modified:"Page actualisée", page:"Découvrir la page", noDate:"Date indisponible"
+    loading:"Connexion au catalogue de Sirius’Maat…",
+    ready:n=>`${n} articles indexés. Les filtres et la recherche parcourent le catalogue complet.`,
+    failed:"Le catalogue est momentanément inaccessible. Vérifiez votre connexion ou réessayez.",
+    none:"Aucun article ne correspond à ces critères.",
+    pages:"articles disponibles",
+    gag:"Gag’Némons",
+    noRecent:"Aucune modification récente n’a été détectée.",
+    updated:"Catalogue vérifié",
+    added:"Nouvel article",
+    modified:"Article modifié",
+    page:"Consulter l’article",
+    noDate:"Date non disponible",
+    category:{all:"Toutes les catégories",gods:"Dieux",cities:"Cités",creatures:"Créatures",peoples:"Peuples",utilities:"Utilités",chronology:"Chronologie",other:"Autres pages"},
+    autoplay:"Défilement automatique",
+    pause:"Mettre en pause",
+    resume:"Reprendre",
+    hint:"Faites défiler pour parcourir les articles",
+    previous:"Articles précédents",
+    next:"Articles suivants",
+    updatedOn:"Modifié le"
   } : {
-    loading:"Opening the archives…", ready:n=>`${n} pages ready to explore.`, failed:"The pages could not be loaded right now. Please try again shortly.", none:"No page matches your search.", pages:"pages to discover", gag:"Gag’Némons", noRecent:"No recent discoveries.", updated:"Updated on", added:"New page", modified:"Page updated", page:"Discover page", noDate:"Date unavailable"
+    loading:"Connecting to the Sirius’Maat catalogue…",
+    ready:n=>`${n} articles indexed. Search and filters cover the full catalogue.`,
+    failed:"The catalogue is temporarily unavailable. Check your connection or try again.",
+    none:"No article matches these criteria.",
+    pages:"available articles",
+    gag:"Gag’Némons",
+    noRecent:"No recent changes were detected.",
+    updated:"Catalogue checked",
+    added:"New article",
+    modified:"Article updated",
+    page:"Open article",
+    noDate:"Date unavailable",
+    category:{all:"All categories",gods:"Gods",cities:"Cities",creatures:"Creatures",peoples:"Peoples",utilities:"Utilities",chronology:"Chronology",other:"Other pages"},
+    autoplay:"Automatic scrolling",
+    pause:"Pause",
+    resume:"Resume",
+    hint:"Scroll to browse the articles",
+    previous:"Previous articles",
+    next:"Next articles",
+    updatedOn:"Updated"
   };
 
   const knownPageNames = {
-    "calendar.html": {fr:"Calendrier",en:"Calendar"},
-    "chronology.html": {fr:"Chronologie",en:"Chronology"}
+    "calendar.html":{fr:"Calendrier",en:"Calendar"},
+    "chronology.html":{fr:"Chronologie",en:"Chronology"}
   };
 
+  function normalizeText(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().replace(/['’]/g,"'");
+  }
+
   function isGagNemonPage(path) {
-    const p = path.toLocaleLowerCase();
+    const p = normalizeText(path);
     const known = ["docrogar.html","lino.html","bhenlac.html","rabaram.html","pothbreter.html","gongue.html"];
-    return known.includes(p.split("/").pop()) || /gag.?n[eé]mon/.test(p);
+    return known.includes(p.split("/").pop()) || /gag.?nemon/.test(p);
   }
 
   function escapeExplorer(value) {
@@ -2047,18 +2132,96 @@
     return base.replace(/[-_]+/g," ").replace(/([a-z])([A-Z])/g,"$1 $2");
   }
 
+  function classifyPage(path) {
+    const normalized = normalizeText(path);
+    const file = normalized.split("/").pop() || "";
+    const segments = normalized.split("/");
+
+    if (/^(calendar|calendrier|chronology|chronologie)(\.html?)?$/.test(file) ||
+        /\/(chronology|chronologie|calendar|calendrier)(\/|$)/.test(normalized)) return "chronology";
+
+    if (/(^|\/)(gods?|dieux?|divinites?)(\/|$)/.test(normalized) ||
+        /(^|\/)(krackabraham|ali-rahalilo|ashararna|sha-thri|dolotragor|grail)(\.html?)$/.test(normalized)) return "gods";
+
+    if (/(^|\/)(cities|city|cites?|settlements?|villes?)(\/|$)/.test(normalized)) return "cities";
+
+    if (/(^|\/)(creatures?|creatures|bestiary|bestiaire|monsters?|monstres?)(\/|$)/.test(normalized)) return "creatures";
+
+    if (/(^|\/)(peoples?|people|peuples?|races?|species|especes?)(\/|$)/.test(normalized)) return "peoples";
+
+    if (/(^|\/)(utilities|utility|utilites?|outils?|classes|subclasses|options|items|objets|spells|sorts)(\/|$)/.test(normalized)) return "utilities";
+
+    // Détection secondaire par nom de fichier, seulement si le dossier ne suffit pas.
+    if (/(calendar|calendrier|chronology|chronologie)/.test(file)) return "chronology";
+    if (/(god|dieu|divinite|krackabraham|ali-rahalilo|ashararna|sha-thri|dolotragor|grail)/.test(file)) return "gods";
+    if (/(city|cite|ville|settlement)/.test(file)) return "cities";
+    if (/(creature|monstre|monster|bestiary|bestiaire)/.test(file)) return "creatures";
+    if (/(people|peuple|race|species|espece|granian|crabb|tabaxi|thri-kreen)/.test(file)) return "peoples";
+    if (segments.some(segment => segment === "utilities")) return "utilities";
+    return "other";
+  }
+
+  function categoryLabel(category) {
+    return explorerText().category[category] || explorerText().category.other;
+  }
+
+  function updateCarouselButtons() {
+    const maxScroll = Math.max(0, explorerGrid.scrollWidth - explorerGrid.clientWidth);
+    explorerPrev.disabled = explorerGrid.scrollLeft <= 3;
+    explorerNext.disabled = explorerGrid.scrollLeft >= maxScroll - 3;
+    const hasOverflow = maxScroll > 8;
+    explorerPrev.hidden = explorerNext.hidden = !hasOverflow;
+    explorerAutoplay.hidden = !hasOverflow;
+  }
+
+  function stopAutoplay() {
+    if (autoplayTimer) {
+      window.clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+  }
+
+  function updateAutoplayControl() {
+    const t = explorerText();
+    explorerAutoplay.setAttribute("aria-pressed",String(autoplayEnabled));
+    explorerAutoplayIcon.textContent = autoplayEnabled ? "Ⅱ" : "▶";
+    explorerAutoplayLabel.textContent = autoplayEnabled ? t.pause : t.resume;
+  }
+
+  function startAutoplay() {
+    stopAutoplay();
+    if (!autoplayEnabled || document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    autoplayTimer = window.setInterval(() => {
+      if (explorerGrid.matches(":hover") || explorerGrid.contains(document.activeElement)) return;
+      const maxScroll = explorerGrid.scrollWidth - explorerGrid.clientWidth;
+      if (maxScroll <= 8) return;
+      if (explorerGrid.scrollLeft >= maxScroll - 8) {
+        explorerGrid.scrollTo({left:0,behavior:"smooth"});
+      } else {
+        const firstCard = explorerGrid.querySelector(".explorer-card");
+        const step = firstCard ? firstCard.getBoundingClientRect().width + 14 : explorerGrid.clientWidth * .8;
+        explorerGrid.scrollBy({left:step,behavior:"smooth"});
+      }
+    },5200);
+  }
+
   function renderExplorer() {
     const t = explorerText();
-    const query = explorerSearch.value.trim().toLocaleLowerCase();
+    const query = normalizeText(explorerSearch.value.trim());
+    const selectedCategory = explorerCategory.value;
     let list = repositoryPages.filter(page => {
       const displayTitle = pageTitle(page.path);
+      const categoryMatch = selectedCategory === "all" || page.category === selectedCategory;
       const gagMatch = !gagOnly || isGagNemonPage(page.path);
-      const searchMatch = !query || `${displayTitle} ${page.path.split("/").pop()}`.toLocaleLowerCase().includes(query);
-      return gagMatch && searchMatch;
+      const searchHaystack = normalizeText(`${displayTitle} ${page.path.split("/").pop()} ${page.path} ${page.category}`);
+      return categoryMatch && gagMatch && (!query || searchHaystack.includes(query));
     });
-    list.sort((a,b) => explorerSort.value === "recent"
-      ? (b.lastCommit||0)-(a.lastCommit||0) || pageTitle(a.path).localeCompare(pageTitle(b.path))
-      : pageTitle(a.path).localeCompare(pageTitle(b.path)));
+
+    list.sort((a,b) => {
+      if (explorerSort.value === "recent") return (b.lastCommit||0)-(a.lastCommit||0) || pageTitle(a.path).localeCompare(pageTitle(b.path));
+      if (explorerSort.value === "oldest") return (a.lastCommit||Number.MAX_SAFE_INTEGER)-(b.lastCommit||Number.MAX_SAFE_INTEGER) || pageTitle(a.path).localeCompare(pageTitle(b.path));
+      return pageTitle(a.path).localeCompare(pageTitle(b.path),"fr",{sensitivity:"base"});
+    });
 
     explorerCount.textContent = list.length.toLocaleString(currentLanguage);
     explorerCountLabel.textContent = t.pages;
@@ -2067,12 +2230,28 @@
     explorerEmpty.hidden = list.length !== 0;
     explorerEmpty.textContent = t.none;
     explorerGrid.innerHTML = list.map((page,index) => {
-      const isGag = isGagNemonPage(page.path);
+      const title = pageTitle(page.path);
       const href = encodeURI(page.path).replace(/#/g,"%23");
-      const date = page.lastCommit ? new Date(page.lastCommit*1000).toLocaleDateString(currentLanguage,{year:"numeric",month:"short",day:"numeric"}) : "";
-      const meta = date ? `${currentLanguage === "fr" ? "Actualisé" : "Updated"} · ${escapeExplorer(date)}` : (isGag ? t.gag : (currentLanguage === "fr" ? "Univers Sirius’Maat" : "Sirius’Maat universe"));
-      return `<a class="explorer-card" href="${href}" style="--card-delay:${Math.min(index,18)*42}ms"><span class="explorer-card-top"><span>${isGag ? t.gag : (currentLanguage === "fr" ? "À découvrir" : "Discover")}</span><span class="explorer-card-icon" aria-hidden="true">${isGag?"✦":"◇"}</span></span><h3>${escapeExplorer(pageTitle(page.path))}</h3><p>${isGag ? (currentLanguage === "fr" ? "Montagnes anciennes et secrets de la Cristalchimie." : "Ancient mountains and the secrets of Cristalchimie.") : (currentLanguage === "fr" ? "Un récit à découvrir dans Sirius’Maat." : "A story to discover in Sirius’Maat.")}</p><span class="explorer-card-bottom"><span>${meta}</span><span aria-hidden="true">↗</span></span></a>`;
+      const date = page.lastCommit ? new Date(page.lastCommit*1000) : null;
+      const dateLabel = date && !Number.isNaN(date.getTime())
+        ? `${t.updatedOn} · ${date.toLocaleDateString(currentLanguage,{year:"numeric",month:"short",day:"numeric"})}`
+        : t.noDate;
+      const isGag = isGagNemonPage(page.path);
+      const label = isGag ? t.gag : categoryLabel(page.category);
+      const symbol = ({gods:"✧",cities:"⌂",creatures:"♧",peoples:"◈",utilities:"⚙",chronology:"◷",other:"◇"})[page.category] || "◇";
+      return `<a class="explorer-card" href="${href}" style="--card-delay:${Math.min(index,12)*35}ms" data-category="${page.category}">
+        <span class="explorer-card-top"><span>${escapeExplorer(label)}</span><span class="explorer-card-icon" aria-hidden="true">${symbol}</span></span>
+        <h3>${escapeExplorer(title)}</h3>
+        <p>${escapeExplorer(page.description || (currentLanguage === "fr" ? "Un article à découvrir dans l’univers de Sirius’Maat." : "An article to discover in the Sirius’Maat universe."))}</p>
+        <span class="explorer-card-bottom"><span>${escapeExplorer(dateLabel)}</span><span aria-hidden="true">↗</span></span>
+      </a>`;
     }).join("");
+
+    window.requestAnimationFrame(() => {
+      explorerGrid.scrollLeft = 0;
+      updateCarouselButtons();
+      startAutoplay();
+    });
   }
 
   function renderLatest() {
@@ -2080,72 +2259,175 @@
     const recent = recentActivity.slice(0,6);
     latestGrid.innerHTML = recent.map((item,index) => {
       const date = new Date(item.stamp*1000);
+      if (Number.isNaN(date.getTime())) return "";
       const dateLabel = date.toLocaleDateString(currentLanguage,{year:"numeric",month:"long",day:"numeric"});
       const title = pageTitle(item.path);
       const status = item.status === "added" ? t.added : t.modified;
-      return `<article class="latest-card" style="--card-delay:${index*75}ms"><time datetime="${date.toISOString()}">${escapeExplorer(dateLabel)}</time><strong>${escapeExplorer(title)}</strong><span>${status}</span></article>`;
+      const href = encodeURI(item.path).replace(/#/g,"%23");
+      return `<a class="latest-card" href="${href}" style="--card-delay:${index*55}ms"><time datetime="${date.toISOString()}">${escapeExplorer(dateLabel)}</time><strong>${escapeExplorer(title)}</strong><span>${status}</span></a>`;
     }).join("");
     latestEmpty.hidden = recent.length !== 0;
     latestEmpty.textContent = t.noRecent;
     latestUpdated.textContent = recent.length ? `${t.updated} · ${new Date().toLocaleDateString(currentLanguage)}` : "";
   }
 
-  async function loadRecentActivity() {
-    const response = await fetch(`https://api.github.com/repos/${REPOSITORY}/commits?per_page=12`,{headers:{Accept:"application/vnd.github+json"}});
-    if (!response.ok) throw new Error("Commit list unavailable");
-    const commits = await response.json();
-    const details = await Promise.all(commits.slice(0,8).map(async commit => {
-      try {
-        const result = await fetch(commit.url,{headers:{Accept:"application/vnd.github+json"}});
-        if (!result.ok) return null;
-        return {commit,detail:await result.json()};
-      } catch { return null; }
-    }));
+  async function fetchJson(url) {
+    const response = await fetch(url,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
+    if (!response.ok) throw new Error(`GitHub API ${response.status}`);
+    return response.json();
+  }
+
+  async function mapWithConcurrency(items,limit,worker) {
+    const results = new Array(items.length);
+    let cursor = 0;
+    const runners = Array.from({length:Math.min(limit,items.length)},async () => {
+      while (cursor < items.length) {
+        const index = cursor++;
+        try { results[index] = await worker(items[index],index); }
+        catch { results[index] = null; }
+      }
+    });
+    await Promise.all(runners);
+    return results;
+  }
+
+  function applyCommitDetails(details) {
     const recentByPath = new Map();
     for (const entry of details.filter(Boolean)) {
       const {commit,detail} = entry;
-      const stamp = Math.floor(new Date(commit.commit.author.date).getTime()/1000);
-      for (const file of detail.files||[]) {
-        if (!/\.html?$/i.test(file.filename) || /^index\.html$/i.test(file.filename) || /^404\.html$/i.test(file.filename)) continue;
-        if (!recentByPath.has(file.filename)) recentByPath.set(file.filename,{path:file.filename,stamp,status:file.status});
-        const page = repositoryPages.find(p=>p.path===file.filename);
-        if (page && !page.lastCommit) page.lastCommit=stamp;
+      const rawDate = commit.commit?.author?.date || commit.commit?.committer?.date;
+      const stamp = rawDate ? Math.floor(new Date(rawDate).getTime()/1000) : 0;
+      if (!stamp) continue;
+      for (const file of detail.files || []) {
+        if (!/\.html?$/i.test(file.filename) || /(^|\/)(index|404)\.html?$/i.test(file.filename)) continue;
+        const existing = repositoryPages.find(page => page.path === file.filename);
+        if (existing && (!existing.lastCommit || stamp > existing.lastCommit)) existing.lastCommit = stamp;
+        if (!recentByPath.has(file.filename)) {
+          recentByPath.set(file.filename,{path:file.filename,stamp,status:file.status === "added" ? "added" : "modified"});
+        }
       }
     }
     recentActivity = [...recentByPath.values()].sort((a,b)=>b.stamp-a.stamp).slice(0,6);
     renderLatest();
   }
 
-  async function loadRepositoryPages() {
+  async function loadRecentActivity() {
+    const commitList = await fetchJson(`https://api.github.com/repos/${REPOSITORY}/commits?per_page=${COMMIT_SCAN_LIMIT}`);
+    const commits = Array.isArray(commitList) ? commitList : [];
+    const details = await mapWithConcurrency(commits,5,async commit => {
+      const detail = await fetchJson(commit.url);
+      return {commit,detail};
+    });
+    applyCommitDetails(details);
+  }
+
+  function applyCachedCatalog(cache) {
+    if (!cache || !Array.isArray(cache.pages)) return false;
+    const cachedDates = new Map(cache.pages.map(page=>[page.path,page.lastCommit||0]));
+    repositoryPages.forEach(page => { page.lastCommit = cachedDates.get(page.path)||0; });
+    recentActivity = Array.isArray(cache.recentActivity) ? cache.recentActivity : [];
+    renderLatest();
+    return true;
+  }
+
+  async function loadRepositoryPages(force=false) {
+    const sequence = ++loadSequence;
     const t = explorerText();
     explorerStatus.textContent = t.loading;
     explorerRefresh.disabled = true;
+    stopAutoplay();
+
     try {
-      const response = await fetch(`https://api.github.com/repos/${REPOSITORY}/git/trees/${BRANCH}?recursive=1`,{headers:{Accept:"application/vnd.github+json"}});
-      if (!response.ok) throw new Error(`GitHub API ${response.status}`);
-      const data = await response.json();
-      if (data.truncated) throw new Error("Repository tree response was truncated");
-      repositoryPages = (data.tree||[])
-        .filter(item => item.type === "blob" && /\.html?$/i.test(item.path) && !/^index\.html$/i.test(item.path) && !/^404\.html$/i.test(item.path))
-        .map(item=>({path:item.path,title:pageTitle(item.path),lastCommit:0}));
-      try { await loadRecentActivity(); }
-      catch(error) { console.warn("Recent activity unavailable:",error); recentActivity=[]; renderLatest(); }
-      repositoryPages.forEach(page => { page.title = pageTitle(page.path); });
+      const tree = await fetchJson(`https://api.github.com/repos/${REPOSITORY}/git/trees/${BRANCH}?recursive=1`);
+      if (sequence !== loadSequence) return;
+      if (tree.truncated) throw new Error("Repository tree response was truncated");
+
+      repositoryPages = (tree.tree||[])
+        .filter(item => item.type === "blob" && /\.html?$/i.test(item.path) && !/(^|\/)(index|404)\.html?$/i.test(item.path))
+        .map(item => ({path:item.path,title:pageTitle(item.path),category:classifyPage(item.path),lastCommit:0,description:""}));
+
+      let cached = null;
+      try { cached = JSON.parse(localStorage.getItem(CATALOG_CACHE_KEY)||"null"); } catch {}
+      const cacheFresh = cached && Date.now()-(cached.savedAt||0) < CATALOG_CACHE_TTL;
+      if (!force && cacheFresh) {
+        applyCachedCatalog(cached);
+        renderExplorer();
+        explorerStatus.textContent = t.ready(repositoryPages.length);
+        explorerRefresh.disabled = false;
+        return;
+      }
+
+      // On garde l'index visible même si l'API des commits est momentanément limitée.
       renderExplorer();
-      explorerStatus.textContent = explorerText().ready(repositoryPages.length);
+      explorerStatus.textContent = t.ready(repositoryPages.length);
+
+      try {
+        await loadRecentActivity();
+        if (sequence !== loadSequence) return;
+        localStorage.setItem(CATALOG_CACHE_KEY,JSON.stringify({
+          savedAt:Date.now(),
+          pages:repositoryPages.map(page=>({path:page.path,lastCommit:page.lastCommit})),
+          recentActivity
+        }));
+        renderExplorer();
+      } catch(error) {
+        console.warn("Dates des articles indisponibles :",error);
+        if (!repositoryPages.some(page=>page.lastCommit)) {
+          explorerStatus.textContent = currentLanguage === "fr"
+            ? `${t.ready(repositoryPages.length)} Les dates de modification n’ont pas pu être récupérées.`
+            : `${t.ready(repositoryPages.length)} Modification dates could not be retrieved.`;
+        }
+      }
     } catch(error) {
       console.error("Sirius’Maat explorer:",error);
+      if (sequence !== loadSequence) return;
       explorerStatus.textContent = explorerText().failed;
       explorerGrid.innerHTML = "";
       explorerEmpty.hidden = false;
       explorerEmpty.textContent = explorerText().failed;
-    } finally { explorerRefresh.disabled = false; }
+    } finally {
+      if (sequence === loadSequence) explorerRefresh.disabled = false;
+    }
+  }
+
+  function updateExplorerLanguage() {
+    const t = explorerText();
+    document.getElementById("explorerSearch").placeholder = currentLanguage === "fr" ? "Rechercher un article…" : "Search for an article…";
+    document.getElementById("explorerSearch").setAttribute("aria-label",currentLanguage === "fr" ? "Rechercher un article" : "Search for an article");
+    document.getElementById("explorerRefresh").setAttribute("aria-label",currentLanguage === "fr" ? "Actualiser le catalogue" : "Refresh catalogue");
+    document.getElementById("explorerSortLabel").textContent = currentLanguage === "fr" ? "Trier les pages" : "Sort pages";
+    document.getElementById("explorerCategoryLabel").textContent = currentLanguage === "fr" ? "Catégorie" : "Category";
+    Array.from(explorerCategory.options).forEach(option => { option.textContent = t.category[option.value] || option.textContent; });
+    document.querySelector('#explorerSort option[value="name"]').textContent = currentLanguage === "fr" ? "Nom A–Z" : "Name A–Z";
+    document.querySelector('#explorerSort option[value="recent"]').textContent = currentLanguage === "fr" ? "Modifications récentes" : "Recently updated";
+    document.querySelector('#explorerSort option[value="oldest"]').textContent = currentLanguage === "fr" ? "Modifications anciennes" : "Oldest updates";
+    explorerPrev.setAttribute("aria-label",t.previous);
+    explorerNext.setAttribute("aria-label",t.next);
+    explorerAutoplayLabel.textContent = autoplayEnabled ? t.pause : t.resume;
+    document.getElementById("explorerCarouselHint").textContent = t.hint;
+    if (repositoryPages.length) renderExplorer();
+    if (recentActivity.length) renderLatest();
   }
 
   explorerSearch.addEventListener("input",renderExplorer);
+  explorerCategory.addEventListener("change",renderExplorer);
   explorerSort.addEventListener("change",renderExplorer);
   explorerGagFilter.addEventListener("click",()=>{gagOnly=!gagOnly;renderExplorer();});
-  explorerRefresh.addEventListener("click",loadRepositoryPages);
+  explorerRefresh.addEventListener("click",()=>loadRepositoryPages(true));
+  explorerPrev.addEventListener("click",()=>explorerGrid.scrollBy({left:-Math.max(260,explorerGrid.clientWidth*.8),behavior:"smooth"}));
+  explorerNext.addEventListener("click",()=>explorerGrid.scrollBy({left:Math.max(260,explorerGrid.clientWidth*.8),behavior:"smooth"}));
+  explorerAutoplay.addEventListener("click",()=>{
+    autoplayEnabled=!autoplayEnabled;
+    updateAutoplayControl();
+    autoplayEnabled ? startAutoplay() : stopAutoplay();
+  });
+  explorerGrid.addEventListener("scroll",updateCarouselButtons,{passive:true});
+  explorerGrid.addEventListener("pointerenter",stopAutoplay);
+  explorerGrid.addEventListener("pointerleave",startAutoplay);
+  explorerGrid.addEventListener("focusin",stopAutoplay);
+  explorerGrid.addEventListener("focusout",startAutoplay);
+  document.addEventListener("visibilitychange",()=>document.hidden ? stopAutoplay() : startAutoplay());
+  updateAutoplayControl();
   loadRepositoryPages();
 
   /* Menu mobile */
