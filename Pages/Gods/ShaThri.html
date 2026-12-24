@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080f20">
+  <meta name="description" content="Sha-Thri, divinité médiane des profondeurs, de la stabilité et des mondes enfouis — Sirius’Maat.">
+  <title>Sha-Thri — Sirius’Maat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night:#080f20;--night2:#0d1930;--panel:#101d34;--panel2:#142541;
+      --gold:#c9a96a;--gold2:#ead7a5;--ivory:#eee9dc;--muted:#a9b1bf;
+      --line:rgba(201,169,106,.24);--serif:"Crimson Pro",Georgia,serif;
+      --display:"Cinzel",Georgia,serif;--sans:"Montserrat",Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;min-height:100vh;color:var(--ivory);background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);font-family:var(--serif);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+    a{color:inherit;text-decoration:none}button{font:inherit}
+    .topbar{position:sticky;top:0;z-index:30;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,78px);background:rgba(6,12,24,.88);border-bottom:1px solid rgba(201,169,106,.16);backdrop-filter:blur(18px)}
+    .brand{display:flex;align-items:center;min-width:220px}.brand-name{font:600 16px var(--display);letter-spacing:.2em;color:var(--gold2)}.brand-sub{display:block;margin-top:5px;font:8px var(--sans);letter-spacing:.25em;color:#929cad}
+    .top-actions{display:flex;align-items:center;gap:10px}.lang-btn{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:36px;padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--gold2);cursor:pointer;font:600 10px var(--sans);letter-spacing:.12em;transition:background .25s,border-color .25s}.lang-btn:hover{background:rgba(201,169,106,.1);border-color:var(--gold)}
+    .breadcrumb-wrap{width:min(1160px,calc(100% - 40px));margin:28px auto 0}.breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#929cad;font:500 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}.breadcrumb a{color:var(--gold)}.breadcrumb a:hover{color:var(--gold2)}.breadcrumb-separator{color:#647187}.breadcrumb-current{color:#d7d4ca}
+    .page-intro{text-align:center;padding:65px 22px 34px}.eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font:500 9px var(--sans);letter-spacing:.34em;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+    .page-intro h1{margin:22px 0 13px;font:500 clamp(34px,6vw,62px)/1.12 var(--display);letter-spacing:.055em;color:#f2e6c9}.page-intro p{max-width:760px;margin:0 auto;color:var(--muted);font:20px/1.5 var(--serif)}
+    .article-section{width:min(1080px,calc(100% - 40px));margin:0 auto 90px}.article-shell{position:relative;overflow:hidden;padding:clamp(24px,5vw,58px);border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 58%),linear-gradient(145deg,rgba(16,29,52,.97),rgba(7,15,30,.98));box-shadow:0 25px 80px rgba(0,0,0,.2)}
+    .article-header{position:relative;z-index:1;text-align:center;padding:8px 0 30px}.article-header h2{margin:0 0 12px;color:var(--gold2);font:500 clamp(22px,3vw,30px)/1.3 var(--display)}.article-subtitle{max-width:720px;margin:0 auto;color:#c5cbd0;font:italic 19px/1.5 var(--serif)}.article-byline{margin-top:17px;color:var(--gold);font:600 9px var(--sans);letter-spacing:.15em;text-transform:uppercase}
+    .article-rule{height:1px;margin:28px 0 34px;background:linear-gradient(90deg,transparent,#d5b36a88,transparent)}
+    .article-body{position:relative;z-index:1;color:#e3e2dc;font:19px/1.78 var(--serif)}.article-body p{margin:0 0 22px;text-align:justify}.article-body p:first-of-type:first-letter{float:left;padding:8px 10px 0 0;color:var(--gold);font:600 55px/.85 var(--display)}
+    .article-body h3{margin:48px 0 21px;padding-bottom:12px;border-bottom:1px solid rgba(201,169,106,.2);color:var(--gold2);font:500 clamp(20px,2.6vw,25px)/1.35 var(--display);letter-spacing:.025em}.article-body h4{margin:34px 0 16px;color:#dfc58e;font:500 17px/1.4 var(--display);letter-spacing:.035em}
+    .nature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:22px 0 34px;border:1px solid rgba(201,169,106,.2);background:rgba(201,169,106,.16)}
+    .nature-item{min-height:82px;padding:17px 20px;background:rgba(10,20,37,.94)}.nature-label{display:block;margin-bottom:7px;color:#9ca8b9;font:600 8px var(--sans);letter-spacing:.17em;text-transform:uppercase}.nature-value{color:#ead7a5;font:500 17px/1.45 var(--serif)}
+    .domain-list{display:flex;flex-wrap:wrap;gap:8px}.domain-list span{padding:6px 10px;border:1px solid rgba(201,169,106,.28);color:#e4d2a8;font:500 10px var(--sans);letter-spacing:.04em}
+    .article-quote{margin:42px auto 20px;padding:24px 28px;border-left:2px solid var(--gold);background:rgba(201,169,106,.055);color:#e7d8b4;font:italic 21px/1.6 var(--serif)}
+    .article-closing{max-width:680px;margin:38px auto 0;color:#c9c6ba;text-align:center;font:italic 20px/1.6 var(--serif)}.article-closing:before{content:"✧";display:block;margin-bottom:12px;color:var(--gold);font-size:22px}
+    footer{padding:36px 24px 43px;color:#858fa0;text-align:center;font:9px/1.9 var(--sans);letter-spacing:.08em}footer strong{color:var(--gold);font:500 13px var(--display);letter-spacing:.18em}.footer-rule{width:55px;height:1px;margin:0 auto 21px;background:var(--gold);opacity:.5}footer .legal-notice{max-width:900px;margin:14px auto 0;color:#aab2c0;font:10px/1.7 var(--sans);letter-spacing:.025em}
+    .section-nav{position:fixed;left:18px;top:46%;z-index:40;display:flex;align-items:flex-start;gap:10px;transform:translateY(-50%);font-family:var(--sans)}
+    .section-nav-toggle{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 13px;border:1px solid rgba(201,169,106,.42);border-radius:2px;background:rgba(8,15,32,.94);color:var(--gold2);box-shadow:0 8px 28px rgba(0,0,0,.28);cursor:pointer;backdrop-filter:blur(12px)}
+    .nav-toggle-icon{width:14px;display:grid;gap:4px}.nav-toggle-icon i{display:block;height:1px;background:var(--gold2)}.nav-toggle-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+    .section-nav-panel{width:220px;max-height:min(70vh,620px);overflow:auto;padding:17px 15px;background:rgba(8,15,32,.97);border:1px solid var(--line);box-shadow:0 16px 45px rgba(0,0,0,.38);opacity:0;visibility:hidden;transform:translateX(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+    .section-nav.is-open .section-nav-panel{opacity:1;visibility:visible;transform:translateX(0)}.section-nav-heading{margin:0 0 12px;color:#8794a8;font-size:8px;letter-spacing:.18em}
+    .section-nav-link{display:block;padding:9px 8px;border-left:1px solid rgba(201,169,106,.18);color:#c8cbd0;font-size:10px;letter-spacing:.045em}.section-nav-link:hover,.section-nav-link.is-active{color:var(--gold2);border-left:2px solid var(--gold);background:rgba(201,169,106,.07)}
+    .section-anchor{display:block;position:relative;top:-100px;visibility:hidden}
+    @media(max-width:900px){.section-nav{left:10px}.section-nav-toggle{min-width:42px;padding:0 11px}.nav-toggle-label{display:none}.section-nav-panel{width:195px}}
+    @media(max-width:640px){.topbar{height:68px;padding:0 17px}.brand{min-width:0}.brand-name{font-size:13px;letter-spacing:.12em}.brand-sub{font-size:7px}.breadcrumb-wrap{width:calc(100% - 34px);margin-top:22px}.breadcrumb{font-size:8px;gap:8px}.page-intro{padding:48px 18px 28px}.article-section{width:calc(100% - 24px);margin-bottom:60px}.article-shell{padding:25px 19px}.article-body{font-size:18px}.article-body p{text-align:left}.nature-grid{grid-template-columns:1fr}.article-quote{padding:20px 18px}.section-nav{top:auto;left:10px;bottom:14px;transform:none;align-items:flex-end}.section-nav-panel{position:absolute;left:0;bottom:54px;width:min(230px,calc(100vw - 30px));max-height:65vh}.section-nav-toggle{width:44px;height:44px;justify-content:center;border-radius:50%;padding:0}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+    /* dossier annexe : une seule piece, sans index ni navigation interne */
+    .dossier-launch{display:inline-flex;align-items:center;gap:10px;min-height:42px;margin-top:0;padding:0 14px;border:1px solid rgba(201,169,106,.42);border-left:3px solid var(--gold);border-radius:2px;background:linear-gradient(110deg,rgba(201,169,106,.12),rgba(8,15,32,.96) 58%);color:var(--gold2);cursor:pointer;font:600 9px var(--sans);letter-spacing:.11em;text-transform:uppercase;box-shadow:0 7px 24px rgba(0,0,0,.22);transition:background .22s,border-color .22s,transform .22s}
+    .dossier-launch:before{content:"▤";font-size:15px;color:var(--gold)}
+    .dossier-launch:hover,.dossier-launch:focus-visible{border-color:var(--gold);background:linear-gradient(110deg,rgba(201,169,106,.2),#142541 72%);transform:translateX(2px)}
+    .dossier-backdrop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;background:rgba(2,7,16,.82);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+    .dossier-backdrop.is-open{opacity:1;visibility:visible}
+    .dossier-window{position:relative;display:flex;flex-direction:column;width:min(1080px,97vw);height:min(820px,92vh);overflow:hidden;border:1px solid rgba(201,169,106,.5);background:#111d30;box-shadow:0 34px 110px #000c;transform:translateY(18px) scale(.985);transition:transform .32s cubic-bezier(.2,.75,.2,1)}
+    .dossier-backdrop.is-open .dossier-window{transform:translateY(0) scale(1)}
+    .dossier-top{flex:0 0 70px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#0a1425,#17243a 55%,#0a1425)}
+    .dossier-kicker{color:var(--gold);font:600 8px var(--sans);letter-spacing:.22em;text-transform:uppercase}
+    .dossier-title{margin:5px 0 0;color:var(--gold2);font:500 17px var(--display);letter-spacing:.075em}
+    .dossier-close{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);background:transparent;color:var(--gold2);font-size:21px;cursor:pointer}
+    .dossier-workspace{flex:1;min-height:0;overflow:auto;padding:24px clamp(16px,3vw,34px) 28px;background:radial-gradient(ellipse at 80% 0%,rgba(68,89,120,.18),transparent 48%),#0b1628}
+    .dossier-paper{position:relative;isolation:isolate;width:min(100%,820px);min-height:100%;margin:0 auto;padding:clamp(25px,4vw,48px) clamp(24px,5vw,58px) 38px;color:#292d30;background:linear-gradient(90deg,#e2dccd 0,#f0ecdf 3.5%,#f0ecdf 96%,#d9d1c1 100%);border:1px solid #c2b8a5;box-shadow:0 18px 42px #0007}
+    .dossier-paper:before{content:"";position:absolute;z-index:0;inset:12px;border:1px solid rgba(94,87,72,.22);pointer-events:none}
+    .dossier-paper:after{content:"";position:absolute;left:26px;top:0;bottom:0;width:1px;background:rgba(171,93,76,.23);pointer-events:none}
+    .dossier-paper>*{position:relative;z-index:1}
+    .dossier-paper h3{margin:0 0 25px;padding:0 120px 16px 0;border-bottom:1px solid #aaa18f;color:#303943;font:600 clamp(18px,2.5vw,23px)/1.35 var(--display)}
+    .dossier-paper h4{margin:27px 0 9px;padding-left:12px;border-left:2px solid #9b8050;color:#5a5142;font:700 11px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+    .dossier-paper p{margin:0 0 15px;color:#33383b;font:17px/1.62 var(--serif);text-align:justify;white-space:pre-line}
+    .dossier-paper ul{margin:0 0 18px;padding-left:25px;color:#33383b;font:17px/1.62 var(--serif)}
+    .dossier-paper li{margin:0 0 7px}
+    .dossier-stamp{position:absolute;right:clamp(25px,4vw,48px);top:clamp(23px,4vw,42px);padding:6px 9px;border:1px solid #9e6557;color:#985c4e;font:700 8px var(--sans);letter-spacing:.12em;transform:rotate(-2deg)}
+    .dossier-meta{margin-top:27px;padding-top:13px;border-top:1px solid #b9b09f;color:#6b6a63;font:8px/1.7 var(--sans);letter-spacing:.09em;text-transform:uppercase}
+    @media(max-width:700px){.dossier-backdrop{padding:7px}.dossier-window{width:100%;height:95vh}.dossier-top{flex-basis:62px;padding:0 14px}.dossier-title{font-size:14px}.dossier-workspace{padding:10px 10px 14px}.dossier-paper{min-height:auto;padding:28px 22px 30px 29px}.dossier-paper:after{left:17px}.dossier-paper h3{padding-right:0;padding-top:38px}.dossier-stamp{top:20px;right:22px}.dossier-paper p,.dossier-paper ul{font-size:16px;text-align:left}.dossier-launch{width:auto;min-height:40px;padding:0 11px;font-size:8px}}
+    @media(prefers-reduced-motion:reduce){.dossier-backdrop,.dossier-window,.dossier-launch{transition:none!important}}
+
+
+    #sectionNav.section-nav{position:fixed!important;left:18px!important;top:46vh!important;bottom:auto!important;z-index:1000!important;transform:translateY(-50%)!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;width:max-content;max-width:calc(100vw - 24px)}
+    #sectionNav .section-nav-toggle,#sectionNav .dossier-launch{position:relative;z-index:1001;pointer-events:auto}
+    #sectionNav .section-nav-panel{position:absolute!important;left:calc(100% + 10px)!important;top:0!important;bottom:auto!important;z-index:1002;width:230px;max-height:min(70vh,620px);overflow:auto}
+    #sectionNav .dossier-launch{box-sizing:border-box;width:44px!important;min-width:44px;max-width:44px!important;height:42px;min-height:42px;margin-top:0;padding:0 13px;overflow:hidden;white-space:nowrap;opacity:.72;border-color:rgba(201,169,106,.68);background:rgba(8,15,32,.62);box-shadow:0 4px 15px rgba(0,0,0,.20);transition:width .28s ease,max-width .28s ease,opacity .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
+    #sectionNav .dossier-launch:before{flex:0 0 auto;opacity:.75}
+    #sectionNav .dossier-launch:hover,#sectionNav .dossier-launch:focus-visible,#sectionNav .dossier-launch:focus{width:236px!important;max-width:min(236px,calc(100vw - 30px))!important;opacity:1;border-color:rgba(201,169,106,.72);background:linear-gradient(110deg,rgba(201,169,106,.2),rgba(8,15,32,.97) 58%);box-shadow:0 7px 24px rgba(0,0,0,.22)}
+    #sectionNav.is-dossier-open .dossier-launch{width:44px!important;max-width:44px!important;opacity:.68;pointer-events:none}
+    @media(max-width:640px){#sectionNav.section-nav{left:12px!important;top:auto!important;bottom:14px!important;transform:none!important;max-width:calc(100vw - 24px)}#sectionNav .section-nav-panel{left:0!important;top:auto!important;bottom:calc(100% + 10px)!important;width:min(235px,calc(100vw - 30px))!important;max-height:min(62vh,520px)!important}#sectionNav .dossier-launch:hover,#sectionNav .dossier-launch:focus-visible,#sectionNav .dossier-launch:focus{width:220px!important;max-width:calc(100vw - 30px)!important}}
+    @media(hover:none){#sectionNav .dossier-launch:active{width:220px!important;max-width:calc(100vw - 30px)!important;opacity:1}}
+
+  </style>
+</head>
+<body data-progress-page="sha-thri">
+  <header class="topbar">
+    <a class="brand" href="../../index.html" aria-label="Accueil Sirius’Maat">
+      <span><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub">PORTAIL OFFICIEL</span></span>
+    </a>
+    <div class="top-actions"><button class="lang-btn" id="langToggle" type="button">EN</button></div>
+  </header>
+
+  <div class="breadcrumb-wrap">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <a href="../../index.html" data-fr="Accueil" data-en="Home">Accueil</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Sha-Thri</span>
+    </nav>
+  </div>
+
+  <section class="page-intro">
+    <div class="eyebrow" data-fr="DIVINITÉ MÉDIANE" data-en="INTERMEDIATE DEITY">DIVINITÉ MÉDIANE</div>
+    <h1>Sha-Thri</h1>
+    <p data-fr="La Matriarche de l’Intérieur." data-en="The Matriarch of the Inner World.">La Matriarche de l’Intérieur.</p>
+  </section>
+
+  <main>
+    <section class="article-section">
+      <div class="article-shell">
+        <header class="article-header">
+          <h2 data-fr="La Matriarche de l’Intérieur" data-en="The Matriarch of the Inner World">La Matriarche de l’Intérieur</h2>
+          <p class="article-subtitle" data-fr="« Ce qui tient le monde ne se voit pas. Ce qui le soutient ne cède jamais. »" data-en="“That which holds the world cannot be seen. That which supports it never yields.”">« Ce qui tient le monde ne se voit pas. Ce qui le soutient ne cède jamais. »</p>
+          <div class="article-byline" data-fr="Panthéon de Sirius’Maat" data-en="Pantheon of Sirius’Maat">Panthéon de Sirius’Maat</div>
+        </header>
+        <div class="article-rule"></div>
+
+        <article class="article-body">
+          <span class="section-anchor" id="nature"></span>
+          <h3 data-fr="Nature" data-en="Nature">Nature</h3>
+          <div class="nature-grid">
+            <div class="nature-item"><span class="nature-label" data-fr="Nature" data-en="Nature">Nature</span><span class="nature-value" data-fr="Divinité Médiane" data-en="Intermediate Deity">Divinité Médiane</span></div>
+            <div class="nature-item"><span class="nature-label" data-fr="Essence" data-en="Essence">Essence</span><span class="nature-value" data-fr="Stabilité, persistance, profondeur" data-en="Stability, persistence, depth">Stabilité, persistance, profondeur</span></div>
+            <div class="nature-item"><span class="nature-label" data-fr="Alignement" data-en="Alignment">Alignement</span><span class="nature-value">LN · <span data-fr="Loyal Neutre" data-en="Lawful Neutral">Loyal Neutre</span></span></div>
+            <div class="nature-item"><span class="nature-label" data-fr="Domaines" data-en="Domains">Domaines</span><div class="domain-list"><span>Ordre</span><span data-fr="Vie" data-en="Life">Vie</span><span data-fr="Savoir" data-en="Knowledge">Savoir</span><span data-fr="Nature" data-en="Nature">Nature</span></div></div>
+          </div>
+          <p data-fr="Aussi nommée Sha-Tree, la Matriarche de l’Intérieur." data-en="Also known as Sha-Tree, the Matriarch of the Inner World.">Aussi nommée Sha-Tree, la Matriarche de l’Intérieur.</p>
+
+          <span class="section-anchor" id="description"></span>
+          <h3 data-fr="Description" data-en="Description">Description</h3>
+          <p data-fr="Sha-Thri est la déesse des profondeurs de la terre et des mondes enfouis. Là où d’autres divinités transforment ou détruisent, Sha-Thri maintient, structure et ancre la réalité elle-même." data-en="Sha-Thri is the goddess of the depths of the earth and of buried worlds. Where other deities transform or destroy, Sha-Thri maintains, structures, and anchors reality itself.">Sha-Thri est la déesse des profondeurs de la terre et des mondes enfouis. Là où d’autres divinités transforment ou détruisent, Sha-Thri maintient, structure et ancre la réalité elle-même.</p>
+          <p data-fr="Créatrice de Nu'Thri-Telriod (Tel'Rhiod), le Royaume de l’Intérieur, elle est la patronne des Thri-Kreen de Sirius’Maat, qu’elle guide dans leur évolution, leur organisation et leur maîtrise du monde souterrain. Elle participe activement à leur progrès technologique, influençant leurs structures, leurs machines et leur compréhension de la matière." data-en="Creator of Nu'Thri-Telriod (Tel'Rhiod), the Inner Kingdom, she is the patron of the Thri-Kreen of Sirius’Maat, guiding their evolution, organization, and mastery of the underground world. She actively contributes to their technological progress, influencing their structures, machines, and understanding of matter.">Créatrice de Nu'Thri-Telriod (Tel'Rhiod), le Royaume de l’Intérieur, elle est la patronne des Thri-Kreen de Sirius’Maat, qu’elle guide dans leur évolution, leur organisation et leur maîtrise du monde souterrain. Elle participe activement à leur progrès technologique, influençant leurs structures, leurs machines et leur compréhension de la matière.</p>
+          <p data-fr="Sha-Thri apparaît rarement aux non-Thri-Kreen, et lorsqu’elle le fait, c’est sous des formes massives, minérales ou insectoïdes, difficilement compréhensibles pour les autres peuples." data-en="Sha-Thri rarely appears to non-Thri-Kreen, and when she does, it is in massive, mineral, or insectoid forms that other peoples struggle to understand.">Sha-Thri apparaît rarement aux non-Thri-Kreen, et lorsqu’elle le fait, c’est sous des formes massives, minérales ou insectoïdes, difficilement compréhensibles pour les autres peuples.</p>
+          <p data-fr="Selon une ancienne légende, les ancêtres des Crabb Terraans étaient autrefois des Thri-Kreen rebelles. Sha-Thri les aurait transformés en êtres chaotiques et brutaux, les condamnant à une existence instable, loin de la rigueur et de l’ordre qu’elle incarne." data-en="According to an ancient legend, the ancestors of the Terraan Crabb were once rebellious Thri-Kreen. Sha-Thri is said to have transformed them into chaotic and brutal beings, condemning them to an unstable existence far from the rigor and order she embodies.">Selon une ancienne légende, les ancêtres des Crabb Terraans étaient autrefois des Thri-Kreen rebelles. Sha-Thri les aurait transformés en êtres chaotiques et brutaux, les condamnant à une existence instable, loin de la rigueur et de l’ordre qu’elle incarne.</p>
+
+          <span class="section-anchor" id="manifestations"></span>
+          <h3 data-fr="Manifestations" data-en="Manifestations">Manifestations</h3>
+          <p data-fr="Sha-Thri apparaît sous forme de structures vivantes, de carapaces colossales ou de silhouettes minérales. Elle se manifeste à travers des tremblements ou des déplacements de masse souterraine, mais ne parle presque jamais directement. Sa présence est ressentie comme une pression constante, stable et inévitable." data-en="Sha-Thri appears as living structures, colossal carapaces, or mineral silhouettes. She manifests through tremors or the displacement of vast underground masses, but almost never speaks directly. Her presence is felt as a constant, stable, and inevitable pressure.">Sha-Thri apparaît sous forme de structures vivantes, de carapaces colossales ou de silhouettes minérales. Elle se manifeste à travers des tremblements ou des déplacements de masse souterraine, mais ne parle presque jamais directement. Sa présence est ressentie comme une pression constante, stable et inévitable.</p>
+
+          <span class="section-anchor" id="theologie"></span>
+          <h3 data-fr="Théologie" data-en="Theology">Théologie</h3>
+          <p data-fr="Les Thri-Kreen ne doutent pas de Sha-Thri, mais les autres peuples débattent de sa nature. Certains pensent qu’elle est une divinité consciente guidant son peuple avec précision ; d’autres qu’elle est une force structurelle de l’univers, une incarnation de la stabilité." data-en="The Thri-Kreen do not doubt Sha-Thri, but other peoples debate her nature. Some believe she is a conscious deity guiding her people with precision; others see her as a structural force of the universe, an embodiment of stability.">Les Thri-Kreen ne doutent pas de Sha-Thri, mais les autres peuples débattent de sa nature. Certains pensent qu’elle est une divinité consciente guidant son peuple avec précision ; d’autres qu’elle est une force structurelle de l’univers, une incarnation de la stabilité.</p>
+
+          <span class="section-anchor" id="culte"></span>
+          <h3 data-fr="Culte" data-en="Worship">Culte</h3>
+          <p data-fr="Le culte de Sha-Thri est rigide, structuré et profondément intégré à la société Thri-Kreen. Il ne repose pas sur la foi aveugle, mais sur l’organisation. Les pratiques incluent la construction et l’entretien de structures souterraines parfaites, l’optimisation des ressources naturelles sans déséquilibrer l’écosystème, des rituels de synchronisation collective avec les rythmes de la terre et des décisions communautaires guidées par la logique et la stabilité à long terme." data-en="The worship of Sha-Thri is rigid, structured, and deeply integrated into Thri-Kreen society. It is not based on blind faith, but on organization. Its practices include building and maintaining perfect underground structures, optimizing natural resources without disrupting the ecosystem, collective synchronization rituals attuned to the rhythms of the earth, and community decisions guided by logic and long-term stability.">Le culte de Sha-Thri est rigide, structuré et profondément intégré à la société Thri-Kreen. Il ne repose pas sur la foi aveugle, mais sur l’organisation. Les pratiques incluent la construction et l’entretien de structures souterraines parfaites, l’optimisation des ressources naturelles sans déséquilibrer l’écosystème, des rituels de synchronisation collective avec les rythmes de la terre et des décisions communautaires guidées par la logique et la stabilité à long terme.</p>
+          <p data-fr="Le culte rejette le chaos, l’improvisation et les émotions excessives, considérés comme des menaces à l’équilibre." data-en="The faith rejects chaos, improvisation, and excessive emotion, which are considered threats to balance.">Le culte rejette le chaos, l’improvisation et les émotions excessives, considérés comme des menaces à l’équilibre.</p>
+
+          <span class="section-anchor" id="clerge"></span>
+          <h3 data-fr="Clergé" data-en="Clergy">Clergé</h3>
+          <p data-fr="Les clercs de Sha-Thri sont appelés les Roy-Thri, aristocrates élus divinement. Ils ne sont pas seulement religieux, mais également dirigeants." data-en="The clerics of Sha-Thri are called the Roy-Thri, divinely elected aristocrats. They are not merely religious figures, but also leaders.">Les clercs de Sha-Thri sont appelés les Roy-Thri, aristocrates élus divinement. Ils ne sont pas seulement religieux, mais également dirigeants.</p>
+          <p data-fr="Ils guident les décisions politiques, économiques et écologiques, interprètent la volonté de Sha-Thri à travers les structures et les mouvements de la terre, maintiennent l’ordre et la hiérarchie au sein de la société Thri-Kreen et veillent à ce que toute évolution reste stable et maîtrisée. Leur autorité est absolue mais justifiée par leur capacité à maintenir l’équilibre." data-en="They guide political, economic, and ecological decisions; interpret Sha-Thri’s will through structures and movements of the earth; maintain order and hierarchy within Thri-Kreen society; and ensure that all development remains stable and controlled. Their authority is absolute, justified by their ability to maintain balance.">Ils guident les décisions politiques, économiques et écologiques, interprètent la volonté de Sha-Thri à travers les structures et les mouvements de la terre, maintiennent l’ordre et la hiérarchie au sein de la société Thri-Kreen et veillent à ce que toute évolution reste stable et maîtrisée. Leur autorité est absolue mais justifiée par leur capacité à maintenir l’équilibre.</p>
+
+          <span class="section-anchor" id="influence"></span>
+          <h3 data-fr="Influence" data-en="Influence">Influence</h3>
+          <p data-fr="Sha-Thri influence directement la stabilité des terrains et des structures souterraines, le développement technologique des Thri-Kreen, l’organisation sociale rigide de son peuple et les frontières naturelles entre les mondes de surface et d’intérieur." data-en="Sha-Thri directly influences the stability of terrain and underground structures, the technological development of the Thri-Kreen, the rigid social organization of her people, and the natural boundaries between the surface and inner worlds.">Sha-Thri influence directement la stabilité des terrains et des structures souterraines, le développement technologique des Thri-Kreen, l’organisation sociale rigide de son peuple et les frontières naturelles entre les mondes de surface et d’intérieur.</p>
+          <p data-fr="Son influence est particulièrement visible dans Tel’Rhiod et les galeries profondes de Sirius’Maat, où sa présence limite même celle d’autres entités comme Dolotragor Gherzak, même si évidemment, ces deux entités sont liées. (Voir les dossiers complémentaires pour en savoir plus.)" data-en="Her influence is particularly visible in Tel’Rhiod and the deep galleries of Sirius’Maat, where her presence even limits that of other entities such as Dolotragor Gherzak, although the two entities are, of course, connected. (See the supplementary files for more information.)">Son influence est particulièrement visible dans Tel’Rhiod et les galeries profondes de Sirius’Maat, où sa présence limite même celle d’autres entités comme Dolotragor Gherzak, même si évidemment, ces deux entités sont liées. (Voir les dossiers complémentaires pour en savoir plus.)</p>
+
+          <span class="section-anchor" id="symboles"></span>
+          <h3 data-fr="Symboles" data-en="Symbols">Symboles</h3>
+          <p data-fr="Carapaces segmentées, spirales souterraines, piliers massifs, structures hexagonales, mandibules stylisées." data-en="Segmented carapaces, underground spirals, massive pillars, hexagonal structures, stylized mandibles.">Carapaces segmentées, spirales souterraines, piliers massifs, structures hexagonales, mandibules stylisées.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="section-nav" id="sectionNav">
+    <button class="dossier-launch" id="dossierOpen" type="button" aria-haspopup="dialog" aria-controls="dossierBackdrop" data-fr="Dossiers complémentaires" data-en="Additional files">Dossiers complémentaires</button>
+  </div>
+
+  <footer>
+    <div class="footer-rule"></div>
+    <strong>SIRIUS’MAAT</strong>
+    <p id="footerLine" data-fr="Portail officiel de l’univers Sirius’Maat." data-en="Official portal of the Sirius’Maat universe.">Portail officiel de l’univers Sirius’Maat.</p>
+    <p class="legal-notice" id="legalNotice" data-fr="© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z." data-en="© Sirius’Maat, All rights reserved. The universe, names, texts, and illustrations are the intellectual property of T.T and N.Z.">© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.</p>
+  </footer>
+
+
+  <div class="dossier-backdrop" id="dossierBackdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dossierTitle">
+    <section class="dossier-window">
+      <header class="dossier-top">
+        <div>
+          <div class="dossier-kicker" data-fr="ARCHIVES DE RIVENAL" data-en="RIVENAL ARCHIVES">ARCHIVES DE RIVENAL</div>
+          <h2 class="dossier-title" id="dossierTitle" data-fr="Encyclopédie de Rivenal" data-en="Encyclopedia of Rivenal">Encyclopédie de Rivenal</h2>
+        </div>
+        <button class="dossier-close" id="dossierClose" type="button" aria-label="Fermer">×</button>
+      </header>
+      <div class="dossier-workspace">
+        <article class="dossier-paper">
+          <span class="dossier-stamp" data-fr="COPIE D’ARCHIVE" data-en="ARCHIVE COPY">COPIE D’ARCHIVE</span>
+          <h3 data-fr="Sha-Thri et les Shrakrull" data-en="Sha-Thri and the Shrakrull">Sha-Thri et les Shrakrull</h3>
+
+          <p data-fr="Sha-Thri est véritablement un scout envoyé d’un monde d’insectoïdes parasites qui ont conquis un empire Géant. Ils s’appellent les Shrakrull." data-en="Sha-Thri is in fact a scout sent from a world of parasitic insectoids who conquered a Giant empire. They are called the Shrakrull.">Sha-Thri est véritablement un scout envoyé d’un monde d’insectoïdes parasites qui ont conquis un empire Géant. Ils s’appellent les Shrakrull.</p>
+          <p data-fr="Ils contrôlent la mutation génétique des Géants pour les faire grandir à des tailles absurdes. Sha-Thri est une déesse mineure capable de parasiter d’autres divinités. Elle a parasité Maat (divinité primaire de Sirius’Maat), transformant beaucoup de Crabb en Thri-Kreens. Les Crabb restants ont résisté (car Maat était juste un tout petit peu trop fort), ce qui leur a permis de s’échapper. Ils ont ensuite passé des milliers d’années à vénérer Maat, ce qui a renforcé Maat assez pour fermer les portails, piégeant Sha-Thri sur Sirius’Maat, loin de sa colonie." data-en="They control the genetic mutation of Giants, making them grow to absurd sizes. Sha-Thri is a minor goddess capable of parasitizing other deities. She parasitized Maat (the primary deity of Sirius’Maat), transforming many Crabb into Thri-Kreens. The remaining Crabb resisted (because Maat was just a little too strong), which allowed them to escape. They then spent thousands of years worshipping Maat, strengthening Maat enough to close the portals and trap Sha-Thri on Sirius’Maat, far from her colony.">Ils contrôlent la mutation génétique des Géants pour les faire grandir à des tailles absurdes. Sha-Thri est une déesse mineure capable de parasiter d’autres divinités. Elle a parasité Maat (divinité primaire de Sirius’Maat), transformant beaucoup de Crabb en Thri-Kreens. Les Crabb restants ont résisté (car Maat était juste un tout petit peu trop fort), ce qui leur a permis de s’échapper. Ils ont ensuite passé des milliers d’années à vénérer Maat, ce qui a renforcé Maat assez pour fermer les portails, piégeant Sha-Thri sur Sirius’Maat, loin de sa colonie.</p>
+
+          <p data-fr="Sha-Thri, coincée sur Sirius’Maat, a fait perdre Tel'Riod (ses Shra-Kreen) contre les Sooraa exprès pour qu’Asharana fasse Rouiller (une sorte d’entropie lente et aléatoire unique à Asharana) le Shatrium, ouvrant Sirius’Maat aux autres mondes. Cela a été accompli en Rouillant simultanément Maat (qui est connecté à Sha-Thri via parasitisme), ce qui l’a aidée à contrôler Maat pour ouvrir les portails. Cela a permis aux Géants d’envahir, contrôlés par les Shrakrull." data-en="Trapped on Sirius’Maat, Sha-Thri deliberately made Tel'Riod (her Shra-Kreen) lose against the Sooraa so that Ashararna would Rust the Shatrium — a kind of slow, random entropy unique to Ashararna — opening Sirius’Maat to other worlds. This was achieved by simultaneously Rusting Maat (who is connected to Sha-Thri through parasitism), which helped her control Maat and open the portals. This allowed the Giants, controlled by the Shrakrull, to invade.">Sha-Thri, coincée sur Sirius’Maat, a fait perdre Tel'Riod (ses Shra-Kreen) contre les Sooraa exprès pour qu’Asharana fasse Rouiller (une sorte d’entropie lente et aléatoire unique à Asharana) le Shatrium, ouvrant Sirius’Maat aux autres mondes. Cela a été accompli en Rouillant simultanément Maat (qui est connecté à Sha-Thri via parasitisme), ce qui l’a aidée à contrôler Maat pour ouvrir les portails. Cela a permis aux Géants d’envahir, contrôlés par les Shrakrull.</p>
+
+          <h4 data-fr="Castes des Shrakrull" data-en="Shrakrull Castes">Castes des Shrakrull</h4>
+          <p data-fr="Connus et présents sur Sirius’Maat." data-en="Known and present on Sirius’Maat.">Connus et présents sur Sirius’Maat.</p>
+
+          <h4>Scout</h4>
+          <p data-fr="Divinité mineure, principalement utilisée pour affaiblir une planète cible. Peut devenir plus puissante graduellement en absorbant l’essence divine de son hôte." data-en="Minor deity, primarily used to weaken a target planet. It can gradually become more powerful by absorbing the divine essence of its host.">Divinité mineure, principalement utilisée pour affaiblir une planète cible. Peut devenir plus puissante graduellement en absorbant l’essence divine de son hôte.</p>
+          <p data-fr="Scout présent sur SM : Sha-Thri." data-en="Scout present on SM: Sha-Thri.">Scout présent sur SM : Sha-Thri.</p>
+
+          <h4>Shra-Kreen</h4>
+          <p data-fr="Similaires aux Thri-Kreen, mais distingués par une diversité de formes et une conformité hiérarchique. Créés en corrompant des humanoïdes locaux. Ils peuvent développer une conscience et devenir des Thri-Kreen (ce qui est typiquement empêché par les Shrakrull supérieurs)." data-en="Similar to Thri-Kreen, but distinguished by a diversity of forms and hierarchical conformity. Created by corrupting local humanoids. They can develop consciousness and become Thri-Kreen (something typically prevented by higher-ranking Shrakrull).">Similaires aux Thri-Kreen, mais distingués par une diversité de formes et une conformité hiérarchique. Créés en corrompant des humanoïdes locaux. Ils peuvent développer une conscience et devenir des Thri-Kreen (ce qui est typiquement empêché par les Shrakrull supérieurs).</p>
+          <p data-fr="Colonie Shra-Kreen présente sur SM : Tel'Riod." data-en="Shra-Kreen colony present on SM: Tel'Riod.">Colonie Shra-Kreen présente sur SM : Tel'Riod.</p>
+
+          <h4>Duchesses</h4>
+          <p data-fr="Shra-Kreen évoluées et conscientes. La plupart obéissent aux supérieurs, mais certaines peuvent devenir autonomes et même parasiter un supérieur (ou une autre entité)." data-en="Evolved and conscious Shra-Kreen. Most obey their superiors, but some can become autonomous and even parasitize a superior (or another entity).">Shra-Kreen évoluées et conscientes. La plupart obéissent aux supérieurs, mais certaines peuvent devenir autonomes et même parasiter un supérieur (ou une autre entité).</p>
+          <p data-fr="Sur SM : un « Géant intelligent » est en fait piloté par une Duchesse." data-en="On SM: an “intelligent Giant” is in fact controlled by a Duchess.">Sur SM : un « Géant intelligent » est en fait piloté par une Duchesse.</p>
+
+          <h4>Puceron</h4>
+          <p data-fr="Nom Shrakrull pour une population d’espèce esclave." data-en="Shrakrull term for a population of a slave species.">Nom Shrakrull pour une population d’espèce esclave.</p>
+          <p data-fr="Sur SM : les Géants." data-en="On SM: the Giants.">Sur SM : les Géants.</p>
+
+          <h4 data-fr="Géants libres" data-en="Free Giants">Géants libres</h4>
+          <p data-fr="Sur Sirius’Maat, quelques Duchesses rebelles ont développé une relation symbiotique avec leurs Géants (je théorise que c’est dû à Maat, qui résiste encore et toujours à Sha-Thri). Ces communautés se sont lentement construites au fur et à mesure. La plus connue est Rivenal, créée par la Duchesse Grandidieri et son Géant, Rivus. Des déserteurs des armées de Tel'Riod, maintenant Thri-Kreen (ayant développé une conscience qui les distingue des Shra-Kreen), ont rejoint Grandidieri. Certains sont même repartis à Tel'Riod pour recruter des rebelles potentiels." data-en="On Sirius’Maat, a few rebel Duchesses developed a symbiotic relationship with their Giants (I theorize this is due to Maat, who still resists Sha-Thri). These communities gradually formed over time. The best known is Rivenal, created by Duchess Grandidieri and her Giant, Rivus. Deserters from the armies of Tel'Riod, now Thri-Kreen (having developed a consciousness that distinguishes them from the Shra-Kreen), joined Grandidieri. Some even returned to Tel'Riod to recruit potential rebels.">Sur Sirius’Maat, quelques Duchesses rebelles ont développé une relation symbiotique avec leurs Géants (je théorise que c’est dû à Maat, qui résiste encore et toujours à Sha-Thri). Ces communautés se sont lentement construites au fur et à mesure. La plus connue est Rivenal, créée par la Duchesse Grandidieri et son Géant, Rivus. Des déserteurs des armées de Tel'Riod, maintenant Thri-Kreen (ayant développé une conscience qui les distingue des Shra-Kreen), ont rejoint Grandidieri. Certains sont même repartis à Tel'Riod pour recruter des rebelles potentiels.</p>
+          <p data-fr="Santa Banni, une autre communauté rebelle, a également recruté divers humanoïdes rejetés pour retrouver ensemble la fréquence de Maat, espérant libérer la divinité." data-en="Santa Banni, another rebel community, has also recruited various rejected humanoids to find Maat’s frequency together, hoping to free the deity.">Santa Banni, une autre communauté rebelle, a également recruté divers humanoïdes rejetés pour retrouver ensemble la fréquence de Maat, espérant libérer la divinité.</p>
+
+          <div class="dossier-meta" data-fr="Encyclopédie de Rivenal · Section Origines · Pages 1–3" data-en="Encyclopedia of Rivenal · Origins section · Pages 1–3">Encyclopédie de Rivenal · Section Origines · Pages 1–3</div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="../../SiriusMaat.js"></script>
+  <script>
+    (() => {
+      const toggle = document.getElementById('langToggle');
+      const translatable = document.querySelectorAll('[data-fr], [data-en]');
+      function applyLanguage(lang) {
+        document.documentElement.lang = lang;
+        translatable.forEach(el => {
+          const value = el.getAttribute(lang === 'fr' ? 'data-fr' : 'data-en');
+          if (value !== null) el.textContent = value;
+        });
+        toggle.textContent = lang === 'fr' ? 'EN' : 'FR';
+        toggle.setAttribute('aria-label', lang === 'fr' ? 'Switch to English' : 'Passer en français');
+        localStorage.setItem('siriusmaat-language', lang);
+      }
+      applyLanguage(localStorage.getItem('siriusmaat-language') === 'en' ? 'en' : 'fr');
+      toggle.addEventListener('click', () => applyLanguage(document.documentElement.lang === 'fr' ? 'en' : 'fr'));
+    })();
+
+
+  </script>
+
+  <script>
+    (() => {
+      const backdrop = document.getElementById('dossierBackdrop');
+      const openButton = document.getElementById('dossierOpen');
+      const closeButton = document.getElementById('dossierClose');
+      const nav = document.getElementById('sectionNav');
+      if (!backdrop || !openButton || !closeButton) return;
+      let previousFocus = null;
+      const open = () => {
+        previousFocus = document.activeElement;
+        backdrop.classList.add('is-open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        nav?.classList.add('is-dossier-open');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
+      };
+      const close = () => {
+        backdrop.classList.remove('is-open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        nav?.classList.remove('is-dossier-open');
+        document.body.style.overflow = '';
+        if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+        else openButton.focus();
+      };
+      openButton.addEventListener('click', open);
+      closeButton.addEventListener('click', close);
+      backdrop.addEventListener('click', event => { if (event.target === backdrop) close(); });
+      document.addEventListener('keydown', event => {
+        if (!backdrop.classList.contains('is-open')) return;
+        if (event.key === 'Escape') close();
+        if (event.key === 'Tab') {
+          const focusables = [...backdrop.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];
+          if (!focusables.length) return;
+          const first = focusables[0], last = focusables[focusables.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
