@@ -1219,7 +1219,127 @@
       .explorer-card{animation:none;opacity:1;transform:none;transition:none}
       .explorer-card:before,.explorer-card:after,.explorer-card-orbit{transition:none}
     }
-</style>
+
+    /* Sirius'Maat — carrousel 3D éditorial, sans défilement */
+    .explorer-carousel-frame{
+      position:relative;
+      margin:0 -18px;
+      padding:18px 18px 22px;
+      perspective:1500px;
+      perspective-origin:50% 44%;
+      overflow:hidden;
+    }
+    .explorer-grid{
+      position:relative;
+      display:block;
+      width:100%;
+      height:clamp(340px,39vw,430px);
+      min-width:0;
+      padding:0;
+      margin:0;
+      overflow:hidden;
+      isolation:isolate;
+      perspective:1500px;
+      touch-action:pan-y;
+      cursor:default;
+      scroll-snap-type:none;
+      overscroll-behavior:initial;
+    }
+    .explorer-grid::-webkit-scrollbar{display:none}
+    .explorer-card{
+      position:absolute;
+      left:50%;
+      top:50%;
+      display:flex;
+      flex:initial;
+      width:clamp(250px,34vw,390px);
+      height:clamp(285px,32vw,350px);
+      min-height:0;
+      padding:27px 28px 23px;
+      transform-origin:50% 55%;
+      transform:
+        translate(-50%,-50%)
+        translateX(calc(var(--slide-offset) * min(27vw,310px)))
+        translateZ(calc(var(--slide-depth) * 1px))
+        rotateY(calc(var(--slide-offset) * -25deg))
+        scale(var(--slide-scale));
+      opacity:var(--slide-opacity);
+      filter:blur(var(--slide-blur));
+      z-index:var(--slide-z);
+      pointer-events:var(--slide-pointer);
+      visibility:var(--slide-visibility);
+      border:1px solid rgba(201,169,106,.3);
+      border-radius:3px;
+      background:
+        radial-gradient(ellipse at 80% 8%,rgba(201,169,106,.18),transparent 40%),
+        linear-gradient(150deg,rgba(24,42,70,.99),rgba(7,15,29,.99) 76%);
+      box-shadow:
+        0 34px 70px rgba(0,0,0,.48),
+        0 8px 24px rgba(0,0,0,.25),
+        inset 0 1px rgba(255,255,255,.07);
+      animation:none;
+      transition:
+        transform 950ms cubic-bezier(.2,.72,.18,1),
+        opacity 800ms ease,
+        filter 800ms ease,
+        box-shadow 800ms ease,
+        border-color 800ms ease;
+      will-change:transform,opacity,filter;
+    }
+    .explorer-card[aria-current="true"]{
+      border-color:rgba(234,215,165,.68);
+      box-shadow:
+        0 42px 90px rgba(0,0,0,.56),
+        0 0 42px rgba(201,169,106,.12),
+        inset 0 1px rgba(255,255,255,.1);
+    }
+    .explorer-card:focus-visible{outline:2px solid var(--gold2);outline-offset:5px}
+    .explorer-card h3{font-size:clamp(20px,2.1vw,26px)}
+    .explorer-card p{font-size:16px;line-height:1.55}
+    .explorer-card-orbit{right:-32px;top:38px;width:160px;height:160px}
+    .explorer-card-top{font-size:8px}
+    .explorer-card-index{letter-spacing:.23em}
+    .explorer-arrow{top:50%;width:46px;height:46px}
+    .explorer-arrow-prev{left:12px;transform:translateY(-50%)}
+    .explorer-arrow-next{right:12px;transform:translateY(-50%)}
+    .explorer-arrow-prev:hover,.explorer-arrow-next:hover{transform:translateY(-50%) scale(1.09)}
+    .explorer-arrow:disabled{opacity:.2}
+    .explorer-carousel-footer{padding:4px 5px 0}
+    .explorer-progress{height:2px}
+    .explorer-progress span{transition:width 700ms cubic-bezier(.2,.7,.2,1)}
+    .explorer-autoplay{min-width:92px}
+    .explorer-card:before{z-index:0;pointer-events:none}
+    .explorer-card-orbit,.explorer-card-top,.explorer-card-content,.explorer-card-bottom{z-index:1}
+    @media(max-width:760px){
+      .explorer-carousel-frame{margin:0 -12px;padding:12px 12px 18px}
+      .explorer-grid{height:370px}
+      .explorer-card{
+        width:min(76vw,330px);
+        height:310px;
+        transform:
+          translate(-50%,-50%)
+          translateX(calc(var(--slide-offset) * min(24vw,220px)))
+          translateZ(calc(var(--slide-depth) * 1px))
+          rotateY(calc(var(--slide-offset) * -22deg))
+          scale(var(--slide-scale));
+      }
+      .explorer-arrow{width:37px;height:37px;font-size:23px}
+      .explorer-arrow-prev{left:5px}
+      .explorer-arrow-next{right:5px}
+    }
+    @media(max-width:420px){
+      .explorer-grid{height:350px}
+      .explorer-card{width:min(78vw,310px);height:300px;padding:22px 21px 19px}
+      .explorer-card p{font-size:15px}
+      .explorer-carousel-footer{gap:9px}
+      .explorer-carousel-controls{gap:10px}
+      .explorer-position{min-width:52px;font-size:8px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .explorer-card,.explorer-progress span{transition:none!important}
+    }
+
+  </style>
 </head>
 
 <body>
@@ -2173,9 +2293,8 @@
   let recentActivity = [];
   let autoAdvance = true;
   let autoTimer = null;
-  let scrollFrame = null;
-  let pointerStart = null;
-  let dragging = false;
+  let activeSlide = 0;
+  let carouselCards = [];
 
   const explorerText = () => currentLanguage === "fr" ? {
     loading:"Connexion au catalogue GitHub…",
@@ -2280,51 +2399,70 @@
     explorerCountLabel.textContent = t.pages;
     explorerEmpty.hidden = list.length !== 0;
     explorerEmpty.textContent = t.none;
+    activeSlide = 0;
 
     explorerGrid.innerHTML = list.map((page,index) => {
       const categoryName = categoryLabel(categoryForPage(page.path));
       const href = encodeURI(page.path).replace(/#/g,"%23");
       const date = page.lastCommit ? new Date(page.lastCommit*1000).toLocaleDateString(currentLanguage,{year:"numeric",month:"short",day:"numeric"}) : "";
       const meta = date ? `${currentLanguage === "fr" ? "Actualisé" : "Updated"} · ${escapeExplorer(date)}` : categoryName;
-      return `<a class="explorer-card" href="${href}" data-index="${index}" style="--card-delay:${Math.min(index,12)*48}ms">
+      return `<a class="explorer-card" href="${href}" data-index="${index}">
         <span class="explorer-card-orbit" aria-hidden="true"></span>
         <span class="explorer-card-top"><span>${escapeExplorer(categoryName)}</span><span class="explorer-card-icon" aria-hidden="true">${categoryForPage(page.path)==="gagnemons"?"✦":"◇"}</span></span>
         <span class="explorer-card-content"><span class="explorer-card-index">${String(index+1).padStart(2,"0")} / ${String(list.length).padStart(2,"0")}</span>
         <h3>${escapeExplorer(pageTitle(page.path))}</h3><p>${escapeExplorer(cardDescription(categoryForPage(page.path)))}</p></span>
-        <span class="explorer-card-bottom"><span>${escapeExplorer(meta)}</span><span class="explorer-card-cta">${currentLanguage === "fr" ? "OUVRIR" : "OPEN"} <b aria-hidden="true">↗</b></span></span>
+        <span class="explorer-card-bottom"><span>${escapeExplorer(meta)}</span><span class="explorer-card-cta">${currentLanguage === "fr" ? "DÉCOUVRIR" : "DISCOVER"} <b aria-hidden="true">↗</b></span></span>
       </a>`;
     }).join("");
 
+    carouselCards = [...explorerGrid.querySelectorAll(".explorer-card")];
     updateCarouselState();
     stopAutoAdvance();
-    requestAnimationFrame(() => {
-      explorerGrid.scrollTo({left:0,behavior:"instant"});
-      updateCarouselState();
-      startAutoAdvance();
-    });
+    startAutoAdvance();
   }
 
   function updateCarouselState() {
-    const maxScroll = Math.max(0,explorerGrid.scrollWidth-explorerGrid.clientWidth);
-    const progress = maxScroll ? explorerGrid.scrollLeft/maxScroll : 0;
-    explorerProgress.style.width = `${Math.max(4,progress*100)}%`;
-    const cards = [...explorerGrid.querySelectorAll(".explorer-card")];
-    const cardWidth = cards[0]?.getBoundingClientRect().width || 1;
-    const step = cardWidth + 20;
-    const current = cards.length ? Math.min(cards.length,Math.floor((explorerGrid.scrollLeft+step*.35)/step)+1) : 0;
-    explorerPosition.textContent = `${String(current).padStart(2,"0")} / ${String(cards.length).padStart(2,"0")}`;
-    explorerPrev.disabled = explorerGrid.scrollLeft < 4;
-    explorerNext.disabled = explorerGrid.scrollLeft >= maxScroll-4;
-    explorerPrev.hidden = cards.length < 2;
-    explorerNext.hidden = cards.length < 2;
-    explorerAutoplay.hidden = cards.length < 2;
+    const count = carouselCards.length;
+    carouselCards.forEach((card,index) => {
+      let offset = index - activeSlide;
+      // Wrap around so the deck always feels continuous.
+      if (offset > count / 2) offset -= count;
+      if (offset < -count / 2) offset += count;
+
+      const distance = Math.abs(offset);
+      const visible = distance <= 2;
+      const scale = distance === 0 ? 1 : distance === 1 ? .82 : .66;
+      const opacity = distance === 0 ? 1 : distance === 1 ? .72 : distance === 2 ? .34 : 0;
+      const depth = distance === 0 ? 90 : distance === 1 ? -70 : -230;
+      const blur = distance === 0 ? "0px" : distance === 1 ? ".35px" : "1.5px";
+
+      card.style.setProperty("--slide-offset",String(offset));
+      card.style.setProperty("--slide-depth",String(depth));
+      card.style.setProperty("--slide-scale",String(scale));
+      card.style.setProperty("--slide-opacity",String(opacity));
+      card.style.setProperty("--slide-blur",blur);
+      card.style.setProperty("--slide-z",String(10-distance));
+      card.style.setProperty("--slide-pointer",offset === 0 ? "auto" : "none");
+      card.style.setProperty("--slide-visibility",visible ? "visible" : "hidden");
+      card.setAttribute("aria-current",String(offset === 0));
+      card.setAttribute("aria-hidden",String(!visible));
+      card.tabIndex = offset === 0 ? 0 : -1;
+    });
+
+    const current = count ? activeSlide + 1 : 0;
+    explorerPosition.textContent = `${String(current).padStart(2,"0")} / ${String(count).padStart(2,"0")}`;
+    explorerProgress.style.width = `${count ? current/count*100 : 0}%`;
+    explorerPrev.disabled = count < 2;
+    explorerNext.disabled = count < 2;
+    explorerPrev.hidden = count < 2;
+    explorerNext.hidden = count < 2;
+    explorerAutoplay.hidden = count < 2;
   }
 
   function moveCarousel(direction) {
-    const card = explorerGrid.querySelector(".explorer-card");
-    if (!card) return;
-    const gap = parseFloat(getComputedStyle(explorerGrid).columnGap) || 20;
-    explorerGrid.scrollBy({left:direction*(card.getBoundingClientRect().width+gap),behavior:"smooth"});
+    if (carouselCards.length < 2) return;
+    activeSlide = (activeSlide + direction + carouselCards.length) % carouselCards.length;
+    updateCarouselState();
   }
 
   function stopAutoAdvance() {
@@ -2334,13 +2472,8 @@
 
   function startAutoAdvance() {
     stopAutoAdvance();
-    if (!autoAdvance || document.hidden || explorerGrid.querySelectorAll(".explorer-card").length < 2) return;
-    autoTimer = setInterval(() => {
-      const max = explorerGrid.scrollWidth-explorerGrid.clientWidth;
-      if (max <= 2) return;
-      if (explorerGrid.scrollLeft >= max-8) explorerGrid.scrollTo({left:0,behavior:"smooth"});
-      else moveCarousel(1);
-    }, 1700);
+    if (!autoAdvance || document.hidden || carouselCards.length < 2) return;
+    autoTimer = setInterval(() => moveCarousel(1), 4200);
   }
 
   function updateAutoButton() {
@@ -2430,6 +2563,8 @@
       } else {
         explorerStatus.textContent = t.failed;
         explorerGrid.innerHTML = "";
+        carouselCards = [];
+        updateCarouselState();
         explorerEmpty.hidden = false;
         explorerEmpty.textContent = t.failed;
       }
@@ -2443,42 +2578,13 @@
   explorerCategory.addEventListener("change",renderExplorer);
   explorerSort.addEventListener("change",renderExplorer);
   explorerRefresh.addEventListener("click",loadRepositoryPages);
-  explorerPrev.addEventListener("click",()=>{stopAutoAdvance();moveCarousel(-1);});
-  explorerNext.addEventListener("click",()=>{stopAutoAdvance();moveCarousel(1);});
+  explorerPrev.addEventListener("click",()=>{moveCarousel(-1);if(autoAdvance)startAutoAdvance();});
+  explorerNext.addEventListener("click",()=>{moveCarousel(1);if(autoAdvance)startAutoAdvance();});
   explorerAutoplay.addEventListener("click",()=>{
     autoAdvance=!autoAdvance;
     updateAutoButton();
     if (autoAdvance) startAutoAdvance(); else stopAutoAdvance();
   });
-  explorerGrid.addEventListener("scroll",()=>{
-    if (scrollFrame) cancelAnimationFrame(scrollFrame);
-    scrollFrame=requestAnimationFrame(updateCarouselState);
-  },{passive:true});
-  explorerGrid.addEventListener("pointerdown",event=>{
-    pointerStart={x:event.clientX,left:explorerGrid.scrollLeft,id:event.pointerId};
-    dragging=false;
-    stopAutoAdvance();
-    try { explorerGrid.setPointerCapture(event.pointerId); } catch {}
-  });
-  explorerGrid.addEventListener("pointermove",event=>{
-    if (!pointerStart) return;
-    const dx=event.clientX-pointerStart.x;
-    if (Math.abs(dx)>7) {
-      dragging=true;
-      explorerGrid.scrollLeft=pointerStart.left-dx;
-    }
-  });
-  ["pointerup","pointercancel"].forEach(type=>explorerGrid.addEventListener(type,event=>{
-    if (pointerStart) {
-      try { explorerGrid.releasePointerCapture(pointerStart.id); } catch {}
-    }
-    pointerStart=null;
-    if (dragging) setTimeout(()=>{dragging=false;},80);
-    if (autoAdvance) startAutoAdvance();
-  }));
-  explorerGrid.addEventListener("click",event=>{
-    if (dragging) { event.preventDefault(); event.stopPropagation(); dragging=false; }
-  },true);
   explorerGrid.addEventListener("mouseenter",stopAutoAdvance);
   explorerGrid.addEventListener("mouseleave",()=>{if(autoAdvance)startAutoAdvance();});
   explorerGrid.addEventListener("focusin",stopAutoAdvance);
