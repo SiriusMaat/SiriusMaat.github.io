@@ -1339,6 +1339,92 @@
       .explorer-card,.explorer-progress span{transition:none!important}
     }
 
+  
+    /* Ajustement 3D — profondeur plus lisible, hover calme */
+    .explorer-grid{
+      height:clamp(365px,42vw,465px);
+      perspective:1900px;
+      transform-style:preserve-3d;
+    }
+    .explorer-card{
+      width:clamp(270px,32vw,385px);
+      height:clamp(300px,33vw,365px);
+      transform-style:preserve-3d;
+      backface-visibility:hidden;
+      transition:
+        transform 1050ms cubic-bezier(.16,1,.3,1),
+        opacity 850ms ease,
+        filter 850ms ease,
+        box-shadow 500ms ease,
+        border-color 500ms ease;
+    }
+    .explorer-card[aria-current="true"]{
+      box-shadow:
+        0 48px 100px rgba(0,0,0,.62),
+        0 0 55px rgba(201,169,106,.16),
+        inset 0 1px rgba(255,255,255,.12);
+    }
+    /* Aucun saut, zoom ou rotation au survol : la perspective reste stable. */
+    .explorer-card:hover,
+    .explorer-card:focus-visible{
+      transform:
+        translate(-50%,-50%)
+        translateX(calc(var(--slide-offset) * min(27vw,310px)))
+        translateZ(calc(var(--slide-depth) * 1px))
+        rotateY(calc(var(--slide-offset) * -25deg))
+        scale(var(--slide-scale));
+      border-color:rgba(234,215,165,.78);
+      filter:brightness(1.09) saturate(1.06) blur(var(--slide-blur));
+      box-shadow:
+        0 48px 100px rgba(0,0,0,.62),
+        0 0 42px rgba(201,169,106,.17),
+        inset 0 1px rgba(255,255,255,.12);
+      outline:none;
+    }
+    .explorer-card:before{
+      opacity:.45;
+      transform:none!important;
+      transition:opacity 450ms ease;
+    }
+    .explorer-card:hover:before,
+    .explorer-card:focus-visible:before{opacity:.8}
+    .explorer-card:after{
+      transform:none!important;
+      transition:opacity 450ms ease,border-color 450ms ease;
+      opacity:.8;
+    }
+    .explorer-card:hover:after{border-color:rgba(234,215,165,.32);opacity:1}
+    .explorer-card-icon,
+    .explorer-card-orbit{transition:none!important}
+    .explorer-card:hover .explorer-card-icon{transform:none!important;background:transparent}
+    .explorer-card:hover .explorer-card-orbit{transform:none!important}
+    .explorer-card-cta b{transition:transform 350ms ease}
+    .explorer-card:hover .explorer-card-cta b{transform:translate(3px,-2px)}
+    @media(max-width:760px){
+      .explorer-grid{height:390px}
+      .explorer-card{
+        width:min(76vw,330px);
+        height:315px;
+        transform:
+          translate(-50%,-50%)
+          translateX(calc(var(--slide-offset) * min(24vw,220px)))
+          translateZ(calc(var(--slide-depth) * 1px))
+          rotateY(calc(var(--slide-offset) * -25deg))
+          scale(var(--slide-scale));
+      }
+      .explorer-card:hover,.explorer-card:focus-visible{
+        transform:
+          translate(-50%,-50%)
+          translateX(calc(var(--slide-offset) * min(24vw,220px)))
+          translateZ(calc(var(--slide-depth) * 1px))
+          rotateY(calc(var(--slide-offset) * -25deg))
+          scale(var(--slide-scale));
+      }
+    }
+    @media(prefers-reduced-motion:reduce){
+      .explorer-card{transition:none!important}
+    }
+
   </style>
 </head>
 
@@ -2473,7 +2559,7 @@
   function startAutoAdvance() {
     stopAutoAdvance();
     if (!autoAdvance || document.hidden || carouselCards.length < 2) return;
-    autoTimer = setInterval(() => moveCarousel(1), 4200);
+    autoTimer = setInterval(() => moveCarousel(1), 2000);
   }
 
   function updateAutoButton() {
