@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080f20">
+  <meta name="description" content="Krackabraham, divinité primordiale de l’invention et des explosions — Sirius’Maat.">
+  <title>Krackabraham — Sirius’Maat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night:#080f20;--night2:#0d1930;--panel:#101d34;--panel2:#142541;
+      --gold:#c9a96a;--gold2:#ead7a5;--ivory:#eee9dc;--muted:#a9b1bf;
+      --line:rgba(201,169,106,.24);--serif:"Crimson Pro",Georgia,serif;
+      --display:"Cinzel",Georgia,serif;--sans:"Montserrat",Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;min-height:100vh;color:var(--ivory);background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);font-family:var(--serif);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+    a{color:inherit;text-decoration:none}button{font:inherit}
+    .topbar{position:sticky;top:0;z-index:30;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,78px);background:rgba(6,12,24,.88);border-bottom:1px solid rgba(201,169,106,.16);backdrop-filter:blur(18px)}
+    .brand{display:flex;align-items:center;min-width:220px}.brand-name{font:600 16px var(--display);letter-spacing:.2em;color:var(--gold2)}.brand-sub{display:block;margin-top:5px;font:8px var(--sans);letter-spacing:.25em;color:#929cad}
+    .top-actions{display:flex;align-items:center;gap:10px}.lang-btn{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:36px;padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--gold2);cursor:pointer;font:600 10px var(--sans);letter-spacing:.12em;transition:background .25s,border-color .25s}.lang-btn:hover{background:rgba(201,169,106,.1);border-color:var(--gold)}
+    .breadcrumb-wrap{width:min(1160px,calc(100% - 40px));margin:28px auto 0}.breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#929cad;font:500 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}.breadcrumb a{color:var(--gold)}.breadcrumb a:hover{color:var(--gold2)}.breadcrumb-separator{color:#647187}.breadcrumb-current{color:#d7d4ca}
+    .page-intro{text-align:center;padding:65px 22px 34px}.eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font:500 9px var(--sans);letter-spacing:.34em;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+    .page-intro h1{margin:22px 0 13px;font:500 clamp(34px,6vw,62px)/1.12 var(--display);letter-spacing:.055em;color:#f2e6c9}.page-intro p{max-width:760px;margin:0 auto;color:var(--muted);font:20px/1.5 var(--serif)}
+    .article-section{width:min(1080px,calc(100% - 40px));margin:0 auto 90px}.article-shell{position:relative;overflow:hidden;padding:clamp(24px,5vw,58px);border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 58%),linear-gradient(145deg,rgba(16,29,52,.97),rgba(7,15,30,.98));box-shadow:0 25px 80px rgba(0,0,0,.2)}
+    .article-header{position:relative;z-index:1;text-align:center;padding:8px 0 30px}.article-header h2{margin:0 0 12px;color:var(--gold2);font:500 clamp(22px,3vw,30px)/1.3 var(--display)}.article-subtitle{max-width:720px;margin:0 auto;color:#c5cbd0;font:italic 19px/1.5 var(--serif)}.article-byline{margin-top:17px;color:var(--gold);font:600 9px var(--sans);letter-spacing:.15em;text-transform:uppercase}
+    .article-rule{height:1px;margin:28px 0 34px;background:linear-gradient(90deg,transparent,#d5b36a88,transparent)}
+    .article-body{position:relative;z-index:1;color:#e3e2dc;font:19px/1.78 var(--serif)}.article-body p{margin:0 0 22px;text-align:justify}.article-body p:first-of-type:first-letter{float:left;padding:8px 10px 0 0;color:var(--gold);font:600 55px/.85 var(--display)}
+    .article-body h3{margin:48px 0 21px;padding-bottom:12px;border-bottom:1px solid rgba(201,169,106,.2);color:var(--gold2);font:500 clamp(20px,2.6vw,25px)/1.35 var(--display);letter-spacing:.025em}.article-body h4{margin:34px 0 16px;color:#dfc58e;font:500 17px/1.4 var(--display);letter-spacing:.035em}
+    .nature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:22px 0 34px;border:1px solid rgba(201,169,106,.2);background:rgba(201,169,106,.16)}
+    .nature-item{min-height:82px;padding:17px 20px;background:rgba(10,20,37,.94)}.nature-label{display:block;margin-bottom:7px;color:#9ca8b9;font:600 8px var(--sans);letter-spacing:.17em;text-transform:uppercase}.nature-value{color:#ead7a5;font:500 17px/1.45 var(--serif)}
+    .domain-list{display:flex;flex-wrap:wrap;gap:8px}.domain-list span{padding:6px 10px;border:1px solid rgba(201,169,106,.28);color:#e4d2a8;font:500 10px var(--sans);letter-spacing:.04em}
+    .article-quote{margin:42px auto 20px;padding:24px 28px;border-left:2px solid var(--gold);background:rgba(201,169,106,.055);color:#e7d8b4;font:italic 21px/1.6 var(--serif)}
+    .article-closing{max-width:680px;margin:38px auto 0;color:#c9c6ba;text-align:center;font:italic 20px/1.6 var(--serif)}.article-closing:before{content:"✧";display:block;margin-bottom:12px;color:var(--gold);font-size:22px}
+    footer{padding:36px 24px 43px;color:#858fa0;text-align:center;font:9px/1.9 var(--sans);letter-spacing:.08em}footer strong{color:var(--gold);font:500 13px var(--display);letter-spacing:.18em}.footer-rule{width:55px;height:1px;margin:0 auto 21px;background:var(--gold);opacity:.5}footer .legal-notice{max-width:900px;margin:14px auto 0;color:#aab2c0;font:10px/1.7 var(--sans);letter-spacing:.025em}
+    .section-nav{position:fixed;left:18px;top:46%;z-index:40;display:flex;align-items:flex-start;gap:10px;transform:translateY(-50%);font-family:var(--sans)}
+    .section-nav-toggle{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 13px;border:1px solid rgba(201,169,106,.42);border-radius:2px;background:rgba(8,15,32,.94);color:var(--gold2);box-shadow:0 8px 28px rgba(0,0,0,.28);cursor:pointer;backdrop-filter:blur(12px)}
+    .nav-toggle-icon{width:14px;display:grid;gap:4px}.nav-toggle-icon i{display:block;height:1px;background:var(--gold2)}.nav-toggle-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+    .section-nav-panel{width:220px;max-height:min(70vh,620px);overflow:auto;padding:17px 15px;background:rgba(8,15,32,.97);border:1px solid var(--line);box-shadow:0 16px 45px rgba(0,0,0,.38);opacity:0;visibility:hidden;transform:translateX(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+    .section-nav.is-open .section-nav-panel{opacity:1;visibility:visible;transform:translateX(0)}.section-nav-heading{margin:0 0 12px;color:#8794a8;font-size:8px;letter-spacing:.18em}
+    .section-nav-link{display:block;padding:9px 8px;border-left:1px solid rgba(201,169,106,.18);color:#c8cbd0;font-size:10px;letter-spacing:.045em}.section-nav-link:hover,.section-nav-link.is-active{color:var(--gold2);border-left:2px solid var(--gold);background:rgba(201,169,106,.07)}
+    .section-anchor{display:block;position:relative;top:-100px;visibility:hidden}
+    @media(max-width:900px){.section-nav{left:10px}.section-nav-toggle{min-width:42px;padding:0 11px}.nav-toggle-label{display:none}.section-nav-panel{width:195px}}
+    @media(max-width:640px){.topbar{height:68px;padding:0 17px}.brand{min-width:0}.brand-name{font-size:13px;letter-spacing:.12em}.brand-sub{font-size:7px}.breadcrumb-wrap{width:calc(100% - 34px);margin-top:22px}.breadcrumb{font-size:8px;gap:8px}.page-intro{padding:48px 18px 28px}.article-section{width:calc(100% - 24px);margin-bottom:60px}.article-shell{padding:25px 19px}.article-body{font-size:18px}.article-body p{text-align:left}.nature-grid{grid-template-columns:1fr}.article-quote{padding:20px 18px}.section-nav{top:auto;left:10px;bottom:14px;transform:none;align-items:flex-end}.section-nav-panel{position:absolute;left:0;bottom:54px;width:min(230px,calc(100vw - 30px));max-height:65vh}.section-nav-toggle{width:44px;height:44px;justify-content:center;border-radius:50%;padding:0}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body data-progress-page="krackabraham">
+  <header class="topbar">
+    <a class="brand" href="../../index.html" aria-label="Accueil Sirius’Maat">
+      <span><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub">PORTAIL OFFICIEL</span></span>
+    </a>
+    <div class="top-actions"><button class="lang-btn" id="langToggle" type="button">EN</button></div>
+  </header>
+
+  <div class="breadcrumb-wrap">
+    <nav class="breadcrumb" aria-label="Fil d’Ariane">
+      <a href="../../index.html" data-fr="Accueil" data-en="Home">Accueil</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Krackabraham</span>
+    </nav>
+  </div>
+
+  <section class="page-intro">
+    <div class="eyebrow" data-fr="DIVINITÉ PRIMORDIALE" data-en="PRIMORDIAL DEITY">DIVINITÉ PRIMORDIALE</div>
+    <h1>Krackabraham</h1>
+    <p data-fr="Dieu du feu, des explosions et de l’invention." data-en="God of fire, explosions, and invention.">Dieu du feu, des explosions et de l’invention.</p>
+  </section>
+
+  <main>
+    <section class="article-section">
+      <div class="article-shell">
+        <header class="article-header">
+          <h2 data-fr="Le Génie de l’Étincelle" data-en="The Genius of the Spark">Le Génie de l’Étincelle</h2>
+          <p class="article-subtitle" data-fr="« Une idée n’existe que lorsqu’elle explose. »" data-en="“An idea does not exist until it explodes.”">« Une idée n’existe que lorsqu’elle explose. »</p>
+          <div class="article-byline" data-fr="Panthéon de Sirius’Maat" data-en="Pantheon of Sirius’Maat">Panthéon de Sirius’Maat</div>
+        </header>
+        <div class="article-rule"></div>
+
+        <article class="article-body">
+          <span class="section-anchor" id="nature"></span>
+          <h3 data-fr="Nature" data-en="Nature">Nature</h3>
+          <div class="nature-grid">
+            <div class="nature-item"><span class="nature-label" data-fr="Nature" data-en="Nature">Nature</span><span class="nature-value" data-fr="Divinité Primordiale" data-en="Primordial Deity">Divinité Primordiale</span></div>
+            <div class="nature-item"><span class="nature-label" data-fr="Essence" data-en="Essence">Essence</span><span class="nature-value" data-fr="Invention, illumination, explosion" data-en="Invention, illumination, explosion">Invention, illumination, explosion</span></div>
+            <div class="nature-item"><span class="nature-label" data-fr="Alignement" data-en="Alignment">Alignement</span><span class="nature-value">CB · <span data-fr="Chaotique Bon" data-en="Chaotic Good">Chaotique Bon</span></span></div>
+            <div class="nature-item"><span class="nature-label" data-fr="Domaines" data-en="Domains">Domaines</span><div class="domain-list"><span data-fr="Forge" data-en="Forge">Forge</span><span data-fr="Lumière" data-en="Light">Lumière</span><span data-fr="Savoir" data-en="Knowledge">Savoir</span></div></div>
+          </div>
+
+          <span class="section-anchor" id="description"></span>
+          <h3 data-fr="Description" data-en="Description">Description</h3>
+          <p data-fr="Krackabraham est le dieu du feu et des explosions, incarnation de l’étincelle de génie et de la réalisation soudaine. Il symbolise autant la clarté d’une idée brillante que la violence de sa manifestation. Chez lui, comprendre et détruire sont souvent deux étapes du même processus." data-en="Krackabraham is the god of fire and explosions, the embodiment of the spark of genius and sudden realization. He represents both the clarity of a brilliant idea and the force of its manifestation. To him, understanding and destruction are often two stages of the same process.">Krackabraham est le dieu du feu et des explosions, incarnation de l’étincelle de génie et de la réalisation soudaine. Il symbolise autant la clarté d’une idée brillante que la violence de sa manifestation. Chez lui, comprendre et détruire sont souvent deux étapes du même processus.</p>
+          <p data-fr="Il se présente volontiers aux mortels de manière théâtrale, apparaissant dans des éclats de lumière, des détonations ou des flammes parfaitement inutiles mais impressionnantes. Contrairement à d’autres divinités, il aime être reconnu, questionné et même contredit." data-en="He readily presents himself to mortals in a theatrical manner, appearing in flashes of light, detonations, or perfectly unnecessary but impressive flames. Unlike other deities, he enjoys being recognized, questioned, and even contradicted.">Il se présente volontiers aux mortels de manière théâtrale, apparaissant dans des éclats de lumière, des détonations ou des flammes parfaitement inutiles mais impressionnantes. Contrairement à d’autres divinités, il aime être reconnu, questionné et même contredit.</p>
+
+          <span class="section-anchor" id="manifestations"></span>
+          <h3 data-fr="Manifestations" data-en="Manifestations">Manifestations</h3>
+          <p data-fr="Krackabraham apparaît souvent sous des formes flamboyantes et instables, prenant l’apparence d’un inventeur, d’un prophète surexcité ou d’une silhouette faite de braises. Sa présence est presque toujours accompagnée de chaleur, de lumière, d’une explosion ou d’un pari ou deux, volontairement ou non." data-en="Krackabraham often appears in flamboyant and unstable forms, taking the shape of an inventor, an overexcited prophet, or a silhouette made of embers. His presence is almost always accompanied by heat, light, an explosion, or a wager or two, intentional or otherwise.">Krackabraham apparaît souvent sous des formes flamboyantes et instables, prenant l’apparence d’un inventeur, d’un prophète surexcité ou d’une silhouette faite de braises. Sa présence est presque toujours accompagnée de chaleur, de lumière, d’une explosion ou d’un pari ou deux, volontairement ou non.</p>
+          <p data-fr="Il lui arrive de provoquer lui-même ses manifestations uniquement pour améliorer l’effet dramatique." data-en="At times, he causes his own manifestations simply to improve the dramatic effect.">Il lui arrive de provoquer lui-même ses manifestations uniquement pour améliorer l’effet dramatique.</p>
+
+          <span class="section-anchor" id="theologie"></span>
+          <h3 data-fr="Théologie" data-en="Theology">Théologie</h3>
+          <p data-fr="Les fidèles de Krackabraham voient le monde comme un terrain d’expérimentation. La connaissance n’est pas sacrée parce qu’elle est stable, mais parce qu’elle évolue, se teste et parfois échoue violemment. Krackabraham lui-même participe aux débats théologiques le concernant, prenant plaisir à contredire ses propres dogmes ou à semer le doute sur sa nature réelle." data-en="Krackabraham’s followers see the world as a field of experimentation. Knowledge is not sacred because it is stable, but because it evolves, is tested, and sometimes fails spectacularly. Krackabraham himself takes part in theological debates about him, delighting in contradicting his own dogmas or casting doubt on his true nature.">Les fidèles de Krackabraham voient le monde comme un terrain d’expérimentation. La connaissance n’est pas sacrée parce qu’elle est stable, mais parce qu’elle évolue, se teste et parfois échoue violemment. Krackabraham lui-même participe aux débats théologiques le concernant, prenant plaisir à contredire ses propres dogmes ou à semer le doute sur sa nature réelle.</p>
+
+          <span class="section-anchor" id="culte"></span>
+          <h3 data-fr="Culte" data-en="Worship">Culte</h3>
+          <p data-fr="Le culte de Krackabraham est bruyant, imprévisible et rarement sécurisé. Les rituels prennent souvent la forme d’expériences, de démonstrations ou de créations instables, où l’échec est considéré comme une étape nécessaire, voire souhaitable." data-en="The worship of Krackabraham is loud, unpredictable, and rarely safe. Rituals often take the form of experiments, demonstrations, or unstable creations, in which failure is considered a necessary, sometimes even desirable, step.">Le culte de Krackabraham est bruyant, imprévisible et rarement sécurisé. Les rituels prennent souvent la forme d’expériences, de démonstrations ou de créations instables, où l’échec est considéré comme une étape nécessaire, voire souhaitable.</p>
+          <p data-fr="On retrouve ses fidèles parmi les artificiers, les inventeurs, les alchimistes et tous ceux qui cherchent à transformer une idée en réalité, peu importe les conséquences." data-en="His followers include artificers, inventors, alchemists, and all those who seek to turn an idea into reality, whatever the consequences.">On retrouve ses fidèles parmi les artificiers, les inventeurs, les alchimistes et tous ceux qui cherchent à transformer une idée en réalité, peu importe les conséquences.</p>
+
+          <span class="section-anchor" id="clerge"></span>
+          <h3 data-fr="Clergé" data-en="Clergy">Clergé</h3>
+          <p data-fr="Les clercs de Krackabraham sont connus pour leurs expérimentations chaotiques et leurs inventions explosives. Ils ne suivent pas de structure stricte, préférant apprendre par la pratique, l’erreur et parfois la destruction." data-en="The clerics of Krackabraham are known for their chaotic experiments and explosive inventions. They follow no strict structure, preferring to learn through practice, mistakes, and sometimes destruction.">Les clercs de Krackabraham sont connus pour leurs expérimentations chaotiques et leurs inventions explosives. Ils ne suivent pas de structure stricte, préférant apprendre par la pratique, l’erreur et parfois la destruction.</p>
+          <p data-fr="Un clerc respecté n’est pas celui qui réussit tout, mais celui qui a survécu à ses propres échecs. L’Archimage Rabaram est l’un de ses meilleurs fidèles, réputé pour la protection spectaculaire qu’il offrait à Tar’Ormène." data-en="A respected cleric is not one who succeeds at everything, but one who has survived their own failures. The Archmage Rabaram is one of his most devoted followers, renowned for the spectacular protection he provided to Tar’Ormène.">Un clerc respecté n’est pas celui qui réussit tout, mais celui qui a survécu à ses propres échecs. L’Archimage Rabaram est l’un de ses meilleurs fidèles, réputé pour la protection spectaculaire qu’il offrait à Tar’Ormène.</p>
+
+          <span class="section-anchor" id="influence"></span>
+          <h3 data-fr="Influence" data-en="Influence">Influence</h3>
+          <p data-fr="Les cités sous l’influence de Krackabraham sont souvent marquées par une activité intense, des avancées rapides et des accidents fréquents. Les technologies y évoluent vite, mais rarement de manière stable." data-en="Cities under Krackabraham’s influence are often marked by intense activity, rapid progress, and frequent accidents. Technology advances quickly there, but rarely in a stable manner.">Les cités sous l’influence de Krackabraham sont souvent marquées par une activité intense, des avancées rapides et des accidents fréquents. Les technologies y évoluent vite, mais rarement de manière stable.</p>
+
+          <span class="section-anchor" id="symboles"></span>
+          <h3 data-fr="Symboles" data-en="Symbols">Symboles</h3>
+          <p data-fr="Flammes éclatées, étincelles, cercles brisés, dispositifs instables, mains tenant une explosion." data-en="Bursting flames, sparks, broken circles, unstable devices, hands holding an explosion.">Flammes éclatées, étincelles, cercles brisés, dispositifs instables, mains tenant une explosion.</p>
+
+          <span class="section-anchor" id="dogmes"></span>
+          <h3 data-fr="Dogmes" data-en="Dogmas">Dogmes</h3>
+          <p data-fr="Comprendre, c’est expérimenter. Créer, c’est risquer. L’échec est une étape, pas une fin. Une idée n’a de valeur que si elle agit sur le monde." data-en="To understand is to experiment. To create is to take a risk. Failure is a step, not an end. An idea has value only if it acts upon the world.">Comprendre, c’est expérimenter. Créer, c’est risquer. L’échec est une étape, pas une fin. Une idée n’a de valeur que si elle agit sur le monde.</p>
+
+          <p class="article-closing" data-fr="On dit souvent que si ça n’explose pas, on n’y est pas encore." data-en="It is often said that if it hasn’t exploded, you’re not there yet.">On dit souvent que si ça n’explose pas, on n’y est pas encore.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <nav class="section-nav" id="sectionNav" aria-label="Sommaire">
+    <button class="section-nav-toggle" id="sectionNavToggle" type="button" aria-expanded="false" aria-controls="sectionNavPanel">
+      <span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="nav-toggle-label" data-fr="Sommaire" data-en="Contents">Sommaire</span>
+    </button>
+    <div class="section-nav-panel" id="sectionNavPanel" inert>
+      <p class="section-nav-heading" data-fr="DANS CETTE FICHE" data-en="IN THIS ENTRY">DANS CETTE FICHE</p>
+      <a class="section-nav-link" href="#nature" data-fr="Nature" data-en="Nature">Nature</a>
+      <a class="section-nav-link" href="#description" data-fr="Description" data-en="Description">Description</a>
+      <a class="section-nav-link" href="#manifestations" data-fr="Manifestations" data-en="Manifestations">Manifestations</a>
+      <a class="section-nav-link" href="#theologie" data-fr="Théologie" data-en="Theology">Théologie</a>
+      <a class="section-nav-link" href="#culte" data-fr="Culte" data-en="Worship">Culte</a>
+      <a class="section-nav-link" href="#clerge" data-fr="Clergé" data-en="Clergy">Clergé</a>
+      <a class="section-nav-link" href="#influence" data-fr="Influence" data-en="Influence">Influence</a>
+      <a class="section-nav-link" href="#symboles" data-fr="Symboles" data-en="Symbols">Symboles</a>
+      <a class="section-nav-link" href="#dogmes" data-fr="Dogmes" data-en="Dogmas">Dogmes</a>
+    </div>
+  </nav>
+
+  <footer>
+    <div class="footer-rule"></div>
+    <strong>SIRIUS’MAAT</strong>
+    <p id="footerLine" data-fr="Portail officiel de l’univers Sirius’Maat." data-en="Official portal of the Sirius’Maat universe.">Portail officiel de l’univers Sirius’Maat.</p>
+    <p class="legal-notice" id="legalNotice" data-fr="© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z." data-en="© Sirius’Maat, All rights reserved. The universe, names, texts, and illustrations are the intellectual property of T.T and N.Z.">© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.</p>
+  </footer>
+
+  <script type="module" src="../../SiriusMaat.js"></script>
+  <script>
+    (() => {
+      const toggle = document.getElementById('langToggle');
+      const translatable = document.querySelectorAll('[data-fr], [data-en]');
+      function applyLanguage(lang) {
+        document.documentElement.lang = lang;
+        translatable.forEach(el => {
+          const value = el.getAttribute(lang === 'fr' ? 'data-fr' : 'data-en');
+          if (value !== null) el.textContent = value;
+        });
+        toggle.textContent = lang === 'fr' ? 'EN' : 'FR';
+        toggle.setAttribute('aria-label', lang === 'fr' ? 'Switch to English' : 'Passer en français');
+        localStorage.setItem('siriusmaat-language', lang);
+      }
+      applyLanguage(localStorage.getItem('siriusmaat-language') === 'en' ? 'en' : 'fr');
+      toggle.addEventListener('click', () => applyLanguage(document.documentElement.lang === 'fr' ? 'en' : 'fr'));
+    })();
+
+    (() => {
+      const nav = document.getElementById('sectionNav');
+      const toggle = document.getElementById('sectionNavToggle');
+      const panel = document.getElementById('sectionNavPanel');
+      if (!nav || !toggle || !panel) return;
+      const setOpen = open => {
+        nav.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        panel.inert = !open;
+      };
+      toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+      panel.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
+      document.addEventListener('click', event => { if (!nav.contains(event.target)) setOpen(false); });
+      const links = [...panel.querySelectorAll('.section-nav-link')];
+      const targets = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            links.forEach(link => link.classList.toggle('is-active', link.getAttribute('href') === '#' + entry.target.id));
+          });
+        }, {rootMargin:'-22% 0px -68% 0px',threshold:0});
+        targets.forEach(target => observer.observe(target));
+      }
+    })();
+  </script>
+</body>
+</html>
