@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="theme-color" content="#080f20">
+ <meta name="description" content="Cire’Pupe, cité géante du Pet-Troll au centre de Sirius’Maat.">
+ <title>Cire’Pupe, Sirius’Maat</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <style>
+ :root{--night:#080f20;--night2:#0d1930;--panel:#101d34;--panel2:#142541;--gold:#c9a96a;--gold2:#ead7a5;--ivory:#eee9dc;--muted:#a9b1bf;--line:rgba(201,169,106,.24);--serif:"Crimson Pro",Georgia,serif;--display:"Cinzel",Georgia,serif;--sans:"Montserrat",Arial,sans-serif}
+ *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
+ body{margin:0;min-height:100vh;color:var(--ivory);background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);font-family:var(--serif);overflow-x:hidden}
+ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+ a{color:inherit;text-decoration:none}button{font:inherit}
+ .topbar{position:sticky;top:0;z-index:30;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,78px);background:rgba(6,12,24,.88);border-bottom:1px solid rgba(201,169,106,.16);backdrop-filter:blur(18px)}
+ .brand{display:flex;align-items:center;min-width:220px}.brand-name{font:600 16px var(--display);letter-spacing:.2em;color:var(--gold2)}.brand-sub{display:block;margin-top:5px;font:8px var(--sans);letter-spacing:.25em;color:#929cad}
+ .top-actions{display:flex;align-items:center;gap:10px}.lang-btn{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:36px;padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--gold2);cursor:pointer;font:600 10px var(--sans);letter-spacing:.12em}
+ .breadcrumb-wrap{width:min(1160px,calc(100% - 40px));margin:28px auto 0}.breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#929cad;font:500 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}.breadcrumb a{color:var(--gold)}.breadcrumb-separator{color:#647187}.breadcrumb-current{color:#d7d4ca}
+ .page-intro{text-align:center;padding:64px 22px 32px}.eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font:500 9px var(--sans);letter-spacing:.34em;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+ .page-intro h1{margin:22px 0 13px;font:500 clamp(34px,6vw,62px)/1.12 var(--display);letter-spacing:.055em;color:#f2e6c9}.page-intro p{max-width:760px;margin:0 auto;color:var(--muted);font:20px/1.5 var(--serif)}
+ .feature-art{width:min(1320px,calc(100% - 40px));margin:20px auto 68px;position:relative}.feature-art img{display:block;width:100%;max-height:760px;object-fit:contain;background:#080f20;border:1px solid rgba(201,169,106,.28);box-shadow:0 28px 90px rgba(0,0,0,.38)}
+ .article-section{width:min(1080px,calc(100% - 40px));margin:0 auto 90px}.article-shell{position:relative;overflow:hidden;padding:clamp(24px,5vw,58px);border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 58%),linear-gradient(145deg,rgba(16,29,52,.97),rgba(7,15,30,.98));box-shadow:0 25px 80px rgba(0,0,0,.2)}
+ .article-header{text-align:center;padding:8px 0 30px}.article-header h2{margin:0 0 12px;color:var(--gold2);font:500 clamp(22px,3vw,30px)/1.3 var(--display)}.article-subtitle{max-width:720px;margin:0 auto;color:#c5cbd0;font:italic 19px/1.5 var(--serif)}
+ .article-rule{height:1px;margin:28px 0 34px;background:linear-gradient(90deg,transparent,#d5b36a88,transparent)}
+ .article-body{color:#e3e2dc;font:19px/1.78 var(--serif)}.article-body p{margin:0 0 22px;text-align:justify}.article-body p:first-child:first-letter{float:left;padding:8px 10px 0 0;color:var(--gold);font:600 55px/.85 var(--display)}
+ .article-body h3{margin:48px 0 21px;padding-bottom:12px;border-bottom:1px solid rgba(201,169,106,.2);color:var(--gold2);font:500 clamp(20px,2.6vw,25px)/1.35 var(--display);letter-spacing:.025em}.article-body h4{margin:34px 0 16px;color:#dfc58e;font:500 17px/1.4 var(--display);letter-spacing:.035em}
+ .article-body ul{padding-left:24px;margin:10px 0 28px}.article-body li{padding-left:5px;margin:0 0 12px}.article-body li::marker{color:var(--gold)}
+ .article-quote{margin:42px auto 20px;padding:24px 28px;border-left:2px solid var(--gold);background:rgba(201,169,106,.055);color:#e7d8b4;font:italic 21px/1.6 var(--serif)}.article-quote cite{display:block;margin-top:14px;color:#aeb6c2;text-align:right;font:500 9px/1.7 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+ .map-feature{width:min(1180px,calc(100% - 40px));margin:0 auto 90px}.map-frame{padding:clamp(12px,2vw,22px);border:1px solid var(--line);background:linear-gradient(145deg,#101d34,#080f20);box-shadow:0 25px 80px rgba(0,0,0,.25)}.map-frame img{display:block;width:100%;height:auto;max-height:820px;object-fit:contain}
+ footer{padding:36px 24px 43px;color:#858fa0;text-align:center;font:9px/1.9 var(--sans);letter-spacing:.08em}footer strong{color:var(--gold);font:500 13px var(--display);letter-spacing:.18em}.footer-rule{width:55px;height:1px;margin:0 auto 21px;background:var(--gold);opacity:.5}footer .legal-notice{max-width:900px;margin:14px auto 0;color:#aab2c0;font:10px/1.7 var(--sans);letter-spacing:.025em}
+ :focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+ @media(max-width:640px){.topbar{height:68px;padding:0 17px}.brand{min-width:0}.brand-name{font-size:13px;letter-spacing:.12em}.brand-sub{font-size:7px}.breadcrumb-wrap{width:calc(100% - 34px);margin-top:22px}.breadcrumb{font-size:8px;gap:8px}.page-intro{padding:48px 18px 25px}.feature-art{width:calc(100% - 22px);margin:12px auto 48px}.article-section,.map-feature{width:calc(100% - 24px);margin-bottom:60px}.article-shell{padding:25px 19px}.article-body{font-size:18px}.article-body p{text-align:left}.article-quote{padding:20px 18px}}
+ @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+ </style>
+</head>
+<body data-progress-page="cirepupe">
+<header class="topbar">
+ <a class="brand" href="../../../index.html" aria-label="Sirius’Maat, accueil"><span><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub" id="brandSub">PORTAIL OFFICIEL</span></span></a>
+ <div class="top-actions"><button class="lang-btn" id="langToggle" type="button" aria-label="Passer en anglais">EN</button></div>
+</header>
+<div class="breadcrumb-wrap"><nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="../../../index.html" id="breadcrumbHome">Accueil</a><span class="breadcrumb-separator">/</span><span class="breadcrumb-current" id="breadcrumbCurrent">Cire’Pupe</span></nav></div>
+<main>
+ <section class="page-intro">
+  <div class="eyebrow" data-fr="CITÉ GÉANTE" data-en="GIANT CITY">CITÉ GÉANTE</div>
+  <h1 data-fr="Cire’Pupe" data-en="Cire’Pupe">Cire’Pupe</h1>
+ </section>
+
+ <section class="article-section">
+  <div class="article-shell">
+   <header class="article-header">
+    <h2>Cire’Pupe</h2>
+   </header>
+   <div class="article-rule"></div>
+   <article class="article-body" id="articleBody">
+
+<h3>Géographie</h3>
+<p>Cire’Pupe est une cité géante située au centre de Sirius’Maat, bâtie sur un territoire saturé de nappes de Pet-Troll profondes. Le sol y est noir, épais, instable, traversé de fissures suintantes et de geysers bitumineux pouvant atteindre plusieurs kilomètres de hauteur.</p>
+<p>La cité elle-même est construite autour de bassins de Pet-Troll cyclopéens, véritables mers sombres. Parfois, des créatures occultes en sortent.</p>
+
+<h3>Économie</h3>
+<p>L’économie de Cire’Pupe repose sur l’extraction et la transformation du Pet-Troll, utilisé comme ressource énergétique et matière première. Ce Pet-Troll n’est pas considéré comme une simple substance, mais comme un réceptacle d’âmes en devenir.</p>
+
+<h3>Pratiques et guerre spirituelle</h3>
+<p>Les Géants de Cire’Pupe capturent des Granians lors des combats contre le Manarier. Ces prisonniers sont exécutés rituellement à proximité des bassins de Pet-Troll afin que leurs esprits aient une chance de se réincarner dans la matière la plus proche : le Pet-Troll.</p>
+<p>Les Granians ainsi recréés deviennent des Granians de Pet-Troll, instables et malléables, puis sont conditionnés et endoctrinés. On leur inculque que les Manariens sont des êtres immoraux ayant trahi leur nature.</p>
+<p>Ils sont ensuite envoyés au front pour combattre leurs anciens semblables, constituant une arme psychologique aussi efficace que destructrice.</p>
+
+<h3>Défense : Les Galeries de Dolotragor</h3>
+<p>La défense de Cire’Pupe repose sur un réseau de tunnels de Pet-Troll titanesques creusés par une entité colossale vénérée par les Géants : Dolotragor Gherzak (ou Dolotragor Gerzherak), un ver pourpre noir ancien, dont le corps serpente encore sous la croûte de Sirius’Maat.</p>
+<p>Ces galeries s’étendent sur des centaines de kilomètres et relient directement la cité aux zones de front. Contrairement à de simples tunnels, elles sont calibrées à l’échelle géante et renforcées par des couches de roche vitrifiée et de Pet-Troll pressurisé.</p>
+<p>Les Géants utilisent ce réseau de manière strictement stratégique :</p>
+<ul>
+<li>déplacement rapide de troupes géantes sans exposition en surface ;</li>
+<li>acheminement massif de Pet-Troll vers les zones de guerre ;</li>
+<li>surgissement soudain derrière ou sous les lignes ennemies ;</li>
+<li>évacuation sécurisée des unités et ressources.</li>
+</ul>
+<p>Lorsqu’une armée approche de Cire’Pupe, les Géants ouvrent des sorties verticales creusées en urgence par Dolotragor lui-même ou activées dans le réseau existant. Le sol s’effondre alors brutalement sous les forces adverses, libérant parfois des unités géantes positionnées en embuscade, des torrents de Pet-Troll projetés sous pression et des zones instables rendant toute formation impossible.</p>
+<p>Certaines galeries sont volontairement laissées fragiles. Elles servent de pièges. Les ennemis qui s’y engagent provoquent des effondrements contrôlés, ensevelissant des régiments entiers sous des kilomètres de roche et de matière noire. Cependant, ce réseau n’est plus totalement sous contrôle.</p>
+<p>À cause de l’influence de Sha-Tri, des Duchesses Arthropodes et de l’expansion des galeries de Tel’Rhiod, le sous-sol de Sirius’Maat est devenu un territoire disputé. Les tunnels de Dolotragor sont régulièrement envahis et déformés.</p>
+<p>Les Géants de Cire’Pupe ne peuvent donc que rarement utiliser ces galeries en toute sécurité sur de longues distances, sous peine de voir leurs propres troupes disparaître.</p>
+<p>En revanche, dans le périmètre proche de la cité, là où l’influence de Cire’Pupe reste dominante, Dolotragor conserve une emprise forte. Lors d’une attaque directe, il est encore capable de creuser, ouvrir et remodeler le terrain presque instantanément, transformant les abords de la ville en un champ de bataille imprévisible.</p>
+
+<h3>Politique et relations</h3>
+<p>Cire’Pupe est en contact constant avec la Pmapland et Ropustopol, formant un réseau d’influence et de coordination entre les puissances géantes du centre de Sirius’Maat. Elle constitue un bastion stratégique majeur, étant la seule cité géante de cette zone, et joue un rôle clé dans les offensives contre le Manarier.</p>
+
+<h3>Population</h3>
+<ul>
+<li>Environ 3 000 Géants ;</li>
+<li>Granians de Pet-Troll ;</li>
+<li>Entités semi-conscientes issues des bassins.</li>
+</ul>
+
+<h3>Structure</h3>
+<p>La cité s’organise autour de bassins concentriques de Pet-Troll, reliés par des plateformes massives et des structures osseuses géantes. Les zones les plus profondes sont réservées aux rituels et aux transformations.</p>
+
+<h3>Lieux notables</h3>
+
+<h4>Les Bassins de Renaissance</h4>
+<p>Immenses lacs de Pet-Troll où les esprits Granians sont capturés et reformés.</p>
+
+<h4>Le Cœur Bitumineux</h4>
+<p>Centre de la cité, où le Pet-Troll est le plus dense et le plus ancien. Certains disent qu’il possède une conscience propre.</p>
+
+<h4>Les Tours d’Endoctrinement</h4>
+<p>Structures où les Granians de Pet-Troll sont conditionnés avant d’être envoyés au combat.</p>
+
+<h4>La Marée Noire</h4>
+<p>Barrière vivante entourant la cité, première ligne de défense contre toute invasion.</p>
+
+<h3>Citations</h3>
+<blockquote class="article-quote">« Même mort, tu serviras encore. »<cite>— Sir’Pupure Culoppe II, commandant Géant de Cire’Pupe</cite></blockquote>
+
+</article>
+  </div>
+ </section>
+</main>
+<footer><div class="footer-rule"></div><strong>SIRIUS’MAAT</strong><div>Portail officiel de l’univers Sirius’Maat.</div><p class="legal-notice">© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.</p></footer>
+<script type="module" src="../../../SiriusMaat.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="theme-color" content="#080f20">
+ <meta name="description" content="Rachamel, capitale tabaxie de Sirius’Maat.">
+ <title>Rachamel, Sirius’Maat</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <style>
+ :root{--night:#080f20;--night2:#0d1930;--panel:#101d34;--panel2:#142541;--gold:#c9a96a;--gold2:#ead7a5;--ivory:#eee9dc;--muted:#a9b1bf;--line:rgba(201,169,106,.24);--serif:"Crimson Pro",Georgia,serif;--display:"Cinzel",Georgia,serif;--sans:"Montserrat",Arial,sans-serif}
+ *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
+ body{margin:0;min-height:100vh;color:var(--ivory);background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);font-family:var(--serif);overflow-x:hidden}
+ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+ a{color:inherit;text-decoration:none}button{font:inherit}
+ .topbar{position:sticky;top:0;z-index:30;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,78px);background:rgba(6,12,24,.88);border-bottom:1px solid rgba(201,169,106,.16);backdrop-filter:blur(18px)}
+ .brand{display:flex;align-items:center;min-width:220px}.brand-name{font:600 16px var(--display);letter-spacing:.2em;color:var(--gold2)}.brand-sub{display:block;margin-top:5px;font:8px var(--sans);letter-spacing:.25em;color:#929cad}
+ .top-actions{display:flex;align-items:center;gap:10px}.lang-btn{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:36px;padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--gold2);cursor:pointer;font:600 10px var(--sans);letter-spacing:.12em}
+ .breadcrumb-wrap{width:min(1160px,calc(100% - 40px));margin:28px auto 0}.breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#929cad;font:500 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}.breadcrumb a{color:var(--gold)}.breadcrumb-separator{color:#647187}.breadcrumb-current{color:#d7d4ca}
+ .page-intro{text-align:center;padding:64px 22px 32px}.eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font:500 9px var(--sans);letter-spacing:.34em;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+ .page-intro h1{margin:22px 0 13px;font:500 clamp(34px,6vw,62px)/1.12 var(--display);letter-spacing:.055em;color:#f2e6c9}.page-intro p{max-width:760px;margin:0 auto;color:var(--muted);font:20px/1.5 var(--serif)}
+ .feature-art{width:min(1320px,calc(100% - 40px));margin:20px auto 68px;position:relative}.feature-art img{display:block;width:100%;max-height:760px;object-fit:contain;background:#080f20;border:1px solid rgba(201,169,106,.28);box-shadow:0 28px 90px rgba(0,0,0,.38)}
+ .article-section{width:min(1080px,calc(100% - 40px));margin:0 auto 90px}.article-shell{position:relative;overflow:hidden;padding:clamp(24px,5vw,58px);border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 58%),linear-gradient(145deg,rgba(16,29,52,.97),rgba(7,15,30,.98));box-shadow:0 25px 80px rgba(0,0,0,.2)}
+ .article-header{text-align:center;padding:8px 0 30px}.article-header h2{margin:0 0 12px;color:var(--gold2);font:500 clamp(22px,3vw,30px)/1.3 var(--display)}.article-subtitle{max-width:720px;margin:0 auto;color:#c5cbd0;font:italic 19px/1.5 var(--serif)}
+ .article-rule{height:1px;margin:28px 0 34px;background:linear-gradient(90deg,transparent,#d5b36a88,transparent)}
+ .article-body{color:#e3e2dc;font:19px/1.78 var(--serif)}.article-body p{margin:0 0 22px;text-align:justify}.article-body p:first-child:first-letter{float:left;padding:8px 10px 0 0;color:var(--gold);font:600 55px/.85 var(--display)}
+ .article-body h3{margin:48px 0 21px;padding-bottom:12px;border-bottom:1px solid rgba(201,169,106,.2);color:var(--gold2);font:500 clamp(20px,2.6vw,25px)/1.35 var(--display);letter-spacing:.025em}.article-body h4{margin:34px 0 16px;color:#dfc58e;font:500 17px/1.4 var(--display);letter-spacing:.035em}
+ .article-body ul{padding-left:24px;margin:10px 0 28px}.article-body li{padding-left:5px;margin:0 0 12px}.article-body li::marker{color:var(--gold)}
+ .article-quote{margin:42px auto 20px;padding:24px 28px;border-left:2px solid var(--gold);background:rgba(201,169,106,.055);color:#e7d8b4;font:italic 21px/1.6 var(--serif)}.article-quote cite{display:block;margin-top:14px;color:#aeb6c2;text-align:right;font:500 9px/1.7 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+ .article-image-frame{margin:30px auto 34px;padding:clamp(9px,1.5vw,16px);border:1px solid var(--line);background:linear-gradient(145deg,#101d34,#080f20);box-shadow:0 20px 60px rgba(0,0,0,.28)}.article-image-frame img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain}
+ .map-feature{width:min(1180px,calc(100% - 40px));margin:0 auto 90px}.map-frame{padding:clamp(12px,2vw,22px);border:1px solid var(--line);background:linear-gradient(145deg,#101d34,#080f20);box-shadow:0 25px 80px rgba(0,0,0,.25)}.map-frame img{display:block;width:100%;height:auto;max-height:820px;object-fit:contain}
+ footer{padding:36px 24px 43px;color:#858fa0;text-align:center;font:9px/1.9 var(--sans);letter-spacing:.08em}footer strong{color:var(--gold);font:500 13px var(--display);letter-spacing:.18em}.footer-rule{width:55px;height:1px;margin:0 auto 21px;background:var(--gold);opacity:.5}footer .legal-notice{max-width:900px;margin:14px auto 0;color:#aab2c0;font:10px/1.7 var(--sans);letter-spacing:.025em}
+ :focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+ @media(max-width:640px){.topbar{height:68px;padding:0 17px}.brand{min-width:0}.brand-name{font-size:13px;letter-spacing:.12em}.brand-sub{font-size:7px}.breadcrumb-wrap{width:calc(100% - 34px);margin-top:22px}.breadcrumb{font-size:8px;gap:8px}.page-intro{padding:48px 18px 25px}.feature-art{width:calc(100% - 22px);margin:12px auto 48px}.article-section,.map-feature{width:calc(100% - 24px);margin-bottom:60px}.article-image-frame{margin:24px auto 28px}.article-shell{padding:25px 19px}.article-body{font-size:18px}.article-body p{text-align:left}.article-quote{padding:20px 18px}}
+ @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+ </style>
+</head>
+<body data-progress-page="rachamel">
+<header class="topbar">
+ <a class="brand" href="../../../index.html" aria-label="Sirius’Maat, accueil"><span><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub" id="brandSub">PORTAIL OFFICIEL</span></span></a>
+ <div class="top-actions"><button class="lang-btn" id="langToggle" type="button" aria-label="Passer en anglais">EN</button></div>
+</header>
+<div class="breadcrumb-wrap"><nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="../../../index.html" id="breadcrumbHome">Accueil</a><span class="breadcrumb-separator">/</span><span class="breadcrumb-current" id="breadcrumbCurrent">Rachamel</span></nav></div>
+<main>
+ <section class="page-intro">
+  <div class="eyebrow" data-fr="CITÉ TABAXIE" data-en="TABAXI CITY">CITÉ TABAXIE</div>
+  <h1 data-fr="Rachamel" data-en="Rachamel">Rachamel</h1>
+ </section>
+
+ <section class="article-section">
+  <div class="article-shell">
+   <header class="article-header">
+    <h2>Rachamel</h2>
+   </header>
+   <div class="article-rule"></div>
+   <article class="article-body" id="articleBody">
+
+<h3>Géographie</h3>
+<p>Rachamel est la capitale tabaxie nichée au cœur des plateaux élevés de Sirius’Maat, entourée de plaines et de montagnes. La cité s’étend sur plusieurs kilomètres et s’organise autour d’un réseau de pyramides superposées, de terrasses et de voies aériennes, offrant aux habitants un accès rapide aux hauteurs et aux passages de messagers. Au centre trône le <strong>Boabab</strong>, un arbre colossal dédié aux voyageurs aériens, aux planeurs et aux messagers d’Altis, dont les branches servent de relais, d’entrepôts et de points d’observation pour toute la cité.</p>
+
+<h3>Économie</h3>
+<p>L’économie de Rachamel repose sur le commerce aérien et la messagerie inter-cités, sur l’artisanat luxueux — textiles rares, bijoux et potions uniques — ainsi que sur les services hautement spécialisés des agents tabaxis. Les messagers et les corbeaux professionnels permettent de relier toutes les cités de Sirius’Maat, mais à un prix exorbitant. Les tavernes, les musées et les lieux culturels attirent également visiteurs et marchands, renforçant la richesse et l’influence de la ville.</p>
+<p>Cependant, cette économie est fragilisée par des tensions internes récentes : les flux commerciaux entre Rachamel et Kamo sont devenus instables, certains réseaux refusant désormais de coopérer avec des groupes jugés « impurs » par les élites locales.</p>
+
+<h3>Politique</h3>
+<p>Rachamel est gouvernée par une gérontocratie stricte, où le Conseil de Chanym détient le pouvoir décisionnel. Les membres du conseil, tous âgés de plus de 200 cycles de vie, sont respectés pour leur sagesse et leur connaissance des lois tabaxis. Les jeunes nobles doivent suivre un parcours éducatif rigoureux, prouvant leur compétence en diplomatie, en acrobatie et en chasse avant de prétendre à toute responsabilité civique. Malgré les ambitions de Scavalles et de Kamo pour contester son titre, Rachamel reste le centre incontesté du pouvoir tabaxi.</p>
+<p>Le Conseil et les dirigeants des autres cités tabaxis se rassemblent souvent à Cha’Nym’No’U pour discuter des procédures à suivre, des combats à mener ou des alliances à briser et à former. Les Conseillers de Chanym sont :</p>
+<ul>
+<li>Van’Ilia Ténébris de Kamo ;</li>
+<li>Grand Conseiller Yluke ;</li>
+<li>Miss Tigrée (identité réelle inconnue) ;</li>
+<li>Miravel Mirmiravael de Scavalles ;</li>
+<li>Balthazar Balthazarius de Bal’éri ;</li>
+<li>Clair et Nair de Mare’tabax ;</li>
+<li>Dame Othélicia et Dame Orbiguiel de Cha’Nym’No’U ;</li>
+<li>Imsala de Dunever ;</li>
+<li>Papurika de Rapilles.</li>
+</ul>
+
+<h3>Spécialités</h3>
+<p>L’architecture en pyramides domine tous les aspects de la cité : maisons, tavernes, musées et places publiques. Les pyramides elles-mêmes servent parfois de repaires stratégiques, avec des passages secrets et des plateformes dédiées à l’espionnage aérien.</p>
+
+<h3>Population</h3>
+<p>Rachamel compte environ 35 000 Tabaxis, dont la majorité appartient aux familles nobles ou aux guildes messagères. La population respecte profondément les traditions, mais les jeunes continuent d’innover dans les arts, le commerce et les technologies aériennes. Les festivals célèbrent majoritairement les exploits des ancêtres. La coopération et la loyauté envers le Conseil de Chanym sont primordiales, et chaque citoyen connaît l’importance de sa place dans la cité.</p>
+<p>Depuis peu, une crise sociale fragilise la cohésion de la cité : des Tabaxis originaires de Kamo, nés sans queue, ont été rejetés et expulsés par certains Rachamelliens. Cette discrimination, justifiée par une vision déformée de la « pureté » tabaxie, crée des tensions dans les quartiers. Certains citoyens dénoncent ces actes comme une trahison des valeurs ancestrales, tandis que d’autres les soutiennent ouvertement. Des meurtres ont même eu lieu dans les rues.</p>
+<p>Cette fracture identitaire menace l’unité même de Rachamel et pourrait, à terme, affaiblir son statut de capitale.</p>
+
+<h3>Structure</h3>
+<p>La ville s’organise autour de pyramides principales, reliées par des passerelles aériennes et des terrasses superposées. Les plus hautes pyramides abritent le Conseil de Chanym et les institutions administratives. Les terrasses intermédiaires servent de marchés, de lieux de fête et de plateformes de messagerie. Les zones inférieures sont densément peuplées et concentrent artisans, commerçants et habitants modestes. Les toits et les plateformes sont constamment utilisés pour le transport aérien et la surveillance de la ville.</p>
+
+<h3>Lieux notables</h3>
+<h4>Boabab</h4>
+<p>Arbre colossal central, le Boabab est un point de relais pour les messagers et les planeurs d’Altis, ainsi qu’un lieu d’observation et d’accueil pour les voyageurs aériens. Ses branches abritent corbeaux, pigeons et plateformes destinées aux cargaisons.</p>
+
+<h4>Taverne des Neuf Vies</h4>
+<p>La Taverne des Neuf Vies est la plus célèbre de Rachamel. Elle est dirigée par Ynox, un Tabaxi immensément riche, non seulement grâce à ses activités commerciales dans la ville, mais aussi à ses investissements dans le transport de marchandises aériennes et à ses contrats secrets de messagerie. La taverne est réputée pour ses cocktails uniques, ses plats préparés avec des herbes rares et ses chambres équipées pour accueillir messagers et voyageurs fatigués. C’est un lieu de passage obligé pour toute personne souhaitant nouer des relations commerciales ou politiques avec l’élite tabaxie.</p>
+
+<h4>Musée des Pyramides</h4>
+<p>Le Musée des Pyramides regroupe des archives historiques, des objets précieux et des témoignages des grandes familles tabaxis. Ses terrasses supérieures offrent des vues panoramiques sur toute la cité.</p>
+
+<h4>Passerelles Aériennes</h4>
+<p>Ce réseau complexe de voies suspendues relie les pyramides et permet aux messagers et aux habitants de circuler rapidement. Ces passerelles sont utilisées autant pour le transport que pour les patrouilles défensives.</p>
+
+<h4>Plateformes de Surveillance</h4>
+<p>Installées sur toutes les pyramides principales, elles servent à observer les mouvements dans la ville et ses alentours, ainsi qu’à coordonner la messagerie aérienne et les défenses.</p>
+
+<h4>Archives de No’U</h4>
+<p>Les Archives de No’U stockent les cartes, les itinéraires de messagers et les secrets commerciaux de Rachamel. L’accès est strictement réservé aux agents formés et aux membres du Conseil de Chanym.</p>
+
+<h4>Cascades de Ict’Voria (Aveloria)</h4>
+<p>En périphérie de Rachamel s’élèvent les gigantesques Cascades de Ict’Voria, un ensemble de sept chutes colossales s’écoulant depuis les hauteurs rocheuses vers les bassins inférieurs. Chaque cascade possède son propre courant, sa propre couleur et son propre rythme.</p>
+<figure class="article-image-frame"><img src="../../../Images/CascadesdIctVoria.jpg" alt="Les Cascades de Ict’Voria, près de Rachamel" loading="lazy"></figure>
+<p>Les Tabaxis considèrent ces cascades comme un lieu de contemplation et d’épreuve : certains jeunes y viennent pour tester leur agilité en traversant les parois humides ou en sautant entre les plateaux rocheux. Les embruns permanents alimentent une végétation dense autour des chutes, créant des zones où certaines habitations et plateformes ont été construites.</p>
+<p>Les cascades servent également de point de repère pour les voyageurs aériens et de zone stratégique en cas de conflit, les hauteurs permettant d’observer et de contrôler les approches de la cité. La gravité y est également plus faible, en raison de la proximité de l’Haleine de Sha-Thri.</p>
+
+</article>
+  </div>
+ </section>
+</main>
+<footer><div class="footer-rule"></div><strong>SIRIUS’MAAT</strong><div>Portail officiel de l’univers Sirius’Maat.</div><p class="legal-notice">© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.</p></footer>
+<script type="module" src="../../../SiriusMaat.js"></script>
+</body>
+</html>

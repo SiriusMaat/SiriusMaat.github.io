@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="theme-color" content="#080f20">
+ <meta name="description" content="Tar’Pararyie, cité flottante des Crabb’Auraans de Sirius’Maat.">
+ <title>Tar’Pararyie, Sirius’Maat</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <style>
+ :root{--night:#080f20;--night2:#0d1930;--panel:#101d34;--panel2:#142541;--gold:#c9a96a;--gold2:#ead7a5;--ivory:#eee9dc;--muted:#a9b1bf;--line:rgba(201,169,106,.24);--serif:"Crimson Pro",Georgia,serif;--display:"Cinzel",Georgia,serif;--sans:"Montserrat",Arial,sans-serif}
+ *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
+ body{margin:0;min-height:100vh;color:var(--ivory);background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);font-family:var(--serif);overflow-x:hidden}
+ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+ a{color:inherit;text-decoration:none}button{font:inherit}
+ .topbar{position:sticky;top:0;z-index:30;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,78px);background:rgba(6,12,24,.88);border-bottom:1px solid rgba(201,169,106,.16);backdrop-filter:blur(18px)}
+ .brand{display:flex;align-items:center;min-width:220px}.brand-name{font:600 16px var(--display);letter-spacing:.2em;color:var(--gold2)}.brand-sub{display:block;margin-top:5px;font:8px var(--sans);letter-spacing:.25em;color:#929cad}
+ .top-actions{display:flex;align-items:center;gap:10px}.lang-btn{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:36px;padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--gold2);cursor:pointer;font:600 10px var(--sans);letter-spacing:.12em}
+ .breadcrumb-wrap{width:min(1160px,calc(100% - 40px));margin:28px auto 0}.breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#929cad;font:500 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}.breadcrumb a{color:var(--gold)}.breadcrumb-separator{color:#647187}.breadcrumb-current{color:#d7d4ca}
+ .page-intro{text-align:center;padding:64px 22px 32px}.eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font:500 9px var(--sans);letter-spacing:.34em;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+ .page-intro h1{margin:22px 0 13px;font:500 clamp(34px,6vw,62px)/1.12 var(--display);letter-spacing:.055em;color:#f2e6c9}.page-intro p{max-width:760px;margin:0 auto;color:var(--muted);font:20px/1.5 var(--serif)}
+ .feature-art{width:min(1320px,calc(100% - 40px));margin:20px auto 68px;position:relative}.feature-art img{display:block;width:100%;max-height:760px;object-fit:contain;background:#080f20;border:1px solid rgba(201,169,106,.28);box-shadow:0 28px 90px rgba(0,0,0,.38)}
+ .article-section{width:min(1080px,calc(100% - 40px));margin:0 auto 90px}.article-shell{position:relative;overflow:hidden;padding:clamp(24px,5vw,58px);border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 58%),linear-gradient(145deg,rgba(16,29,52,.97),rgba(7,15,30,.98));box-shadow:0 25px 80px rgba(0,0,0,.2)}
+ .article-header{text-align:center;padding:8px 0 30px}.article-header h2{margin:0 0 12px;color:var(--gold2);font:500 clamp(22px,3vw,30px)/1.3 var(--display)}.article-subtitle{max-width:720px;margin:0 auto;color:#c5cbd0;font:italic 19px/1.5 var(--serif)}
+ .article-rule{height:1px;margin:28px 0 34px;background:linear-gradient(90deg,transparent,#d5b36a88,transparent)}
+ .article-body{color:#e3e2dc;font:19px/1.78 var(--serif)}.article-body p{margin:0 0 22px;text-align:justify}.article-body p:first-child:first-letter{float:left;padding:8px 10px 0 0;color:var(--gold);font:600 55px/.85 var(--display)}
+ .article-body h3{margin:48px 0 21px;padding-bottom:12px;border-bottom:1px solid rgba(201,169,106,.2);color:var(--gold2);font:500 clamp(20px,2.6vw,25px)/1.35 var(--display);letter-spacing:.025em}.article-body h4{margin:34px 0 16px;color:#dfc58e;font:500 17px/1.4 var(--display);letter-spacing:.035em}
+ .article-body ul{padding-left:24px;margin:10px 0 28px}.article-body li{padding-left:5px;margin:0 0 12px}.article-body li::marker{color:var(--gold)}
+ .article-quote{margin:42px auto 20px;padding:24px 28px;border-left:2px solid var(--gold);background:rgba(201,169,106,.055);color:#e7d8b4;font:italic 21px/1.6 var(--serif)}.article-quote cite{display:block;margin-top:14px;color:#aeb6c2;text-align:right;font:500 9px/1.7 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+ .map-feature{width:min(1180px,calc(100% - 40px));margin:0 auto 90px}.map-frame{padding:clamp(12px,2vw,22px);border:1px solid var(--line);background:linear-gradient(145deg,#101d34,#080f20);box-shadow:0 25px 80px rgba(0,0,0,.25)}.map-frame img{display:block;width:100%;height:auto;max-height:820px;object-fit:contain}
+ footer{padding:36px 24px 43px;color:#858fa0;text-align:center;font:9px/1.9 var(--sans);letter-spacing:.08em}footer strong{color:var(--gold);font:500 13px var(--display);letter-spacing:.18em}.footer-rule{width:55px;height:1px;margin:0 auto 21px;background:var(--gold);opacity:.5}footer .legal-notice{max-width:900px;margin:14px auto 0;color:#aab2c0;font:10px/1.7 var(--sans);letter-spacing:.025em}
+ :focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+ @media(max-width:640px){.topbar{height:68px;padding:0 17px}.brand{min-width:0}.brand-name{font-size:13px;letter-spacing:.12em}.brand-sub{font-size:7px}.breadcrumb-wrap{width:calc(100% - 34px);margin-top:22px}.breadcrumb{font-size:8px;gap:8px}.page-intro{padding:48px 18px 25px}.feature-art{width:calc(100% - 22px);margin:12px auto 48px}.article-section,.map-feature{width:calc(100% - 24px);margin-bottom:60px}.article-shell{padding:25px 19px}.article-body{font-size:18px}.article-body p{text-align:left}.article-quote{padding:20px 18px}}
+ @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+ </style>
+</head>
+<body data-progress-page="tarpararyie">
+<header class="topbar">
+ <a class="brand" href="../../../index.html" aria-label="Sirius’Maat, accueil"><span><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub" id="brandSub">PORTAIL OFFICIEL</span></span></a>
+ <div class="top-actions"><button class="lang-btn" id="langToggle" type="button" aria-label="Passer en anglais">EN</button></div>
+</header>
+<div class="breadcrumb-wrap"><nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="../../../index.html" id="breadcrumbHome">Accueil</a><span class="breadcrumb-separator">/</span><span class="breadcrumb-current" id="breadcrumbCurrent">Tar’Pararyie</span></nav></div>
+<main>
+ <section class="page-intro">
+  <div class="eyebrow" data-fr="CITÉ AURAAN" data-en="AURAAN CITY">CITÉ AURAAN</div>
+  <h1 data-fr="Tar’Pararyie" data-en="Tar’Pararyie">Tar’Pararyie</h1>
+ </section>
+
+ <section class="article-section">
+  <div class="article-shell">
+   <header class="article-header">
+    <h2>Tar’Pararyie</h2>
+    <p class="article-subtitle">« Tout ici est mobile, sauf la mémoire. »</p>
+   </header>
+   <div class="article-rule"></div>
+   <article class="article-body" id="articleBody">
+
+<h3>Géographie</h3>
+<p>Tar’Pararyie s’étend sur une vaste plaine côtière balayée par des courants aériens si puissants qu’ils façonnent le paysage comme les vagues façonnent une plage. Chaque quartier est installé sur d’immenses plateformes flottantes, ancrées par des vents tressés par les artisans Crabb, et celles-ci s’orientent lentement selon les flux aériens, au rythme de la journée. La ville change donc constamment de forme, comme guidée par Ali-Rahalilo.</p>
+
+<h3>Économie</h3>
+<p>Les Crabb’Auraans sont des maîtres du commerce de l’invisible. Ils vendent des coques d’air tissées, structures légères permettant la fabrication de navires atmosphériques, des propulseurs ventriloques, dispositifs bio-technomagiques capables de produire une poussée directionnelle, des balanciers de turbulence servant à capter, prédire et exploiter les vents, ainsi que des mécanisprits de navigation, petits esprits liés à des boussoles sphériques.</p>
+
+<h3>Politique</h3>
+<p>La ville est dirigée par le Cercle des Archi-Ancrés, un conseil de Crabb’Auraans assez âgés pour avoir oublié leur propre naissance. Cependant, chaque décision importante est prise par celui qui parvient à rester le plus longtemps sur le Radeau du Conseil sans être emporté par les bourrasques ; autrement dit, c’est le vent qui choisit.</p>
+
+<h3>Spécialités</h3>
+<p>La cité est reconnue pour sa maîtrise de la navigation aérienne atmosphérique, la construction de navires vivants, la liaison avec les esprits des courants, la poésie itinérante et la transmission orale du savoir.</p>
+
+<h3>Population</h3>
+<p>On estime la population à environ 310 000 Crabb’Auraans, bien que ce nombre fluctue fortement, la cité pouvant se retrouver presque vide du jour au lendemain. On y trouve également douze entités ailées errantes, ainsi qu’un Ancien Silence qui refuse de s’éteindre ; nul ne sait pourquoi il est là, mais il médite dans la salle d’audience.</p>
+
+<h3>Lieux notables</h3>
+<h4>La Spirale d’Ankhali</h4>
+<p>Cœur mouvant de la ville, la Spirale d’Ankhali est formée de corridors en spirale de toile-vent suspendus à une tige flottante de cent cinquante mètres. Elle sert à la fois de monastère itinérant et de forge spirituelle, où sont conçus les prototypes de voiles conscientes.</p>
+
+<h4>La Flèche de Ali-Rahalilo</h4>
+<p>Tour mouvante changeant constamment d’orientation, la Flèche de Rahalilo abrite à son sommet une pierre dont nul ne connaît la nature. Les enfants Auraans y montent pour méditer ou simplement par défi.</p>
+
+<h4>Le Gravant-Souffle</h4>
+<p>Le Gravant-Souffle est un port terrestre, ou plutôt une ancre migrante, où sont arrimés les grands navires volants des Crabb’Auraans. Chaque navire est considéré comme une entité à part entière et possède un nom, et c’est également ici que se déroule le Rituel des Voiles Premières, la cérémonie marquant la naissance d’un navire.</p>
+
+<h4>Les Dents du Souvenir</h4>
+<p>Vestiges de la première tentative de bâtir Tar’Pararyie en dur, les Dents du Souvenir sont des piliers fendus portant encore les gravures de l’ancien alphabet Crabb. Le lieu est devenu un site de pèlerinage discret.</p>
+
+<h4>La Salle Suspendue</h4>
+<p>Salle de concert en apesanteur, la Salle Suspendue est maintenue dans les airs par des chants continus ; si les musiciens s’arrêtent, elle tombe.</p>
+
+<h3>Régions proches</h3>
+<h4>Nalfheschnie</h4>
+<p>Ancienne cité de Crabb’Auraans, aujourd’hui réduite à une mer de ruines flottantes. L’endroit est sacré et tabou, car les vents y hurlent encore le nom d’un roi oublié.</p>
+
+<h4>Tomahhok</h4>
+<p>Ancienne cité Auraan submergée et désormais occupée par des Crabb’Aquaan, Tomahhok a vu ses structures adaptées à un environnement sous pression, au cœur duquel s’élève une Cathédrale de Bulles pulsant lentement comme un cœur.</p>
+
+<h4>Eveteque</h4>
+<p>Immense bibliothèque troglodyte fondée par les Auraans, Eveteque a été conquise puis reprise à plusieurs reprises et se trouve aujourd’hui sous l’influence de Crabb’Arcanis ; les textes y sont gravés dans du vent fossilisé.</p>
+
+<h4>Kalashter</h4>
+<p>Avant-poste militaire semi-fonctionnel, Kalashter ne possède ni gloire ni tragédie particulière, seulement une existence tournée vers la survie, et ceux qui y restent développent un humour particulièrement sec.</p>
+
+<h4>Tertekk</h4>
+<p>Ancien camp rebelle Crabb autrefois puissant, Tertekk a été détruit par une géante warlock de Grolantor, morte sur le coup après l’avoir anéanti ; il ne reste que des braises.</p>
+
+<h4>La Côte des Tours</h4>
+<p>Regroupement nomade de Crabb’Arcanis, la Côte des Tours est constituée de structures vivantes et semi-mobiles capables d’absorber la magie ambiante, et c’est depuis cet endroit que fut lancée la reconquête d’Eveteque.</p>
+
+<h4>Pilarok, le Titan Endormi</h4>
+<p>Pilarok est une tortue géante mythique enfouie sous la côte depuis vingt siècles, sur le dos de laquelle sont parfois construits des quartiers entiers. Il arrive cependant qu’elle bouge, ne serait-ce qu’un instant, et alors toute la ville doit se déplacer.</p>
+
+<h3>Pilleas’Pararyie</h3>
+<blockquote class="article-quote">« Entre ciel et mer, tout arrive en retard. »</blockquote>
+
+<h4>Géographie</h4>
+<p>Pilleas Pararyie est un port accroché à la limite de Tar’Pararyie, là où la ville cesse d’être entièrement aérienne et accepte le contact instable de la mer. Contrairement au reste de la capitale Auraan, le port est structuré autour de masses plus lourdes, volontairement moins mobiles, afin de supporter le poids des cargaisons et des navires.</p>
+<p>De vastes plateformes mixtes, mêlant structures fixes et segments ajustables, s’avancent au-dessus de l’eau. Des systèmes de tension, de contrepoids et d’ancrage maintiennent l’ensemble dans une position toujours menacée, jamais totalement stable.</p>
+<p>La mer y est dense, sombre, souvent agitée sans raison apparente.</p>
+
+<h4>Économie</h4>
+<p>Une grande partie de l’activité repose sur la récupération. Les erreurs de navigation, fréquentes dans cette zone, laissent derrière elles des épaves, des restes de cargaison, et parfois des structures entières. Rien n’est perdu, tout est repris, démonté, réintégré.</p>
+<p>Le port sert de point d’entrée pour ce qui ne peut pas atteindre directement Tar’Pararyie : trop lourd, trop instable, ou trop dangereux.</p>
+
+<h4>Politique</h4>
+<p>Contrairement à Tar’Pararyie, Pilleas Pararyie n’est pas directement gouverné par le Cercle des Archi-Ancrés. Le port obéit à une logique plus pragmatique : celle des Court-Tout-Court.</p>
+<p>Ces derniers ne sont pas élus, mais reconnus par leur capacité à lire et anticiper les vents. Celui qui se trompe trop souvent disparaît simplement du système, incapable de maintenir sa position dans un environnement aussi instable. Les décisions sont prises rapidement, souvent sans consultation, car l’immobilité est ici synonyme de perte.</p>
+
+<h4>Population</h4>
+<p>La population varie fortement, oscillant entre une présence stable d’ouvriers et de techniciens Auraans, et un flux constant d’équipages de passage. Une part importante des habitants ne reste jamais longtemps, mais certains ne repartent pas. Ceux-là finissent par s’intégrer aux structures du port, parfois littéralement.</p>
+
+<h3>Lieux notables de Pilleas’Pararyie</h3>
+<h4>La Rampe Brisée</h4>
+<p>Ancienne voie d’accès principale, partiellement effondrée, toujours utilisée malgré son instabilité. Elle symbolise la philosophie du port : fonctionner, même imparfaitement.</p>
+
+</article>
+  </div>
+ </section>
+</main>
+<footer><div class="footer-rule"></div><strong>SIRIUS’MAAT</strong><div>Portail officiel de l’univers Sirius’Maat.</div><p class="legal-notice">© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.</p></footer>
+<script type="module" src="../../../SiriusMaat.js"></script>
+</body>
+</html>
