@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080f20">
+<meta name="description" content="Générateur de noms Crabb et Granian — Sirius’Maat.">
+<title>Générateur de noms, Sirius’Maat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#080f20;--night2:#0d1930;--panel:#101d34;--panel2:#142541;--gold:#c9a96a;--gold2:#ead7a5;--ivory:#eee9dc;--muted:#a9b1bf;--line:rgba(201,169,106,.24);--serif:"Crimson Pro",Georgia,serif;--display:"Cinzel",Georgia,serif;--sans:"Montserrat",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ivory);background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);font-family:var(--serif)}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+button,select,input{font:inherit}.topbar{position:sticky;top:0;z-index:30;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,78px);background:rgba(6,12,24,.9);border-bottom:1px solid rgba(201,169,106,.16);backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;min-width:220px;text-decoration:none}.brand-name{font:600 16px var(--display);letter-spacing:.2em;color:var(--gold2)}.brand-sub{display:block;margin-top:5px;font:8px var(--sans);letter-spacing:.25em;color:#929cad}.lang-btn{min-width:38px;min-height:36px;padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--gold2);cursor:pointer;font:600 10px var(--sans);letter-spacing:.12em}.lang-btn:hover,.action:hover{background:rgba(201,169,106,.12);border-color:var(--gold)}
+.breadcrumb-wrap{width:min(1160px,calc(100% - 40px));margin:28px auto 0}.breadcrumb{display:flex;gap:10px;color:#929cad;font:500 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}.breadcrumb a{color:var(--gold);text-decoration:none}.page-intro{text-align:center;padding:65px 22px 34px}.eyebrow{color:var(--gold);font:500 9px var(--sans);letter-spacing:.34em}.eyebrow:before,.eyebrow:after{content:"";display:inline-block;width:34px;height:1px;margin:0 14px 3px;background:var(--gold);opacity:.7}.page-intro h1{margin:22px 0 13px;font:500 clamp(34px,6vw,62px)/1.12 var(--display);letter-spacing:.055em;color:#f2e6c9}.page-intro p{max-width:760px;margin:auto;color:var(--muted);font:20px/1.5 var(--serif)}
+main{width:min(1080px,calc(100% - 40px));margin:0 auto 90px}.shell{padding:clamp(24px,5vw,58px);border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 58%),linear-gradient(145deg,rgba(16,29,52,.97),rgba(7,15,30,.98));box-shadow:0 25px 80px rgba(0,0,0,.2)}.section-head{text-align:center;padding:8px 0 26px}.section-head h2{margin:0 0 12px;color:var(--gold2);font:500 clamp(22px,3vw,30px)/1.3 var(--display)}.section-head p{margin:0;color:#c5cbd0;font:italic 19px/1.5 var(--serif)}.rule{height:1px;margin:28px 0 34px;background:linear-gradient(90deg,transparent,#d5b36a88,transparent)}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 auto 26px}.field label{display:block;margin:0 0 9px;color:var(--gold2);font:600 9px var(--sans);letter-spacing:.13em;text-transform:uppercase}.field select,.field input{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:0;background:#0b172b;color:var(--ivory);font:17px var(--serif);outline:none}.field select:focus,.field input:focus{border-color:var(--gold)}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:26px 0 32px}.action{min-height:44px;padding:12px 20px;border:1px solid var(--line);background:rgba(201,169,106,.055);color:var(--gold2);cursor:pointer;font:600 9px var(--sans);letter-spacing:.12em;text-transform:uppercase;transition:.2s}.action.primary{background:rgba(201,169,106,.16);border-color:rgba(201,169,106,.6)}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.name-card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:14px 16px;border:1px solid rgba(201,169,106,.18);background:rgba(7,15,30,.55)}.name{overflow-wrap:anywhere;color:#f0e3c3;font:500 clamp(18px,2.6vw,24px) var(--display);letter-spacing:.025em}.copy-one{flex:none;padding:8px 10px;border:1px solid rgba(201,169,106,.22);background:transparent;color:#b9c2ce;cursor:pointer;font:600 8px var(--sans);letter-spacing:.08em}.copy-one:hover{color:var(--gold2);border-color:var(--gold)}.hint{margin:20px 0 0;color:#8995a7;text-align:center;font:12px/1.6 var(--sans)}.empty{grid-column:1/-1;padding:26px;text-align:center;color:var(--muted);font:italic 18px var(--serif)}
+footer{padding:36px 24px 43px;color:#858fa0;text-align:center;font:9px/1.9 var(--sans);letter-spacing:.08em}footer strong{color:var(--gold);font:500 13px var(--display);letter-spacing:.18em}.footer-rule{width:55px;height:1px;margin:0 auto 21px;background:var(--gold);opacity:.5}footer .legal{max-width:900px;margin:14px auto 0;color:#aab2c0;font:10px/1.7 var(--sans);letter-spacing:.025em}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}@media(max-width:640px){.topbar{height:68px;padding:0 17px}.brand{min-width:0}.brand-name{font-size:13px;letter-spacing:.12em}.brand-sub{font-size:7px}.breadcrumb-wrap{width:calc(100% - 34px);margin-top:22px}.page-intro{padding:48px 18px 28px}main{width:calc(100% - 24px);margin-bottom:60px}.shell{padding:25px 19px}.controls,.results{grid-template-columns:1fr}.name-card{min-height:60px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="../index.html"><span><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub" id="brandSub">PORTAIL OFFICIEL</span></span></a>
+<button class="lang-btn" id="langToggle" type="button">EN</button>
+</header>
+<div class="breadcrumb-wrap"><nav class="breadcrumb"><a href="../index.html" id="homeLink">Accueil</a><span>/</span><span id="crumb">Générateur de noms</span></nav></div>
+<section class="page-intro">
+<div class="eyebrow" data-fr="OUTILS DE SIRIUS’MAAT" data-en="SIRIUS’MAAT TOOLS">OUTILS DE SIRIUS’MAAT</div>
+<h1 data-fr="Générateur de noms" data-en="Name Generator">Générateur de noms</h1>
+</section>
+<main><div class="shell">
+<header class="section-head"><h2 data-fr="Forger un nom" data-en="Forge a Name">Forger un nom</h2></header>
+<div class="rule"></div>
+<div class="controls">
+<div class="field"><label for="people" data-fr="Peuple" data-en="People">Peuple</label><select id="people"><option value="crabb" data-fr="Crabb" data-en="Crabb">Crabb</option><option value="granian" data-fr="Granian" data-en="Granian">Granian</option></select></div>
+<div class="field" id="typeField"><label for="kind" data-fr="Type de Crabb" data-en="Crabb type">Type de Crabb</label><select id="kind">
+<option value="Auraan">Auraan</option><option value="Aquaan">Aquaan</option><option value="Ignaan">Ignaan</option><option value="Terraan">Terraan</option><option value="Roch">Roch</option><option value="Arcanis">Arcanis</option>
+</select></div>
+<div class="field"><label for="quantity" data-fr="Nombre de noms" data-en="Number of names">Nombre de noms</label><select id="quantity"><option>1</option><option selected>5</option><option>10</option><option>20</option><option>50</option><option>100</option></select></div>
+</div>
+<div class="actions"><button class="action primary" id="generate" type="button" data-fr="Générer des noms" data-en="Generate names">Générer des noms</button><button class="action" id="copyAll" type="button" data-fr="Copier la liste" data-en="Copy list">Copier la liste</button></div>
+<div class="results" id="results" aria-live="polite"><div class="empty" data-fr="Les noms apparaîtront ici." data-en="Names will appear here.">Les noms apparaîtront ici.</div></div>
+
+</div></main>
+<footer><div class="footer-rule"></div><strong>SIRIUS’MAAT</strong><p id="footerLine">Portail officiel de l’univers Sirius’Maat.</p><p class="legal" id="legal">© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.</p></footer>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const crabbNames={
+Auraan:[
+"Loulei","Anyi'ila","Bouansya","Lalonahil","Nahiya","Oyi","Loha","Teliyo","Ya'Miha",
+"Aloïa","Luéyana","Ohanili","Maïlou","Yalounei","Arihaya","Lohéïa","Nayouli","Olu’maï","Yenalia","Alohané",
+"Oulaya","Naïloui","Yaléhi","Aoumiya","Lohalia","Mayouli","Oïlena","Ariouha","Néyalo","Ilyana",
+"Ohanéï","Lumaïa","Yalouha","Aïloni","Nohéya","Louhami","Ayanou","Oliyana","Méalou","Nayéï",
+"Héloani","Younaï","Aloyéa","Mihalou","Ounaya","Léyani","Aïmalo","Yohalia","Nolouï","Ahaleya",
+"Ouléni","Liyouna","Maïhano","Yaloumi","Aonéïa","Lohéani","Nayalia","Oïlaya","Hounéli","Yamoua",
+"Aloïhan","Néhaliya","Louyana","Imahou","Olanéï","Yéloha","Aounali","Liyaho","Mounéya","Aïlouna"
+],
+Aquaan:[
+"Hoogah","Braan","Aoon","Sooan","Geel","Raanooh","Haahiiloo","Jojoo","Yaa",
+"Oohaan","Ghaaluun","Boo’raan","Aahoon","Nuuha","Oolaan","Moo’geel","Aaruuh","Hoo’naal","Uunaan","Raa’loo",
+"Aahruun","Goohaal","Ooraan","Uuhaam","Naaruun","Braaloo","Haa’roon","Oon’geel","Uulaan","Moohaan",
+"Ruu’baan","Aaloo","Hoo’raan","Ghaanoo","Ooluun","Buuhaal","Aaroon","Nuu’geel","Soo’raal","Haaluu",
+"Oo’naah","Gaaruun","Braal","Uunoor","Raa’huul","Aah’gel","Nooraan","Hoo’baan","Oomaar","Uuha’lo",
+"Guuhaan","Aal’roon","Boo’luun","Naaroo","Haa’geel","Ooruuh","Ruunaa","Moo’laan","Aah’nuu","Ghaaloo",
+"Uurhaan","Soo’naal","Baanoo","Ool’ruun","Huu’gaan","Raa’noo","Aalhuun","Goo’meel","Nuu’raan","Oohalu"
+],
+Ignaan:[
+"Ak'tak","Isi","Kraneha","Branpetek","Ratakrak","Sikita","Jacob","Cratos","Mocas","Derek","Jahat",
+"Kraket","Kisara","Takkor","Krenak","Jakkis","Brak'ten","Kratika","Zekrak","Iktara",
+"Karkesh","Tirak","Kezha","Drakos","Krakha","Jek'tar","Sakren","Kethra","Rikak","Tazek",
+"Krakor","Ishtek","Brakka","Kezik","Dra'kesh","Tarkis","Krakhen","Jas'kar","Kirek","Zaktar",
+"Akresh","Kratok","Sik'ta","Jorak","Keshra","Tir'kek","Brakha","Krazin","Iktesh","Darak",
+"Kethik","Zekara","Krakis","Jaktar","Rasken","Krothak","Iskera","Tazrak","Kireth","Branek",
+"Krak'tor","Jekira","Sak'ten","Kharik","Raktas","Kezrak","Tirakha","Drekis","Ak'ran","Korsha"
+],
+Terraan:[
+"Am'Hen","Bra'an","Nol'Gru","Me'Meh","Jar'Ol'Jar","Ar'Tom","Do'Nal","Fo'Fon","Deni'Dan",
+"Kor'Rak","Bel'Bel","Gan'Tor","Na'Ghan","Tor'An","Me'Krel","Dar'Dar","Ol'Ven","Gor'Nal","Fen'For","Kel'Kel",
+"Bren'Bren","Tal'Or","Mor'Gan","Den'Nal","Ar'Var","Kel'Tor","Gan'Gan","Bel'Nor","Dor'Vel","Thal'An",
+"Gor'Gor","Men'Dar","Var'Kel","Nor'An","Bhel'Bhel","Tor'Men","Dal'Kor","Fen'Nal","Bar'Ol","Krel'Dan",
+"An'Thal","Gret'Gret","Mol'Var","Dhel'Kor","Nal'Nal","Bor'Ten","Kel'Gor","Thur'An","Mar'Del","Gan'Ver",
+"Dar'Kor'Dar","Bel'An","Nor'Nor","Tal'Meh","Kor'Del","Brel'Brel","Ghar'Tor","Den'Var","Mor'Nal","Val'An",
+"Gor'Dan","Threl'Kor","Bhel'An","Var'Var","Nol'Ten","Ar'Bel","Drel'Gor","Men'Men","Kret'An","Bor'Nal"
+],
+Roch:[
+"Cherry","Chuck","Branchy","Lachia","Sedemechad","Chorcha","Chabren","Rochan","Chal'Vech","Cherrik","Branchel","Chomak","Lach'Rin","Cheska","Chorbel","Chandrel","Rach'Chor","Chavik","Chennor","Chalou",
+"Cherram","Cholenne","Bruchan","Chavelle","Roch'Bren","Chalrik","Chomelle","Chendrak","Lachor","Chirenne",
+"Chorak","Brachia","Chal'Roch","Chesham","Rochik","Chavren","Chol'Gan","Chandia","Lachess","Chorven",
+"Cherrikhan","Brenchal","Chomira","Rachenne","Chal'Nor","Chesrik","Choralia","Chav'Renn","Brancho","Chaleth",
+"Chor'Rik","Lachana","Chendrel","Rochessa","Chom'Bren","Chaloria","Cheskaï","Branchor","Chavella","Roch'Chenn"
+],
+Arcanis:[
+"Damanasarasil","Branashiyesuhato","Yehalihamatar","Donneverinyali","Sindariolomarinat",
+"Arelionathaviri","Oshanaveliarun","Thamioravelisane","Yorandelihamaria","Naaravetholiani","Ashalorimavena","Eliorathenavari","Vaanorielashima","Oruvanelithara","Sahenorivayalia","Iralomethasari","Aonavelirashan","Dareliomavathira","Yenashorivalenia","Arihanovelisara",
+"Amanorielathavena","Oshalimoravethari","Yalioranethasuma","Doranaveliashora","Eshamioralunethai","Varenoliasathira","Ariomanelivashan","Thalorivenasalia","Oruhanethavionari","Samaelioravethuna",
+"Nariovashalethira","Avelionathumari","Yorashanaveliorin","Damahelorivashana","Elioranathaveli","Oshavirenalumai","Thamarioleshavena","Vaalenorishamaria","Arihalomavethari","Neravionashaluma",
+"Isharaveliomathen","Olanetharivashuma","Davenorielashari","Yamioravethaluna","Solenariovashima","Aruvenatholiasari","Neharomaveliathun","Valiorenashamari","Oshanelivorathia","Thavariomelunasha"
+]
+};
+const roots=["Gar", "Gur", "Gor", "Ghar", "Ghel", "Grel", "Gret", "Gnor", "Gnal", "Gvar", "Kar", "Kor", "Kur", "Khel", "Krel", "Kret", "Knor", "Kval", "Kal", "Kel", "Dar", "Dor", "Dur", "Dhel", "Drel", "Dret", "Dnor", "Dval", "Dal", "Del", "Bar", "Bor", "Bur", "Bhel", "Brel", "Bret", "Bnor", "Bval", "Bal", "Bel", "Thar", "Thor", "Thur", "Thel", "Threl", "Thret", "Thnor", "Thval", "Tal", "Tel", "Var", "Vor", "Vur", "Vhel", "Vrel", "Vret", "Vnor", "Vaal", "Vel", "Val", "Nar", "Nor", "Nur", "Naar", "Nhel", "Nrel", "Nret", "Nval", "Nal", "Nel", "Mar", "Mor", "Mur", "Mhel", "Mrel", "Mret", "Mnor", "Mval", "Mal", "Mel", "Sar", "Sor", "Sur", "Shel", "Srel", "Sret", "Snor", "Sval", "Sal", "Sel", "Gol", "Gald", "Gorn", "Gran", "Gral", "Gron", "Grun", "Grev", "Griv", "Grod"];
+const endings=["a", "o", "u", "i", "e", "aa", "oo", "uu", "ai", "ei", "oi", "ui", "ia", "io", "iu", "ae", "ea", "oa", "ua", "ui", "ar", "or", "ur", "ir", "er", "al", "ol", "ul", "il", "el", "an", "on", "un", "in", "en", "as", "os", "us", "is", "es", "aar", "oor", "uur", "air", "eir", "oir", "uir", "iir", "ael", "oel", "uel", "iel", "aen", "oen", "uen", "ien", "ari", "ori", "uri", "eri", "alo", "olo", "ulo", "ilo", "elo", "ana", "ona", "una", "ina", "ena", "ari", "eri", "iri", "ori", "uri", "uii", "uai", "aui", "eui", "oui", "aarvi", "orvi", "urvi", "irvi", "elvi", "aar", "oor", "uur", "ei", "ui", "iaa", "uaa", "oaa", "iou", "uoi", "aei", "oei", "uei", "uiir", "uuii"];
+
+let currentLanguage=localStorage.getItem("siriusmaat-language");
+if(!["fr","en"].includes(currentLanguage))currentLanguage="fr";
+let lastNames=[];
+const t={
+fr:{home:"Accueil",crumb:"Générateur de noms",brand:"PORTAIL OFFICIEL",footer:"Portail officiel de l’univers Sirius’Maat.",legal:"© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.",crabb:"Crabb",granian:"Granian",type:"Type de Crabb",count:"Nombre de noms",generate:"Générer des noms",copy:"Copier la liste",one:"Copier",copied:"Copié",empty:"Les noms apparaîtront ici."},
+en:{home:"Home",crumb:"Name Generator",brand:"OFFICIAL PORTAL",footer:"Official portal of the Sirius’Maat universe.",legal:"© Sirius’Maat, All rights reserved. The universe, names, texts and illustrations are the intellectual property of T.T and N.Z.",crabb:"Crabb",granian:"Granian",type:"Crabb type",count:"Number of names",generate:"Generate names",copy:"Copy list",one:"Copy",copied:"Copied",empty:"Names will appear here."}
+};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function granianName(){return pick(roots)+pick(endings)}
+function setLanguage(lang){
+currentLanguage=lang;localStorage.setItem("siriusmaat-language",lang);document.documentElement.lang=lang;
+document.querySelectorAll("[data-fr][data-en]").forEach(el=>el.textContent=el.dataset[lang]);
+$("homeLink").textContent=t[lang].home;$("crumb").textContent=t[lang].crumb;$("brandSub").textContent=t[lang].brand;$("footerLine").textContent=t[lang].footer;$("legal").textContent=t[lang].legal;
+$("people").options[0].textContent=t[lang].crabb;$("people").options[1].textContent=t[lang].granian;
+$("typeField").querySelector("label").textContent=t[lang].type;$("quantity").previousElementSibling.textContent=t[lang].count;
+$("generate").textContent=t[lang].generate;$("copyAll").textContent=t[lang].copy;
+render();
+$("langToggle").textContent=lang==="fr"?"EN":"FR";
+$("langToggle").setAttribute("aria-label",lang==="fr"?"Switch to English":"Passer en français");
+}
+function render(){
+const host=$("results");host.replaceChildren();
+if(!lastNames.length){const d=document.createElement("div");d.className="empty";d.textContent=t[currentLanguage].empty;host.append(d);return}
+lastNames.forEach((name,i)=>{
+const card=document.createElement("div");card.className="name-card";
+const label=document.createElement("span");label.className="name";label.textContent=name;
+const btn=document.createElement("button");btn.className="copy-one";btn.type="button";btn.textContent=t[currentLanguage].one;btn.addEventListener("click",()=>copy(name,btn));
+card.append(label,btn);host.append(card);
+});
+}
+function generate(){
+const qty=Number($("quantity").value),people=$("people").value,kind=$("kind").value;
+const pool=people==="granian"?null:crabbNames[kind];
+const available=people==="granian"?qty:Math.min(qty,pool.length);
+const chosen=new Set();
+while(chosen.size<available){chosen.add(people==="granian"?granianName():pick(pool));}
+lastNames=[...chosen];
+render();
+}
+async function copy(text,button){
+try{await navigator.clipboard.writeText(text);if(button){const old=button.textContent;button.textContent=t[currentLanguage].copied;setTimeout(()=>button.textContent=old,1100)}}catch(e){const area=document.createElement("textarea");area.value=text;document.body.append(area);area.select();document.execCommand("copy");area.remove()}
+}
+$("people").addEventListener("change",()=>{
+const granian=$("people").value==="granian";$("typeField").style.display=granian?"none":"block";
+lastNames=[];render();
+});
+$("generate").addEventListener("click",generate);
+$("copyAll").addEventListener("click",()=>{if(lastNames.length)copy(lastNames.join("\n"))});
+$("langToggle").addEventListener("click",()=>setLanguage(currentLanguage==="fr"?"en":"fr"));
+setLanguage(currentLanguage);
+})();
+</script>
+<script type="module" src="../SiriusMaat.js"></script>
+</body></html>
