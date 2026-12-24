@@ -1121,6 +1121,81 @@
     @media(max-width:600px){.explorer-grid,.latest-grid{grid-template-columns:1fr}.explorer-toolbar{grid-template-columns:minmax(0,1fr) 46px;gap:8px}.explorer-search-wrap{grid-column:1/-1}.explorer-filter-wrap{grid-column:1}.explorer-refresh{grid-column:2;grid-row:2}.explorer-card{min-height:140px}.latest-section{margin-top:50px}.latest-heading-row{align-items:start;flex-direction:column;gap:8px}.explorer-status{font-size:9px}.explorer-card h3{margin-top:15px}}
     @media(prefers-reduced-motion:reduce){.hero-art,.hero-art>g circle,.hero-art>circle:first-of-type{animation:none!important}.explorer-shell:before,.explorer-count,.explorer-card,.latest-card,.explorer-refresh{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
 
+
+    /* Explorer : carrousel editorial, plus vivant sans perdre la navigation native */
+    .explorer-summary{align-items:end}
+    .explorer-grid{
+      display:flex;align-items:stretch;gap:18px;
+      overflow-x:auto;overflow-y:hidden;
+      padding:18px max(4px,1vw) 28px;
+      scroll-snap-type:x mandatory;scroll-padding-inline:8px;
+      scrollbar-width:none;-ms-overflow-style:none;
+      perspective:1200px;mask-image:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%);
+      cursor:grab
+    }
+    .explorer-grid::-webkit-scrollbar{display:none}
+    .explorer-grid:active{cursor:grabbing}
+    .explorer-card{
+      flex:0 0 clamp(270px,29vw,350px);min-height:232px;
+      padding:25px 25px 21px;
+      border:1px solid rgba(201,169,106,.24);
+      background:
+        radial-gradient(ellipse at 100% 0,rgba(201,169,106,.13),transparent 48%),
+        linear-gradient(145deg,rgba(23,42,72,.96),rgba(7,15,30,.98) 76%);
+      box-shadow:0 16px 38px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035);
+      opacity:1;transform:translateY(0) rotateY(0);
+      animation:explorerCardIn .7s cubic-bezier(.16,.8,.25,1) var(--card-delay) both;
+      transition:transform .55s cubic-bezier(.2,.75,.25,1),border-color .35s,box-shadow .45s,filter .45s;
+    }
+    .explorer-card:before{
+      inset:0;background:linear-gradient(112deg,transparent 20%,rgba(234,215,165,.13) 48%,transparent 72%);
+      transform:translateX(-130%);transition:transform .9s cubic-bezier(.2,.7,.2,1)
+    }
+    .explorer-card:after{
+      width:190px;height:190px;right:-112px;bottom:-132px;
+      border-color:rgba(201,169,106,.2);
+      box-shadow:0 0 0 22px rgba(201,169,106,.025),0 0 0 48px rgba(201,169,106,.018),0 0 70px rgba(201,169,106,.06);
+    }
+    .explorer-card:hover,.explorer-card:focus-visible{
+      transform:translateY(-9px) rotateY(-1.5deg) scale(1.012);
+      box-shadow:0 25px 55px rgba(0,0,0,.34),0 0 34px rgba(201,169,106,.1);
+    }
+    .explorer-card-top{font-size:9px;letter-spacing:.19em}
+    .explorer-card-icon{font-size:24px}
+    .explorer-card h3{font-size:clamp(18px,1.5vw,21px);line-height:1.3;margin:27px 0 10px}
+    .explorer-card p{font-size:15px;line-height:1.55;max-width:34ch}
+    .explorer-card-bottom{margin-top:23px;padding-top:13px;border-top:1px solid rgba(201,169,106,.14)}
+    .explorer-progress{
+      position:relative;height:2px;width:100%;margin:0 2px 0;
+      background:rgba(201,169,106,.12);overflow:hidden
+    }
+    .explorer-progress span{
+      display:block;width:0;height:100%;
+      background:linear-gradient(90deg,rgba(201,169,106,.35),var(--gold2));
+      box-shadow:0 0 12px rgba(234,215,165,.55);
+      transition:width .22s ease
+    }
+    .explorer-carousel-controls{justify-content:flex-end;gap:9px;margin-bottom:2px}
+    .explorer-carousel-arrows{gap:7px}
+    .explorer-nav-button{
+      width:42px;height:38px;border-radius:2px;
+      background:linear-gradient(145deg,rgba(201,169,106,.1),rgba(201,169,106,.025));
+      font-size:25px;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s
+    }
+    .explorer-nav-button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 20px rgba(201,169,106,.12)}
+    .explorer-autoplay{min-height:38px;padding:0 14px;letter-spacing:.12em}
+    .explorer-carousel-hint{margin-right:auto;margin-left:0}
+    @media(max-width:760px){
+      .explorer-grid{gap:13px;padding:12px 4px 22px}
+      .explorer-card{flex-basis:min(82vw,340px);min-height:218px;padding:21px}
+      .explorer-carousel-controls{justify-content:space-between}
+      .explorer-carousel-hint{display:none}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .explorer-card{animation:none!important;transition:none!important}
+      .explorer-progress span{transition:none}
+    }
+
   </style>
 </head>
 
@@ -1296,6 +1371,7 @@
               <option value="peoples">Peuples</option>
               <option value="utilities">Utilités</option>
               <option value="chronology">Chronologie</option>
+              <option value="gagnemons">Gag’Némons</option>
               <option value="other">Autres pages</option>
             </select>
           </label>
@@ -1314,7 +1390,6 @@
 
         <div class="explorer-summary">
           <div><span class="explorer-count" id="explorerCount">—</span><span class="explorer-count-label" id="explorerCountLabel">pages disponibles</span></div>
-          <button class="explorer-chip" id="explorerGagFilter" type="button" aria-pressed="false">Gag’Némons</button>
         </div>
 
         <div class="explorer-carousel-controls" aria-label="Commandes du carrousel">
@@ -1329,6 +1404,7 @@
           <span class="explorer-carousel-hint" id="explorerCarouselHint">Faites défiler pour explorer les articles</span>
         </div>
         <div class="explorer-grid" id="explorerGrid" aria-live="polite" aria-label="Articles disponibles"></div>
+        <div class="explorer-progress" aria-hidden="true"><span id="explorerProgress"></span></div>
         <div class="explorer-empty" id="explorerEmpty" hidden>Aucune page ne correspond à ces critères.</div>
 
         <section class="latest-section" aria-labelledby="latestHeading">
@@ -2039,13 +2115,13 @@
   const explorerCount = document.getElementById("explorerCount");
   const explorerCountLabel = document.getElementById("explorerCountLabel");
   const explorerEmpty = document.getElementById("explorerEmpty");
-  const explorerGagFilter = document.getElementById("explorerGagFilter");
   const explorerRefresh = document.getElementById("explorerRefresh");
   const explorerPrev = document.getElementById("explorerPrev");
   const explorerNext = document.getElementById("explorerNext");
   const explorerAutoplay = document.getElementById("explorerAutoplay");
   const explorerAutoplayIcon = document.getElementById("explorerAutoplayIcon");
   const explorerAutoplayLabel = document.getElementById("explorerAutoplayLabel");
+  const explorerProgress = document.getElementById("explorerProgress");
   const latestGrid = document.getElementById("latestGrid");
   const latestEmpty = document.getElementById("latestEmpty");
   const latestUpdated = document.getElementById("latestUpdated");
@@ -2056,7 +2132,6 @@
   const COMMIT_SCAN_LIMIT = 35;
   let repositoryPages = [];
   let recentActivity = [];
-  let gagOnly = false;
   let autoplayEnabled = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let autoplayTimer = null;
   let loadSequence = 0;
@@ -2074,7 +2149,7 @@
     modified:"Article modifié",
     page:"Consulter l’article",
     noDate:"Date non disponible",
-    category:{all:"Toutes les catégories",gods:"Dieux",cities:"Cités",creatures:"Créatures",peoples:"Peuples",utilities:"Utilités",chronology:"Chronologie",other:"Autres pages"},
+    category:{all:"Toutes les catégories",gods:"Dieux",cities:"Cités",creatures:"Créatures",peoples:"Peuples",utilities:"Utilités",chronology:"Chronologie",gagnemons:"Gag’Némons",other:"Autres pages"},
     autoplay:"Défilement automatique",
     pause:"Mettre en pause",
     resume:"Reprendre",
@@ -2095,7 +2170,7 @@
     modified:"Article updated",
     page:"Open article",
     noDate:"Date unavailable",
-    category:{all:"All categories",gods:"Gods",cities:"Cities",creatures:"Creatures",peoples:"Peoples",utilities:"Utilities",chronology:"Chronology",other:"Other pages"},
+    category:{all:"All categories",gods:"Gods",cities:"Cities",creatures:"Creatures",peoples:"Peoples",utilities:"Utilities",chronology:"Chronology",gagnemons:"Gag’Némons",other:"Other pages"},
     autoplay:"Automatic scrolling",
     pause:"Pause",
     resume:"Resume",
@@ -2116,7 +2191,7 @@
 
   function isGagNemonPage(path) {
     const p = normalizeText(path);
-    const known = ["docrogar.html","lino.html","bhenlac.html","rabaram.html","pothbreter.html","gongue.html"];
+    const known = ["docrogar.html","lino.html","bhenlac.html","rabaram.html","pothbreter.html","gongue.html","aurocerus.html","bala'kivera.html","balakivera.html","bala-kivera.html","bala_kivera.html"];
     return known.includes(p.split("/").pop()) || /gag.?nemon/.test(p);
   }
 
@@ -2136,6 +2211,7 @@
     const normalized = normalizeText(path);
     const file = normalized.split("/").pop() || "";
     const segments = normalized.split("/");
+    if (isGagNemonPage(path)) return "gagnemons";
 
     if (/^(calendar|calendrier|chronology|chronologie)(\.html?)?$/.test(file) ||
         /\/(chronology|chronologie|calendar|calendrier)(\/|$)/.test(normalized)) return "chronology";
@@ -2170,6 +2246,7 @@
     explorerPrev.disabled = explorerGrid.scrollLeft <= 3;
     explorerNext.disabled = explorerGrid.scrollLeft >= maxScroll - 3;
     const hasOverflow = maxScroll > 8;
+    if (explorerProgress) explorerProgress.style.width = `${maxScroll > 0 ? Math.min(100, explorerGrid.scrollLeft / maxScroll * 100) : 0}%`;
     explorerPrev.hidden = explorerNext.hidden = !hasOverflow;
     explorerAutoplay.hidden = !hasOverflow;
   }
@@ -2199,10 +2276,10 @@
         explorerGrid.scrollTo({left:0,behavior:"smooth"});
       } else {
         const firstCard = explorerGrid.querySelector(".explorer-card");
-        const step = firstCard ? firstCard.getBoundingClientRect().width + 14 : explorerGrid.clientWidth * .8;
+        const step = firstCard ? firstCard.getBoundingClientRect().width + 16 : explorerGrid.clientWidth * .8;
         explorerGrid.scrollBy({left:step,behavior:"smooth"});
       }
-    },5200);
+    },4400);
   }
 
   function renderExplorer() {
@@ -2212,9 +2289,8 @@
     let list = repositoryPages.filter(page => {
       const displayTitle = pageTitle(page.path);
       const categoryMatch = selectedCategory === "all" || page.category === selectedCategory;
-      const gagMatch = !gagOnly || isGagNemonPage(page.path);
-      const searchHaystack = normalizeText(`${displayTitle} ${page.path.split("/").pop()} ${page.path} ${page.category}`);
-      return categoryMatch && gagMatch && (!query || searchHaystack.includes(query));
+      const searchHaystack = normalizeText(`${displayTitle} ${page.path.split("/").pop()} ${page.path} ${page.category} ${isGagNemonPage(page.path) ? "gagnemons gag nemons" : ""}`);
+      return categoryMatch && (!query || searchHaystack.includes(query));
     });
 
     list.sort((a,b) => {
@@ -2225,8 +2301,6 @@
 
     explorerCount.textContent = list.length.toLocaleString(currentLanguage);
     explorerCountLabel.textContent = t.pages;
-    explorerGagFilter.setAttribute("aria-pressed",String(gagOnly));
-    explorerGagFilter.textContent = t.gag;
     explorerEmpty.hidden = list.length !== 0;
     explorerEmpty.textContent = t.none;
     explorerGrid.innerHTML = list.map((page,index) => {
@@ -2237,8 +2311,8 @@
         ? `${t.updatedOn} · ${date.toLocaleDateString(currentLanguage,{year:"numeric",month:"short",day:"numeric"})}`
         : t.noDate;
       const isGag = isGagNemonPage(page.path);
-      const label = isGag ? t.gag : categoryLabel(page.category);
-      const symbol = ({gods:"✧",cities:"⌂",creatures:"♧",peoples:"◈",utilities:"⚙",chronology:"◷",other:"◇"})[page.category] || "◇";
+      const label = categoryLabel(page.category);
+      const symbol = ({gods:"✧",cities:"⌂",creatures:"♧",peoples:"◈",utilities:"⚙",chronology:"◷",gagnemons:"✧",other:"◇"})[page.category] || "◇";
       return `<a class="explorer-card" href="${href}" style="--card-delay:${Math.min(index,12)*35}ms" data-category="${page.category}">
         <span class="explorer-card-top"><span>${escapeExplorer(label)}</span><span class="explorer-card-icon" aria-hidden="true">${symbol}</span></span>
         <h3>${escapeExplorer(title)}</h3>
@@ -2412,7 +2486,6 @@
   explorerSearch.addEventListener("input",renderExplorer);
   explorerCategory.addEventListener("change",renderExplorer);
   explorerSort.addEventListener("change",renderExplorer);
-  explorerGagFilter.addEventListener("click",()=>{gagOnly=!gagOnly;renderExplorer();});
   explorerRefresh.addEventListener("click",()=>loadRepositoryPages(true));
   explorerPrev.addEventListener("click",()=>explorerGrid.scrollBy({left:-Math.max(260,explorerGrid.clientWidth*.8),behavior:"smooth"}));
   explorerNext.addEventListener("click",()=>explorerGrid.scrollBy({left:Math.max(260,explorerGrid.clientWidth*.8),behavior:"smooth"}));
@@ -2422,6 +2495,24 @@
     autoplayEnabled ? startAutoplay() : stopAutoplay();
   });
   explorerGrid.addEventListener("scroll",updateCarouselButtons,{passive:true});
+  let explorerDrag = null;
+  explorerGrid.addEventListener("pointerdown",event=>{
+    if (event.pointerType === "touch" || event.button !== 0) return;
+    explorerDrag = {x:event.clientX,left:explorerGrid.scrollLeft,moved:false};
+    explorerGrid.setPointerCapture?.(event.pointerId);
+  });
+  explorerGrid.addEventListener("pointermove",event=>{
+    if (!explorerDrag) return;
+    const delta = event.clientX - explorerDrag.x;
+    if (Math.abs(delta) > 5) explorerDrag.moved = true;
+    if (explorerDrag.moved) explorerGrid.scrollLeft = explorerDrag.left - delta;
+  });
+  const endExplorerDrag = ()=>{ if (explorerDrag) { if (explorerDrag.moved) explorerGrid.dataset.dragged = "true"; explorerDrag = null; } };
+  explorerGrid.addEventListener("pointerup",endExplorerDrag);
+  explorerGrid.addEventListener("pointercancel",endExplorerDrag);
+  explorerGrid.addEventListener("click",event=>{
+    if (explorerGrid.dataset.dragged === "true") { event.preventDefault(); event.stopPropagation(); explorerGrid.dataset.dragged = "false"; }
+  },true);
   explorerGrid.addEventListener("pointerenter",stopAutoplay);
   explorerGrid.addEventListener("pointerleave",startAutoplay);
   explorerGrid.addEventListener("focusin",stopAutoplay);
