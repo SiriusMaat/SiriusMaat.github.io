@@ -1678,28 +1678,70 @@
     }
 
   
-    /* Correctif ciblé : les miniatures restent derrière le bouton Découvrir. */
+    /* Miniatures : l’image reste en fond et le CTA est ancré au bas de la carte.
+       Le pied ne dépend plus de la hauteur du texte : « Découvrir » reste visible. */
+    .explorer-card.has-thumbnail{
+      position:absolute;
+      overflow:hidden;
+      isolation:isolate;
+      padding-bottom:66px !important;
+    }
     .explorer-card.has-thumbnail .explorer-card-thumbnail{
-      height:44%;
+      height:42%;
       z-index:0;
+      pointer-events:none;
     }
     .explorer-card.has-thumbnail .explorer-card-top,
     .explorer-card.has-thumbnail .explorer-card-content{
       position:relative;
       z-index:2;
+      min-width:0;
+    }
+    .explorer-card.has-thumbnail .explorer-card-content{
+      margin-top:auto;
+      margin-bottom:8px;
+      padding-top:68px;
+      min-height:0;
     }
     .explorer-card.has-thumbnail .explorer-card-bottom{
-      position:relative;
-      z-index:3;
+      position:absolute;
+      z-index:6;
+      left:22px;
+      right:22px;
+      bottom:15px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      min-height:34px;
+      margin:0;
+      padding:8px 0 0;
       flex-shrink:0;
+      border-top:1px solid rgba(201,169,106,.22);
+      background:transparent;
     }
     .explorer-card.has-thumbnail .explorer-card-cta{
       position:relative;
-      z-index:4;
+      z-index:7;
+      display:inline-flex;
+      align-items:center;
+      visibility:visible;
+      opacity:1;
       flex-shrink:0;
+      white-space:nowrap;
     }
     @media(max-width:560px){
-      .explorer-card.has-thumbnail .explorer-card-thumbnail{height:46%}
+      .explorer-card.has-thumbnail{padding:18px 18px 62px !important}
+      .explorer-card.has-thumbnail .explorer-card-thumbnail{height:40%}
+      .explorer-card.has-thumbnail .explorer-card-content{
+        padding-top:54px;
+        margin-bottom:6px;
+      }
+      .explorer-card.has-thumbnail .explorer-card-bottom{
+        left:18px;
+        right:18px;
+        bottom:12px;
+      }
     }
 
   </style>
@@ -1810,8 +1852,7 @@
       <div class="world-preview-copy">
         <div class="world-preview-kicker" data-i18n="previewEyebrow">UN APERÇU DU MONDE</div>
         <h2 id="worldPreviewTitle" data-i18n="previewTitle">Une rencontre à Kamo</h2>
-        <p data-i18n="previewText">Sur Sirius'Maat, les horizons sont des promesses que la distance renouvelle sans cesse : on croit toucher le bout du monde, et déjà un autre se dessine au-delà. Les cités y brûlent comme des étoiles dans la nuit des terres, les montagnes y sont les Soleils de Pierre que même les siècles semblent hésiter à gravir, et les fleuves, vastes voies lactées serpentant entre le continent, cousent ensemble les rives de civilisations que des océans de distance séparent.
-Voici une première fenêtre sur cet univers.</p>
+        <p data-i18n="previewText">Sur Sirius'Maat, les horizons sont des promesses que la distance renouvelle sans cesse : on croit toucher le bout du monde, et déjà un autre se dessine au-delà. Les cités y brûlent comme des étoiles dans la nuit des terres, les montagnes y sont les Soleils de Pierre que même les siècles semblent hésiter à gravir, et les fleuves, vastes voies lactées serpentant entre le continent, cousent ensemble les rives de civilisations que des océans de distance séparent. Voici une première fenêtre sur cet univers.</p>
         <a class="world-preview-link" href="https://siriusmaat.github.io/Pages/Cities/Kamo.html">
   <span data-i18n="previewLink">Entrer</span>
   <span aria-hidden="true">↗</span>
@@ -2043,8 +2084,8 @@ Voici une première fenêtre sur cet univers.</p>
       scroll:"DÉFILER",
       previewEyebrow:"UN APERÇU DU MONDE",
       previewTitle:"Une rencontre à Kamo",
-      previewText:"Au détour des routes de Sirius’Maat, chaque cité révèle ses propres visages, ses histoires et ses secrets. Voici une première fenêtre sur cet univers.",
-      previewLink:"Parcourir les récits",
+      previewText:"Sur Sirius'Maat, les horizons sont des promesses que la distance renouvelle sans cesse : on croit toucher le bout du monde, et déjà un autre se dessine au-delà. Les cités y brûlent comme des étoiles dans la nuit des terres, les montagnes y sont les Soleils de Pierre que même les siècles semblent hésiter à gravir, et les fleuves, vastes voies lactées serpentant entre le continent, cousent ensemble les rives de civilisations que des océans de distance séparent. Voici une première fenêtre sur cet univers.",
+      previewLink:"Entrer",
       previewCaption:"Un monde à découvrir",
 
       welcomeEyebrow:"SIRIUS’MAAT",
@@ -2136,8 +2177,8 @@ Voici une première fenêtre sur cet univers.</p>
       scroll:"SCROLL",
       previewEyebrow:"A GLIMPSE OF THE WORLD",
       previewTitle:"An encounter in Kamo",
-      previewText:"Along the roads of Sirius’Maat, every city reveals its own faces, stories and secrets. Here is a first glimpse into this world.",
-      previewLink:"Explore the stories",
+      previewText:"On Sirius’Maat, horizons are promises renewed by distance: just when the world seems to end, another appears beyond it. Cities burn like stars across the lands, mountains rise as Stone Suns, and vast rivers weave together civilizations separated by oceans. Here is a first window into this universe.",
+      previewLink:"Enter",
       previewCaption:"A world to discover",
 
       welcomeEyebrow:"SIRIUS’MAAT",
