@@ -1584,10 +1584,11 @@
     .world-preview-link span{font-size:17px;transition:transform .3s}
     .world-preview-link:hover span{transform:translate(3px,-3px)}
     .world-preview-frame{
-      position:relative;padding:10px;border:1px solid rgba(201,169,106,.48);
+      position:relative;min-width:0;margin:0;padding:10px;overflow:hidden;
+      border:1px solid rgba(201,169,106,.48);border-radius:3px;
       background:linear-gradient(135deg,rgba(234,215,165,.13),rgba(8,15,32,.88) 38%,rgba(201,169,106,.08));
       box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 45px rgba(201,169,106,.07);
-      transform:perspective(1200px) rotateY(-3deg);
+      transform:none;
     }
     .world-preview-frame:before,.world-preview-frame:after{
       content:"";position:absolute;z-index:2;width:24px;height:24px;pointer-events:none;
@@ -1595,17 +1596,16 @@
     }
     .world-preview-frame:before{top:3px;left:3px;border-width:1px 0 0 1px}
     .world-preview-frame:after{right:3px;bottom:3px;border-width:0 1px 1px 0}
-    .world-preview-image{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 48%;background:#111d30}
-    .world-preview-caption{
-      display:flex;justify-content:space-between;gap:16px;padding:12px 5px 2px;
-      color:#b6a477;font:8px var(--sans);letter-spacing:.17em;text-transform:uppercase;
+    .world-preview-image{
+      display:block;width:100%;height:auto;max-height:min(82vh,1000px);
+      aspect-ratio:auto;object-fit:contain;object-position:center;background:#080f20;
     }
-    .world-preview-caption span:last-child{color:#7f8da1;text-align:right}
     @media(max-width:760px){
       .world-preview{padding:58px 20px}
       .world-preview-inner{grid-template-columns:1fr;gap:28px}
       .world-preview-copy{order:0}
-      .world-preview-frame{order:1;transform:none}
+      .world-preview-frame{order:1;transform:none;width:100%}
+      .world-preview-image{max-height:76vh}
       .world-preview-copy p{font-size:17px}
     }
 
@@ -1790,7 +1790,6 @@
       </div>
       <figure class="world-preview-frame">
         <img class="world-preview-image" src="Images/Kamo%20et%20Yluke.png" alt="Kamo et Yluke, illustration de l’univers Sirius’Maat" loading="lazy" decoding="async">
-        <figcaption class="world-preview-caption"><span>SIRIUS’MAAT · KAMO</span><span data-i18n="previewCaption">Un monde à découvrir</span></figcaption>
       </figure>
     </div>
   </section>
