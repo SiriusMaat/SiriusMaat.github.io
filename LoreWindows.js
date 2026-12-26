@@ -18,11 +18,20 @@
 
     const LORE = {};
 
+    function add(key, frTitle, frCategory, frDescription,
+                 enTitle, enCategory, enDescription,
+                 url = null) {
+        LORE[key] = {
+            fr: { title: frTitle, category: frCategory, description: frDescription, url },
+            en: { title: enTitle, category: enCategory, description: enDescription, url }
+        };
+    }
+
     /* ------------------------------------------------------------
        BASE DE DONNÉES DU LORE
        Le texte fourni remplace uniquement les descriptions présentes.
        Toute fiche absente du texte source est conservée.
-       ------------------------------------------------------------
+       ------------------------------------------------------------ */
 
     add(
         "siriusmaat",
@@ -1660,44 +1669,57 @@
         .replace(/[\s_]+/g, "-")
         .replace(/-+/g, "-");
 
+    // Les noms canoniques ont priorité sur les alias en cas de collision.
+    // Cela évite, par exemple, qu'un alias historique détourne le titre exact
+    // d'une autre fiche vers une mauvaise entrée.
     const aliasIndex = new Map();
+    const detectorNames = [];
+    const detectorNameIndex = new Map();
 
-    for (const [key, entry] of Object.entries(LORE)) {
-        aliasIndex.set(normalizeKey(key), key);
-        aliasIndex.set(normalizeKey(entry.fr.title), key);
-        aliasIndex.set(normalizeKey(entry.en.title), key);
-    }
+    function registerDetectorName(name, key, overwrite = false) {
+        if (!name || !LORE[key]) return;
+        const normalized = normalizeKey(name);
+        if (!normalized) return;
 
-    for (const [alias, canonicalKey] of Object.entries(ALIASES)) {
-        if (LORE[canonicalKey]) aliasIndex.set(normalizeKey(alias), canonicalKey);
-    }
+        if (overwrite || !aliasIndex.has(normalized)) {
+            aliasIndex.set(normalized, key);
+        }
 
-    const names = [];
-
-    for (const [key, entry] of Object.entries(LORE)) {
-        const candidates = [
-            entry.fr.title,
-            entry.en.title,
-            ...Object.entries(ALIASES)
-                .filter(([, canonicalKey]) => canonicalKey === key)
-                .map(([alias]) => alias)
-        ];
-
-        for (const name of new Set(candidates.filter(Boolean))) {
-            // Les fiches sans texte descriptif restent accessibles via un
-            // éventuel data-lore manuel, mais ne polluent pas la détection.
-            if (!entry.fr.description && !entry.en.description && !entry.fr.url) continue;
-            names.push({ name, key });
+        if (overwrite || !detectorNameIndex.has(normalized)) {
+            detectorNameIndex.set(normalized, key);
+            detectorNames.push({ name: String(name).trim(), key, normalized });
         }
     }
 
-    names.sort((a, b) => b.name.length - a.name.length);
+    // Chaque fiche est détectable, même si sa description est volontairement vide.
+    for (const [key, entry] of Object.entries(LORE)) {
+        registerDetectorName(key, key, true);
+        registerDetectorName(entry.fr?.title, key, true);
+        registerDetectorName(entry.en?.title, key, true);
+    }
+
+    // Les alias ne remplacent jamais un nom canonique déjà enregistré.
+    for (const [alias, canonicalKey] of Object.entries(ALIASES)) {
+        if (LORE[canonicalKey]) registerDetectorName(alias, canonicalKey, false);
+    }
+
+    detectorNames.sort((a, b) => b.name.length - a.name.length);
 
     const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-    const detectorPattern = names.length
+    // Tolère les variantes typographiques d'apostrophes, tirets et espaces.
+    function flexibleNamePattern(value) {
+        return Array.from(value).map(char => {
+            if (/\s/.test(char)) return "\\s+";
+            if (/[’‘'`´]/.test(char)) return "['’‘`´]";
+            if (/[-‐‑‒–—]/.test(char)) return "[-‐‑‒–—]";
+            return escapeRegex(char);
+        }).join("");
+    }
+
+    const detectorPattern = detectorNames.length
         ? new RegExp(
-            `(?<![\\p{L}\\p{N}])(${names.map(item => escapeRegex(item.name)).join("|")})(?![\\p{L}\\p{N}])`,
+            `(?<![\\p{L}\\p{N}])(?:${detectorNames.map(item => flexibleNamePattern(item.name)).join("|")})(?![\\p{L}\\p{N}])`,
             "giu"
         )
         : null;
@@ -1990,25 +2012,20 @@
     }
 
     /* ------------------------------------------------------------
-       DÉTECTION AUTOMATIQUE DANS LE TEXTE
+       DÉTECTION AUTOMATIQUE DANS TOUT LE TEXTE DE LA PAGE
        ------------------------------------------------------------ */
 
     const blockedSelector = [
-        "a", "button", "input", "textarea", "select",
-        "script", "style", "code", "pre", "noscript",
-        "[contenteditable='true']", "[data-no-lore]",
+        "a", "button", "input", "textarea", "select", "option",
+        "script", "style", "code", "pre", "noscript", "template",
+        "svg", "canvas", "[contenteditable]", "[data-no-lore]",
         ".maat-lore-term", "#maat-lore-card", "[data-lore]"
     ].join(",");
 
     function textNodeCanBeScanned(node) {
         const parent = node.parentElement;
         if (!parent || !node.nodeValue || !node.nodeValue.trim()) return false;
-
-        // Détection auto uniquement dans les paragraphes, pas dans les titres,
-        // menus, cartes, boutons ou autres éléments qui structurent la page.
-        if (!parent.closest("p")) return false;
         if (parent.closest(blockedSelector)) return false;
-
         return true;
     }
 
@@ -2017,19 +2034,17 @@
 
         const textValue = node.nodeValue;
         detectorPattern.lastIndex = 0;
-
-        const matches = [...textValue.matchAll(detectorPattern)];
+        const matches = Array.from(textValue.matchAll(detectorPattern));
         if (!matches.length) return false;
 
         const fragment = document.createDocumentFragment();
         let cursor = 0;
+        let wrapped = false;
 
         for (const match of matches) {
             const start = match.index;
             const end = start + match[0].length;
-            const key = names.find(item =>
-                normalizeText(item.name) === normalizeText(match[0])
-            )?.key;
+            const key = aliasIndex.get(normalizeKey(match[0]));
 
             if (!key || start < cursor) continue;
 
@@ -2042,18 +2057,20 @@
             term.dataset.maatLore = key;
             term.setAttribute("role", "button");
             term.setAttribute("tabindex", "0");
+            term.setAttribute("aria-haspopup", "dialog");
             term.textContent = match[0];
             fragment.appendChild(term);
 
             cursor = end;
+            wrapped = true;
         }
 
-        if (cursor === 0) return false;
+        if (!wrapped) return false;
         if (cursor < textValue.length) {
             fragment.appendChild(document.createTextNode(textValue.slice(cursor)));
         }
 
-        node.parentNode.replaceChild(fragment, node);
+        if (node.parentNode) node.parentNode.replaceChild(fragment, node);
         return true;
     }
 
@@ -2074,7 +2091,7 @@
 
         const nodes = [];
         while (walker.nextNode()) nodes.push(walker.currentNode);
-        nodes.forEach(wrapTextNode);
+        for (const node of nodes) wrapTextNode(node);
     }
 
     /* ------------------------------------------------------------
@@ -2091,6 +2108,8 @@
         if (term.dataset.maatLore && LORE[term.dataset.maatLore]) return term.dataset.maatLore;
 
         const raw = term.dataset.lore || term.getAttribute("data-lore");
+        if (!raw) return null;
+        if (LORE[raw]) return raw;
         return aliasIndex.get(normalizeKey(raw)) || null;
     }
 
@@ -2133,7 +2152,7 @@
                 return;
             }
 
-            if (!event.target.closest("#maat-lore-card")) closeCard();
+            if (!event.target.closest?.("#maat-lore-card")) closeCard();
         });
 
         document.addEventListener("keydown", event => {
@@ -2161,14 +2180,26 @@
        ------------------------------------------------------------ */
 
     let scanQueued = false;
+    const pendingScanRoots = new Set();
 
-    function queueScan() {
+    function queueScan(root = document.body) {
+        if (root) pendingScanRoots.add(root);
         if (scanQueued) return;
         scanQueued = true;
 
         window.requestAnimationFrame(() => {
             scanQueued = false;
-            scanText(document.body);
+            const roots = Array.from(pendingScanRoots);
+            pendingScanRoots.clear();
+
+            if (!roots.length) {
+                scanText(document.body);
+                return;
+            }
+
+            for (const queuedRoot of roots) {
+                if (queuedRoot?.isConnected) scanText(queuedRoot);
+            }
         });
     }
 
@@ -2182,8 +2213,8 @@
         connectInteractions();
 
         const observer = new MutationObserver(records => {
-            let shouldScan = false;
             let languageChanged = false;
+            const rootsToScan = new Set();
 
             for (const record of records) {
                 if (record.type === "attributes" && record.attributeName === "lang") {
@@ -2191,24 +2222,31 @@
                     continue;
                 }
 
-                if (record.type === "childList") {
-                    const target = record.target;
-                    if (target.nodeType === Node.ELEMENT_NODE &&
-                        target.closest && target.closest("#maat-lore-card")) continue;
+                if (record.type !== "childList") continue;
 
-                    if ([...record.addedNodes].some(node =>
-                        node.nodeType === Node.TEXT_NODE ||
-                        (node.nodeType === Node.ELEMENT_NODE &&
-                         !node.closest?.("#maat-lore-card"))
-                    )) shouldScan = true;
+                const target = record.target;
+                if (target.nodeType === Node.ELEMENT_NODE &&
+                    target.closest && target.closest("#maat-lore-card, .maat-lore-term")) {
+                    continue;
+                }
+
+                for (const added of record.addedNodes) {
+                    if (added.nodeType === Node.TEXT_NODE) {
+                        if (textNodeCanBeScanned(added)) rootsToScan.add(added.parentElement);
+                    } else if (added.nodeType === Node.ELEMENT_NODE &&
+                               !added.closest?.("#maat-lore-card, .maat-lore-term") &&
+                               !added.matches?.(blockedSelector)) {
+                        rootsToScan.add(added);
+                    }
                 }
             }
 
             if (languageChanged && currentTerm?.isConnected) {
-                openNotice(keyFromTerm(currentTerm), currentTerm);
+                const activeKey = keyFromTerm(currentTerm);
+                if (activeKey) openNotice(activeKey, currentTerm);
             }
 
-            if (shouldScan) queueScan();
+            for (const root of rootsToScan) queueScan(root);
         });
 
         observer.observe(document.documentElement, {
@@ -2217,11 +2255,33 @@
             attributes: true,
             attributeFilter: ["lang"]
         });
+
+        // Certaines pages construisent leur contenu après DOMContentLoaded.
+        // Le scan initial différé couvre aussi ces rendus tardifs.
+        window.setTimeout(() => scanText(document.body), 250);
+
+        window.dispatchEvent(new CustomEvent("sirius:lore-ready", {
+            detail: { version: "3.0.0", entries: Object.keys(LORE).length }
+        }));
     }
+
+    // API publique utile aux pages qui ajoutent du contenu après chargement.
+    window.SiriusLoreWindows = {
+        version: "3.0.0",
+        init: startLexicon,
+        scan: () => scanText(document.body),
+        show: openNotice,
+        hide: closeCard,
+        getEntries: () => Object.keys(LORE),
+        getCanonicalKey: value => aliasIndex.get(normalizeKey(value)) || null,
+        data: LORE,
+        aliases: ALIASES
+    };
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", startLexicon, { once: true });
     } else {
         startLexicon();
     }
+
 })();
