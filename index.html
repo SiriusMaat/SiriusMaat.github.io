@@ -1677,6 +1677,31 @@
       .world-preview-image{max-height:none;width:100%;height:auto;object-fit:contain}
     }
 
+  
+    /* Correctif ciblé : les miniatures restent derrière le bouton Découvrir. */
+    .explorer-card.has-thumbnail .explorer-card-thumbnail{
+      height:44%;
+      z-index:0;
+    }
+    .explorer-card.has-thumbnail .explorer-card-top,
+    .explorer-card.has-thumbnail .explorer-card-content{
+      position:relative;
+      z-index:2;
+    }
+    .explorer-card.has-thumbnail .explorer-card-bottom{
+      position:relative;
+      z-index:3;
+      flex-shrink:0;
+    }
+    .explorer-card.has-thumbnail .explorer-card-cta{
+      position:relative;
+      z-index:4;
+      flex-shrink:0;
+    }
+    @media(max-width:560px){
+      .explorer-card.has-thumbnail .explorer-card-thumbnail{height:46%}
+    }
+
   </style>
 </head>
 
