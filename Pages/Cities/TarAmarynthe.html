@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="theme-color" content="#080f20">
+ <meta name="description" content="Tar Amarynthe, citadelle Roch, centre technomagique et port fortifié de Sirius’Maat.">
+ <title>Tar Amarynthe, Sirius’Maat</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <style>
+ :root{--night:#080f20;--night2:#0d1930;--panel:#101d34;--panel2:#142541;--gold:#c9a96a;--gold2:#ead7a5;--ivory:#eee9dc;--muted:#a9b1bf;--line:rgba(201,169,106,.24);--serif:"Crimson Pro",Georgia,serif;--display:"Cinzel",Georgia,serif;--sans:"Montserrat",Arial,sans-serif}
+ *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
+ body{margin:0;min-height:100vh;color:var(--ivory);background:linear-gradient(180deg,#080f20,#0a1427 55%,#070d19);font-family:var(--serif);overflow-x:hidden}
+ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+ a{color:inherit;text-decoration:none}button{font:inherit}
+ .topbar{position:sticky;top:0;z-index:30;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,78px);background:rgba(6,12,24,.88);border-bottom:1px solid rgba(201,169,106,.16);backdrop-filter:blur(18px)}
+ .brand{display:flex;align-items:center;min-width:220px}.brand-name{font:600 16px var(--display);letter-spacing:.2em;color:var(--gold2)}.brand-sub{display:block;margin-top:5px;font:8px var(--sans);letter-spacing:.25em;color:#929cad}
+ .top-actions{display:flex;align-items:center;gap:10px}.lang-btn{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:36px;padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--gold2);cursor:pointer;font:600 10px var(--sans);letter-spacing:.12em}
+ .breadcrumb-wrap{width:min(1160px,calc(100% - 40px));margin:28px auto 0}.breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#929cad;font:500 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}.breadcrumb a{color:var(--gold)}.breadcrumb-separator{color:#647187}.breadcrumb-current{color:#d7d4ca}
+ .page-intro{text-align:center;padding:64px 22px 32px}.eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font:500 9px var(--sans);letter-spacing:.34em;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+ .page-intro h1{margin:22px 0 13px;font:500 clamp(34px,6vw,62px)/1.12 var(--display);letter-spacing:.055em;color:#f2e6c9}.page-intro p{max-width:760px;margin:0 auto;color:var(--muted);font:20px/1.5 var(--serif)}
+ .feature-art{width:min(1320px,calc(100% - 40px));margin:20px auto 68px;position:relative}.feature-art img{display:block;width:100%;max-height:760px;object-fit:contain;background:#080f20;border:1px solid rgba(201,169,106,.28);box-shadow:0 28px 90px rgba(0,0,0,.38)}
+ .article-section{width:min(1080px,calc(100% - 40px));margin:0 auto 90px}.article-shell{position:relative;overflow:hidden;padding:clamp(24px,5vw,58px);border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(49,73,112,.22),transparent 58%),linear-gradient(145deg,rgba(16,29,52,.97),rgba(7,15,30,.98));box-shadow:0 25px 80px rgba(0,0,0,.2)}
+ .article-header{text-align:center;padding:8px 0 30px}.article-header h2{margin:0 0 12px;color:var(--gold2);font:500 clamp(22px,3vw,30px)/1.3 var(--display)}.article-subtitle{max-width:720px;margin:0 auto;color:#c5cbd0;font:italic 19px/1.5 var(--serif)}
+ .article-rule{height:1px;margin:28px 0 34px;background:linear-gradient(90deg,transparent,#d5b36a88,transparent)}
+ .article-body a.chronology-link{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}.article-body a.chronology-link:hover{color:var(--gold2)}
+ 
+ .article-body .lore-landscape{width:100%;margin:34px 0 38px;overflow:hidden;border:1px solid rgba(201,169,106,.28);background:#111}
+ .article-body .lore-landscape img{display:block;width:100%;height:auto;max-height:760px;object-fit:cover}
+ @media(max-width:640px){.article-body .lore-landscape{margin:25px 0 30px}.article-body .lore-landscape img{max-height:none}}
+
+.article-body .article-signature{margin-top:42px;text-align:right;color:var(--gold2);font-style:italic}
+ .article-body{color:#e3e2dc;font:19px/1.78 var(--serif)}.article-body p{margin:0 0 22px;text-align:justify}.article-body p:first-child:first-letter{float:left;padding:8px 10px 0 0;color:var(--gold);font:600 55px/.85 var(--display)}
+ .article-body h3{margin:48px 0 21px;padding-bottom:12px;border-bottom:1px solid rgba(201,169,106,.2);color:var(--gold2);font:500 clamp(20px,2.6vw,25px)/1.35 var(--display);letter-spacing:.025em}.article-body h4{margin:34px 0 16px;color:#dfc58e;font:500 17px/1.4 var(--display);letter-spacing:.035em}
+ .article-body ul{padding-left:24px;margin:10px 0 28px}.article-body li{padding-left:5px;margin:0 0 12px}.article-body li::marker{color:var(--gold)}
+ .article-quote{margin:42px auto 20px;padding:24px 28px;border-left:2px solid var(--gold);background:rgba(201,169,106,.055);color:#e7d8b4;font:italic 21px/1.6 var(--serif)}.article-quote cite{display:block;margin-top:14px;color:#aeb6c2;text-align:right;font:500 9px/1.7 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+ .map-feature{width:min(1180px,calc(100% - 40px));margin:0 auto 90px}.map-frame{padding:clamp(12px,2vw,22px);border:1px solid var(--line);background:linear-gradient(145deg,#101d34,#080f20);box-shadow:0 25px 80px rgba(0,0,0,.25)}.map-frame img{display:block;width:100%;height:auto;max-height:820px;object-fit:contain}
+ footer{padding:36px 24px 43px;color:#858fa0;text-align:center;font:9px/1.9 var(--sans);letter-spacing:.08em}footer strong{color:var(--gold);font:500 13px var(--display);letter-spacing:.18em}.footer-rule{width:55px;height:1px;margin:0 auto 21px;background:var(--gold);opacity:.5}footer .legal-notice{max-width:900px;margin:14px auto 0;color:#aab2c0;font:10px/1.7 var(--sans);letter-spacing:.025em}
+ :focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+ @media(max-width:640px){.topbar{height:68px;padding:0 17px}.brand{min-width:0}.brand-name{font-size:13px;letter-spacing:.12em}.brand-sub{font-size:7px}.breadcrumb-wrap{width:calc(100% - 34px);margin-top:22px}.breadcrumb{font-size:8px;gap:8px}.page-intro{padding:48px 18px 25px}.feature-art{width:calc(100% - 22px);margin:12px auto 48px}.article-section,.map-feature{width:calc(100% - 24px);margin-bottom:60px}.article-shell{padding:25px 19px}.article-body{font-size:18px}.article-body p{text-align:left}.article-quote{padding:20px 18px}}
+ @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+ [hidden]{display:none!important}
+ </style>
+</head>
+<body data-progress-page="tar-amarynthe">
+<header class="topbar">
+ <a class="brand" href="../../../index.html" aria-label="Sirius’Maat, accueil"><span><span class="brand-name">SIRIUS’MAAT</span><span class="brand-sub" id="brandSub">PORTAIL OFFICIEL</span></span></a>
+ <div class="top-actions"><button class="lang-btn" id="langToggle" type="button" aria-label="Passer en anglais">EN</button></div>
+</header>
+<div class="breadcrumb-wrap"><nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="../../../index.html" id="breadcrumbHome">Accueil</a><span class="breadcrumb-separator">/</span><span class="breadcrumb-current" id="breadcrumbCurrent">Tar Amarynthe</span></nav></div>
+<main>
+ <section class="page-intro">
+  <div class="eyebrow" data-fr="CITADELLE ROCH" data-en="ROCH CITADEL">CITADELLE ROCH</div>
+  <h1 data-fr="Tar Amarynthe" data-en="Tar Amarynthe">Tar Amarynthe</h1>
+ </section>
+<section class="article-section">
+  <div class="article-shell">
+   <header class="article-header">
+    <h2 data-fr="Tar Amarynthe" data-en="Tar Amarynthe">Tar Amarynthe</h2>
+    <p class="article-subtitle" data-fr="« Ceci est la citadelle la plus ancienne de Sirius’Maat : une œuvre d’art, un centre technomagique et aussi un havre de paix… s’il n’y avait pas ces fichus tsunamis. »" data-en="“This is the oldest citadel in Sirius’Maat: a work of art, a technomagical hub, and a haven of peace… if only it weren’t for those blasted tsunamis.”">« Ceci est la citadelle la plus ancienne de Sirius’Maat : une œuvre d’art, un centre technomagique et aussi un havre de paix… s’il n’y avait pas ces fichus tsunamis. »</p>
+   </header>
+   <div class="article-rule"></div>
+   <article class="article-body" id="articleBody">
+<div class="language-content" data-language-content="fr">
+<h3>Géographie et histoire</h3>
+<p>Il y a plus de 400 000 ans, à l’époque de l’antique Tar Roch, le district d’Amarynthe n’était qu’un désert. Cette sécheresse avait pourtant un avantage très apprécié des Rochs : ils pouvaient y bâtir leurs bibliothèques et leurs archives du savoir sans craindre que leurs précieux livres ne prennent l’eau. Une préoccupation très raisonnable, à l’époque.</p>
+<p>Après l’arrivée des Géants, le district devint un refuge pour les habitants des autres cités, mais aussi un lieu de retraite au cas où les Géants parviendraient à conquérir Tar Roch. Le mont Amarynthe fut alors aménagé en bunker d’urgence. Il peut accueillir jusqu’à 500 000 habitants et les nourrir grâce à ses plantations de champignons souterraines. Le bunker est toujours opérationnel, prêt à servir si les Géants venaient un jour à franchir les formidables défenses de Tar Amarynthe.</p>
+<p>Après la chute de Tar Roch, le district d’Amarynthe devint l’unique centre culturel des Crabb Roch, jusqu’à la reconstruction du district de Tichaubron, au nord, qui donna naissance à Tar Tichaubron. Durant la Guerre du Crépuscule, des bouleversements géographiques formèrent peu à peu un aquifère sous Tar Amarynthe. Le désert se transforma alors en une bouillie de sable chaud et humide. Bornés comme seuls des Rochs savent l’être, les habitants refusèrent de déplacer leurs bibliothèques et tentèrent de vider l’aquifère, creusant ainsi un tunnel jusqu’à la mer. Asharana prit la chose comme une offense personnelle : elle élargit le passage, rasant la côte jusqu’à ce que l’érosion atteigne Tar Amarynthe.</p>
+<p>La cité eut moins chaud, certes. Elle devint simplement humide… et se retrouva avec d’énormes vagues qui venaient s’écraser contre ses murs. Les Rochs finirent par s’adapter. Au début de l’âge Arcanis, ils construisirent à la hâte d’immenses brise-vagues, donnant à la cité sa silhouette si particulière, hérissée de falaises.</p>
+<p>Aujourd’hui, les Amarynthiens sont tellement habitués aux vagues qu’ils se réjouissent de les entendre s’écraser contre les murs. Des vestiges d’anciennes forêts de corail, ramenés par les flots, parsèment les environs de la cité. On les taille parfois pour en faire des villas de luxe… ou des baraquements pour soldats. Le marché immobilier local a décidément plusieurs facettes.</p>
+<h3>Population</h3>
+<p>Réputée pour être la cité la plus peuplée du Continent, Tar Amarynthe compte environ 2,5 millions d’habitants. Près de 90 % sont des Crabb Roch ou des Mixtes à dominante Roch. La cité accueille néanmoins des dizaines de milliers de Crabb d’autres nationalités, au point que certains groupes ont fini par former de véritables « cités dans la Cité ».</p>
+<p>La plus connue est Ti’vocava. Installée dans les canalisations de Tar Amarynthe, elle assume une responsabilité essentielle : diriger les vagues souterraines afin de nettoyer la cité. Il faut croire que même les égouts ont besoin d’une bonne équipe de navigation.</p>
+<h3>Apparence</h3>
+<p>Tar Amarynthe s’étend sur des dizaines de kilomètres. Ses immenses brise-vagues, qui ressemblent à des falaises métalliques, atteignent environ 200 mètres de haut et peuvent arrêter complètement la plupart des vagues colossales. Disposés en étoile autour de la cité, ils forment Pilleas Amarynthe, son port. Ceux qui font face à la mer sont bien plus imposants que ceux situés à l’arrière. Cela n’empêche toutefois pas certaines vagues de prendre un virage particulièrement ambitieux pour venir s’écraser derrière la cité.</p>
+<p>Le mont Amarynthe est une colline artificielle d’un kilomètre de hauteur qui surélève le centre de la cité. À son sommet trône le Stellarium, un gratte-ciel en spirale de style Roch-Arcanis, qui fait également office de centre technomagique. Haut de 300 mètres et large de 50, il constitue presque une petite cité Arcanis au cœur de Tar Amarynthe.</p>
+<p>Autour du Stellarium se dressent les Dômes du Savoir : de grandes tours de style Roch abritant bibliothèques, universités, laboratoires, centres de recherche et établissements d’enseignement.</p>
+<p>Le reste du mont Amarynthe accueille l’aristocratie Roch : marchands, professeurs, cristallchimistes et technomages disposant d’une autorité considérable… et d’encore plus d’argent.</p>
+<p>Au-delà du mont s’étend la cité proprement dite. Chacun de ses districts est protégé par un brise-vague colossal. Comme il y en a six, ces districts portent le nom d’Hextants.</p>
+<p>L’architecture Roch privilégie les formes arrondies et massives. Les bâtiments évoquent davantage des formations rocheuses que des constructions classiques. Ils s’imbriquent avec une telle fluidité que la cité entière semble former une seule sculpture continue. Des ponts surélevés permettent de circuler pendant les périodes d’inondation. Quant aux routes, elles sont toutes légèrement inclinées vers la mer : une précaution utile pour évacuer l’eau après une vague particulièrement généreuse ou une inondation souterraine venue de l’aquifère régional.</p>
+<h3>Économie</h3>
+<p>Le Tol Marak, une sorte de monstruosité amphibie capable de changer de forme, est souvent chassé pour sa viande aux propriétés médicinales recherchées. Celle-ci serait capable de régénérer des membres amputés ou des organes défectueux. L’exportation de cette viande rare et coûteuse représente une part non négligeable de l’économie d’Amarynthe. Comme quoi, même les monstres peuvent contribuer au système de santé.</p>
+<p>Le Stellarium, centre technomagique de la cité, conçoit et vend une grande quantité de technomagies. Les usines d’Amarynthe servent de sites de production. Le Stellarium conserve la majeure partie des bénéfices, mais la part reversée à la cité reste particulièrement lucrative.</p>
+<p>L’Exomécanisme, un exosquelette conçu pour protéger les citoyens voyageurs, est lui aussi produit en série dans les usines d’Amarynthe.</p>
+<p>Le sable arcanique d’Amarynthe constitue une source d’énergie particulièrement efficace. Son exploitation et sa vente sont au cœur de l’économie locale. La cité importe presque tout, puis revend des objets et des ressources, rares ou communs, à des prix plus élevés. Le tout bénéficie de la fameuse garantie Amarynthe™ : votre objet arrivera à temps et intact. En principe. Les astérisques du contrat sont, paraît-il, très intéressants.</p>
+<p>Les Navires-Falaises, assez imposants pour écraser un Géant, transportent les marchandises à travers l’océan malgré les pirates Doon et les incursions occasionnelles des corsaires Terraans de Morgguh Dinar Obin. Le transport marchand à travers le Continent est plus risqué encore, certaines régions étant infestées de Géants — ou de populations tout aussi peu accueillantes.</p>
+<h3>Gouvernance et relations</h3>
+<p>Tar Amarynthe est gouvernée démocratiquement par un conseil composé de marchands et d’érudits. Les premiers veillent à la prospérité économique de la cité ; les seconds, à son rayonnement intellectuel et à la préservation du savoir. Ces derniers temps, le gouvernement est toutefois régulièrement accusé de corruption, tandis que les érudits sont critiqués pour leur incompétence. Certains affirment même qu’Amarynthe n’a plus que deux idées en tête : l’argent et le contrôle.</p>
+<p>Tar Amarynthe entretient des relations profitables avec la plupart des grandes cités, ce qui confère aux Rochs une influence considérable. La capitale Roch est également une puissance commerciale majeure du Continent, que seule la Congrégation mercantile de Mac’Alheru parvient véritablement à concurrencer.</p>
+<p>La première loi de Tar Amarynthe est la Loi du Sanctuaire. Elle autorise tout humanoïde pacifique à entrer dans la cité et lui garantit protection, hébergement et nourriture jusqu’à ce qu’il puisse rentrer chez lui. Malgré cette apparente tolérance, la cité reste discriminatoire envers les Crabb d’héritage Thri-Kreen et certains Terraans, lorsqu’ils sont soupçonnés de provenir d’un Morgguh violent. L’accueil est donc généreux, mais pas toujours sans conditions.</p>
+<p>Tar Amarynthe dispute constamment à Tar Tichaubron le titre de capitale Roch. Tichaubron répond simplement que les deux cités peuvent bien partager le titre : il existe des problèmes autrement plus importants à régler, comme les Géants. Et, de toute façon, les deux cités n’étaient autrefois que des districts de Tar Roch, l’ancienne capitale Roch.</p>
+<h3>Religions</h3>
+<p>Tar Amarynthe est une cité pragmatique. Elle reconnaît l’existence des divinités, mais ne voit pas très bien pourquoi perdre du temps à les vénérer. Ce temps pourrait être consacré à un travail concret, plutôt qu’à espérer qu’un dieu prenne pitié et fasse le travail à votre place.</p>
+<blockquote class="article-quote"><em>« Tous ces dieux… mais qui héberge ceux qui n’ont pas de maison ? Qui préserve notre histoire ? Qui travaille à bâtir un avenir prospère ? Nous. Alors pourquoi perdre notre temps à les prier ? »</em><cite>— Professeur Achestre Dragand</cite></blockquote>
+<p>Ce point de vue n’est toutefois pas universel. De nombreuses petites communautés très religieuses sont dispersées dans toute la cité, et la plupart sont issues des populations non-Roch.</p>
+<h3>Lieux importants</h3>
+<h4>Le Stellarium</h4>
+<p>La tour centrale de Tar Amarynthe s’élève à plus de 300 mètres au-dessus du sol. Elle constitue le principal centre de recherche technomagique de la cité et abrite l’observatoire le mieux équipé de tout Sirius’Maat. Le Calendrier d’Amarynthe a été créé par le Stellarium, qui a également mis au point la boussole gravitationnelle, un instrument capable de mesurer précisément les fluctuations liées à l’haleine de Sha-Tri.</p>
+<p>Le Stellarium garde cependant bien des secrets. Certains étages de la structure sont entièrement interdits aux non-initiés. Cette discrétion — pour ne pas dire cette manie du secret — alimente les tensions avec le gouvernement de Tar Amarynthe.</p>
+<h4>Pilleas Amarynthe</h4>
+<p>Les brise-vagues de la cité constituent Pilleas Amarynthe. Chaque « Pointe » du port forme un secteur commercial distinct. On y trouve de tout et de tout le monde : des Auraans, des Rivenaliens et des marchands Aquaan Agyuu, entre bien d’autres. Pilleas est un véritable carrefour multiculturel.</p>
+<p>En raison des fluctuations du niveau de la mer, les brise-vagues de Pilleas Amarynthe sont construits comme des gratte-ciel sous-marins. Ils comptent une douzaine d’étages, ce qui permet notamment d’y entreposer les Navires-Falaises.</p>
+<p>Un Navire-Falaise possède des capacités comparables à celles d’un sous-marin : il peut être entièrement fermé et pressurisé. Sa conception rappelle celle d’un iceberg, puisque l’essentiel de sa coque se trouve sous l’eau. Certains modèles spécialisés peuvent plonger, mais la plupart n’en sont pas capables.</p>
+<p>Cette architecture est indispensable pour quitter la baie d’Amarynthe : un navire ordinaire serait rapidement englouti par les vagues colossales. Ici, prendre la mer au sens littéral du terme est une très mauvaise idée.</p>
+<h4>Les Hextants — les six districts</h4>
+<p><strong>Hextant Briseur.</strong> À l’ouest, cet Hextant est protégé par le plus grand brise-vague jamais construit, simplement baptisé « la Falaise ». Haute de 300 mètres, elle peut générer un champ antigravitationnel grâce à son noyau de Rogarium, au cas où une vague véritablement titanesque menacerait la cité. Le Rogarium crée également une zone de faible gravité sous la structure. Cet espace est devenu un quartier Auraan flottant : Logalia.</p>
+<p><strong>Hextant Pêcheur.</strong> Au nord-ouest, son brise-vague plonge profondément dans la baie d’Amarynthe. Les pêcheurs des abysses y partent chasser les Tol Marak, les Ni’Rek, les Lacmars géants et d’autres monstruosités. Le quartier Doon de Ti’quapol occupe les niveaux les plus bas du brise-vague. Un emplacement de choix, pour qui apprécie les profondeurs.</p>
+<p><strong>Hextant des Vents.</strong> Au nord-est, son brise-vague pointe en direction de Doc’Rogar. Un pont flottant en Rogarium s’étendait autrefois jusqu’aux mines de Rogarium du Gag’Nemon. Les Gnomes de Pêluqê l’ont cependant volé dans son intégralité pour en faire un nid destiné à leurs Aluines. Il faut reconnaître que le recyclage est impressionnant.</p>
+<p><strong>Hextant des Flammes.</strong> À l’est, il possède le plus petit des brise-vagues et se trouve le plus éloigné du centre de la cité. C’est aussi le district le plus chaotique, avec une forte proportion d’Ignaan et d’Auraan. Après la chute d’Ormene, des dizaines de milliers de réfugiés Orméniens fondèrent Petit Ormene, absorbant la population Ignaan locale et transformant le quartier en un haut lieu de fêtes, d’explosions et d’autres réjouissances. Le gouvernement amarynthien goûte assez peu ce désordre, mais ne peut intervenir sans risquer de provoquer une révolte générale — et donc de violer la Loi du Sanctuaire.</p>
+<p><strong>Hextant du Calme.</strong> Au sud-est, le fleuve Vocava traverse le district et alimente ses plantations de légumes amphibies ainsi que ses nombreux jardins. Loaa Tooa Tooa, enfant de l’Archidruide Oom Tooa Tooa, y a fondé le quartier Agyuu d’Aaynthe. Ses habitants entretiennent le fleuve Vocava et veillent à préserver la paix du district.</p>
+<p><strong>Hextant Industriel.</strong> Au sud-ouest, cet Hextant est principalement couvert d’usines et de baraquements. Son brise-vague abrite la principale usine de construction des Navires-Falaises. L’armée d’Amarynthe y est également stationnée : 30 000 soldats actifs, auxquels s’ajoute un nombre équivalent de réservistes.</p>
+<p>L’armée amarynthienne est relativement réduite, car sa véritable puissance repose sur la technomagie. Tar Amarynthe possède l’une des plus grandes escadrilles de Déporisateurs du Continent, et un soldat sur dix est équipé d’un Exomécanisme.</p>
+<h4>Shah Bernarium</h4>
+<p>Ce monastère situé près de Tar Amarynthe abrite l’une des meilleures bibliothèques secrètes de Sirius’Maat. C’est également un centre technomagique expérimental où toutes les idées, même les plus folles, sont mises à l’essai. Il entretient une rivalité amicale avec le Stellarium. Une rivalité de savants, donc : probablement beaucoup de parchemins, et quelques explosions.</p>
+<h4>Le Dôme du Ti-Sha</h4>
+<p>Ce centre de méditation Thri-Kreen est installé parmi les coraux pétrifiés de l’ancienne forêt qui s’étend près de Tar Amarynthe. Il organise régulièrement des révoltes contre la discrimination des Thri-Kreen, jusque dans la cité elle-même.</p>
+<h4>L’Arène de Roc-Fu</h4>
+<p>Ancien monastère Roch reconverti en arène de gladiateurs spécialisée dans les arts martiaux, le Roc-Fu est particulièrement populaire auprès des soldats.</p>
+<h4>La Croûte de Livre</h4>
+<p>Cette taverne-librairie est fréquentée par des poètes passionnés — certains diraient obsédés — par les délices sucrés de la romance. On y trouve probablement autant de métaphores que de miettes.</p>
+<h4>La Chiarre Égarée</h4>
+<p>Cette taverne malodorante est connue pour son propriétaire excentrique, Brol Puri, et ses crêpes aux oursins. Il paraît que le goût est bien meilleur que l’odeur. C’est une affirmation qui demande du courage.</p>
+<h4>Logalia</h4>
+<p>Les Auraans de ce quartier construisent des bâtiments mobiles dans le style de Pararyie. La forte concentration d’artistes et de Rogarium donne naissance à un spectacle capable de faire voler l’esprit bien au-delà des frontières — et parfois les bâtiments eux-mêmes.</p>
+<h3>Source</h3>
+<p>Récit tiré de <em>Cités majeures : le Guide touristique</em>, par Hoolii Hilo’Ila.</p>
+</div>
+<div class="language-content" data-language-content="en" hidden>
+<h3>Geography and History</h3>
+<p>More than 400,000 years ago, during the age of ancient Tar Roch, the Amarynthe District was little more than a desert. Its dryness did, however, offer one advantage the Roch greatly appreciated: they could build libraries and archives of knowledge without worrying about their precious books getting wet. A perfectly reasonable concern at the time.</p>
+<p>After the Giants arrived, the district became a refuge for people fleeing other cities, as well as a fallback retreat should the Giants ever conquer Tar Roch. Mount Amarynthe was converted into an emergency bunker. It can shelter up to 500,000 inhabitants and feed them thanks to its underground mushroom farms. The bunker remains operational to this day, ready in case the Giants ever break through Tar Amarynthe’s formidable defences.</p>
+<p>After the fall of Tar Roch, the Amarynthe District became the Crabb Roch’s sole cultural centre, until the reconstruction of the Tichaubron District to the north gave rise to Tar Tichaubron. During the War of Twilight, geographical upheavals gradually formed an aquifer beneath Tar Amarynthe. The desert turned into a warm, soggy mess of sand. Stubborn as only the Roch can be, the inhabitants refused to move their libraries and tried to drain the aquifer, digging a tunnel all the way to the sea. Asharana took this as a personal insult: she widened the passage, eroding the coast until the damage reached Tar Amarynthe.</p>
+<p>The city became less hot, certainly. It simply became damp… and acquired enormous waves crashing against its walls. The Roch eventually adapted. At the beginning of the Arcanis Age, they hastily built immense breakwaters, giving the city its distinctive silhouette of towering cliffs.</p>
+<p>Today, the people of Amarynthe are so accustomed to the waves that they actually enjoy hearing them crash against the walls. Remnants of ancient coral forests, carried in by the tides, are scattered around the city. They are sometimes carved into luxury villas… or soldiers’ barracks. The local property market has several sides to it.</p>
+<h3>Population</h3>
+<p>Known as the most populous city on the Continent, Tar Amarynthe has a population of around 2.5 million. Nearly 90% are Crabb Roch or Mixed folk of predominantly Roch heritage. The city is also home to tens of thousands of Crabb of other nationalities, enough for some communities to have formed genuine “cities within the City.”</p>
+<p>The best-known is Ti’vocava. Located in Tar Amarynthe’s waterways, it has an essential responsibility: directing the underground waves that flush and clean the city. Apparently, even sewers need a good navigation crew.</p>
+<h3>Appearance</h3>
+<p>Tar Amarynthe stretches for dozens of kilometres. Its immense breakwaters, resembling metallic cliffs, stand around 200 metres tall and can completely stop most colossal waves. Arranged in a star around the city, they form Pilleas Amarynthe, its harbour. Those facing the sea are far larger than the ones behind the city. That does not stop the occasional wave from taking a particularly ambitious turn and crashing into the rear districts.</p>
+<p>Mount Amarynthe is an artificial hill one kilometre high, raising the city centre above its surroundings. At its summit stands the Stellarium, a spiral Roch-Arcanis skyscraper that also serves as a technomagical centre. At 300 metres tall and 50 metres wide, it is practically a small Arcanis city within Tar Amarynthe.</p>
+<p>Surrounding the Stellarium are the Domes of Knowledge: large Roch-style towers housing libraries, universities, laboratories, research centres and educational institutions.</p>
+<p>The rest of Mount Amarynthe is home to the Roch aristocracy: merchants, professors, crystal-alchemists and technomages with considerable authority… and even more money.</p>
+<p>Beyond the mount lies the city proper. Each district is protected by a colossal breakwater. Since there are six of them, these districts are known as the Hextants.</p>
+<p>Roch architecture favours rounded, massive shapes. Buildings look more like rock formations than conventional structures. They blend together so smoothly that the entire city seems to form one continuous sculpture. Elevated bridges allow people to cross the city during floods. Every road slopes gently towards the sea, helping drain the water after an especially large wave or an underground flood from the region’s aquifer.</p>
+<h3>Economy</h3>
+<p>The Tol Marak, a shape-shifting amphibious monstrosity, is often hunted for its meat, which is prized for its medicinal properties. It is said to regenerate missing limbs or defective organs. Exporting this rare and expensive meat represents a significant part of Amarynthe’s economy. Even monsters, it seems, can contribute to healthcare.</p>
+<p>The Stellarium, the city’s technomagical centre, designs and sells a wide range of technomagical devices. Amarynthe’s factories serve as its production sites. The Stellarium keeps most of the profits, but the share paid to the city remains highly profitable.</p>
+<p>The Exomechanism, an exoskeleton designed to protect travelling citizens, is also mass-produced in Amarynthe’s factories.</p>
+<p>Amarynthe’s arcane sand is an especially effective energy source. Its extraction and sale lie at the heart of the local economy. The city imports almost everything, then resells rare and ordinary goods and resources at higher prices. Everything comes with the famous Amarynthe™ guarantee: your item will arrive on time and intact. In theory. The fine print is reportedly fascinating.</p>
+<p>Cliffships, large enough to crush a Giant, carry goods across the ocean despite Doon pirates and occasional Terraan privateers from Morgguh Dinar Obin. Overland trade across the Continent is even riskier, as some regions teem with Giants — or with populations just as unwelcoming.</p>
+<h3>Government and Relations</h3>
+<p>Tar Amarynthe is democratically governed by a council of merchants and scholars. The merchants maintain the city’s economic prosperity, while the scholars safeguard its intellectual life and the preservation of knowledge. Lately, however, the government has faced accusations of corruption, while the scholars are criticised for incompetence. Some even claim that Amarynthe has only two things on its mind now: money and control.</p>
+<p>Tar Amarynthe maintains profitable relations with most major cities, giving the Roch considerable influence. The Roch capital is also a major mercantile power on the Continent, rivalled only by the Mercantile Congregation of Mac’Alheru.</p>
+<p>Tar Amarynthe’s first law is the Law of Sanctuary. It allows any peaceful humanoid to enter the city and guarantees them protection, shelter and food until they can return home. Despite this apparent tolerance, the city remains discriminatory towards Crabb of Thri-Kreen heritage and certain Terraans suspected of coming from a violent Morgguh. Hospitality is generous, then, but not always unconditional.</p>
+<p>Tar Amarynthe constantly disputes the title of Roch capital with Tar Tichaubron. Tichaubron simply replies that both cities can share the title: there are far more important problems to solve, such as the Giants. Besides, both cities were once merely districts of Tar Roch, the ancient Roch capital.</p>
+<h3>Religion</h3>
+<p>Tar Amarynthe is a pragmatic city. It acknowledges the existence of the gods, but sees little reason to waste time worshipping them. That time could be spent doing actual work instead of hoping a god takes pity and does the job for you.</p>
+<blockquote class="article-quote"><em>“All these gods… but who shelters those without a home? Who preserves our history? Who works towards a prosperous future? We do. So why waste our time praying to them?”</em><cite>— Professor Achestre Dragand</cite></blockquote>
+<p>This view is not universal, however. Many small, deeply religious communities are scattered throughout the city, most of them formed by non-Roch inhabitants.</p>
+<h3>Places of Interest</h3>
+<h4>The Stellarium</h4>
+<p>The central tower of Tar Amarynthe rises more than 300 metres above the ground. It is the city’s main technomagical research centre and houses the best-equipped observatory in all of Sirius’Maat. The Amarynthe Calendar was created by the Stellarium, which also developed the gravitational compass, an instrument capable of precisely measuring fluctuations caused by Sha-Tri’s breath.</p>
+<p>The Stellarium keeps many secrets, however. Some floors of the structure are entirely off-limits to the uninitiated. This secrecy — or perhaps obsession with secrecy — fuels tensions with Tar Amarynthe’s government.</p>
+<h4>Pilleas Amarynthe</h4>
+<p>The city’s breakwaters make up Pilleas Amarynthe. Each “Point” of the harbour forms a distinct commercial sector. You can find everything and everyone there: Auraans, Rivenalians, Aquaan Agyuu merchants and many more. Pilleas is a truly multicultural crossroads.</p>
+<p>Because sea levels fluctuate, Pilleas Amarynthe’s breakwaters are built like underwater skyscrapers. They have around a dozen floors, allowing Cliffships to be stored inside them.</p>
+<p>A Cliffship has submarine-like capabilities: it can be completely sealed and pressurised. Its design resembles an iceberg, with most of its hull below the waterline. Some specialised models can dive, but most cannot.</p>
+<p>This design is essential for leaving Amarynthe Bay: an ordinary ship would quickly be swallowed by the colossal waves. Here, taking to the sea in the most literal sense is a very bad idea.</p>
+<h4>The Hextants — the Six Districts</h4>
+<p><strong>Breaker Hextant.</strong> To the west, this Hextant is protected by the largest breakwater ever built, simply named “the Cliff”. Standing 300 metres tall, it can generate an antigravity field using its Rogarium core if a truly titanic wave threatens the city. The Rogarium also creates a low-gravity zone beneath the structure. This space has become a floating Auraan district: Logalia.</p>
+<p><strong>Fisher Hextant.</strong> To the north-west, its breakwater plunges deep into Amarynthe Bay. Deep-sea fishers set out from here to hunt Tol Marak, Ni’Rek, giant Lacmars and other monstrosities. The Doon district of Ti’quapol occupies the breakwater’s lowest levels. A prime location for anyone who enjoys the deep.</p>
+<p><strong>Winds Hextant.</strong> To the north-east, its breakwater points towards Doc’Rogar. A floating Rogarium bridge once stretched towards the Rogarium mines on the Gag’Nemon. The Gnomes of Pêluqê stole the entire thing, however, and now use it as a nest for their Aluines. One has to admire the recycling effort.</p>
+<p><strong>Flames Hextant.</strong> To the east, it has the smallest breakwater and lies furthest from the city centre. It is also the most chaotic district, with a high proportion of Ignaan and Auraan. After Ormene fell, tens of thousands of Ormenian refugees founded Little Ormene, absorbing the local Ignaan population and turning the district into a place of parties, explosions and other festivities. The Amarynthian government is not particularly fond of this chaos, but cannot intervene without risking a general uprising — and thus violating the Law of Sanctuary.</p>
+<p><strong>Calm Hextant.</strong> To the south-east, the Vocava River crosses the district and feeds its amphibious vegetable farms and numerous gardens. Loaa Tooa Tooa, child of Archdruid Oom Tooa Tooa, founded the Agyuu neighbourhood of Aaynthe here. Its inhabitants maintain the Vocava River and help preserve peace throughout the district.</p>
+<p><strong>Industrial Hextant.</strong> To the south-west, this Hextant is mostly covered in factories and barracks. Its breakwater houses the main Cliffship construction facility. Amarynthe’s army is also stationed here: 30,000 active soldiers, with an equal number in reserve.</p>
+<p>Amarynthe’s army is relatively small because its true strength lies in technomagic. Tar Amarynthe maintains one of the largest Deporisator fleets on the Continent, and one soldier in every ten is enhanced with an Exomechanism.</p>
+<h4>Shah Bernarium</h4>
+<p>This monastery near Tar Amarynthe houses one of the finest secret libraries in Sirius’Maat. It is also an experimental technomagical centre where every idea, no matter how mad, is put to the test. It maintains a friendly rivalry with the Stellarium. A scholarly rivalry, then: probably lots of scrolls, and the occasional explosion.</p>
+<h4>The Ti-Sha Dome</h4>
+<p>This Thri-Kreen meditation centre is nestled among the petrified corals of the ancient forest near Tar Amarynthe. It regularly organises uprisings against discrimination towards the Thri-Kreen, including within the city itself.</p>
+<h4>The Roc-Fu Arena</h4>
+<p>A former Roch monastery converted into a gladiatorial arena specialising in martial arts, Roc-Fu is especially popular among soldiers.</p>
+<h4>The Book Crust</h4>
+<p>This tavern-bookshop is frequented by poets passionate — some might say obsessed — with the sugary delights of romance. It probably contains as many metaphors as crumbs.</p>
+<h4>The Wandering Chiarre</h4>
+<p>This foul-smelling tavern is known for its eccentric owner, Brol Puri, and his sea-urchin crêpes. Apparently, they taste much better than they smell. That claim takes courage.</p>
+<h4>Logalia</h4>
+<p>The Auraans of this district build mobile structures in the style of Pararyie. Its high concentration of artists and Rogarium creates a spectacle that sends the mind flying far beyond the borders — and sometimes the buildings themselves.</p>
+<h3>Source</h3>
+<p>Excerpt from <em>Major Cities: The Tourist Guide</em>, by Hoolii Hilo’Ila.</p>
+</div>
+</article>
+  </div>
+ </section>
+</main>
+<footer><div class="footer-rule"></div><strong>SIRIUS’MAAT</strong><div>Portail officiel de l’univers Sirius’Maat.</div><p class="legal-notice">© Sirius’Maat, Tous droits réservés. L’univers, les noms, les textes et les illustrations sont la propriété intellectuelle de T.T et N.Z.</p></footer>
+<script>
+(() => {
+  const button = document.getElementById("langToggle");
+  const contents = document.querySelectorAll("[data-language-content]");
+  const subtitle = document.querySelector(".article-subtitle");
+  if (!button || !contents.length) return;
+  let language = "fr";
+  const applyLanguage = (next) => {
+    language = next === "en" ? "en" : "fr";
+    contents.forEach((item) => {
+      item.hidden = item.dataset.languageContent !== language;
+    });
+    if (subtitle) subtitle.textContent = subtitle.dataset[language];
+    document.documentElement.lang = language;
+    button.textContent = language === "fr" ? "EN" : "FR";
+    button.setAttribute("aria-label", language === "fr" ? "Switch to English" : "Passer en français");
+  };
+  button.addEventListener("click", () => applyLanguage(language === "fr" ? "en" : "fr"));
+  applyLanguage("fr");
+})();
+</script>
+
+<script type="module" src="../../../SiriusMaat.js"></script>
+</body>
+</html>
