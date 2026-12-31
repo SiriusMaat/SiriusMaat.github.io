@@ -188,6 +188,82 @@
         return ALIAS_INDEX[normalize(value)] || null;
     }
 
+
+    /* ------------------------------------------------------------
+       DÉTECTION AUTOMATIQUE DES NOMS DANS LES PARAGRAPHES
+       (mécanisme conservé : TreeWalker + MutationObserver)
+       ------------------------------------------------------------ */
+    const detectedNames = [];
+    for (const record of RECORDS) {
+        const [key, frTitle, enTitle, , , frDescription = "", enDescription = "", aliases = [], url = ""] = record;
+        if (!frDescription && !enDescription && !url) continue;
+        for (const name of new Set([frTitle, enTitle, ...aliases].filter(Boolean))) {
+            detectedNames.push({ name, key });
+        }
+    }
+    for (const [alias, canonical] of Object.entries(LEGACY_ALIASES)) {
+        if (LORE[canonical]) detectedNames.push({ name: alias, key: canonical });
+    }
+    detectedNames.sort((a, b) => b.name.length - a.name.length);
+    const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const detectorPattern = detectedNames.length
+        ? new RegExp(`(?<![\\p{L}\\p{N}])(${detectedNames.map(item => escapeRegex(item.name)).join("|")})(?![\\p{L}\\p{N}])`, "giu")
+        : null;
+
+    const blockedSelector = [
+        "a", "button", "input", "textarea", "select", "script", "style",
+        "code", "pre", "noscript", "[contenteditable='true']", "[data-no-lore]",
+        ".sirius-lore-link", "#sirius-lore-window", "[data-lore]"
+    ].join(",");
+
+    function textNodeCanBeScanned(node) {
+        const parent = node.parentElement;
+        if (!parent || !node.nodeValue || !node.nodeValue.trim()) return false;
+        if (!parent.closest("p") || parent.closest(blockedSelector)) return false;
+        return true;
+    }
+
+    function wrapTextNode(node) {
+        if (!detectorPattern || !textNodeCanBeScanned(node)) return false;
+        const value = node.nodeValue;
+        detectorPattern.lastIndex = 0;
+        const matches = [...value.matchAll(detectorPattern)];
+        if (!matches.length) return false;
+        const fragment = document.createDocumentFragment();
+        let cursor = 0;
+        for (const match of matches) {
+            const start = match.index;
+            const end = start + match[0].length;
+            const key = detectedNames.find(item => normalize(item.name) === normalize(match[0]))?.key;
+            if (!key || start < cursor) continue;
+            if (start > cursor) fragment.appendChild(document.createTextNode(value.slice(cursor, start)));
+            const term = document.createElement("span");
+            term.dataset.lore = key;
+            term.className = "sirius-lore-link";
+            term.setAttribute("role", "button");
+            term.setAttribute("tabindex", "0");
+            term.textContent = match[0];
+            fragment.appendChild(term);
+            cursor = end;
+        }
+        if (!cursor) return false;
+        if (cursor < value.length) fragment.appendChild(document.createTextNode(value.slice(cursor)));
+        node.parentNode.replaceChild(fragment, node);
+        return true;
+    }
+
+    function scanText(root = document.body) {
+        if (!root || !detectorPattern) return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode(node) {
+                return textNodeCanBeScanned(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+            }
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(wrapTextNode);
+    }
+
     /* ------------------------------------------------------------
        LANGUE
        ------------------------------------------------------------ */
@@ -306,9 +382,14 @@
     /* ------------------------------------------------------------
        INITIALISATION DES LIENS — data-lore accepte clé ou variante
        ------------------------------------------------------------ */
+    let observerStarted = false;
+    let scanQueued = false;
+
     function init(root = document) {
         injectStyles();
         createWindow();
+        const scanRoot = root === document ? document.body : root;
+        if (scanRoot) scanText(scanRoot);
         const links = root.querySelectorAll("[data-lore]");
         links.forEach(link => {
             if (link.dataset.loreInitialized === "true") return;
@@ -327,6 +408,23 @@
                 else show(key, link);
             });
         });
+
+        if (!observerStarted && document.body) {
+            observerStarted = true;
+            const observer = new MutationObserver(records => {
+                const shouldScan = records.some(record => record.type === "childList" &&
+                    [...record.addedNodes].some(node => node.nodeType === Node.TEXT_NODE ||
+                        (node.nodeType === Node.ELEMENT_NODE && !node.closest?.("#sirius-lore-window"))));
+                if (!shouldScan || scanQueued) return;
+                scanQueued = true;
+                window.requestAnimationFrame(() => {
+                    scanQueued = false;
+                    scanText(document.body);
+                    init(document);
+                });
+            });
+            observer.observe(document.body, { subtree: true, childList: true });
+        }
     }
 
     window.SiriusLoreWindows = {
